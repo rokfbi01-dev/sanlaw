@@ -560,7 +560,7 @@
         <input type="number" id="bondRate" value="15.66563" step="0.00001" oninput="recalc();saveBondRate()" style="width:110px;">
         <span>%</span>
       </span>
-      <a href="https://svc.wooribank.com/svc/Dream?withyou=HBNHB0036&cc=c004893:c004893" target="_blank" rel="noopener" style="color:#241f1a;background:#f3d27a;font-weight:800;text-decoration:none;border:1px solid #f3d27a;border-radius:5px;padding:4px 12px;">🔎 오늘 고시율 조회 (새 창)</a>
+      <a id="bondBankLink" href="https://svc.wooribank.com/svc/Dream?withyou=HBNHB0036&cc=c004893:c004893" target="_blank" rel="noopener" style="color:#241f1a;background:#f3d27a;font-weight:800;text-decoration:none;border:1px solid #f3d27a;border-radius:5px;padding:4px 12px;">🔎 오늘 고시율 조회 (새 창)</a>
       <button type="button" id="bondPubBtn" onclick="bondPublish()" style="display:none;cursor:pointer;color:#fff;background:#1d7a46;font-weight:800;border:1px solid #1d7a46;border-radius:5px;padding:4px 10px;" title="사무소 전용 — 할인율은 매일 자동으로 들어갑니다. 자동값이 은행 고시율과 다를 때만 지금 칸의 값으로 바로잡습니다">📤 의뢰인 화면에 적용</button>
     </div>
   </div>
@@ -4963,12 +4963,20 @@ function officeReady(){
 }
 /* 2026-11-22 머리줄 「기준일」 = 할인율이 적용되는 날(법무사님 지시 — 따로 적용일을 붙이지 않고 기준일을 바꾼다)
    서버 값(우리은행 고시표)이 들어오면 그 날짜로, 아니면 오늘 날짜. 기준일(#today)은 화면 표시에만 쓰인다. */
+/* 2026-11-30(지시) 「오늘 고시율 조회」 버튼 — 기준일이 속한 달의 우리은행 고시표를 바로 연다.
+   우리은행 화면은 처음에 이번 달로 열려, 월말에 받은 다음 달 첫 영업일 값(예: 11. 30. 저녁의 12. 1. 값)은
+   기준일을 다음 달로 바꿔 조회해야 보인다. 주소에 조회 연월(BSDT_YM·STD_YEAR·STD_MONTH)을 붙이면 그 달 표가 바로 나온다. */
+function bondBankLink(d){
+  const a=document.getElementById('bondBankLink');if(!a||!/^\d{4}-\d{2}-\d{2}$/.test(String(d||'')))return;
+  const y=d.slice(0,4),m=d.slice(5,7);
+  a.href='https://svc.wooribank.com/svc/Dream?withyou=HBNHB0036&cc=c004893:c004893&MODE=1&BSDT_YM='+y+m+'&STD_YEAR='+y+'&STD_MONTH='+m;
+}
 function paintBondRateDay(){
   const el=document.getElementById('today');if(!el)return;
   let day=null,src=null;try{day=localStorage.getItem('sanlaw_bondRateDay');src=localStorage.getItem('sanlaw_bondRateSrc');}catch(e){}
   const t=todayKey();
-  if(src!=='office'||!day||day===t){el.textContent=t;el.title='';return;}
-  el.textContent=day;
+  if(src!=='office'||!day||day===t){el.textContent=t;el.title='';try{bondBankLink(t);}catch(e){}return;}
+  el.textContent=day;try{bondBankLink(day);}catch(e){}
   el.title=day>t?'오늘 업무가 끝났거나(평일 18:30 이후) 주말·공휴일이어서, 우리은행 고시표에 올라온 다음 영업일('+day+') 할인율을 기준으로 합니다.'
                :'오늘 할인율을 아직 받지 못해 가장 최근 고시일('+day+')의 할인율을 기준으로 합니다. 「오늘 고시율 조회」로 확인하실 수 있습니다.';
 }
