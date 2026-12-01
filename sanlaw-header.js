@@ -63,6 +63,18 @@
     try{ localStorage.setItem(KEY,on?'1':'0'); }catch(e){}
     syncTg();
   });
+  /* 2026-12-01 로고·상호를 누르면 홈으로 — 예전 머리글(로고가 홈 링크)에 있던 기능 복원 */
+  (function(){
+    var br=ui.querySelector('header .brand'); if(!br) return;
+    [br.querySelector('img'), br.querySelector(':scope>span')].forEach(function(el){
+      if(!el||el.getAttribute('data-home')) return;
+      el.setAttribute('data-home','1'); el.style.cursor='pointer';
+      el.setAttribute('role','link'); el.setAttribute('tabindex','0'); el.setAttribute('title','홈으로');
+      if(el.tagName==='IMG') el.setAttribute('alt','산 법무사·행정사 사무소 — 홈');
+      function go(e){ if(e.type==='keydown'&&e.key!=='Enter') return; e.preventDefault(); location.href='index.html'; }
+      el.addEventListener('click',go); el.addEventListener('keydown',go);
+    });
+  })();
   function all(){ alignHead(); setTop(); }
   all();
   if(window.ResizeObserver) new ResizeObserver(setTop).observe(hd);
