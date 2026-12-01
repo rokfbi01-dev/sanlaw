@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[공탁 5-1] 피해자와 합의가 안 돼요 — 형사공탁(피해자 인적사항을 몰라도 하는 공탁) | 산 법무사 김재섭</title>
+<meta name="description" content="피해자의 이름·주소를 몰라도 형사사건 번호로 배상금을 맡기는 형사공탁(공탁법 §5의2)의 방문·전자 신청 방법, 2025. 1. 17.부터 시행된 회수 제한(§9의2)과 판결 전 피해자 의견 청취, 피해자가 공탁금을 찾거나 거절하는 방법을 피고인·피해자 양쪽 입장에서 쉽게 정리했습니다.">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#2b2b2b; --muted:#6b6b6b; --line:#e7e0d4;
+  --gold:#a47148; --gold-d:#7a5230; --paper:#fffdf9; --box:#f8f5ee;
+  --warn-bg:#fdf2ee; --warn-line:#d9694a; --warn-ink:#9c3a22;
+  --tip-bg:#eef4f8; --tip-line:#5a8db0; --tip-ink:#2f5b78;
+  --ok-bg:#eef6f0; --ok-line:#5a9a72; --ok-ink:#2f6a47;
+}
+*{box-sizing:border-box}
+body{font-family:'Pretendard',sans-serif; color:var(--ink); line-height:1.85; max-width:820px; margin:0 auto; padding:28px 18px 80px; background:var(--paper); font-size:16px; word-break:keep-all;}
+h1{font-family:'Nanum Myeongjo',serif; font-size:25px; font-weight:800; line-height:1.65; color:#241a10; margin:6px 0 20px; padding-bottom:14px; border-bottom:2px solid var(--gold);}
+h2{font-family:'Nanum Myeongjo',serif; font-size:20px; font-weight:700; color:var(--gold-d); margin:34px 0 12px; padding-left:11px; border-left:4px solid var(--gold);}
+h3{font-size:16.5px; font-weight:700; color:#241a10; margin:20px 0 8px;}
+p{margin:9px 0;}
+b,strong{font-weight:700;}
+.term{position:relative; color:var(--gold-d); font-weight:600; border-bottom:1px dotted var(--gold-d); cursor:help; outline:none;}
+.term>.bub{display:none; position:absolute; left:0; bottom:155%; z-index:30; width:min(280px,82vw); background:#241a10; color:#fff; font-weight:400; font-size:13px; line-height:1.6; text-align:left; padding:10px 13px; border-radius:9px; box-shadow:0 8px 22px rgba(0,0,0,.28); white-space:normal;}
+.term>.bub::after{content:""; position:absolute; left:18px; top:100%; border:7px solid transparent; border-top-color:#241a10;}
+.term:hover>.bub, .term:focus>.bub, .term.on>.bub{display:block;}
+.tnote{font-size:12.5px; color:var(--tip-ink); background:#eef4f8; border-radius:7px; padding:8px 12px; margin:10px 0 16px;}
+.tnote::before{content:"👆 안내  "; font-weight:700;}
+.tldr{background:linear-gradient(180deg,#fcf6ea,#faf0dc); border:1.5px solid var(--gold); border-radius:14px; padding:18px 20px; margin:8px 0 26px;}
+.tldr .tt{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:17px; margin-bottom:8px;}
+.tldr ul{margin:8px 0 0; padding-left:4px; list-style:none;}
+.tldr li{margin:7px 0; padding-left:22px; position:relative;}
+.tldr li::before{content:"\25B8"; color:var(--gold); position:absolute; left:4px; font-weight:700;}
+.case{background:var(--box); border-radius:10px; padding:14px 16px; margin:14px 0; border-left:4px solid #b9a98c;}
+.case .ct{font-weight:700; color:var(--gold-d); display:block; margin-bottom:5px;}
+.warn{background:var(--warn-bg); border:1px solid #f0c9bd; border-left:4px solid var(--warn-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.warn .wt{font-weight:700; color:var(--warn-ink); display:block; margin-bottom:4px;}
+.tip{background:var(--tip-bg); border:1px solid #cfe0ea; border-left:4px solid var(--tip-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.tip .pt{font-weight:700; color:var(--tip-ink); display:block; margin-bottom:4px;}
+.cost{background:var(--ok-bg); border:1px solid #cfe6d6; border-left:4px solid var(--ok-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.cost .ct{font-weight:700; color:var(--ok-ink); display:block; margin-bottom:4px;}
+.steps{counter-reset:st; margin:14px 0; padding:0; list-style:none;}
+.steps li{position:relative; padding:10px 12px 10px 46px; margin:8px 0; background:#faf7f0; border:1px solid var(--line); border-radius:9px;}
+.steps li::before{counter-increment:st; content:counter(st); position:absolute; left:12px; top:12px; width:24px; height:24px; line-height:24px; text-align:center; background:var(--gold); color:#fff; border-radius:50%; font-weight:700; font-size:13px;}
+.sit-wrap{display:flex; gap:12px; margin:14px 0;}
+.sit{flex:1; background:#f8f5ee; border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:10px; padding:13px 15px; font-size:14.5px; line-height:1.75;}
+.sit .sl{display:block; font-weight:700; color:var(--gold-d); margin-bottom:6px; font-size:14px;}
+@media (max-width:680px){ .sit-wrap{flex-direction:column;} }
+/* 전체 길 흐름도 (A-1 추가 — 기존 톤 재활용) */
+.flow{background:linear-gradient(180deg,#faf7f0,#f6f1e6); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin:16px 0;}
+.flow .fl-t{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:18px; text-align:center; letter-spacing:.3px;}
+.flow .node{position:relative; background:#fff; border:1px solid #e3d8c4; border-radius:11px; padding:15px 18px 15px 56px; font-size:14.5px; line-height:1.72; box-shadow:0 2px 6px rgba(122,82,48,.07);}
+.flow .node .num{position:absolute; left:15px; top:14px; width:30px; height:30px; line-height:30px; text-align:center; background:linear-gradient(145deg,#a47148,#7a5230); color:#fff; border-radius:50%; font-weight:800; font-size:15px; font-family:'Nanum Myeongjo',serif; box-shadow:0 2px 5px rgba(122,82,48,.3);}
+.flow .node b{color:#241a10;}
+.flow .down{display:flex; justify-content:center; align-items:center; padding:7px 0;}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px;}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top;}
+th{background:#f0ebe1; font-weight:700; color:#241a10;}
+td a{color:var(--gold-d); word-break:break-all;}
+.src{font-size:12.5px; color:#9a8f7d; margin-top:30px; border-top:1px solid var(--line); padding-top:12px;}
+/* 작성례 박스 */
+.formbox{border:1px solid var(--line);border-radius:11px;margin:14px 0;overflow:hidden;background:#fff;}
+details.sec{border:1px solid var(--line); border-radius:11px; margin:18px 0; background:#fff; overflow:hidden;}
+details.sec>summary{cursor:pointer; list-style:none; padding:14px 17px 14px 15px; background:var(--box); border-left:4px solid var(--gold); font-family:'Nanum Myeongjo',serif; font-size:18px; font-weight:700; color:var(--gold-d); line-height:1.55;}
+details.sec>summary::-webkit-details-marker{display:none;}
+details.sec>summary .sub{display:block; font-family:'Pretendard',sans-serif; font-size:13.5px; font-weight:400; color:var(--muted); margin-top:3px;}
+details.sec>summary::after{content:"펼치기 ▾"; float:right; font-family:'Pretendard',sans-serif; font-size:12.5px; font-weight:700; color:#1d5aa6; background:#fff; border:1px solid var(--line); border-radius:20px; padding:2px 10px; margin-left:8px;}
+details.sec[open]>summary::after{content:"접기 ▴";}
+details.sec>summary:hover{background:#f2ede3;}
+.secbody{padding:4px 17px 16px;}
+.secbody>h3:first-of-type{margin-top:14px;}
+.toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 17px; margin:8px 0 22px;}
+.toc .tct{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:9px;}
+.toc ol{margin:0; padding-left:20px;}
+.toc li{margin:5px 0; font-size:14.5px;}
+.toc a{text-decoration:none; border-bottom:1px dotted var(--gold);}
+.allbtn{display:inline-block; margin-top:11px; font-size:13.5px; font-weight:700; color:#1d5aa6; background:var(--box); border:1px solid var(--line); border-radius:8px; padding:7px 14px; cursor:pointer;}
+.allbtn:hover{background:#f2ede3;}
+.fold-btn{width:100%;text-align:left;background:#f0ebe1;border:none;border-bottom:1px solid var(--line);padding:13px 15px;font-family:'Pretendard',sans-serif;font-size:15px;font-weight:700;color:#241a10;cursor:pointer;display:flex;align-items:center;gap:9px;}
+.fold-btn:hover{background:#ebe4d6;}
+.fold-btn .tag{margin-bottom:0;}
+.fold-btn .chev{margin-left:auto;color:var(--gold-d);transition:.2s;}
+.formbox.open .fold-btn .chev{transform:rotate(180deg);}
+.fold-body{display:none;padding:13px 15px;}
+.formbox.open .fold-body{display:block;}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold);border-radius:5px;padding:2px 9px;}
+.tag.cred{background:#5a9a72;}
+.tag.debt{background:#d9694a;}
+.form{background:#fff;border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:12px 0;font-family:'D2Coding','Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;color:#1a1a1a;overflow-x:auto;}
+.ft{display:block;text-align:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:16px;letter-spacing:2px;margin-bottom:12px;color:#241a10;}
+.howto{font-size:14px;color:#4a5b66;background:#f3f6f8;border-radius:7px;padding:9px 13px;margin:6px 0 4px;}
+.form-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px;}
+.form-tools button{font-family:'Pretendard',sans-serif;font-size:13px;font-weight:700;color:var(--gold-d);background:#fff;border:1px solid var(--gold);border-radius:8px;padding:7px 13px;cursor:pointer;transition:.15s;}
+.form-tools button:hover{background:var(--gold);color:#fff;}
+.lawbox{background:#f0ebe1;border-radius:9px;padding:13px 16px;margin:14px 0;font-size:14.5px;line-height:1.75;}
+.lawbox .ll{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold-d);border-radius:5px;padding:2px 9px;margin-right:7px;}
+.hire{background:linear-gradient(180deg,#fcf6ea,#f6ecd8); border:1.5px solid var(--gold); border-radius:13px; padding:17px 20px; margin:22px 0;}
+.hire .ht{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:7px;}
+.hire p{margin:7px 0; font-size:15px; line-height:1.8;}
+.cta{display:block;text-align:center;background:var(--gold-d);color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:15px;border-radius:11px;margin:18px 0;font-family:'Nanum Myeongjo',serif;letter-spacing:1px;}
+.cta:hover{background:#5e3f24;}
+@media print{
+  .backbar{display:none !important;}
+  body{background:#fff; max-width:100%;}
+  .tldr,.case,.warn,.tip,.cost,.steps li,.tnote,.sit,.flow,.flow li,.lawbox,.hire{background:#fff !important; border-color:#ccc !important;}
+  .tnote{display:none;}
+  .term{border:none; color:inherit; font-weight:inherit;}
+  .term>.bub{display:inline !important; position:static; width:auto; background:none; color:inherit; box-shadow:none; padding:0; font-size:inherit; line-height:inherit;}
+  .term>.bub::before{content:" ("; }
+  .term>.bub::after{content:")"; border:none; position:static;}
+  .fold-body{display:block !important;}.fold-btn .chev{display:none;}.form-tools{display:none;}
+  details.sec:not([open])>*{display:block !important;}
+  details.sec>summary::after{display:none;} .allbtn,.toc{display:none !important;}
+  .cta{background:#fff !important; color:#241a10 !important; border:1px solid #ccc;}
+}
+.cl{color:var(--gold-d);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold-d);}
+.cl:hover{background:#fbf5e8;}
+.tip .cl,.tip .cl b{color:var(--tip-ink);}
+.tip .cl{border-bottom-color:var(--tip-ink);}
+.warn .cl,.warn .cl b{color:var(--warn-ink);}
+.warn .cl{border-bottom-color:var(--warn-ink);}
+</style>
+</head>
+<body>
+<script src="sanlaw-header.js"></script>
+<nav class="backbar" aria-label="페이지 이동" style="position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--paper,#fffdf9);border-bottom:1px solid var(--line,#e7e0d4);margin:-28px -18px 22px;padding:11px 18px">
+  <a href="index.html#practice" onclick="if(history.length>1){history.back();return false;}" style="display:inline-flex;align-items:center;gap:5px;background:var(--gold-d,#7a5230);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px">← 뒤로</a>
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">🏠 홈</a>
+  <a href="index.html#practice" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">📋 업무 분야</a>
+</nav>
+
+
+<h1>[공탁 5-1] 피해자와 합의가 안 돼요 — 형사공탁(피해자 인적사항을 몰라도 하는 공탁)</h1>
+
+<div class="tnote">어려운 법률용어에는 <b>점선 밑줄</b>이 그어져 있습니다. <b>PC는 마우스를 올리면</b>, <b>휴대폰은 손가락으로 톡 터치하면</b> 쉬운 설명이 뜹니다. (인쇄하면 괄호로 함께 나옵니다.)</div>
+
+<div class="hire">
+<div class="ht">이 매뉴얼을 끝까지 읽으시는 분께</div>
+<p>이 매뉴얼은 <b>의뢰인이 직접 법원에 신청할 수 있도록 모든 서류 양식·비용·요건을 구체적으로 담았습니다.</b> 하지만 소송은 살아있는 생물과 같아 상대방의 격렬한 저항이 뒤따릅니다. 혼자 진행하시다가 막히는 부분이 생기거나 방어막이 필요할 때, 언제든 이 매뉴얼을 들고 사무실을 찾아주십시오. 혼자 짊어지신 무거운 짐, 제가 든든한 법률적 조타수가 되어 함께 헤쳐 나가겠습니다.</p>
+</div>
+
+<div class="tldr">
+<div class="tt">⭐ 30초 결론부터</div>
+<ul>
+<li><b>형사공탁은 재판을 받고 있는 피고인이 피해자의 이름·주소를 몰라도, '형사사건 번호'와 공소장에 적힌 피해자 이름만으로 배상금을 법원에 맡기는 제도입니다</b>(<span class="term">공탁법 §5의2<span class="bub">형사공탁의 특례 조문. 2020. 12. 8. 신설되어 2022. 12. 9.부터 시행되었습니다. 피해자의 인적사항 대신 사건번호 등을 적어 공탁할 수 있게 했습니다.</span></span>). 다만 <b>아직 기소되지 않은 <span class="term">피의자<span class="bub">경찰·수사기관에서 수사를 받고 있는 단계의 사람. 검사가 법원에 재판을 청구(기소)하면 그때부터 '피고인'이 됩니다.</span></span>는 이 특례를 쓸 수 없습니다.</b></li>
+<li><b>2025. 1. 17. 이후에 한 형사 관련 공탁금은 피고인이 마음대로 되찾을 수 없습니다</b>(공탁법 §9의2). 되찾을 수 있는 경우는 ① 피해자가 회수에 동의하거나 수령을 거절한다고 공탁소에 서면으로 알린 때, ② 무죄판결이 확정되거나 <span class="term">불기소결정<span class="bub">공소청(검사)이 사건을 재판에 넘기지 않기로 하는 결정. 그중 '기소유예'는 죄는 인정되지만 여러 사정을 참작해 기소하지 않는 것이어서 회수 사유에서 빠집니다.</span></span>(기소유예는 제외)이 난 때, ③ <span class="term">착오<span class="bub">공탁할 이유가 없는데 잘못 알고 공탁한 경우. 착오를 증명하면 되찾을 수 있습니다(공탁법 §9② 제2호).</span></span>로 공탁한 때뿐입니다.</li>
+<li><b>공탁은 합의가 아니고, 형이 가벼워진다고 장담할 수도 없습니다.</b> 법원은 판결 선고 전에 피해자의 의견을 들어야 합니다(형사소송법 §294의6). 피해자가 "받지 않겠다, 처벌을 원한다"고 하면 그 뜻도 함께 살핍니다.</li>
+<li><b>피해자는 크게 세 갈래로 대응합니다</b> — ① 찾는다(반드시 <span class="term">이의유보<span class="bub">공탁금을 받으면서 "이 돈은 손해배상의 일부로 받는 것이고, 나머지는 따로 청구하겠다"는 뜻을 남겨 두는 것. 이것이 없으면 공탁서에 적힌 금액으로 배상을 다 받은 것으로 볼 위험이 있습니다.</span></span>) ② 수령거절을 통고한다(그러면 피고인이 돈을 되찾을 수 있게 됩니다) ③ 그대로 두고 법원에 의견만 낸다. 찾을 때는 법원이 신원 확인서를 공탁소에 직접 보내 주므로 <b>신분증 위주로 간단히</b> 찾을 수 있습니다.</li>
+<li><b>받은 공탁금은 나중에 민사 손해배상에서 빠집니다</b>(대법원 98다43922). 그리고 <b>10년 안에 찾지 않으면 <span class="term">나라에 귀속<span class="bub">공탁금을 찾을 권리는 행사할 수 있는 때부터 10년이 지나면 시효로 소멸하고(공탁법 §9③), 그 돈은 국고로 들어갑니다.</span></span></b>될 수 있습니다(공탁법 §9③).</li>
+</ul>
+</div>
+
+<div class="toc">
+<div class="tct">이 카드에 담긴 것 — 필요한 곳만 펼쳐 보십시오</div>
+<ol>
+<li><a href="#s1">지금 어떤 상황인가요?</a></li>
+<li><a href="#s2">형사공탁의 전체 길 한눈에 보기</a></li>
+<li><a href="#s11" style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</a></li>
+<li><a href="#s3">핵심 세 가지</a></li>
+<li><a href="#s4">관련 법령 — 쉬운 풀이</a></li>
+<li><a href="#s5">판례로 보기 — 양쪽 모두 알아야 할 두 가지</a></li>
+<li><a href="#s6">피고인 — 공탁소 방문 신청 상세 절차</a></li>
+<li><a href="#s7">전자공탁으로 하실 때 — 화면 순서대로</a></li>
+<li><a href="#s8">피해자 — 찾기·거절·의견 내기, 남은 손해 받기</a></li>
+<li><a href="#s9">서류 작성례 — 빈칸만 채우면 됩니다</a></li>
+<li><a href="#s10">고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</a></li>
+</ol>
+<span class="allbtn" id="allBtn" role="button" tabindex="0">전체 펼치기</span>
+</div>
+
+<h2 id="s1">지금 어떤 상황인가요?</h2>
+<div class="sit-wrap">
+<div class="sit"><span class="sl">상황 ① · 재판을 받는 중인데 피해자에게 배상하고 싶은 분 (피고인·공탁자)</span>예) 폭행 사건으로 <span class="term">기소<span class="bub">검사가 법원에 "이 사람을 재판해 달라"고 청구하는 것. 공소 제기라고도 합니다. 이때 법원에 내는 서류가 공소장입니다.</span></span>되어 재판 중입니다. 피해 배상을 하고 싶은데 피해자 연락처를 알 수 없고, 재판기록 열람·복사도 허가되지 않았습니다. 성범죄 사건처럼 법률상 피해자 인적사항이 공개되지 않는 경우도 많습니다. → <b>형사공탁</b>을 합니다. <b>아래 작성례 ①(공탁서)·⑤(회수청구서)</b>가 피고인의 서류입니다.</div>
+<div class="sit"><span class="sl">상황 ② · "피고인이 형사공탁을 했다"는 연락을 받은 분 (피해자·피공탁자)</span>검사·피해자 변호사·법원으로부터 공탁 사실을 알리는 연락이나 의견조회서를 받았습니다. 돈을 받으면 용서한 것이 되는지, 거절하면 어떻게 되는지, 나머지 손해는 어떻게 받는지 궁금하십니다. → <b>아래 s8</b>에서 네 갈래 선택지를 보시고, <b>작성례 ②(출급청구서)·③(수령거절의사 통고서)·④(회수동의서)</b>를 쓰십시오.</div>
+<div class="sit"><span class="sl">상황 ③ · 아직 경찰·공소청에서 수사를 받는 단계인 분 (피의자)</span>형사공탁 특례는 <b>공소가 제기된 피고인만</b> 쓸 수 있습니다(공탁실무편람). 피해자의 이름·주소를 안다면 일반 변제공탁(민법 §487, 피해자 주소지 공탁소)을 할 수 있고, 모른다면 수사기관에 배상 의사를 알리거나 기소 뒤 형사공탁을 하는 길이 남습니다. 일반 변제공탁은 <a class="cl" href="공1-1_수령거절_변제공탁.html"><b>공1-1 카드</b></a>를 보십시오.</div>
+</div>
+
+<h2 id="s2">형사공탁의 전체 길 한눈에 보기</h2>
+<div class="flow">
+<div class="fl-t">공탁소 방문 기준 6단계 (서류 준비 → 공탁서 제출 → 입금 → 법원 통지 → 피해자 의견 청취 → 피해자의 선택)</div>
+<div class="node"><span class="num">1</span><b>기소 여부와 서류 확인</b> — 법원에서 받은 <span class="term">공소장<span class="bub">검사가 법원에 내는 재판 청구서. 피고인에게도 부본(사본)이 송달됩니다. 피해자 이름이 '홍○○'처럼 일부 가려져 있거나 가명으로 적혀 있을 수 있습니다.</span></span> 부본에서 <b>법원·사건번호·피해자 표시</b>를 확인하고, 피해자 인적사항을 알 수 없다는 자료(열람·복사가 불허가된 신청서 사본 등)를 챙깁니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">2</span><b>관할 공탁소에 공탁서 2통 제출</b> — <b>형사사건이 계속 중인 법원 소재지의 <span class="term">공탁소<span class="bub">법원 안에 있는 공탁 업무 창구. 공탁 사건을 심사하는 법원 공무원을 '공탁관'이라고 합니다.</span></span></b>로 갑니다(공탁법 §5의2①). 서울중앙지방법원에서 재판 중이면 서울중앙지방법원 공탁소입니다. 공탁서에는 피해자 주소·주민등록번호를 적지 않습니다(작성례 ①).</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">3</span><b>수리 → 가상계좌로 전액 입금 → 공탁서 받기</b> — 공탁관이 서류를 받아들이면(수리) <span class="term">가상계좌<span class="bub">공탁 사건마다 보관은행이 임시로 만들어 주는 입금 전용 계좌. 안내문에 적힌 계좌로 기한 안에 한 번에 입금합니다.</span></span> 번호가 적힌 공탁금 계좌납입 안내문을 줍니다. <b>납입마감일 업무시간 안에 <span class="term">공탁자<span class="bub">돈을 법원 공탁소에 맡기는 사람. 형사공탁에서는 피고인입니다. 받을 사람은 '피공탁자'라고 합니다.</span></span> 본인 명의로 한 번에</b> 입금하여야 합니다. 입금이 확인되면 '납입증명'이 찍힌 공탁서를 받습니다. 기한을 넘기면 그 공탁은 효력을 잃습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">4</span><b>공탁소가 공고하고 법원·공소청에 알립니다</b> — 공탁관은 전자공탁 홈페이지에 <b>형사공탁 공고</b>를 하고, <b>형사공탁사실통지서</b>를 형사재판 법원과 공소청(2026. 10. 2. 전에는 검찰)에 보냅니다(공탁규칙 §84·§85). 재판장은 피해자 변호사에게(피해자가 동의하면 피해자 본인에게도) 공탁 사실을 알리고, 법원은 피해자 신원 확인용 <span class="term">동일인 증명서<span class="bub">'피공탁자 동일인 확인 증명서'. 공탁서에 가려진 이름으로 적힌 사람이 바로 그 사건의 피해자임을 법원(또는 공소청)이 증명해 공탁소에 보내는 문서입니다(공탁법 §5의2④).</span></span>를 공탁소로 직접 보냅니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">5</span><b>판결 선고 전, 법원이 피해자 의견을 듣습니다</b> — 피고인이 피해 회복을 위해 돈을 공탁하면 법원은 <b>선고 전에 피해자(사망 시 배우자·직계친족·형제자매 포함)의 의견을 들어야</b> 합니다(형사소송법 §294의6). 의견조회서·전화·문자 등으로 묻고, 이렇게 낸 의견은 범죄사실을 인정하는 증거로는 쓰지 않습니다(형사소송규칙 §134의13).</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">6</span><b>피해자의 선택 — 찾기 / 거절 통고 / 그대로 두기</b> — 피해자가 <span class="term">출급<span class="bub">공탁금을 받을 사람(피공탁자)이 공탁소에서 그 돈을 찾아가는 것. 맡긴 사람(공탁자)이 되찾아 가는 것은 '회수'라고 합니다.</span></span>하면 사건은 배상 일부로 정리되고, 수령거절을 통고하거나 회수에 동의하면 피고인이 돈을 되찾을 수 있습니다(공탁법 §9의2①1호). 아무것도 하지 않으면 돈은 공탁소에 그대로 남고 <b>10년 안에</b> 언제든 찾을 수 있습니다.</div>
+</div>
+<div class="warn"><span class="wt">⚠ 여기서 가장 많이 놓치는 것</span>① <b><span class="term">공탁원인사실<span class="bub">왜 공탁을 하는지 적는 칸. 형사공탁에서는 피해 발생 일시·장소, 무슨 돈(손해배상금 등)인지, 피해자 인적사항을 알 수 없는 이유를 구체적으로 적어야 합니다(형사공탁지침 §5).</span></span>이 막연한 경우</b> — 피해 일시·장소·채무의 성질과 "왜 인적사항을 모르는지"가 빠지면 보정이나 불수리가 나옵니다. ② <b>조건을 붙이는 경우</b> — "처벌불원서를 내면 찾아갈 수 있다" 같은 조건(<span class="term">반대급부<span class="bub">공탁금을 받으려면 받는 사람이 먼저 해야 하는 일. 형사공탁에서는 피해자가 동시에 해 줄 의무가 없으므로 적지 않습니다.</span></span>)을 적으면 조건만이 아니라 <b>공탁 전체가 무효</b>가 될 수 있습니다(공탁등기실무 교재). ③ <b>피해자가 이의유보 없이 찾는 경우</b> — 공탁서에 적힌 금액으로 손해배상을 다 받은 것으로 다투어질 수 있습니다(판례 ②).</div>
+
+<details class="sec" id="s11"><summary><span style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</span><span class="sub">발급처별 딥링크와 찾아가기 경로를 함께 담았습니다</span></summary>
+<div class="secbody">
+<!--CHK-START-->
+<div class="tip"><span class="pt">✅ 빠짐없이 준비하기</span>아래 목록에서 <b>내 경우에 해당하는 것만</b> 챙기시면 됩니다. 기준은 공탁규칙(2026. 11. 3. 시행)과 전자공탁 안내(2026. 12. 1. 확인)입니다. 관공서에서 떼는 자격증명·주소 서면과 <b>인감증명서는 발급 3개월 이내</b>여야 합니다(공탁규칙 §16).</div>
+<h3>☐ 공탁하는 분(피고인) — 준비물 체크리스트</h3>
+<div style="display:grid;gap:8px;margin:0 0 14px">
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 공탁서</b><br><span style="font-size:13px;color:var(--muted)">언제 — 모든 공탁</span><br>방문은 <b>2통</b>(<a href="https://www.law.go.kr/법령/공탁규칙/제20조" target="_blank" rel="noopener">공탁규칙 §20</a>). 전자공탁은 화면에 입력하고, 돈을 넣은 뒤 공탁서를 직접 출력합니다(§73⑥·§78④).<br><span style="font-size:13px">📍 <b>어디서</b> · <a href="https://ekt.scourt.go.kr/pjg/index.on?m=PJG172M03" target="_blank" rel="noopener">전자공탁 공탁양식</a> 「금전 공탁서(형사공탁)」<br><span style="font-size:12.5px;color:var(--muted)">공탁소 창구에도 비치</span></span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ (통지서 대신) 공고</b><br><span style="font-size:13px;color:var(--muted)">언제 — 형사공탁</span><br>받을 사람에게 공탁통지서를 보내지 않고 공탁관이 전자공탁 홈페이지에 <b>공고</b>합니다(<a href="https://www.law.go.kr/법령/공탁규칙/제84조" target="_blank" rel="noopener">공탁규칙 §84</a>). 공탁서에는 피해자 주소·주민등록번호를 적지 않습니다(§82).<br><span style="font-size:13px">📍 <b>어디서</b> · 공탁소가 처리</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 법인 대표자 자격 증명</b><br><span style="font-size:13px;color:var(--muted)">언제 — 공탁하는 사람이 <b>법인</b>일 때</span><br>법인 등기사항증명서 — <b>발급 3개월 이내</b>(<a href="https://www.law.go.kr/법령/공탁규칙/제21조" target="_blank" rel="noopener">공탁규칙 §21</a>①, §16 1호). 법인 아닌 사단·재단(종중·교회 등)은 <b>정관·규약 + 대표자 자격 증명서면</b>(§21①). <b>전자공탁은 법인등록번호만 입력하면 등기사항증명서 첨부가 면제</b>됩니다(전자공탁 공탁신청 안내).<br><span style="font-size:13px">📍 <b>어디서</b> · <a href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a> — 인터넷·무인발급기 1,400원, 창구 1,600원</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 대리인 권한 증명(위임장)</b><br><span style="font-size:13px;color:var(--muted)">언제 — 남이 대신 낼 때</span><br>위임장(<a href="https://www.law.go.kr/법령/공탁규칙/제21조" target="_blank" rel="noopener">공탁규칙 §21</a>②). 대표자·대리인이 낼 때는 공탁서에 <b>그 사람의 주소</b>를 적고 기명날인합니다(§20②). 남을 대신한 <b>전자</b> 신청은 변호사·법무사만 됩니다.<br><span style="font-size:13px">📍 <b>어디서</b> · <a href="https://ekt.scourt.go.kr/pjg/index.on?m=PJG172M03" target="_blank" rel="noopener">전자공탁 공탁양식</a> 「위임장」</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 형사공탁 첨부서면 3가지</b><br><span style="font-size:13px;color:var(--muted)">언제 — 형사공탁</span><br>① 형사사건이 <b>계속 중인 법원</b>을 확인할 서면 ② 피해자 명칭이 적힌 <b>공소장 부본</b>이나 조서·진술서·판결서 사본 ③ 피해자 <b>인적사항을 알 수 없음</b>을 확인할 서면(예: 불허가된 열람·복사 신청서 사본)(<a href="https://www.law.go.kr/법령/공탁규칙/제83조" target="_blank" rel="noopener">공탁규칙 §83</a>).<br><span style="font-size:13px">📍 <b>어디서</b> · 형사재판부(법원 형사과) — 공소장은 송달받은 부본</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 여러 건을 한 번에 낼 때</b><br><span style="font-size:13px;color:var(--muted)">언제 — 같은 사람이 같은 날 같은 공탁소에 여러 건</span><br>내용이 같은 첨부서면은 <b>1건에만</b> 붙이고 나머지 공탁서에 그 뜻을 적습니다(<a href="https://www.law.go.kr/법령/공탁규칙/제22조" target="_blank" rel="noopener">공탁규칙 §22</a>). 전자공탁은 이 생략이 안 되어 <b>사건마다 따로</b> 첨부합니다(§73⑤).</div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 전자공탁 준비물</b><br><span style="font-size:13px;color:var(--muted)">언제 — 인터넷으로 할 때</span><br><b>공동인증서</b>(범용 또는 은행·증권용 — 전자소송 전용 인증서는 안 됨)로 사용자등록(<a href="https://www.law.go.kr/법령/공탁규칙/제70조" target="_blank" rel="noopener">공탁규칙 §70</a>), 첨부는 <b>서류마다 별도 파일</b>(§74③). 외국인은 외국인등록·국내거소신고가 되어 있어야 합니다(§70②). 법인(법인 인증서 사용)과 변호사·법무사는 먼저 공탁소에 가서 <b>접근번호</b>를 받아야 하고(유효 3년), 법인 전자증명서를 쓰는 법인은 그 절차가 없습니다. ⚠ 전자로 <b>할 수 없는</b> 경우 — 미성년자(법정대리인 대리도 불가), 공동대표 법인, 법인·사업자등록번호 없는 비법인 단체, <b>받을 사람(개인) 주민등록번호를 모를 때</b>(재판상 보증공탁은 예외), <b>받을 사람 주소가 외국</b>일 때, 경매집행·개인회생·보관·항고보증 공탁(전자공탁 필수안내사항). 제출은 평일 09:00~18:00만 됩니다.<br><span style="font-size:13px">📍 <b>어디서</b> · <a href="https://ekt.scourt.go.kr/pjg/index.on?m=PJG121M01" target="_blank" rel="noopener">전자공탁 공탁신청절차안내</a></span></div>
+</div>
+<h3>☐ 찾는 분(피해자) — 준비물 체크리스트</h3>
+<div style="display:grid;gap:8px;margin:0 0 14px">
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 출급·회수 청구서</b><br><span style="font-size:13px;color:var(--muted)">언제 — 찾을 때 항상</span><br>방문은 <b>2통</b>(<a href="https://www.law.go.kr/법령/공탁규칙/제32조" target="_blank" rel="noopener">공탁규칙 §32</a>①), 전자는 하나의 전자문서(§73⑥). 같은 사유로 여러 건이면 한 장으로 일괄청구(§35 — 전자는 제외).<br><span style="font-size:13px">📍 <b>어디서</b> · <a href="https://ekt.scourt.go.kr/pjg/index.on?m=PJG172M03" target="_blank" rel="noopener">전자공탁 공탁양식</a> 「공탁금 출급 회수청구서(형사공탁)」</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 공탁통지서(출급)</b><br><span style="font-size:13px;color:var(--muted)">언제 — 원칙적으로 필요</span><br><b>5천만원 이하면 붙이지 않아도 됩니다</b>(관공서·법인 아닌 사단·재단은 1천만원 이하)(<a href="https://www.law.go.kr/법령/공탁규칙/제33조" target="_blank" rel="noopener">공탁규칙 §33</a> 1호 가목, <a href="https://www.law.go.kr/법령/공탁규칙/제34조" target="_blank" rel="noopener">공탁규칙 §34</a> 1호 가목). 승낙서를 붙이거나 강제집행·체납처분으로 청구할 때도 생략. <b>잃어버렸고 5천만원을 넘으면</b> 2명 이상이 연대한 자필서명 보증서 + 재산증명서(등기사항증명서 등) + 신분증 사본(<a href="https://www.law.go.kr/법령/공탁규칙/제41조" target="_blank" rel="noopener">공탁규칙 §41</a>①), 자격자대리인은 자기 명의 보증서로 갈음(§41③).<br><span style="font-size:13px">📍 <b>어디서</b> · 받은 원본 / 반송된 통지서는 공탁계에서 신분증 확인 후 수령</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 권리를 증명하는 서면</b><br><span style="font-size:13px;color:var(--muted)">언제 — 공탁서 내용만으로 내 권리가 분명하지 않을 때</span><br>법원·공소청이 보낸 <b>동일인 증명서</b>가 공탁소에 있으면 따로 필요 없음(<a href="https://www.law.go.kr/법령/공탁규칙/제33조" target="_blank" rel="noopener">공탁규칙 §33</a> 2호 나목). 없으면 담당 법원·공소청에 발급·송부를 요청(<a href="https://www.law.go.kr/법령/공탁규칙/제86조" target="_blank" rel="noopener">공탁규칙 §86</a>⑤)(<a href="https://www.law.go.kr/법령/공탁규칙/제33조" target="_blank" rel="noopener">공탁규칙 §33</a> 2호, <a href="https://www.law.go.kr/법령/공탁규칙/제34조" target="_blank" rel="noopener">공탁규칙 §34</a> 2호).<br><span style="font-size:13px">📍 <b>어디서</b> · 판결 법원 / 전자소송포털 각종신청 → 제증명발급신청(확정증명 500원 인지)</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 신분증</b><br><span style="font-size:13px;color:var(--muted)">언제 — 항상</span><br>주민등록증·운전면허증·여권 등. 1천만원 이하 직접 청구로 인감증명서를 생략하면 공탁소가 사본을 보관합니다(<a href="https://www.law.go.kr/법령/공탁규칙/제37조" target="_blank" rel="noopener">공탁규칙 §37</a>④).<br><span style="font-size:13px">📍 <b>어디서</b> · 본인 지참</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 인감증명서 + 인감도장</b><br><span style="font-size:13px;color:var(--muted)">언제 — 원칙적으로 필요</span><br><b>발급 3개월 이내</b>(<a href="https://www.law.go.kr/법령/공탁규칙/제16조" target="_blank" rel="noopener">공탁규칙 §16</a> 3호, <a href="https://www.law.go.kr/법령/공탁규칙/제37조" target="_blank" rel="noopener">공탁규칙 §37</a>①). <b>생략되는 경우</b>: 본인(또는 법인 대표자 등)이 <b>직접</b> 청구하고 금액이 <b>1천만원 이하</b>이며 신분증으로 확인될 때(§37③1호 — 기준은 공탁서에 적힌 금액, 나누어 청구하면 안 됨: 행정예규 제1434호), 관공서, <b>전자청구</b>(<a href="https://www.law.go.kr/법령/공탁규칙/제79조" target="_blank" rel="noopener">공탁규칙 §79</a>①). 서명으로 하려면 본인서명사실확인서 또는 전자본인서명확인서 발급증. 용도란에 '○○법원 20○○년 금 제○○호 공탁금 출급(회수) 청구'.<br><span style="font-size:13px">📍 <b>어디서</b> · 주민센터 방문 — 인감증명서 600원</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 법인일 때</b><br><span style="font-size:13px;color:var(--muted)">언제 — 청구인이 법인</span><br>대표자 자격 증명(법인 등기사항증명서, 3개월 이내) + <b>법인인감증명서</b>(상업등기법 §16에 따라 신고한 인감)(<a href="https://www.law.go.kr/법령/공탁규칙/제38조" target="_blank" rel="noopener">공탁규칙 §38</a>①, §37①②).<br><span style="font-size:13px">📍 <b>어디서</b> · <a href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a> — 법인 → 인감증명서 발급예약 / 등기소 창구 1,600원·무인발급기 1,400원</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 법인 아닌 사단·재단(종중 등)</b><br><span style="font-size:13px;color:var(--muted)">언제 — 청구인이 종중·교회 등</span><br>정관·규약 + 대표자 자격 증명서면에 <b>성년 2명 이상</b>이 사실과 같다는 뜻을 적고 자필서명 + 그 사람들의 신분증 사본(<a href="https://www.law.go.kr/법령/공탁규칙/제38조" target="_blank" rel="noopener">공탁규칙 §38</a>②). 자격자대리인이 청구하면 그 기명날인으로 갈음(§38③). 공탁통지서·공탁서 생략 기준은 <b>1천만원</b>입니다.</div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 대리인이 찾을 때</b><br><span style="font-size:13px;color:var(--muted)">언제 — 남에게 맡길 때</span><br>위임장(위임인 <b>인감 날인</b>) + 위임인 인감증명서(<a href="https://www.law.go.kr/법령/공탁규칙/제37조" target="_blank" rel="noopener">공탁규칙 §37</a>①) + 대리인 신분증. 대리이면 1천만원 이하라도 인감증명서를 생략할 수 없습니다(§37③은 본인 직접만).<br><span style="font-size:13px">📍 <b>어디서</b> · <a href="https://ekt.scourt.go.kr/pjg/index.on?m=PJG172M03" target="_blank" rel="noopener">전자공탁 공탁양식</a> 「위임장」</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 계좌로 받을 때</b><br><span style="font-size:13px;color:var(--muted)">언제 — 은행에 가지 않고 받으려면</span><br>「공탁금 계좌 입금 신청서」(<a href="https://www.law.go.kr/법령/공탁규칙/제40조" target="_blank" rel="noopener">공탁규칙 §40</a>②). 계좌는 <b>청구인 본인 명의</b>(행정예규 제1391호, 전자는 <a href="https://www.law.go.kr/법령/공탁규칙/제79조" target="_blank" rel="noopener">공탁규칙 §79</a>③), 비용은 청구인 부담(§40①).<br><span style="font-size:13px">📍 <b>어디서</b> · <a href="https://ekt.scourt.go.kr/pjg/index.on?m=PJG172M03" target="_blank" rel="noopener">전자공탁 공탁양식</a> 「공탁금 계좌 입금 신청서」</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 상속인·권리승계인</b><br><span style="font-size:13px;color:var(--muted)">언제 — 받을 사람이 돌아가셨거나 권리를 넘겨받았을 때</span><br>상속증명서면(돌아가신 분의 기본·가족관계·혼인관계·입양관계·친양자입양관계증명서(상세), 제적등본, 말소자초본 등) + 상속인 전원 청구 또는 분할협의서(전원 인감)와 인감증명서. 상속인은 <b>전자청구 불가</b>. 채권양도·전부명령 등 승계인은 승계를 증명하는 서면. → <a class="cl" href="공4-3_휴면공탁금_상속공탁금_찾기.html"><b>공탁 4-3</b></a><br><span style="font-size:13px">📍 <b>어디서</b> · <a href="https://efamily.scourt.go.kr" target="_blank" rel="noopener">전자가족관계등록시스템</a> — 인터넷 무료·방문 1,000원(형제자매 것은 방문만)</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 재외국민·외국인</b><br><span style="font-size:13px;color:var(--muted)">언제 — 해외에 살거나 외국 국적일 때</span><br>재외국민: 위임장은 <b>재외공관 인증</b>으로 인감증명서 대신(행정예규 제1431호 §8②), 분할협의서는 재외공관 인증 또는 체류국·대한민국 공증인 공정증서 + 재외국민등록부등본(§9). 외국 서류는 번역문 + 아포스티유(미가입국은 영사 확인).<br><span style="font-size:13px">📍 <b>어디서</b> · 거주국 대한민국 대사관·총영사관 / <a href="https://www.gov.kr" target="_blank" rel="noopener">정부24</a> 외국인등록사실증명(인터넷 무료)</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 전자청구로 줄어드는 서류</b><br><span style="font-size:13px;color:var(--muted)">언제 — 5천만원 이하를 전자로 찾을 때</span><br>공탁통지서·인감증명서 불필요(<a href="https://www.law.go.kr/법령/공탁규칙/제79조" target="_blank" rel="noopener">공탁규칙 §79</a>①), 주소 서류는 행정정보 공동이용 동의로 면제(지급신청 때만), 법인 등기사항증명서는 법인등록번호 입력으로 면제. <b>먼저 '사건검색'에서 내 사건이 나오는지</b> 확인해야 합니다. 계좌로 받으려면 10개 은행(신한·KEB하나·우리·농협중앙회·국민·전북·아이엠뱅크·부산·광주·경남) 계좌와 <b>인터넷뱅킹 가입</b>이 필요합니다(지급계좌조회). 법인·기관은 관할 공탁소에 <b>포괄계좌</b>를 먼저 등록하고 그 계좌로만 받습니다. 변호사·법무사가 대신 청구해도 <b>위임인 본인의 사용자등록</b>이 필요합니다. ⚠ 원본을 내야 하는 서면이 있거나, 상속인·법정대리인 청구, 경매집행·개인회생·보관·항고보증·형사공탁(§5의2)은 전자로 안 됩니다(전자공탁 지급신청 안내).<br><span style="font-size:13px">📍 <b>어디서</b> · <a href="https://ekt.scourt.go.kr/pjg/index.on?m=PJG121M01" target="_blank" rel="noopener">전자공탁</a> → 지급신청 → 신청서작성</span></div>
+</div>
+<h3>🏢 사무소에 맡기시면 — 사무소가 작성·준비·확인하는 서류</h3>
+<p style="font-size:13.5px;color:var(--muted);margin:0 0 8px">위 목록 가운데 떼어 오셔야 하는 서류만 준비해 오시면, 아래 서류는 사무소가 만들고 확인합니다. 의뢰인께서는 내용을 확인하고 서명·날인만 하시면 됩니다. 직접 진행하시는 경우에는 아래 서류도 직접 작성하셔야 합니다.</p>
+<div style="display:grid;gap:8px;margin:0 0 14px">
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 공탁 가능 여부·관할 공탁소 확인</b> <span style="font-size:12px;font-weight:700;color:#7a5230;border:1px solid #d9c3a5;border-radius:4px;padding:0 5px;white-space:nowrap">사무소</span><br>어느 종류의 공탁인지, 공탁 요건이 갖추어졌는지, 어느 공탁소에 내야 하는지를 서류로 먼저 확인합니다.<br><span style="font-size:13px;color:var(--muted)">근거 · 공탁법 §4, 민법 §487·§488</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 공탁서(방문 2통) 또는 전자공탁 신청서 작성·제출</b> <span style="font-size:12px;font-weight:700;color:#7a5230;border:1px solid #d9c3a5;border-radius:4px;padding:0 5px;white-space:nowrap">사무소</span><br>공탁원인사실·법령조항·피공탁자 표시를 정리해 작성하고, 등기·공탁사건 신청 대리로 공탁소에 내거나 법무사 사용자등록으로 전자 신청합니다.<br><span style="font-size:13px;color:var(--muted)">근거 · 공탁규칙 §20①·§70④, 법무사법 §2①</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 위임장</b> <span style="font-size:12px;font-weight:700;color:#7a5230;border:1px solid #d9c3a5;border-radius:4px;padding:0 5px;white-space:nowrap">사무소</span><br>사무소 양식으로 준비해 드리며, 의뢰인께서는 내용을 확인하고 서명·날인만 하시면 됩니다.<br><span style="font-size:13px;color:var(--muted)">근거 · 공탁규칙 §21②</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 첨부서면 점검표</b> <span style="font-size:12px;font-weight:700;color:#7a5230;border:1px solid #d9c3a5;border-radius:4px;padding:0 5px;white-space:nowrap">사무소</span><br>받을 사람 주소 서면·법인 자격증명의 <b>발급 3개월 이내</b> 여부, 주민등록번호·주소가 공탁서와 같은지 대조합니다.<br><span style="font-size:13px;color:var(--muted)">근거 · 공탁규칙 §16·§21</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 납입안내·공탁서 출력과 보관 안내</b> <span style="font-size:12px;font-weight:700;color:#7a5230;border:1px solid #d9c3a5;border-radius:4px;padding:0 5px;white-space:nowrap">사무소</span><br>수리 뒤 납입기한·합계 금액(공탁금 + 송달료)을 알려 드리고, 납입 확인 뒤 공탁서(전자는 출력본)를 챙겨 드립니다.<br><span style="font-size:13px;color:var(--muted)">근거 · 공탁규칙 §26·§78</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 형사공탁 첨부서면 3종 정리</b> <span style="font-size:12px;font-weight:700;color:#7a5230;border:1px solid #d9c3a5;border-radius:4px;padding:0 5px;white-space:nowrap">사무소</span><br>형사사건이 계속 중인 법원 확인 서면, 공소장 부본(사본), 인적사항을 알 수 없음을 확인할 서면을 갖추었는지 확인합니다.<br><span style="font-size:13px;color:var(--muted)">근거 · 공탁규칙 §83</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 형사재판부 제출용 공탁서 사본</b> <span style="font-size:12px;font-weight:700;color:#7a5230;border:1px solid #d9c3a5;border-radius:4px;padding:0 5px;white-space:nowrap">사무소</span><br>공탁서를 형사재판부에 내야 양형에 참작될 수 있으므로 제출용 사본을 준비합니다.<br><span style="font-size:13px;color:var(--muted)">근거 · 전자공탁 공탁개요</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 공탁 사실·청구 가능 여부 확인(열람)</b> <span style="font-size:12px;font-weight:700;color:#7a5230;border:1px solid #d9c3a5;border-radius:4px;padding:0 5px;white-space:nowrap">사무소</span><br>공탁기록을 열람해 압류·양도·회수 제한·시효를 확인합니다. 자격자대리인이 직접 열람하면 위임장에 인감증명서를 붙이지 않아도 됩니다.<br><span style="font-size:13px;color:var(--muted)">근거 · 공탁규칙 §59①③</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 출급·회수 청구서(방문 2통) 또는 전자 지급신청서 작성</b> <span style="font-size:12px;font-weight:700;color:#7a5230;border:1px solid #d9c3a5;border-radius:4px;padding:0 5px;white-space:nowrap">사무소</span><br>청구사유와 이의유보 여부 등 빠지면 안 되는 칸을 정리해 작성합니다. 5천만원 이하 전자 청구는 <b>의뢰인 본인의 사용자등록과 전자서명</b>, 계좌로 받으면 <b>본인의 지급계좌조회</b>가 함께 필요합니다.<br><span style="font-size:13px;color:var(--muted)">근거 · 공탁규칙 §32①·§79②, 전자공탁 지급신청 안내</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 위임장(인감 날인)과 인감증명서 확인</b> <span style="font-size:12px;font-weight:700;color:#7a5230;border:1px solid #d9c3a5;border-radius:4px;padding:0 5px;white-space:nowrap">사무소</span><br>대리 청구에는 금액과 관계없이 위임인의 인감 날인 위임장과 인감증명서(3개월 이내)가 필요합니다. 사무소가 인감 일치와 발급일을 대조합니다.<br><span style="font-size:13px;color:var(--muted)">근거 · 공탁규칙 §37①·§16</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 공탁금 계좌 입금 신청서</b> <span style="font-size:12px;font-weight:700;color:#7a5230;border:1px solid #d9c3a5;border-radius:4px;padding:0 5px;white-space:nowrap">사무소</span><br>청구인 본인 명의 계좌로 받도록 신청서를 준비합니다.<br><span style="font-size:13px;color:var(--muted)">근거 · 공탁규칙 §40②, 행정예규 제1391호</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 공탁통지서·공탁서를 잃어버린 경우의 보증서</b> <span style="font-size:12px;font-weight:700;color:#7a5230;border:1px solid #d9c3a5;border-radius:4px;padding:0 5px;white-space:nowrap">사무소</span><br>5천만원을 넘는 청구에서 원본이 없으면, 자격자대리인 명의 보증서로 갈음할 수 있습니다.<br><span style="font-size:13px;color:var(--muted)">근거 · 공탁규칙 §41③</span></div>
+<div class="howto" style="margin:0"><b style="color:#1d5aa6">☐ 불수리 때 이의신청서</b> <span style="font-size:12px;font-weight:700;color:#7a5230;border:1px solid #d9c3a5;border-radius:4px;padding:0 5px;white-space:nowrap">사무소</span><br>불수리결정을 받으면 이유를 검토해 공탁관 처분에 대한 이의신청서를 작성합니다.<br><span style="font-size:13px;color:var(--muted)">근거 · 공탁법 §12</span></div>
+</div>
+<h3>어디서 떼나 — 발급처 바로가기</h3>
+<!--CHK-END-->
+<p style="font-size:13.5px;color:var(--muted)">아래 '바로가기'를 클릭하면 해당 사이트로 이동합니다. 만약 첫 화면으로 연결되면, 옆의 <b>찾아가기 경로</b>를 따라 메뉴를 클릭하면 됩니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table>
+<tr><th>무엇을 (어디서)</th><th>서류</th><th>바로가기 · 찾아가기 경로</th></tr>
+<tr><td>사건 확인<br>(대법원)</td><td style="color:#1d5aa6">형사사건 번호·재판부·다음 기일 확인(피고인·피해자 공통)</td><td><a href="https://www.scourt.go.kr/portal/information/events/search/search.jsp">나의 사건검색</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 법원명 선택 → 사건번호(예: 20○○고단○○○○) → 당사자명 입력 → 검색</span></td></tr>
+<tr><td>공소장 부본<br>(형사재판 법원)</td><td style="color:#1d5aa6">피해자 명칭·사건번호 확인, 공탁 첨부서면(피고인)</td><td>법원에서 송달받은 원본 사용<br><span style="font-size:12.5px;color:var(--muted)">경로: 잃어버렸으면 담당 형사재판부(법원 형사과)에 사본을 받는 방법을 문의합니다. 공탁규칙 §83 제2호는 공소장 <b>부본이나 사본</b>을 인정합니다.</span></td></tr>
+<tr><td>열람·복사 신청서<br>(형사재판 법원)</td><td style="color:#1d5aa6">재판기록 열람·복사 신청서 — <b>불허가된 신청서의 사본</b>이 '인적사항을 알 수 없음'의 자료</td><td>담당 재판부(법원 형사과) 방문 신청<br><span style="font-size:12.5px;color:var(--muted)">경로: 법원 민원실·형사과에서 신청서 작성 → 허가 여부 결정 후 사본 발급</span></td></tr>
+<tr><td>형사공탁 공고<br>(전자공탁)</td><td style="color:#1d5aa6">공탁소·공탁번호·공탁금액 확인(피해자)</td><td><a href="https://ekt.scourt.go.kr/pjg/index.on?m=PJG173M06" target="_blank" rel="noopener">전자공탁 형사공탁공고</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 전자공탁 → 사건검색 → 형사공탁공고 → 관련사건 구분·법원·연도·사건부호·번호로 조회(인증서 불필요). 상세 열람은 동일인 증명서가 공탁소에 제출된 뒤 공탁소에 가서 신청합니다.</span></td></tr>
+<tr><td>동일인 증명서<br>(형사재판부 / 공소청)</td><td style="color:#1d5aa6">피공탁자 동일인 확인 증명서 — 보통 법원이 공탁소로 직접 송부. 안 되어 있으면 발급·송부 요청</td><td>담당 재판부 또는 공소청에 방문·우편·팩스·전화로 요청<br><span style="font-size:12.5px;color:var(--muted)">경로: 재판 중·선고 후 기록 송부 전 → 법원 / 신원관리카드 사건·확정 후 → 공소청(공탁규칙 §86②)</span></td></tr>
+<tr><td>인감증명서·<br>본인서명사실확인서<br>(주민센터 / 정부24)</td><td style="color:#1d5aa6">1,000만원 초과 출급, 대리인 청구, 우편 제출한 통고서·동의서의 본인 확인용(발급 3개월 이내)</td><td><a href="https://www.gov.kr">정부24</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 인감증명서·본인서명사실확인서는 <b>주민센터 방문</b> 발급. 전자본인서명확인서는 정부24 검색창에 '전자본인서명확인서' 검색 → 발급</span></td></tr>
+<tr><td>상속관계 서류<br>(대법원 전자가족관계등록시스템)</td><td style="color:#1d5aa6">피해자가 사망한 경우 상속인의 출급 — 가족관계증명서·기본증명서·제적등본</td><td><a href="https://efamily.scourt.go.kr">전자가족관계등록시스템</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 증명서 발급 → 가족관계증명서(상세)·기본증명서(상세) 선택 → 인증 후 발급. 제적등본도 같은 사이트에서 발급(메뉴 위치는 화면에 따라 다름)</span></td></tr>
+<tr><td>형사사건 진행<br>(형사사법포털)</td><td style="color:#1d5aa6">수사·재판 진행 상황 확인(피해자)</td><td><a href="https://www.kics.go.kr">형사사법포털</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 사건조회 → 본인 인증 → 사건 선택 (형사공탁 공고 페이지로 가는 안내도 게시됨)</span></td></tr>
+<tr><td>배상명령·민사소송<br>(전자소송)</td><td style="color:#1d5aa6">배상명령 신청서, 손해배상 소장</td><td><a href="https://ecfs.scourt.go.kr">전자소송</a> / <a href="https://ecfs.scourt.go.kr/psp/index.on?m=PSP720M24">양식모음</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 배상명령은 형사재판 법원에 서면 제출(피고인 수만큼 부본). 민사 소장은 전자소송 → 서류제출 → 민사 → 소장</span></td></tr>
+<tr><td>법률 상담<br>(법률구조공단)</td><td style="color:#1d5aa6">범죄 피해자 법률구조·상담사례</td><td><a href="https://www.klac.or.kr">대한법률구조공단</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 법률정보 → 상담사례 검색 / 국번 없이 132</span></td></tr>
+<tr><td><b>외국인이 당사자인 경우</b><br>(정부24·하이코리아)</td><td style="color:#1d5aa6">외국인등록사실증명, 국내거소신고사실증명(재외동포), 여권 사본, 외국어 서류의 <b>번역문</b>. 외국인의 전자공탁 이용에는 외국인등록 또는 국내거소신고가 필요</td><td><a href="https://www.gov.kr">정부24</a> / <a href="https://www.hikorea.go.kr">하이코리아</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 정부24 검색창에 '외국인등록사실증명' 검색 → 발급 / 하이코리아 → 민원신청. 해외에서 작성한 위임장 등은 재외공관 확인이나 <b>아포스티유</b>가 필요할 수 있으니 공탁소에 먼저 문의</span></td></tr>
+</table></div>
+
+<div class="tip"><span class="pt">💡 이어지는 카드</span> 공탁이 처음이시면 <a class="cl" href="공0-1_공탁_방문신청_전자공탁_안내.html"><b>공탁, 처음 해 보시는 분께(공0-1)</b></a>에서 방문 신청과 전자공탁 가입부터 보십시오. 피해자 주소를 알고 하는 일반 변제공탁은 <a class="cl" href="공1-1_수령거절_변제공탁.html"><b>수령거절 변제공탁(공1-1)</b></a>, 공탁금을 찾는 일반 절차와 공탁관 처분에 대한 이의신청은 <a class="cl" href="공4-1_공탁금_출급청구.html"><b>공탁금 출급청구(공4-1)</b></a>, 맡긴 돈을 되찾는 절차는 <a class="cl" href="공4-2_공탁금_회수청구.html"><b>공탁금 회수청구(공4-2)</b></a>에 있습니다. 공탁 업무 전체 목록은 <a class="cl" href="index.html#biz-gongtak"><b>홈 공탁 목록</b></a>에서 보실 수 있습니다. <span style="font-size:13px;color:var(--muted)">(※ 범죄 피해 민사 손해배상 소송 카드는 순차 게시 예정입니다.)</span></div>
+</div></details>
+<h2 id="s3">핵심 세 가지</h2>
+<ol class="steps">
+<li><b>형사공탁은 '피고인'이 '형사재판 법원이 있는 곳의 공탁소'에서 합니다</b><br>공소가 제기된 뒤에만 쓸 수 있고, 피해자 주소지가 아니라 <b>해당 형사사건이 계속 중인 법원 소재지</b> 공탁소에 냅니다(공탁법 §5의2①). 군사법원 사건은 별도의 지정 공탁소가 있습니다(아래 s6). 피해자 이름은 <b>공소장 등에 적힌 그대로</b> 옮겨 적고, 주소·주민등록번호는 적지 않습니다(공탁규칙 §82).</li>
+<li><b>2025. 1. 17. 이후 공탁금은 원칙적으로 되찾을 수 없습니다</b><br>예전에는 피고인이 공탁서로 감형 참작을 받은 뒤 돈을 되찾아 가는 일이 문제였습니다. 그래서 <b>공탁법 §9의2</b>가 신설되어, 형사사건 피해자를 위한 공탁은 <b>피해자의 회수 동의·수령거절 통고</b>, 또는 <b>무죄 확정·불기소(기소유예 제외)</b>가 있어야만 되찾을 수 있게 되었습니다. 착오로 한 공탁은 착오를 증명해 회수할 수 있습니다. <b>피고인은 금액을 신중히 정하시고, 피해자는 '거절 통고'가 곧 피고인의 회수를 허락하는 결과가 된다는 점</b>을 알아 두십시오.</li>
+<li><b>공탁은 합의가 아닙니다 — 감형이 약속되는 것도, 피해자에게 받을 의무가 생기는 것도 아닙니다</b><br>법원은 공탁 사실과 함께 <b>피해자의 의견</b>을 듣고 판단합니다(형사소송법 §294의6). 피해자는 돈을 받을 의무가 없고, 받더라도 처벌을 원한다는 의견을 낼 수 있습니다. 받은 돈은 <b>민사 손해배상액에서 공제</b>됩니다(판례 ①).</li>
+</ol>
+
+<details class="sec" id="s4"><summary>관련 법령 — 쉬운 풀이<span class="sub">공탁법 §5의2·§9·§9의2 · 공탁규칙 제8장 · 형사소송법 §294의6 · 형사공탁지침</span></summary>
+<div class="secbody">
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/공탁법/제5조의2" target="_blank" rel="noopener">공탁법 §5의2 (형사공탁의 특례)</a> — 2020. 12. 8. 신설(법률 제17567호), 2022. 12. 9. 시행</span>① 피고인이 법령 등에 따라 피해자의 인적사항을 알 수 없을 때, 그 피해자를 위한 변제공탁은 <b>형사사건이 계속 중인 법원 소재지 공탁소</b>에 할 수 있습니다. ② 공탁서에는 피해자 인적사항 대신 <b>재판 중인 법원·사건번호·사건명, 공소장 등에 적힌 피해자 명칭</b>을 적고, 공탁원인사실은 <b>피해 발생시점과 채무의 성질</b>로 특정합니다. ③ 피해자에 대한 공탁통지는 <b>인터넷 공고</b>로 갈음할 수 있습니다. ④ 피해자가 돈을 찾을 때의 본인 확인은 <b>법원이나 공소청이 발급한 증명서</b>로 합니다(2026. 10. 2.부터 '검찰'이 '공소청'으로 바뀌었습니다).</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/공탁법/제9조" target="_blank" rel="noopener">공탁법 §9 (공탁물의 수령·회수)</a></span>② 공탁자는 ① 민법 §489에 따른 경우, ② 착오로 공탁한 경우, ③ 공탁의 원인이 소멸한 경우에 공탁물을 되찾을(회수) 수 있습니다. ③ 공탁금을 찾거나 되찾을 권리는 <b>행사할 수 있는 때부터 10년</b> 동안 행사하지 않으면 시효로 소멸합니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/공탁법/제9조의2" target="_blank" rel="noopener">공탁법 §9의2 (공탁물 회수의 제한)</a> — 2024. 10. 16. 신설(법률 제20458호), 2025. 1. 17. 시행</span>공탁자가 <b>형사사건 피해자를 위하여 변제공탁</b>을 한 경우에는 §9② 제1호(민법 §489)·제3호(원인 소멸)의 사유로 회수할 수 없습니다. 다만 ① 피해자가 <b>회수에 동의</b>하거나 <b>수령을 거절하는 뜻을 공탁소에 통고</b>한 경우, ② 그 형사사건에서 <b>무죄판결이 확정</b>되거나 <b>불기소결정(기소유예 제외)</b>이 있는 경우에는 그 사실을 증명해 회수할 수 있습니다. 이 조문은 <b>2025. 1. 17. 이후 한 공탁부터</b> 적용됩니다(부칙 §2). 형사공탁(§5의2)뿐 아니라 피해자 주소를 알고 한 일반 변제공탁에도 적용됩니다.</div>
+<div class="lawbox"><span class="ll">공탁규칙 제8장 §81~§89 (형사공탁의 특례) · §49의2 (회수동의·수령거절 통고의 방법)</span>§82 공탁서 기재(피해자 주소·주민등록번호는 적지 않음) · §83 첨부서면(법원 확인 서면, 피해자를 특정할 공소장 부본 등, 인적사항을 알 수 없음을 확인할 서면) · §84 형사공탁 공고 · §85 법원·검찰(공소청) 통지 · §86 동일인 증명서(법원이 직권 발급해 공탁소로 송부, 발급 요청 방법) · §87 열람 시 비실명 처리 · §88 군사법원 사건. <b>§49의2</b>(2025. 1. 17. 시행): 회수 동의나 수령거절 통고는 <b>해당 공탁소에 서면으로</b> 하여야 합니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/형사소송법/제294조의6" target="_blank" rel="noopener">형사소송법 §294의6 (금전 공탁과 피해자 등의 의견 청취)</a> — 2024. 10. 16. 신설(당시 §294의5, 2025. 12. 23. 조문 이동)</span>피고인이 피해자의 권리 회복에 필요한 금전을 공탁한 경우, 법원은 <b>판결 선고 전에 피해자 또는 법정대리인(피해자가 사망하면 배우자·직계친족·형제자매)의 의견을 들어야</b> 합니다. 의견을 듣기 곤란한 특별한 사정은 대법원규칙으로 정합니다.</div>
+<div class="lawbox"><span class="ll">형사소송규칙 §134의13 (금전 공탁에 대한 피해자등의 의견 청취) — 2025. 1. 17. 시행</span>법원은 ① 검사나 피해자 변호사에게 <b>의견조회서</b>를 보내 받거나 ② 서면·전화·전자우편·팩스·휴대전화 문자로 피해자 의견을 확인합니다. 이미 같은 사건에서 공탁에 관한 뜻을 밝힌 경우, 공판이 현저히 늦어질 우려가 있는 경우, 피공탁자 인적사항을 확인할 수 없는 경우 등에는 생략할 수 있습니다. <b>피해자가 낸 의견은 범죄사실 인정의 증거로 쓸 수 없습니다.</b></div>
+<div class="lawbox"><span class="ll">형사공탁에 관한 업무처리지침 (대법원 행정예규 제1483호, 2026. 11. 3. 시행)</span>§3 법령조항은 "공탁법 제5조의2" · §4 피해자 성명 기재 방법 · §5 공탁원인사실 기재 · §6 인적사항을 알 수 없음을 확인할 서면 · §8 공고 항목 · §9 통지·고지, §9⑥ <b>피해자와 피해자 변호사는 형사사건에서 공탁에 관한 의견을 낼 수 있음</b> · §13 동일인 증명서 발급 요청 · §20 회수동의서·수령거절의사 통고서 제출과 신분 확인.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/소송촉진등에관한특례법/제25조" target="_blank" rel="noopener">소송촉진 등에 관한 특례법 §25·§26 (배상명령)</a></span>형사재판에서 유죄가 선고될 때 법원이 피고인에게 피해 배상(직접적인 물적 피해, 치료비, 위자료)을 함께 명하는 제도입니다. 피해자는 <b>제1심 또는 제2심 변론이 끝날 때까지</b> 형사재판 법원에 신청하고, <b>신청서에는 인지를 붙이지 않습니다</b>(§26①).</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민법/제766조" target="_blank" rel="noopener">민법 §766 (불법행위 손해배상청구권의 소멸시효)</a> · §487 (변제공탁)</span>범죄 피해의 손해배상청구권은 <b>손해와 가해자를 안 날부터 3년</b>, <b>불법행위를 한 날부터 10년</b> 안에 행사하여야 합니다. 미성년자가 성적 침해를 당한 경우에는 성년이 될 때까지 시효가 진행되지 않습니다(§766③).</div>
+<div class="tip"><span class="pt">💡 형사공탁에는 공탁 '수수료'가 붙지 않습니다</span>법원에 내는 공탁 인지·수수료는 없고, 형사공탁은 공탁통지서를 보내지 않으므로 통지 우편료도 원칙적으로 들지 않습니다. 공탁금을 이체할 때 드는 <b>은행 수수료만 공탁자 부담</b>입니다(공탁금 계좌납입 안내문). 아래 <b>비용 정리</b>와 🧮 계산기를 함께 보십시오.</div>
+</div>
+</details>
+
+<details class="sec" id="s5"><summary>판례로 보기 — 양쪽 모두 알아야 할 두 가지<span class="sub">공탁금은 민사 배상에서 빠진다 · 받을 때 이의를 남겨야 한다</span></summary>
+<div class="secbody">
+<div class="case">
+<span class="ct">○ 형사재판 중 '위로금'이라며 공탁한 돈도 손해배상금이다 — <a class="cl" href="https://www.law.go.kr/판례/(98다43922)" target="_blank" rel="noopener">대법원 1999. 1. 15. 선고 98다43922 판결</a>(보험금)</span>
+<p><b>[사실관계]</b> 딸이 아버지 명의 승용차를 운전하다 교통사고로 사람을 숨지게 하여 구속되었습니다. 아버지는 1996. 10. 21. 유족 2명을 <span class="term">피공탁자<span class="bub">공탁금을 받을 사람으로 공탁서에 적힌 사람. 형사공탁에서는 피해자입니다.</span></span>로 하여 1,000만원씩 모두 2,000만원을 공탁하였는데, 하나는 <b>'위로금'</b>, 하나는 <b>'손해배상금'</b> 명목이었습니다. 유족은 이를 찾아갔고, 딸은 공탁 등이 참작되어 집행유예를 받았습니다. 아버지가 보험회사에 보험금을 청구하자, 원심은 "위로금 1,000만원은 민사 손해배상과 무관하다"며 보험 보상 대상이 아니라고 보았습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 수사나 형사재판 과정에서 가해자 측이 처벌과 관련해 지급하거나 <b>공탁한 돈은 특별한 사정이 없는 한 손해배상금의 일부</b>로 보아야 하고, 공탁서의 '위로금'은 일반인이 <span class="term">위자료<span class="bub">정신적 고통에 대한 손해배상금.</span></span>를 가리킨 말로 볼 수 있다고 하여 <b>공탁금 전체를 손해배상금</b>으로 보고 원심을 파기하였습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> <b>피고인</b>은 공탁원인사실에 "손해배상금(피해보상금·위자료 등)"이라고 분명히 적으십시오. 나중에 민사소송에서 이 금액을 빼 달라고 주장할 근거가 됩니다. <b>피해자</b>는 공탁금을 받으면 그만큼 <b>민사 배상액에서 공제된다</b>는 점을 알고 판단하십시오. 손해가 더 크다면 받을 때 반드시 이의를 남기고(판례 ②), 나머지는 <span class="term">배상명령<span class="bub">형사재판에서 유죄를 선고하면서 법원이 피고인에게 피해 배상도 함께 명하는 제도. 별도 민사소송 없이 판결문으로 강제집행을 할 수 있습니다(소송촉진 등에 관한 특례법 §25).</span></span>이나 민사소송으로 청구합니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 공탁금을 받을 때 '일부로 받는다'는 뜻이 드러나면 나머지를 계속 청구할 수 있다 — <a class="cl" href="https://www.law.go.kr/판례/(88다카11053)" target="_blank" rel="noopener">대법원 1989. 7. 25. 선고 88다카11053 판결</a>(손해배상)</span>
+<p><b>[사실관계]</b> 피해자(원고)는 손해 1,352만여 원을 주장하여 1심에서 969만여 원의 가집행 판결을 받았습니다. 가해자(피고)가 항소하면서 283만 8천 원을 공탁하자, 피해자는 명시적으로 이의를 남기지 않은 채 이를 찾아갔습니다. 가해자는 "공탁금을 받았으니 손해배상 채권은 다 소멸했다"고 주장하였습니다. 그런데 피해자는 수령 전에 변호사를 선임해 항소를 다투고 있었고, 수령 직후 1심 인용액 전부를 청구금액으로 부동산 강제경매를 신청한 상태였습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 이의유보의 의사표시는 반드시 명시적일 필요가 없고, 이런 사정이라면 <b>"채권의 일부로 받는다"는 묵시적 이의유보</b>가 있었다고 보아 가해자의 '전부 소멸' 주장을 받아들이지 않았습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 이 사건은 다행히 묵시적 이의유보가 인정되었지만, <b>운에 맡기지 마십시오.</b> 출급청구서의 '청구 및 이의유보 사유'란에서 <b>'예(이의를 유보하고 출급함)'</b>를 고르고, 기타란에 <b>"손해배상금 중 일부로 수령함"</b>이라고 적으십시오(작성례 ②). 공탁소 안내문도 같은 방법을 권합니다. 이것 하나로 나머지 손해를 청구할 길이 지켜집니다.</p>
+</div>
+<div class="tip"><span class="pt">💡 두 판례가 함께 말하는 것</span>형사공탁금은 '형을 가볍게 하기 위한 돈'이기 전에 <b>민사 손해배상의 일부</b>입니다. 피고인에게는 이중 지급을 막는 근거가, 피해자에게는 <b>이의유보 한 줄로 나머지 권리를 지키는 근거</b>가 됩니다.</div>
+</div>
+</details>
+
+<details class="sec" id="s6"><summary>피고인 — 공탁소 방문 신청 상세 절차<span class="sub">관할 · 서류 · 공탁서 칸별 작성 · 입금 · 공탁서 수령 · 그 뒤 할 일 · 비용</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>기소되었는지, 사건번호가 무엇인지 확인합니다</b> — 법원에서 송달받은 <b>공소장 부본</b>에 법원·사건번호(예: 20○○고단○○○○)·사건명이 있습니다. <b>대법원 나의 사건검색</b>에서도 확인할 수 있습니다. 수사 단계(피의자)라면 형사공탁 특례를 쓸 수 없습니다(상황 ③).</li>
+
+<li><b>피해자를 어떻게 적을지 공소장에서 확인합니다</b> — 공탁서에는 <b>공소장·조서·진술서·판결서에 적힌 피해자 이름을 그대로</b> 적습니다(형사공탁지침 §4).
+<div class="howto">▷ 실명이 적혀 있으면 → 그 이름 그대로.<br>▷ '홍○○'처럼 일부가 가려져 있으면 → 가려진 그대로.<br>▷ 가명이면 → 가명 뒤에 괄호로 표시: <b>이도령(가명)</b>.<br>▷ 공소장 별지 <span class="term">범죄일람표<span class="bub">피해자가 여러 명일 때 공소장 뒤에 붙이는 표. 순번마다 피해 일시·피해자·금액이 정리되어 있습니다.</span></span>에 가려진 피해자가 여럿이면 → 순번을 괄호로: <b>이○호(범죄일람표 1. 10번 피해자)</b>(공탁선례 202404-1).<br>▷ 피해자가 여럿이어도 <b>이름이 실명·가명으로 적혀 있고 피해 일시·장소·채무 성질이 같으면</b> 한 장의 공탁서로 낼 수 있고, 그렇지 않으면 피해자마다 따로 냅니다(공탁선례 202406-4).</div></li>
+
+<li><b>'인적사항을 알 수 없다'는 자료를 준비합니다</b> — 공탁규칙 §83과 형사공탁지침 §6이 요구하는 첨부서면입니다.
+<div class="howto">▷ <b>형사사건이 계속 중인 법원을 확인할 수 있는 서면</b> — 규칙과 지침은 그 서면의 종류를 하나하나 정해 두지 않았으므로 <b>공소장 부본</b>을 기본으로 준비하십시오(공탁규칙 §83 제1호).<br>▷ <b>피해자를 특정할 수 있는 명칭이 적힌 공소장 부본이나 조서·진술서·판결서 사본</b>.<br>▷ <b>법령 등에 따라 인적사항을 알 수 없음을 확인할 서면</b> — 피해자 인적사항 공개를 금지하는 사건의 공소장, <b>재판장이 불허가한 재판기록 열람·복사 신청서 사본</b> 등.<br>▷ 법무사 등 대리인이 신청하면 <b>위임장</b>(공탁규칙 §21②).</div></li>
+
+<li><b>공탁할 금액을 정합니다</b> — 형사공탁은 <b>손해배상채무를 갚기 위한 변제공탁</b>입니다. 치료비·재산 피해·위자료 등을 따져 금액을 정하고, 피해일부터 공탁일까지의 지연손해금을 더해 공탁할 수 있습니다(공탁실무 교재). 2025. 1. 17. 이후 공탁금은 원칙적으로 되찾을 수 없으므로 <b>감당할 수 있는 금액인지</b> 먼저 생각하십시오. 피해자가 여럿이면 <b>피해자별 금액</b>을 공탁원인사실에 나누어 적습니다.</li>
+
+<li><b>관할 공탁소를 찾아갑니다</b> — <b>해당 형사사건이 계속 중인 법원 소재지의 공탁소</b>입니다. 관할은 형사사건이 <b>'계속 중인'</b> 법원 기준이므로(공탁법 §5의2①), 항소되어 항소심 법원에 사건이 있으면 <b>그 항소심 법원 소재지 공탁소</b>가 관할입니다(형사공탁지침 §10). 군사법원 사건은 다음 공탁소에 냅니다(형사공탁지침 §2).
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table>
+<tr><th>군사법원</th><th>공탁소</th></tr>
+<tr><td>중앙지역군사법원</td><td>서울서부지방법원</td></tr>
+<tr><td>제1지역군사법원</td><td>대전지방법원</td></tr>
+<tr><td>제2지역군사법원</td><td>수원지방법원</td></tr>
+<tr><td>제3지역군사법원</td><td>춘천지방법원</td></tr>
+<tr><td>제4지역군사법원</td><td>대구지방법원</td></tr>
+</table></div></li>
+
+<li><b>공탁서를 2통 씁니다(작성례 ①)</b> — 공탁소에 비치된 <b>'금전 공탁서(형사공탁)'</b> 양식을 씁니다. 칸별로 이렇게 적습니다.
+<div class="howto">▷ <b>법령조항</b>: "공탁법 제5조의2"(형사공탁지침 §3).<br>▷ <b>공탁자</b>: 피고인 본인의 성명·주민등록번호·주소·전화번호.<br>▷ <b>피공탁자</b>: 위 2번에서 확인한 이름만. <b>주소·주민등록번호·전화번호는 적지 않습니다</b>(공탁규칙 §82 단서).<br>▷ <b>형사사건</b>: 재판 중인 법원·사건번호·사건명, 그리고 <b>공소장에 적힌 검찰청(공소청)과 사건번호</b>.<br>▷ <b>공탁원인사실</b>: 피해 일시·장소, 무슨 돈인지(손해배상금 등), 피해자 인적사항을 알 수 없는 구체적 이유.<br>▷ <b>반대급부</b>: 적지 않습니다.<br>▷ 2025. 1. 17. 이후에는 예전의 '회수제한신고'를 따로 하지 않습니다. 법률(§9의2)이 직접 회수를 막기 때문입니다.</div></li>
+
+<li><b>접수·수리 → 가상계좌 입금</b> — 공탁관이 심사하여 수리하면 <b>공탁금 계좌납입 안내문</b>을 줍니다.
+<div class="howto">▷ 입금자는 <b>공탁자 본인</b>이어야 하고, <b>나누어 낼 수 없습니다</b>. 이체한도를 미리 확인하십시오.<br>▷ 보관은행과 같은 은행 창구에서 입금하면 한도 제한이 없습니다. 은행 영업시간·인터넷뱅킹 시간(토·일·휴일 제외)을 지키십시오.<br>▷ <b>납입마감일 업무시간까지 입금하지 않으면 그 공탁은 효력을 잃습니다</b>(공탁실무 교재).<br>▷ 이체수수료는 공탁자 부담입니다.</div></li>
+
+<li><b>공탁서를 받아 보관합니다</b> — 입금이 확인되면 공탁관이 <b>납입증명</b>을 한 공탁서를 줍니다(배달증명 우표를 붙인 봉투를 미리 내면 우편으로도 받을 수 있습니다). 이 공탁서는 나중에 회수할 때 필요하니 원본을 잘 보관하십시오.</li>
+
+<li><b>그 뒤에 할 일</b>
+<div class="howto">▷ <b>재판부 알림</b>: 공탁소가 형사재판 법원과 공소청에 형사공탁사실통지서를 보냅니다(공탁규칙 §85). 피고인(변호인)이 공탁서 사본을 재판부에 참고자료로 함께 내는 경우도 많습니다.<br>▷ <b>피해자 의견 청취</b>: 법원이 선고 전에 피해자 의견을 듣습니다. 선고 직전에 공탁하면 의견 청취 때문에 일정이 늦어질 수 있습니다.<br>▷ <b>회수할 수 있는 때</b>: 피해자가 회수동의서나 수령거절의사 통고서를 공탁소에 낸 때, 무죄판결 확정·불기소결정(기소유예 제외)이 있는 때, 착오 공탁인 때 → <b>작성례 ⑤</b>와 <a class="cl" href="공4-2_공탁금_회수청구.html"><b>공4-2 회수청구 카드</b></a>.<br>▷ <b>2025. 1. 16. 이전에 한 공탁</b>은 종전 규정에 따라 회수제한신고서를 냈는지에 따라 달라집니다.</div></li>
+
+<li><b>공탁관이 받아 주지 않을 때(불수리)</b> — 불수리결정에 대해서는 공탁법 §12에 따라 이의신청을 할 수 있습니다. 개요는 <a class="cl" href="공0-1_공탁_방문신청_전자공탁_안내.html"><b>공0-1 카드</b></a>와 <a class="cl" href="공4-1_공탁금_출급청구.html"><b>공4-1 카드</b></a>의 이의신청서를 보십시오.</li>
+</ol>
+<div class="cost"><span class="ct">💰 피고인이 공탁할 때 드는 돈 — 최소 비용</span>
+<b>① 공탁금</b> — 피고인이 정한 배상금 전액(분할 납입 불가).<br>
+<b>② 법원 수수료</b> — 공탁 신청에 붙이는 인지·수수료는 없습니다. 형사공탁은 공탁통지서를 보내지 않으므로 통지 우편료도 원칙적으로 없습니다.<br>
+<b>③ 은행 이체수수료</b> — 공탁자 부담(은행마다 다름).<br>
+<b>④ 서류 비용</b> — 열람·복사 신청, 사본 발급 등 실비.<br>
+<b>⑤ 대리인 보수</b> — 법무사에게 공탁 신청을 맡기면 보수가 별도로 듭니다(🧮 계산기 참조).</div>
+</div></details>
+
+<details class="sec" id="s7"><summary>전자공탁으로 하실 때 — 화면 순서대로<span class="sub">사용자등록 · 인증서 · 신청서 입력 · PDF 첨부 · 가상계좌 · 공탁서 출력 · 전자 출급·회수</span></summary>
+<div class="secbody">
+<div class="tip"><span class="pt">💡 먼저 알아 두실 점</span>형사공탁 <b>신청</b>은 <b>전자공탁 홈페이지(<a href="https://ekt.scourt.go.kr/pjg/index.on?m=PJG121M01" target="_blank" rel="noopener">공탁신청절차안내</a>)</b>로도 할 수 있습니다 — 공탁 종류 <b>'형사(특례)'</b>가 따로 있습니다. 그러나 <b>형사공탁(공탁법 §5의2)의 출급·회수는 전자로 할 수 없고 공탁소에 가서</b> 청구해야 합니다(전자공탁 지급신청 안내, FAQ). 사용자등록과 인증서 준비는 <a class="cl" href="공0-1_공탁_방문신청_전자공탁_안내.html"><b>공0-1 카드</b></a>에 자세히 있습니다.</div>
+<ol class="steps">
+<li><b>인증서 준비 → 사용자등록</b> — 은행 등에서 발급받은 공동인증서(범용 또는 은행·증권용)로 <b>개인 사용자등록</b>을 합니다. 전자소송 전용 인증서는 쓸 수 없습니다. 개인은 공탁소에 가지 않고 등록할 수 있습니다. <b>미성년자는 전자신청을 할 수 없고</b>, 외국인은 외국인등록이나 국내거소신고가 되어 있어야 합니다(공탁규칙 §70②).</li>
+<li><b>인증서로 로그인 → 공탁신청 → 신청서작성</b> → 공탁 종류에서 <b>'형사(특례)'</b>를 고릅니다(전자공탁 공탁신청 안내).</li>
+<li><b>신청서 기본정보 입력</b> — <b>관할 공탁소</b>(형사사건이 계속 중인 법원 소재지 공탁소)와 <b>근거 법령</b>("공탁법 제5조의2")을 입력합니다.</li>
+<li><b>신청서 상세 입력</b> — 공탁금액, 피공탁자 명칭(공소장에 적힌 그대로), 형사사건(법원·사건번호·사건명, 공소장의 공소청·사건번호), 공탁원인사실을 작성례 ①과 같은 내용으로 빈칸 채우기 방식으로 입력합니다.</li>
+<li><b>첨부서면 등록</b> — 공소장 부본, 열람·복사 불허가 신청서 사본 등을 스캔해 올립니다. <b>서류마다 따로 파일</b>로 올리고(공탁규칙 §74③), 같은 서면이라도 <b>사건마다 따로 첨부</b>합니다(§73⑤). 올릴 수 있는 형식은 HWP·HWPX·DOC·DOCX·PDF·TXT·이미지(JPG·PNG·GIF·BMP·TIF)·XLS 등입니다(전자공탁 FAQ).</li>
+<li><b>전자서명 → 제출(접수증)</b> — 본인 인증서로 전자서명하여 제출합니다. 전자신청의 대리는 <b>변호사·법무사</b>만 할 수 있습니다.</li>
+<li><b>공탁관 심사 → 보정·결과 통지</b> — 고칠 것이 있으면 보정권고가 오고, 기한 안에 <b>전자공탁 화면에서</b> 보정합니다. 심사 결과는 전자우편이나 문자(SMS)로 옵니다.</li>
+<li><b>가상계좌 입금</b> — 수리되면 가상계좌와 납입기한이 안내됩니다. 납입기한은 수리한 다음 날까지(금요일 수리면 다음 주 월요일까지)이고, 은행 업무시간(관할 공탁소 보관은행 지점 09:00~18:00, 그 은행의 다른 지점·다른 은행 09:00~16:00) 안에 <b>납입안내문의 합계 금액을 한 번에</b> 넣어야 합니다(전자공탁 FAQ, 공탁규칙 §78).</li>
+<li><b>공탁서 직접 출력</b> — 입금이 확인되면 <b>공탁자가 전자공탁 홈페이지에서 공탁서를 출력</b>하여야 합니다(공탁규칙 §78④). 출력한 공탁서를 <b>형사재판부에 내야 양형에 참작</b>될 수 있습니다(전자공탁 공탁개요).</li>
+<li><b>나중에 회수할 일이 생기면</b> — 형사공탁의 회수청구는 <b>전자로 할 수 없습니다</b>. 회수 사유(피해자의 회수동의·수령거절 통고, 무죄판결 확정·불기소결정)를 증명하는 서면과 공탁서를 들고 <b>공탁소에 가서</b> 「공탁금 출급 회수청구서(형사공탁)」로 청구합니다.</li>
+</ol>
+<div class="warn"><span class="wt">⚠ 피해자도 전자 출급은 안 됩니다</span>형사공탁(공탁법 §5의2) 공탁금은 금액과 관계없이 <b>전자공탁으로 출급청구할 수 없습니다</b>(전자공탁 지급신청 안내, FAQ). 법원·공소청이 보낸 <b>동일인 증명서</b>가 공탁소에 있는지 확인한 뒤 <b>공탁소에 직접 가서</b> 청구하십시오(s8).</div>
+</div></details>
+
+<details class="sec" id="s8"><summary>피해자 — 찾기·거절·의견 내기, 남은 손해 받기<span class="sub">공탁 사실 확인 · 동일인 증명서 · 출급(이의유보) · 수령거절 통고 · 회수동의 · 배상명령 · 민사소송 · 기한표</span></summary>
+<div class="secbody">
+<div class="tip"><span class="pt">💡 내 주소가 피고인에게 알려지나요?</span>공탁관은 피해자의 이름을 성만 입력하는 등 <b>비실명으로 처리</b>하고, 법원이 보낸 신원 정보는 따로 관리하여 공개하지 않습니다. 공탁 서류를 열람·복사할 때도 피해자의 이름·주소·연락처·계좌번호 등은 가려서 제공합니다(형사공탁지침 §7·§15·§17·§18). 돈을 찾는다고 해서 피고인에게 주소가 넘어가지는 않습니다.</div>
+<ol class="steps">
+<li><b>공탁 사실을 확인합니다</b> — 다음 중 한 경로로 알게 됩니다.
+<div class="howto">▷ <b>전자공탁 홈페이지 '형사공탁 공고'</b> — 공탁소·공탁번호, 신청일, 공탁금액, 피공탁자 이름(성 외에는 가려짐), 형사재판 법원·사건번호와 검찰청(공소청) 사건번호가 공고됩니다(형사공탁지침 §8). 찾는 곳: 전자공탁 → <b>사건검색 → 형사공탁공고</b>(첫 화면 '형사공탁공고' 바로가기). 인증서 없이 관련사건 구분(형사법원·공소청·군사법원·군검찰), 법원, 연도, 사건부호, 번호로 찾습니다. 공탁금이 모두 지급되면 공고 목록에서 지워집니다.<br>▷ <b>피해자 변호사(국선 포함)를 통한 고지</b> — 피해자가 동의하면 본인에게도 서면·전화·문자 등으로 알립니다(형사공탁지침 §9④⑤).<br>▷ <b>법원의 의견조회</b> — 선고 전 의견 청취 과정에서 알게 됩니다.</div></li>
+
+<li><b>무엇을 할지 고릅니다 — 네 갈래</b>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table>
+<tr><th>선택</th><th>하는 방법</th><th>결과</th></tr>
+<tr><th>① 찾는다</th><td>공탁소에 출급청구서 제출. <b>'이의를 유보하고 출급함' + "손해배상금 중 일부로 수령함"</b>(작성례 ②)</td><td>받은 금액만큼 손해배상에 충당. 나머지는 배상명령·민사소송으로 청구 가능</td></tr>
+<tr><th>② 거절을 통고한다</th><td>공탁소에 <b>수령거절의사 통고서</b>를 서면으로 제출(작성례 ③, 공탁규칙 §49의2)</td><td><b>피고인이 공탁금을 되찾을 수 있게 됩니다</b>(§9의2①1호)</td></tr>
+<tr><th>③ 회수에 동의한다</th><td>공탁소에 <b>회수동의서</b> 제출(작성례 ④). 예: 피고인과 따로 합의해 합의금을 직접 받은 경우</td><td>피고인이 공탁금을 되찾을 수 있게 됩니다</td></tr>
+<tr><th>④ 그대로 두고 의견만 낸다</th><td>재판부에 의견을 냅니다(의견조회서 회신, 피해자 변호사를 통한 의견서, 직접 의견서·탄원서 제출)</td><td>공탁금은 그대로 남습니다. 피고인은 원칙적으로 회수할 수 없고(무죄·불기소 제외), 피해자는 <b>10년 안에</b> 언제든 찾을 수 있습니다</td></tr>
+</table></div>
+<div class="howto">▷ 재판부에 "받지 않겠다"고 말하거나 의견서에 적는 것만으로는 <b>공탁소에 대한 수령거절 통고가 되지 않습니다.</b> 통고는 <b>해당 공탁소에 서면으로</b> 하여야 효력이 있습니다(공탁규칙 §49의2).<br>▷ 피해자가 낸 의견은 <span class="term">양형<span class="bub">유죄인 피고인에게 형의 종류와 정도를 정하는 일. 피해 회복, 피해자의 의사, 반성 여부 등을 함께 살핍니다.</span></span> 판단에 참고될 뿐, 범죄사실 인정의 증거로는 쓰이지 않습니다(형사소송규칙 §134의13③).<br>▷ 어느 쪽을 고르든 <b>법원이 형을 어떻게 정할지는 법원이 판단</b>합니다. 이 선택이 판결 결과를 정해 주지는 않습니다.</div></li>
+
+<li><b>찾을 때(출급) — 공탁소 방문 준비물</b> — 공탁한 그 공탁소(형사재판 법원 소재지 공탁소)로 갑니다.
+<div class="howto">▷ <b>공탁금 출급·회수 청구서 2통</b>(작성례 ②) — 공탁소에 비치되어 있습니다.<br>▷ <b>신분증</b>(주민등록증·운전면허증·여권 등).<br>▷ <b><span class="term">인감증명서<span class="bub">주민센터에 신고한 도장(인감)이 본인 것임을 증명하는 서류. 날인 대신 서명을 하면 '본인서명사실확인서'로 갈음할 수 있습니다. 공탁에는 발급일부터 3개월 이내의 것을 냅니다.</span></span></b> — 청구금액이 <b>1,000만원을 넘거나 대리인이 청구</b>할 때 필요합니다. 1,000만원 이하를 본인이 직접 청구하면 신분증 확인으로 갈음하고 서명으로 할 수 있습니다(출급·회수청구서 양식 안내).<br>▷ 대리인이 청구하면 <b>본인 인감을 찍은 위임장 + 인감증명서</b>.<br>▷ <b>공탁통지서·출급청구권 증명서면은 필요 없습니다</b> — 법원(또는 공소청)이 발급한 <b>동일인 증명서가 공탁소에 와 있으면</b> 출급청구권 증명서면 제출이 면제됩니다(공탁규칙 §33 2호, §86①).<br>▷ 피해자가 사망했으면 상속인이 청구합니다. 동일인 증명서에는 사망한 피해자의 인적사항만 있으면 되고, 공탁관이 <b>상속관계 서류</b>(가족관계증명서·기본증명서·제적등본 등) 제출을 권고할 수 있습니다(공탁선례 202307-2).</div></li>
+
+<li><b>동일인 증명서가 아직 공탁소에 가지 않았다면 — 발급·송부를 요청합니다</b> — 원래는 법원이 형사공탁사실통지를 받으면 <b>직권으로</b> 발급해 공탁소에 보냅니다(형사공탁지침 §11). 공탁소에서 "증명서가 아직 없다"고 하면 다음 곳에 <b>방문·우편·팩스·전화</b>로 발급·송부를 요청하십시오(공탁규칙 §86⑤, 형사공탁지침 §13).
+<div class="howto">▷ <b>형사사건이 재판 중이거나 판결 선고 후 기록 송부 전</b> → 그 사건 <b>담당 재판부</b>(법원사무관 등).<br>▷ <b>범죄신고자 신원관리카드로 인적사항을 관리하는 사건, 이미 확정되어 기록이 넘어간 사건</b> → <b>공소청</b>(종전 검찰청).<br>▷ 법원은 인적사항을 알 수 없으면 공판검사에게 제공을 요구합니다(공탁규칙 §86③④).</div></li>
+
+<li><b>출급청구서를 내고 돈을 받습니다</b> — 공탁관이 <b>인가</b>하면 보관은행에서 받거나, 청구서의 <b>계좌입금</b>란에 본인 명의 계좌를 적고 계좌입금신청서를 붙여 계좌로 받습니다. 공탁금 이자도 함께 지급되며, 이자에는 세금이 원천징수됩니다.</li>
+
+<li><b>거절하거나 회수에 동의할 때(작성례 ③·④)</b> — <b>해당 공탁소</b>에 서면으로 냅니다.
+<div class="howto">▷ <b>직접 방문</b>: 공탁관이 신분증으로 본인을 확인합니다(형사공탁지침 §20②).<br>▷ <b>우편 제출</b>: 통고서·동의서에 <b>인감도장</b>을 찍었으면 발급 3개월 이내 <b>인감증명서</b>를, <b>서명</b>했으면 3개월 이내 <b>본인서명사실확인서</b>나 <b>전자본인서명확인서 발급증</b>을 함께 보냅니다(형사공탁지침 §20③).<br>▷ 공식 양식은 전자공탁 '이용안내 → 공탁양식'의 「공탁물 회수동의서(형사공탁)」와 「공탁물 수령거절의사 통고서」입니다. 공탁소 비치 양식을 우선 쓰십시오.<br>▷ 회수동의서를 낸 뒤 피고인이 실제로 회수하기 전에 피해자가 출급청구를 할 수 있는지는 2025. 1. 17. 회수제한 시행 뒤의 예규·전자공탁 안내에 정해져 있지 않습니다. <b>회수동의서는 합의금을 받은 뒤에</b> 내십시오.</div></li>
+
+<li><b>남은 손해를 받으려면 — 배상명령 또는 민사소송</b>
+<div class="howto">▷ <b>배상명령</b>(소송촉진 등에 관한 특례법 §25·§26): 형사재판 법원에 <b>제1심 또는 제2심 변론이 끝날 때까지</b> 신청합니다. <b>인지를 붙이지 않고</b>, 신청서와 피고인 수만큼의 부본을 냅니다. 피해 금액이 특정되지 않거나 배상책임 범위가 명백하지 않으면 각하될 수 있습니다(§25③).<br>▷ <b>민사 손해배상 소송</b>(민법 §750): 피고의 주소지 법원이나 <b>불법행위지</b> 법원에 소장을 냅니다(민사소송법 §18). <span class="term">소가<span class="bub">소송 목적의 값. 청구하는 금액이 기준이 되며, 인지대와 관할을 정합니다.</span></span>가 3,000만원 이하면 소액사건으로 비교적 빨리 진행됩니다. 인지액은 소가에 따른 산식으로 정해지고 전자소송(<a href="https://ecfs.scourt.go.kr" target="_blank" rel="noopener">ecfs.scourt.go.kr</a>)으로 내면 인지액이 줄어듭니다. 송달료는 당사자 수 × 소액 10회분(3천만원 이하 금전 청구) / 단독·합의 15회분 × 1회 5,640원으로 따로 냅니다(전자소송포털 '소요되는 비용' 안내). 기일에는 손해액을 증명하는 진단서·영수증 등을 냅니다.<br>▷ 이미 받은 공탁금은 청구액에서 빼고 청구합니다(판례 ①).</div></li>
+</ol>
+
+<h3>⏰ 놓치면 되돌릴 수 없는 기한 — 4단 확인표</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table>
+<tr><th>무엇</th><th>① 기산일</th><th>② 근거</th><th>③ 말일 처리</th><th>④ 만료</th></tr>
+<tr><th>피해자의<br>공탁금 출급청구권</th><td><b>권리를 행사할 수 있는 때</b>(객관적 기준). 형사공탁은 공탁통지서 대신 공고로 알리므로(공탁법 §5의2③) 출급청구권 기산일을 따로 정한 예규가 없습니다(행정예규 제948호는 변제공탁 출급을 '공탁통지서 받은 날'부터로 정함) → <b>안전하게 공탁일부터 계산</b>하십시오</td><td>공탁법 §9③(10년), 민법 §166①</td><td>말일이 토·일·공휴일이면 <b>다음 날</b>(민법 §161)</td><td>기산일부터 <b>10년</b></td></tr>
+<tr><th>피고인의<br>공탁금 회수청구권</th><td>회수 사유가 생긴 때(공탁원인 소멸은 소멸한 때, 착오 공탁은 공탁일)</td><td>공탁법 §9③, 공탁실무편람</td><td>민법 §161</td><td>그때부터 <b>10년</b></td></tr>
+<tr><th>배상명령 신청</th><td>—</td><td>소송촉진 등에 관한 특례법 §26①</td><td>—</td><td><b>제1심 또는 제2심 변론 종결 시</b>까지</td></tr>
+<tr><th>피해자 의견 청취</th><td>공탁 사실 통지 후</td><td>형사소송법 §294의6</td><td>—</td><td><b>판결 선고 전</b>(의견을 미리 내 두는 것이 안전)</td></tr>
+<tr><th>민사 손해배상<br>청구권</th><td>① 손해와 가해자를 <b>안 날</b> ② <b>불법행위를 한 날</b></td><td>민법 §766①②(3년 / 10년)</td><td>초일 불산입(민법 §157), 말일 처리 §161</td><td>안 날부터 <b>3년</b>, 불법행위일부터 <b>10년</b> 중 먼저 오는 날</td></tr>
+<tr><th>회수 제한(§9의2)<br>적용 범위</th><td>공탁한 날</td><td>공탁법 부칙(2024. 10. 16.) §2</td><td>—</td><td><b>2025. 1. 17. 이후 한 공탁</b>부터 적용</td></tr>
+</table></div>
+<div class="tip"><span class="pt">💡 10년이 지난 것 같아도 바로 포기하지 마십시오</span>공탁금 시효는 <b>공탁사실증명서를 교부받거나, 공탁 서류를 열람하거나, 공탁관이 "지급할 수 있다"고 답하거나, 소멸시효 완성 전 출급 안내문이 송달되면 중단</b>되어 다시 진행하는 것으로 실무에서 처리합니다(공탁실무편람 제11장). 시효가 지난 뒤 공탁관이 착오로 공탁사실증명서를 내주면 <b>시효이익을 포기한 것으로 처리</b>합니다. 또 공탁일부터 15년이 지나 편의상 국고에 귀속된 공탁금도 <b>시효가 완성되지 않았음을 증명하면 반환 절차</b>를 밟을 수 있습니다. 먼저 공탁소에 공탁번호로 상태를 확인하십시오.</div>
+</div></details>
+
+<details class="sec" id="s9"><summary>서류 작성례 — 빈칸만 채우면 됩니다<span class="sub">형사공탁 공탁서 · 출급청구서(이의유보) · 수령거절의사 통고서 · 회수동의서 · 회수청구서 (복사·인쇄 가능)</span></summary>
+<div class="secbody">
+<p style="font-size:14px;color:var(--muted)">아래 작성례는 <b>피고인(공탁자)용</b>과 <b>피해자(피공탁자)용</b>으로 나뉩니다. 각 <b>제목줄을 클릭하면(▾)</b> 내용이 펼쳐집니다. 빈칸 <b>○○○</b>를 자기 사건 내용으로 채우고 <b>복사·인쇄·다운로드</b> 버튼으로 활용하십시오. 공탁소에는 공식 양식(형사공탁지침 별지 서식, 공탁사무 문서양식 예규 서식)이 비치되어 있으므로, <b>공식 양식에 아래 내용을 옮겨 적는 것</b>이 가장 안전합니다. 칸 배치는 공식 양식과 다를 수 있습니다.</p>
+
+<div class="formbox"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ① · 공탁자(피고인)</span>금전 공탁서(형사공탁) — 피해자 인적사항을 모를 때<span class="chev">▾</span></button><div class="fold-body">
+<div class="form" id="f1"><span class="ft">금 전 공 탁 서 (형사공탁)</span>공탁번호   20○○년 금 제○○○호   (※ 공탁소에서 적습니다)
+법령조항   공탁법 제5조의2
+
+공 탁 자   성명  ○○○
+           주민등록번호  ○○○○○○-○○○○○○○
+           주소  ○○○
+           전화번호  ○○○-○○○○-○○○○
+
+피공탁자   성명  홍○○
+           (※ 공소장 등에 적힌 그대로 적습니다.
+              가명이면 "○○○(가명)",
+              범죄일람표의 피해자이면 "이○호(범죄일람표 1. 10번 피해자)")
+           주소·주민등록번호·전화번호  기재하지 아니함
+
+공탁금액   금 ○○○원 (₩○○○)
+보관은행   ○○은행 ○○지점
+
+형사사건   법    원  ○○지방법원  20○○고단○○○○호  ○○ 사건
+           검 찰 청  ○○지방검찰청(공소청)  20○○형제○○○○호
+                     (※ 공소장에 적힌 기관명·사건번호 그대로)
+
+공탁원인사실
+  공탁자는 20○○. ○. ○. ○○:○○경 ○○시 ○○구 ○○로 ○○,
+  ○○식당 앞에서 피해자 홍○○을 폭행한 사실과 관련하여
+  손해배상금(피해보상금, 위자료 등) 금 ○○○원을 홍○○에게
+  지급하려 하였으나, 재판기록·수사기록 중 피해자의 인적사항에
+  대한 열람·복사가 허가되지 아니하여(또는 「성폭력범죄의 처벌
+  등에 관한 특례법」 등에서 피해자의 인적사항 공개를 금지하고
+  있어) 피해자의 인적사항을 알 수 없으므로 이를 공탁함.
+
+반대급부 내용   (기재하지 아니함)
+
+비고(첨부서류)
+  1. 공소장 부본                                       1통
+  2. 불허가된 재판기록 열람·복사 신청서 사본            1통
+  3. 위임장(대리인이 신청하는 경우)                     1통
+
+  위와 같이 신청합니다.
+
+                              20○○.  ○.  ○.
+
+          공탁자  ○○○  (인 또는 서명)
+          (대리인  주소 ○○○   성명 ○○○  (인))
+
+○○지방법원 공탁관  귀하</div>
+<div class="form-tools"><button type="button" onclick="copyForm('f1')">📋 복사</button><button type="button" onclick="printForm('f1')">🖨 인쇄</button><button type="button" onclick="downloadForm('f1','형사공탁_금전공탁서.txt')">⬇ 다운로드</button></div>
+<div class="howto"><b>2통을 써서 형사재판 법원 소재지 공탁소에 냅니다.</b> ▷ <b>법령조항</b>은 반드시 "공탁법 제5조의2"입니다(형사공탁지침 §3). 예전 '형사사건용' 공탁서에 "민법 제487조"가 인쇄되어 있으면 고쳐 적습니다(공탁등기실무 교재). ▷ <b>공탁원인사실</b>은 피해 일시·장소·채무의 성질·인적사항을 모르는 이유 네 가지를 모두 넣습니다(형사공탁지침 §5 예시). 피해자가 여럿이면 피해자별 금액을 나누어 적습니다. ▷ <b>반대급부란은 비워 둡니다.</b> "처벌불원서 제출" 같은 조건을 적으면 공탁 전체가 무효가 될 수 있습니다. ▷ 법무사가 대리하면 왼쪽 공탁자란에는 성명만 적고, 대리인란에 사무소 주소·성명을 적고 날인합니다. ▷ 2025. 1. 17. 이후 공탁은 회수제한신고를 따로 하지 않습니다(공탁법 §9의2). 칸 배치는 공식 양식(형사공탁지침 별지 제1호 「금전 공탁서(형사공탁)」 — 전자공탁 공탁양식에도 있음)을 따르십시오.</div>
+</div></div>
+
+<div class="formbox"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag debt">작성례 ② · 피공탁자(피해자)</span>공탁금 출급청구서 — 이의를 남기고 찾기<span class="chev">▾</span></button><div class="fold-body">
+<div class="howto" style="margin-bottom:10px"><b>이게 왜 중요한가요?</b> 공탁금은 민사 손해배상의 일부입니다(판례 ①). 이의를 남기지 않고 찾으면 공탁서에 적힌 금액으로 배상을 다 받은 것으로 다투어질 수 있습니다. <b>'예(이의를 유보하고 출급함)' 칸 하나</b>가 나머지 손해를 청구할 권리를 지켜 줍니다.</div>
+<div class="form" id="f2"><span class="ft">공탁금 출급·회수 청구서</span>공탁번호   ○○지방법원  20○○년 금 제○○○호
+공탁금액   금 ○○○원
+
+공 탁 자   성명  ○○○
+피공탁자   성명  홍○○   (※ 공탁서·공고에 적힌 그대로)
+
+청구내역   청구금액   금 ○○○원 (₩○○○)
+           이자의 청구기간   공탁금 납입일부터 지급 전일까지
+           (※ '이자 금액'과 '합계금액'은 보관은행에서 적습니다)
+보관은행   ○○은행 ○○지점
+
+청구 및 이의유보 사유
+  (출급청구 시)
+  ☑ 예(이의를 유보하고 출급함)
+  ☐ 아니오(공탁을 수락하고 출급함)
+  ☑ 기타( 손해배상금 중 일부로 수령하며, 나머지 손해에
+          대하여는 이의를 유보함 )
+
+비고(첨부서류 등)
+  ☑ 신분증 사본
+  ☐ 인감증명서 (청구금액 1,000만원 초과 또는 대리인 청구 시)
+  ☐ 위임장 (대리인 청구 시)
+  ☐ 상속관계 서류 (피해자가 사망하여 상속인이 청구하는 경우)
+  (※ 피공탁자 동일인 확인 증명서는 법원·공소청이 공탁소로
+     직접 보냅니다)
+
+계좌입금   ☑ 계좌입금   금융기관 ○○은행
+                        계좌번호 ○○○-○○○○-○○○○ (청구인 본인 명의)
+           (※ 공탁금 계좌입금신청서 첨부)
+
+  위와 같이 청구합니다.
+
+                              20○○.  ○.  ○.
+
+청구인   주소  ○○○
+         주민등록번호  ○○○○○○-○○○○○○○
+         성명  ○○○  (인 또는 서명)
+         전화번호  ○○○-○○○○-○○○○
+
+○○지방법원 공탁관  귀하</div>
+<div class="form-tools"><button type="button" onclick="copyForm('f2')">📋 복사</button><button type="button" onclick="printForm('f2')">🖨 인쇄</button><button type="button" onclick="downloadForm('f2','형사공탁_출급청구서_이의유보.txt')">⬇ 다운로드</button></div>
+<div class="howto"><b>2통을 써서 공탁한 그 공탁소에 냅니다.</b> ▷ 공탁번호·공탁소는 <b>형사공탁 공고</b>나 피해자 변호사·법원의 고지 내용에서 확인합니다. ▷ 공식 양식(공탁금 출급·회수 청구서)의 '청구 및 이의유보 사유'란에는 체크 칸이 인쇄되어 있습니다. <b>'예'에 체크</b>하고 기타란에 한 줄을 더 적으십시오. ▷ 1,000만원 이하를 본인이 직접 청구하면 인감증명서 없이 신분증 확인과 서명으로 됩니다. ▷ 공탁금 이자는 원금과 함께 지급되고 세금이 원천징수됩니다. ▷ 공탁관이 받아 주지 않으면 공탁법 §12의 이의신청을 할 수 있습니다(<a class="cl" href="공4-1_공탁금_출급청구.html"><b>공4-1 카드</b></a>).</div>
+</div></div>
+
+<div class="formbox"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag debt">작성례 ③ · 피공탁자(피해자)</span>공탁물 수령거절의사 통고서 — 받지 않겠다고 공탁소에 알릴 때<span class="chev">▾</span></button><div class="fold-body">
+<div class="howto" style="margin-bottom:10px"><b>먼저 결과를 아십시오.</b> 이 통고서를 내면 <b>피고인이 공탁금을 되찾을 수 있게 됩니다</b>(공탁법 §9의2①1호). "돈은 필요 없고 처벌을 원한다"는 뜻만 법원에 전하고 싶다면 통고서 대신 <b>재판부에 의견</b>을 내는 방법(s8 ④)도 있습니다. 두 길의 차이를 꼭 비교하고 고르십시오.</div>
+<div class="form" id="f3"><span class="ft">공탁물 수령거절의사 통고서</span>공탁번호   ○○지방법원  20○○년 금 제○○○호
+공탁금액   금 ○○○원
+공 탁 자   ○○○
+피공탁자   홍○○   (※ 공탁서·공고에 적힌 그대로)
+형사사건   ○○지방법원  20○○고단○○○○호  ○○ 사건
+
+  피공탁자는 위 공탁사건의 공탁금 수령을 거절하는 의사를
+「공탁법」 제9조의2 제1항 제1호 및 「공탁규칙」 제49조의2에 따라
+통고합니다.
+
+                              20○○.  ○.  ○.
+
+피공탁자   주소  ○○○
+           성명  ○○○  (인감 날인 또는 서명)
+           연락처  ○○○-○○○○-○○○○
+
+첨부   (우편으로 제출하는 경우)
+       인감증명서 또는 본인서명사실확인서
+       (발급일부터 3개월 이내)                        1통
+
+○○지방법원 공탁관  귀하</div>
+<div class="form-tools"><button type="button" onclick="copyForm('f3')">📋 복사</button><button type="button" onclick="printForm('f3')">🖨 인쇄</button><button type="button" onclick="downloadForm('f3','형사공탁_수령거절의사_통고서.txt')">⬇ 다운로드</button></div>
+<div class="howto"><b>해당 공탁소에 서면으로 냅니다</b>(공탁규칙 §49의2). ▷ 직접 내면 신분증으로 본인 확인을 하고, 우편으로 내면 인감증명서(인감 날인 시)나 본인서명사실확인서·전자본인서명확인서 발급증(서명 시)을 붙입니다(형사공탁지침 §20). ▷ 적은 주소·연락처는 공탁소가 비실명으로 관리합니다. ▷ 공식 양식은 전자공탁 '공탁양식'의 「공탁물 수령거절의사 통고서」입니다. 위 작성례는 같은 내용(서면·통고 취지·본인 확인)을 담은 구조이니, <b>공식 양식의 문구가 다르면 공식 양식을 따르십시오</b>.</div>
+</div></div>
+
+<div class="formbox"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag debt">작성례 ④ · 피공탁자(피해자)</span>공탁물 회수동의서 — 피고인이 되찾아 가도 좋다고 할 때<span class="chev">▾</span></button><div class="fold-body">
+<div class="form" id="f4"><span class="ft">공탁물 회수동의서</span>공탁번호   ○○지방법원  20○○년 금 제○○○호
+공탁금액   금 ○○○원
+공 탁 자   ○○○
+피공탁자   홍○○   (※ 공탁서·공고에 적힌 그대로)
+형사사건   ○○지방법원  20○○고단○○○○호  ○○ 사건
+
+  피공탁자는 공탁자가 위 공탁금을 회수하는 것에
+동의합니다.
+
+                              20○○.  ○.  ○.
+
+피공탁자   주소  ○○○
+           성명  ○○○  (인감 날인 또는 서명)
+           연락처  ○○○-○○○○-○○○○
+
+첨부   (우편으로 제출하는 경우)
+       인감증명서 또는 본인서명사실확인서
+       (발급일부터 3개월 이내)                        1통
+
+○○지방법원 공탁관  귀하</div>
+<div class="form-tools"><button type="button" onclick="copyForm('f4')">📋 복사</button><button type="button" onclick="printForm('f4')">🖨 인쇄</button><button type="button" onclick="downloadForm('f4','형사공탁_공탁물_회수동의서.txt')">⬇ 다운로드</button></div>
+<div class="howto"><b>언제 쓰나요?</b> 피고인과 따로 합의하여 합의금을 직접 받기로 했거나 이미 받은 경우처럼, 공탁금이 더 이상 필요 없을 때 씁니다. 합의금을 <b>먼저 받은 뒤</b>에 동의서를 내는 것이 안전합니다. ▷ 제출 방법·본인 확인은 작성례 ③과 같습니다(형사공탁지침 §20). ▷ 공식 양식은 전자공탁 '공탁양식'의 「공탁물 회수동의서(형사공탁)」입니다. 문구가 다르면 공식 양식을 따르십시오.</div>
+</div></div>
+
+<div class="formbox"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ⑤ · 공탁자(피고인)</span>공탁금 회수청구서 — 피해자의 거절·동의, 무죄·불기소 뒤<span class="chev">▾</span></button><div class="fold-body">
+<div class="form" id="f5"><span class="ft">공탁금 출급·회수 청구서</span>공탁번호   ○○지방법원  20○○년 금 제○○○호
+공탁금액   금 ○○○원
+
+공 탁 자   성명  ○○○
+           주민등록번호  ○○○○○○-○○○○○○○
+피공탁자   성명  홍○○
+
+청구내역   청구금액   금 ○○○원 (₩○○○)
+           이자의 청구기간   공탁금 납입일부터 지급 전일까지
+보관은행   ○○은행 ○○지점
+
+청구 및 이의유보 사유
+  (회수청구 시)
+  ☐ 민법 제489조에 의하여 회수
+  ☐ 착오공탁(착오증명서면 첨부 필요)
+  ☐ 공탁원인소멸
+  ☑ 기타( 공탁법 제9조의2 제1항 제○호에 따른 회수:
+          피공탁자의 수령거절의사 통고(회수동의) /
+          무죄판결 확정 / 불기소결정 )
+
+비고(첨부서류 등)
+  ☑ 공탁서
+  ☑ 신분증 사본
+  ☐ 인감증명서 (청구금액 1,000만원 초과 또는 대리인 청구 시)
+  ☐ 무죄판결 정본 및 확정증명서 / 불기소결정 증명 서면
+  ☐ 위임장 (대리인 청구 시)
+
+계좌입금   ☐ 계좌입금   금융기관 ○○은행
+                        계좌번호 ○○○-○○○○-○○○○ (청구인 본인 명의)
+
+  위와 같이 청구합니다.
+
+                              20○○.  ○.  ○.
+
+청구인(공탁자)   주소  ○○○
+                 성명  ○○○  (인 또는 서명)
+                 전화번호  ○○○-○○○○-○○○○
+
+○○지방법원 공탁관  귀하</div>
+<div class="form-tools"><button type="button" onclick="copyForm('f5')">📋 복사</button><button type="button" onclick="printForm('f5')">🖨 인쇄</button><button type="button" onclick="downloadForm('f5','형사공탁_회수청구서.txt')">⬇ 다운로드</button></div>
+<div class="howto"><b>회수할 수 있는 경우가 생겼을 때만</b> 씁니다. ▷ 피해자의 수령거절 통고·회수동의를 이유로 회수할 때는 그 서면을 낸 사람이 피해자 본인인지 공탁관이 <b>동일인 증명서</b>로 확인합니다(공탁규칙 §86①, 2025. 1. 17. 시행). ▷ 무죄·불기소를 이유로 할 때는 <b>무죄판결 확정</b>이나 <b>불기소결정(기소유예 제외)</b>을 증명하는 서면을 붙입니다. ▷ 형사공탁 회수청구는 일반 청구서가 아닌 전자공탁 양식 「공탁금 출급 회수청구서(형사공탁)」을 씁니다. 회수 사유 칸의 표시 방법을 정한 공식 안내는 없으므로, 공탁법 §9의2 단서의 사유(회수동의·수령거절 통고 / 무죄판결 확정·불기소결정)를 <b>구체적으로</b> 적으십시오. 자세한 회수 절차는 <a class="cl" href="공4-2_공탁금_회수청구.html"><b>공4-2 카드</b></a>를 보십시오.</div>
+</div></div>
+</div></details>
+
+<h2 id="s10">고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</h2>
+<div class="hire">
+<p>본 사무소에서는 사실관계와 자료를 꼼꼼히 살펴 필요한 서류를 갖추어 드리고, 절차를 마치실 때까지 성심껏 돕겠습니다.</p>
+<p style="margin-top:12px"><b>· 피고인(공탁하시는 분)의 경우</b><br>① <b>형사공탁 공탁서 작성과 공탁 신청 대리</b>(법무사법 §2① 제4호), ② 공소장·열람복사 불허가 신청서 등 <b>첨부서면 준비 안내</b>, ③ 공탁금액과 공탁원인사실 정리(피해자가 여럿인 경우 피해자별 정리 포함), ④ 회수할 수 있는 사유가 생겼을 때 <b>회수청구 신청 대리</b>까지 함께 준비해 드립니다.</p>
+<p style="margin-top:10px"><b>· 피해자(공탁금을 받으실 분)의 경우</b><br>① <b>이의를 남긴 출급청구 신청 대리</b>, ② <b>수령거절의사 통고서·회수동의서</b> 작성, ③ 동일인 증명서 발급 요청 안내, ④ 남은 손해를 위한 <b>배상명령 신청서·민사 손해배상 소장</b> 작성(본인소송 서류작성·지원)까지 함께 검토해 드립니다.</p>
+</div>
+<div class="warn"><span class="wt">⚠ 자력구제 금지 — 직접 찾아가면 사건이 더 커집니다</span>형사공탁 제도가 생긴 이유는, 피해자 인적사항을 몰래 알아내 <b>찾아가 합의를 조르거나 겁을 주는 일</b>을 막기 위해서였습니다(공탁등기실무 교재). 피고인이나 가족·지인이 피해자의 주소·직장을 수소문해 찾아가거나 연락해 합의를 강하게 요구하면 <b><span class="term">협박죄<span class="bub">사람에게 해악을 가하겠다고 알려 겁을 주는 범죄(형법 §283①). 3년 이하의 징역, 500만원 이하의 벌금, 구류 또는 과료.</span></span></b>·<b><span class="term">강요죄<span class="bub">폭행이나 협박으로 다른 사람이 원하지 않는 일을 하게 하는 범죄(형법 §324①). 5년 이하의 징역 또는 3천만원 이하의 벌금.</span></span></b>가 문제될 수 있고, 재판에서도 크게 불리해집니다. 반대로 피해자 쪽도 <b>"돈을 더 주지 않으면 가만두지 않겠다"는 식으로 위협하며 요구하면</b> <b><span class="term">공갈죄<span class="bub">폭행이나 협박으로 재물을 받아내는 범죄(형법 §350①). 10년 이하의 징역 또는 2천만원 이하의 벌금.</span></span></b>가 될 수 있습니다. <b>양쪽 모두, 공탁·배상명령·민사소송 같은 법원 절차 안에서 해결하는 것이 가장 안전합니다.</b></div>
+
+<div class="cost">
+<span class="ct">💰 비용 정리 — 공탁 자체에는 법원 수수료가 없습니다</span>
+<b>① 형사공탁 신청(피고인)</b>: 공탁금 + 은행 이체수수료. 법원에 내는 인지·수수료는 없고, 공탁통지서 우편료도 원칙적으로 없습니다.<br>
+<b>② 공탁금 출급(피해자)</b>: 법원 수수료 없음. 신분증만으로 되는 경우가 많고, 1,000만원 초과·대리인 청구 시 인감증명서(또는 본인서명사실확인서) 발급 실비. 이자에는 세금 원천징수.<br>
+<b>③ 수령거절 통고·회수동의(피해자)</b>: 수수료 없음. 우편 제출 시 등기우편료와 인감증명서 등 발급 실비.<br>
+<b>④ 배상명령 신청</b>: <b>인지 없음</b>(소송촉진 등에 관한 특례법 §26①).<br>
+<b>⑤ 민사 손해배상 소송</b>: 인지액(소가에 따른 산식, 전자소송은 인지액 경감) + 송달료(당사자 수 × 소액 10회분 / 단독·합의 15회분 × 5,640원) 별도.<br>
+<b>⑥ 법무사 보수</b>: 위임하시는 경우 별도.
+<div style="margin-top:11px; padding-top:10px; border-top:1px dashed #cfe6d6; color:#c0392b; font-weight:600; line-height:1.8;">※ 최솟값으로 보면, 형사공탁 신청·출급은 <b>법원 비용 0원 + 은행·서류 실비</b>로 끝납니다. 민사소송으로 넘어갈 때의 정확한 인지액·송달료는 <a href="https://sanlaw.co.kr/tools-calculator.html#s=%EA%B3%B5%ED%83%81" style="color:#c0392b; text-decoration:underline; font-weight:700;">🧮 비용 계산기(공탁)</a>와 <a href="https://sanlaw.co.kr/tools-calculator.html#s=%EC%86%8C%EC%9E%A5%C2%B7%EB%8B%B5%EB%B3%80%EC%84%9C%C2%B7%EC%A4%80%EB%B9%84%EC%84%9C%EB%A9%B4" style="color:#c0392b; text-decoration:underline; font-weight:700;">🧮 비용 계산기(소장)</a>에서 미리 확인하십시오.</div>
+</div>
+
+<a href="https://sanlaw.co.kr/tools-calculator.html#s=%EA%B3%B5%ED%83%81" class="cta">🧮 공탁 비용 미리 계산하기</a>
+<a href="https://sanlaw.co.kr/tools-calculator.html#s=%EC%86%8C%EC%9E%A5%C2%B7%EB%8B%B5%EB%B3%80%EC%84%9C%C2%B7%EC%A4%80%EB%B9%84%EC%84%9C%EB%A9%B4" class="cta">🧮 손해배상 소장 비용 미리 계산하기</a>
+
+<div class="cb-box" id="cbBox">
+<style>
+.cb-box{margin:20px auto;max-width:660px;background:#fbf6ec;border:1px solid #e3cfa8;border-radius:14px;padding:16px 16px 14px;box-sizing:border-box}
+.cb-box .cb-t{font-weight:800;font-size:16.5px;color:#5a3b1c;text-align:center;margin:0 0 10px}
+.cb-box .cb-l{display:block;font-size:13px;font-weight:700;color:#7a5230;margin:8px 0 4px}
+.cb-box .cb-l small{font-weight:400;color:#8a7a62}
+.cb-box textarea{width:100%;box-sizing:border-box;border:1px solid #d9c7a3;border-radius:10px;padding:9px 12px;font:14px/1.6 'Pretendard',-apple-system,'Malgun Gothic',sans-serif;color:#2a2118;background:#fff;resize:vertical}
+.cb-box #cbAuto{min-height:120px;background:#fffdf8}
+.cb-box #cbMsg{min-height:70px}
+.cb-box textarea:focus{outline:2px solid #c8862d;outline-offset:1px}
+.cb-box .cb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.cb-box .cb-row a{display:flex;align-items:center;justify-content:center;gap:6px;flex:1 1 150px;text-align:center;border-radius:999px;padding:12px 14px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.cb-box .cb-k{background:#FEE500;color:#3c1e1e}.cb-box .cb-p{background:#c8862d;color:#fff}.cb-box .cb-m{background:#3d5a80;color:#fff}
+.cb-box .cb-n{font-size:12px;color:#8a7a62;text-align:center;margin:8px 0 0;line-height:1.5}
+.cb-box .cb-row a{white-space:nowrap}
+@media(max-width:520px){.cb-box .cb-row a{flex-basis:100%;padding:11px 14px}.cb-box textarea{font-size:16px}}
+.cb-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,460px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media print{.cb-box{display:none}}
+</style>
+<div class="cb-t">💬 이 내용으로 상담하기</div>
+<label class="cb-l" for="cbAuto">① 보고 계신 내용 <small>(자동으로 옮겨집니다 · 고쳐 쓰셔도 됩니다)</small></label>
+<textarea id="cbAuto"></textarea>
+<label class="cb-l" for="cbMsg">② 덧붙일 말씀 <small>(내 상황·궁금한 점)</small></label>
+<textarea id="cbMsg" placeholder="예) 제 경우에도 해당하는지, 언제까지 해야 하는지 궁금합니다."></textarea>
+<div class="cb-row">
+<a class="cb-k" id="cbKakao" href="https://pf.kakao.com/_znJqX/chat" target="_blank" rel="noopener">💬 카카오톡으로 보내기</a>
+<a class="cb-m" id="cbMail" href="mailto:rokfbi01@gmail.com">✉️ 이메일로 보내기</a>
+<a class="cb-p" href="tel:01037480825">📞 전화 010-3748-0825</a>
+</div>
+<p class="cb-n">카카오톡은 대화창이 열리면 <b>붙여넣기</b>만 하시면 됩니다 (PC: Ctrl+V · 휴대폰: 입력칸을 길게 눌러 붙여넣기).</p>
+<script>
+(function(){
+  var box=document.getElementById('cbBox'); if(!box) return;
+  var au=document.getElementById('cbAuto'), ta=document.getElementById('cbMsg'), dirty=false, last='';
+  if(box.getAttribute('data-msg') && !ta.value) ta.value=box.getAttribute('data-msg');
+  function clean(el){ if(!el) return ''; var c=el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.bub,script,style,button,.cb-box,.tt'),function(x){x.parentNode.removeChild(x);});
+    [].forEach.call(c.querySelectorAll('br'),function(x){x.parentNode.replaceChild(document.createTextNode(' '),x);});
+    return (c.textContent||'').replace(/\s+/g,' ').trim(); }
+  function title(){ return clean(document.querySelector('h1'))||document.title; }
+  function generic(){
+    var s=clean(document.querySelector('.tldr')||document.querySelector('.lead')||document.querySelector('main p'));
+    s=s.replace(/^⭐?\s*30초 결론부터\s*/,'');
+    var parts=s.split(/(?<=[.?!])\s+/), sum='';
+    for(var i=0;i<parts.length && sum.length<170;i++){ sum+=(sum?' ':'')+parts[i]; }
+    if(sum.length>240) sum=sum.slice(0,238)+'…';
+    return '보신 페이지: '+title()+(sum?'\n요약: '+sum:'');
+  }
+  function build(){
+    var body=''; try{ body=(typeof window.cbSummary==='function')?window.cbSummary():generic(); }catch(e){ body=generic(); }
+    return '[홈페이지 상담 문의]\n'+body;
+  }
+  function refresh(){ if(dirty) return; var v=build(); if(v!==last){ au.value=v; last=v; } }
+  au.addEventListener('input',function(){ dirty=true; });
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(refresh,350); }
+  document.addEventListener('change',function(e){ if(!box.contains(e.target)) later(); });
+  document.addEventListener('click',function(e){ if(!box.contains(e.target)) later(); });
+  window.addEventListener('hashchange',later);
+  refresh(); setTimeout(refresh,1500);
+  function full(){ refresh(); var m=ta.value.trim(); return au.value+(m?'\n\n덧붙일 말씀: '+m:''); }
+  function toast(m){ var t=document.createElement('div'); t.className='cb-toast'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },6500); }
+  function copy(text){
+    var ok=false;
+    try{ var x=document.createElement('textarea'); x.value=text; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); ok=document.execCommand('copy'); document.body.removeChild(x); }catch(e){}
+    if(!ok && navigator.clipboard && window.isSecureContext){ ok=true; navigator.clipboard.writeText(text).catch(function(){}); }
+    return ok;
+  }
+  document.getElementById('cbKakao').addEventListener('click',function(){
+    var ok=copy(full());
+    toast(ok?'상담 내용을 복사했습니다. 카카오톡 대화창에 붙여넣기 하시면 됩니다.':'카카오톡 창이 열리면 위 상담 내용을 복사해 붙여넣어 주세요.');
+  });
+  document.getElementById('cbMail').addEventListener('click',function(){
+    this.href='mailto:rokfbi01@gmail.com?subject='+encodeURIComponent('[홈페이지] '+title()+' 상담 문의')+'&body='+encodeURIComponent(full());
+  });
+})();
+</script>
+</div>
+<div class="src">
+근거 — 공탁법 제5조의2(형사공탁의 특례 — 2020. 12. 8. 법률 제17567호 신설, 2022. 12. 9. 시행, 제4항 '공소청'은 2026. 10. 2. 시행 타법개정)·제9조(공탁물의 수령·회수, 제3항 소멸시효 10년)·제9조의2(공탁물 회수의 제한 — 2024. 10. 16. 법률 제20458호 신설, 2025. 1. 17. 시행)·제12조(이의신청) · 공탁규칙 제20조·제21조·제33조·제37조·제49조의2·제69조·제70조·제73조·제78조·제79조·제81조~제89조(형사공탁의 특례) · 형사소송법 제294조의6(금전 공탁과 피해자 등의 의견 청취 — 2024. 10. 16. 신설, 종전 제294조의5) · 형사소송규칙 제134조의13 · 형사공탁에 관한 업무처리지침(대법원 행정예규 제1483호, 2026. 11. 3. 시행) · 공탁선례 202404-1(범죄일람표 피해자 기재)·202406-4(다수 피해자 일괄 공탁)·202307-2(사망한 피해자) · 소송촉진 등에 관한 특례법 제25조·제26조(배상명령) · 민법 제157조·제161조·제166조·제487조·제750조·제766조 · 민사소송법 제18조 · 형법 제283조(협박)·제324조(강요)·제350조(공갈) · 법무사법 제2조 제1항 제4호 · 대법원 1999. 1. 15. 선고 98다43922 판결(형사사건 관련 공탁금은 '위로금' 명목이라도 손해배상금의 일부) · 대법원 1989. 7. 25. 선고 88다카11053 판결(공탁금 수령 시 묵시적 이의유보 인정) · 법원행정처 『공탁실무편람』(2022) · 법원공무원교육원 『공탁실무』 · 법무사 『공탁등기실무』 교재 · 전자공탁 홈페이지 공개 안내(형사공탁안내·형사공탁공고·지급신청 안내·FAQ·공탁양식, 2026. 12. 1. 확인) · 법원공보(2025. 1. 15.). 본 자료는 일반적인 법률정보로, 개별 사건의 법률자문이 아닙니다.
+</div>
+<script>
+(function(){
+  var terms=document.querySelectorAll('.term');
+  terms.forEach(function(t){
+    t.setAttribute('tabindex','0');
+    t.addEventListener('click',function(e){e.stopPropagation();var w=t.classList.contains('on');terms.forEach(function(x){x.classList.remove('on');});if(!w)t.classList.add('on');});
+  });
+  document.addEventListener('click',function(){terms.forEach(function(x){x.classList.remove('on');});});
+})();
+
+(function(){
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var el=document.querySelector(a.getAttribute('href'));
+      if(el&&el.tagName==='DETAILS')el.open=true;
+    });
+  });
+  var btn=document.getElementById('allBtn');
+  if(!btn)return;
+  function toggleAll(){
+    var opening=btn.textContent.indexOf('펼치기')>-1;
+    document.querySelectorAll('details.sec').forEach(function(d){d.open=opening;});
+    document.querySelectorAll('.formbox').forEach(function(fb){
+      fb.classList.toggle('open',opening);
+      var body=fb.querySelector('.fold-body');
+      if(body)body.style.display=opening?'block':'none';
+    });
+    btn.textContent=opening?'전체 접기':'전체 펼치기';
+  }
+  btn.addEventListener('click',toggleAll);
+  btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAll();}});
+})();
+(function(){
+  /* 인쇄할 때 접힌 섹션도 함께 나오도록 — 인쇄 전 모두 펼치고, 인쇄 후 원래대로 */
+  var secs=document.querySelectorAll('details.sec');
+  var btn=document.getElementById('allBtn');
+  var saved=null;
+  function sync(){
+    if(!btn||saved)return;
+    var all=secs.length>0;
+    secs.forEach(function(d){if(!d.open)all=false;});
+    btn.textContent=all?'전체 접기':'전체 펼치기';
+  }
+  secs.forEach(function(d){d.addEventListener('toggle',sync);});
+  window.addEventListener('beforeprint',function(){
+    if(saved)return;
+    saved=[];
+    secs.forEach(function(d){saved.push(d.open);d.open=true;});
+  });
+  window.addEventListener('afterprint',function(){
+    if(!saved)return;
+    var s=saved;
+    secs.forEach(function(d,i){d.open=s[i];});
+    saved=null;
+    setTimeout(sync,0);
+  });
+})();
+function toggleFold(b){var fb=b.parentElement;var body=b.nextElementSibling;var open=fb.classList.toggle('open');if(body){body.style.display=open?'block':'none';}}
+function _ft(id){var e=document.getElementById(id);return e?e.innerText.replace(/\n{3,}/g,'\n\n').trim():'';}
+function _toast(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#241a10;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:200;opacity:0;transition:.2s';document.body.appendChild(d);requestAnimationFrame(function(){d.style.opacity='1';});setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove();},200);},1600);}
+function copyForm(id){var t=_ft(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){_toast('작성례가 복사되었습니다');},function(){_fb(t);});}else{_fb(t);}}
+function _fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');_toast('작성례가 복사되었습니다');}catch(e){_toast('복사 실패 — 직접 선택해 주세요');}document.body.removeChild(a);}
+function printForm(id){var t=_ft(id).replace(/</g,'&lt;');var w=window.open('','_blank');w.document.write('<pre style="font-family:Nanum Myeongjo,serif;font-size:14px;white-space:pre-wrap;padding:24px;line-height:1.6">'+t+'</pre>');w.document.close();w.focus();w.print();}
+function downloadForm(id,fn){var t=_ft(id);var b=new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a);},120);_toast('작성례를 내려받았습니다');}
+</script>
+<script>
+/* 2026-11-16 메일 단추 — PC에 메일 프로그램이 연결되어 있지 않으면 mailto 링크가 크롬 첫 화면만 여는 일이 많다.
+   그래서 PC에서는 Gmail 편지쓰기 화면을 받는 사람·제목·본문을 채워 새 탭으로 바로 열고, 내용은 복사해 둔다(네이버·다음 메일용).
+   휴대폰은 메일 앱이 그대로 열리므로 손대지 않는다. */
+(function(){
+  if(window.__sanMailFix) return; window.__sanMailFix=1;
+  if(/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)) return;
+  function qp(s,k){ var m=s.match(new RegExp('(?:^|&)'+k+'=([^&]*)','i')); if(!m) return ''; try{ return decodeURIComponent(m[1]); }catch(e){ return m[1]; } }
+  function copy(t){ try{ var x=document.createElement('textarea'); x.value=t; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); var ok=document.execCommand('copy'); document.body.removeChild(x); return ok; }catch(e){ return false; } }
+  function toast(m){ var t=document.createElement('div'); t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100001;max-width:min(92vw,480px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },8000); }
+  document.addEventListener('click',function(e){
+    var a=(e.target&&e.target.closest)?e.target.closest('a[href^="mailto:"]'):null; if(!a||e.defaultPrevented) return;
+    var h=a.getAttribute('href').slice(7), i=h.indexOf('?'), to, q=i<0?'':h.slice(i+1);
+    try{ to=decodeURIComponent(i<0?h:h.slice(0,i)); }catch(x){ to=i<0?h:h.slice(0,i); }
+    var su=qp(q,'subject'), body=qp(q,'body'), keep=body.length, b, u, note='\n\n…(내용이 길어 일부만 담았습니다. 전체 내용은 복사되어 있으니 붙여넣어 주세요.)';
+    for(;;){ b=keep<body.length?body.slice(0,keep)+note:body;
+      u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+(su?'&su='+encodeURIComponent(su):'')+(b?'&body='+encodeURIComponent(b):'');
+      if(u.length<7500||keep<300) break; keep=Math.floor(keep*0.75); }
+    e.preventDefault();
+    var copied=body?copy(body):false;
+    var w=window.open(u,'_blank'); if(w){ try{ w.opener=null; }catch(x){} } else { location.href=u; return; }
+    toast('Gmail 편지쓰기 창을 열었습니다. 받는 사람·제목·내용이 채워져 있으니 확인하고 보내기만 누르시면 됩니다.'+(copied?' 네이버·다음 메일을 쓰시면 내용이 복사되어 있으니 그 메일 본문에 붙여넣기(Ctrl+V) 하세요.':' 다른 메일을 쓰시면 받는 사람을 '+to+' 로 적어 보내 주세요.'));
+  });
+})();
+</script>
+</body>
+</html>

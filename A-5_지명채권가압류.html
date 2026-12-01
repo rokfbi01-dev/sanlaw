@@ -65,7 +65,7 @@ details.sec{border:1px solid var(--line); border-radius:11px; margin:18px 0; bac
 details.sec>summary{cursor:pointer; list-style:none; padding:14px 17px 14px 15px; background:var(--box); border-left:4px solid var(--gold); font-family:'Nanum Myeongjo',serif; font-size:18px; font-weight:700; color:var(--gold-d); line-height:1.55;}
 details.sec>summary::-webkit-details-marker{display:none;}
 details.sec>summary .sub{display:block; font-family:'Pretendard',sans-serif; font-size:13.5px; font-weight:400; color:var(--muted); margin-top:3px;}
-details.sec>summary::after{content:"펼치기 ▾"; float:right; font-family:'Pretendard',sans-serif; font-size:12.5px; font-weight:700; color:var(--gold); background:#fff; border:1px solid var(--line); border-radius:20px; padding:2px 10px; margin-left:8px;}
+details.sec>summary::after{content:"펼치기 ▾"; float:right; font-family:'Pretendard',sans-serif; font-size:12.5px; font-weight:700; color:#1d5aa6; background:#fff; border:1px solid var(--line); border-radius:20px; padding:2px 10px; margin-left:8px;}
 details.sec[open]>summary::after{content:"접기 ▴";}
 details.sec>summary:hover{background:#f2ede3;}
 .secbody{padding:4px 17px 16px;}
@@ -75,7 +75,7 @@ details.sec>summary:hover{background:#f2ede3;}
 .toc ol{margin:0; padding-left:20px;}
 .toc li{margin:5px 0; font-size:14.5px;}
 .toc a{text-decoration:none; border-bottom:1px dotted var(--gold);}
-.allbtn{display:inline-block; margin-top:11px; font-size:13.5px; font-weight:700; color:var(--gold-d); background:var(--box); border:1px solid var(--line); border-radius:8px; padding:7px 14px; cursor:pointer;}
+.allbtn{display:inline-block; margin-top:11px; font-size:13.5px; font-weight:700; color:#1d5aa6; background:var(--box); border:1px solid var(--line); border-radius:8px; padding:7px 14px; cursor:pointer;}
 .allbtn:hover{background:#f2ede3;}
 .fold-btn{width:100%;text-align:left;background:#f0ebe1;border:none;border-bottom:1px solid var(--line);padding:13px 15px;font-family:'Pretendard',sans-serif;font-size:15px;font-weight:700;color:#241a10;cursor:pointer;display:flex;align-items:center;gap:9px;}
 .fold-btn:hover{background:#ebe4d6;}
@@ -120,6 +120,9 @@ details.sec>summary:hover{background:#f2ede3;}
 .tip .cl{border-bottom-color:var(--tip-ink);}
 .warn .cl,.warn .cl b{color:var(--warn-ink);}
 .warn .cl{border-bottom-color:var(--warn-ink);}
+
+/* 휴대폰: 긴 낱말이 표를 밀어내지 않도록 */
+@media (max-width:600px){th,td{overflow-wrap:anywhere;min-width:3.4em;padding:8px 7px;}}
 </style>
 </head>
 <body>
@@ -164,7 +167,7 @@ details.sec>summary:hover{background:#f2ede3;}
 <li><a href="#s8">★ 담보 취소·회수 — 여기서 끝내지 마십시오</a></li>
 <li><a href="#s9">채무자 — 억울하게 당하였다면 방어 절차</a></li>
 <li><a href="#s10">서류 작성례 — 빈칸만 채우면 됩니다</a></li>
-<li><a href="#s11">준비할 서류와 발급처 — 어디서 떼나</a></li>
+<li><a href="#s11" style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</a></li>
 <li><a href="#s12">고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</a></li>
 </ol>
 <span class="allbtn" id="allBtn" role="button" tabindex="0">전체 펼치기</span>
@@ -717,7 +720,7 @@ details.sec>summary:hover{background:#f2ede3;}
 </div>
 
 </div></details>
-<details class="sec" id="s11"><summary>준비할 서류와 발급처 — 어디서 떼나<span class="sub">발급처별 딥링크와 찾아가기 경로를 함께 담았습니다</span></summary>
+<details class="sec" id="s11"><summary><span style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</span><span class="sub">발급처별 딥링크와 찾아가기 경로를 함께 담았습니다</span></summary>
 <div class="secbody">
 <p style="font-size:13.5px;color:var(--muted)">아래 '바로가기'를 클릭하면 해당 사이트로 이동합니다. 만약 첫 화면으로 연결되면, 옆의 <b>찾아가기 경로</b>를 따라 메뉴를 클릭하면 됩니다. <b>외국인이 채권자·채무자인 경우</b>의 대체서류도 함께 적었습니다.</p>
 <table>
@@ -726,9 +729,9 @@ details.sec>summary:hover{background:#f2ede3;}
 <tr><td>채무자 주소 확인<br>(정부24)</td><td>주민등록표 초본(개인) / 사업자등록증명(개인사업자)</td><td><a href="https://www.gov.kr">정부24</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 검색창에 '주민등록표 초본' 검색 → 발급(법원 보정명령서 필요)</span></td></tr>
 <tr><td><b>외국인 당사자</b><br>(하이코리아·출입국)</td><td>외국인등록사실증명 / 국내거소신고사실증명. 국내 미체류자는 <b>여권 사본 + 본국 주소 소명자료</b>(번역문 첨부)</td><td><a href="https://www.hikorea.go.kr">하이코리아</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 전자민원 → 민원신청 → 사실증명 발급. 또는 정부24에서 발급</span></td></tr>
 <tr><td>피보전권리 소명<br>(본인 보관)</td><td>도급계약서·물품공급계약서, 거래명세서, 세금계산서, 준공확인서, 내용증명 및 배달증명</td><td><span style="font-size:12.5px;color:var(--muted)">본인 보관분 / 세금계산서는 홈택스에서 재출력 가능</span></td></tr>
-<tr><td>담보 제공<br>(전자공탁·보증보험)</td><td>금전 공탁서 또는 지급보증위탁계약 체결 증서(보증보험증권)</td><td><a href="https://ekt.scourt.go.kr">전자공탁</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 공탁신청 → 금전공탁 / 보증보험은 서울보증보험 지점 또는 법원 내 창구</span></td></tr>
+<tr><td>담보 제공<br>(전자공탁·보증보험)</td><td>금전 공탁서 또는 지급보증위탁계약 체결 증서(보증보험증권)</td><td><a href="https://ekt.scourt.go.kr">전자공탁</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 공탁신청 → 신청서작성 → 공탁 종류 '재판상보증' / 보증보험은 서울보증보험 지점 또는 법원 내 창구</span></td></tr>
 <tr><td>신청·소송 제출<br>(전자소송)</td><td>가압류신청서·별지·진술서·소장·압류추심신청서·담보취소신청서 — 공식 양식</td><td><a href="https://ecfs.scourt.go.kr">전자소송</a> / <a href="https://ecfs.scourt.go.kr/psp/index.on?m=PSP720M24">양식모음</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 전자소송 → 서류제출 → 민사신청 → 가압류/가처분</span></td></tr>
-<tr><td>본안 확정 확인<br>(전자소송)</td><td>판결정본, 송달증명원, 확정증명원(본압류 전환·담보취소의 전제)</td><td><a href="https://ecfs.scourt.go.kr">전자소송</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 나의전자소송 → 사건확인 → 판결문·확정증명 발급</span></td></tr>
+<tr><td>본안 확정 확인<br>(전자소송)</td><td>판결정본, 송달증명원, 확정증명원(본압류 전환·담보취소의 전제)</td><td><a href="https://ecfs.scourt.go.kr">전자소송</a><br><span style="font-size:12.5px;color:var(--muted)">경로: 판결문 — 나의전자소송 → 송달문서 정(등)본발급 / 확정증명·송달증명 — 각종신청 → 제증명발급신청(500원 인지) / 또는 판결 법원 종합민원실</span></td></tr>
 </table>
 
 </div></details>
