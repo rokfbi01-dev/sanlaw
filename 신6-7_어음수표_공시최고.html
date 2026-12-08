@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[민사신청 6-7] 어음·수표를 잃어버렸어요 — 공시최고와 제권판결(잃어버린 증권을 무효로 하고 돈 받기) | 산 법무사 김재섭</title>
+<meta name="description" content="약속어음·수표·주권 같은 유가증권을 잃어버리거나 도난당했을 때, 법원의 공시최고와 제권판결로 그 증권을 무효로 하고 증권 없이 돈을 받는 절차. 신청할 수 있는 사람(최종소지인), 관할(지급지 법원), 분실 소명 방법, 인지·송달료, 3개월 공시최고기간과 기일 출석, 만기가 먼저 오면 공탁·담보 변제, 제권판결 뒤 청구, 증권을 가진 사람의 권리신고와 불복의 소, 어음·수표 시효까지 정리했습니다.">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#2b2b2b; --muted:#6b6b6b; --line:#e7e0d4;
+  --gold:#a47148; --gold-d:#7a5230; --paper:#fffdf9; --box:#f8f5ee;
+  --warn-bg:#fdf2ee; --warn-line:#d9694a; --warn-ink:#9c3a22;
+  --tip-bg:#eef4f8; --tip-line:#5a8db0; --tip-ink:#2f5b78;
+  --ok-bg:#eef6f0; --ok-line:#5a9a72; --ok-ink:#2f6a47;
+}
+*{box-sizing:border-box}
+body{font-family:'Pretendard',sans-serif; color:var(--ink); line-height:1.85; max-width:820px; margin:0 auto; padding:28px 18px 80px; background:var(--paper); font-size:16px; word-break:keep-all;}
+h1{font-family:'Nanum Myeongjo',serif; font-size:25px; font-weight:800; line-height:1.65; color:#241a10; margin:6px 0 20px; padding-bottom:14px; border-bottom:2px solid var(--gold);}
+h2{font-family:'Nanum Myeongjo',serif; font-size:20px; font-weight:700; color:var(--gold-d); margin:34px 0 12px; padding-left:11px; border-left:4px solid var(--gold);}
+h3{font-size:16.5px; font-weight:700; color:#241a10; margin:20px 0 8px;}
+p{margin:9px 0;}
+b,strong{font-weight:700;}
+.term{position:relative; color:var(--gold-d); font-weight:600; border-bottom:1px dotted var(--gold-d); cursor:help; outline:none;}
+.term>.bub{display:none; position:absolute; left:0; bottom:155%; z-index:30; width:min(280px,82vw); background:#241a10; color:#fff; font-weight:400; font-size:13px; line-height:1.6; text-align:left; padding:10px 13px; border-radius:9px; box-shadow:0 8px 22px rgba(0,0,0,.28); white-space:normal;}
+.term>.bub::after{content:""; position:absolute; left:18px; top:100%; border:7px solid transparent; border-top-color:#241a10;}
+.term:hover>.bub, .term:focus>.bub, .term.on>.bub{display:block;}
+.tnote{font-size:12.5px; color:var(--tip-ink); background:#eef4f8; border-radius:7px; padding:8px 12px; margin:10px 0 16px;}
+.tnote::before{content:"👆 안내  "; font-weight:700;}
+.tldr{background:linear-gradient(180deg,#fcf6ea,#faf0dc); border:1.5px solid var(--gold); border-radius:14px; padding:18px 20px; margin:8px 0 26px;}
+.tldr .tt{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:17px; margin-bottom:8px;}
+.tldr ul{margin:8px 0 0; padding-left:4px; list-style:none;}
+.tldr li{margin:7px 0; padding-left:22px; position:relative;}
+.tldr li::before{content:"\25B8"; color:var(--gold); position:absolute; left:4px; font-weight:700;}
+.case{background:var(--box); border-radius:10px; padding:14px 16px; margin:14px 0; border-left:4px solid #b9a98c;}
+.case .ct{font-weight:700; color:var(--gold-d); display:block; margin-bottom:5px;}
+.warn{background:var(--warn-bg); border:1px solid #f0c9bd; border-left:4px solid var(--warn-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.warn .wt{font-weight:700; color:var(--warn-ink); display:block; margin-bottom:4px;}
+.tip{background:var(--tip-bg); border:1px solid #cfe0ea; border-left:4px solid var(--tip-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.tip .pt{font-weight:700; color:var(--tip-ink); display:block; margin-bottom:4px;}
+.cost{background:var(--ok-bg); border:1px solid #cfe6d6; border-left:4px solid var(--ok-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.cost .ct{font-weight:700; color:var(--ok-ink); display:block; margin-bottom:4px;}
+.steps{counter-reset:st; margin:14px 0; padding:0; list-style:none;}
+.steps li{position:relative; padding:10px 12px 10px 46px; margin:8px 0; background:#faf7f0; border:1px solid var(--line); border-radius:9px;}
+.steps li::before{counter-increment:st; content:counter(st); position:absolute; left:12px; top:12px; width:24px; height:24px; line-height:24px; text-align:center; background:var(--gold); color:#fff; border-radius:50%; font-weight:700; font-size:13px;}
+.sit-wrap{display:flex; gap:12px; margin:14px 0;}
+.sit{flex:1; background:#f8f5ee; border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:10px; padding:13px 15px; font-size:14.5px; line-height:1.75;}
+.sit .sl{display:block; font-weight:700; color:var(--gold-d); margin-bottom:6px; font-size:14px;}
+@media (max-width:680px){ .sit-wrap{flex-direction:column;} }
+/* 전체 길 흐름도 (A-1 추가 — 기존 톤 재활용) */
+.flow{background:linear-gradient(180deg,#faf7f0,#f6f1e6); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin:16px 0;}
+.flow .fl-t{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:18px; text-align:center; letter-spacing:.3px;}
+.flow .node{position:relative; background:#fff; border:1px solid #e3d8c4; border-radius:11px; padding:15px 18px 15px 56px; font-size:14.5px; line-height:1.72; box-shadow:0 2px 6px rgba(122,82,48,.07);}
+.flow .node .num{position:absolute; left:15px; top:14px; width:30px; height:30px; line-height:30px; text-align:center; background:linear-gradient(145deg,#a47148,#7a5230); color:#fff; border-radius:50%; font-weight:800; font-size:15px; font-family:'Nanum Myeongjo',serif; box-shadow:0 2px 5px rgba(122,82,48,.3);}
+.flow .node b{color:#241a10;}
+.flow .down{display:flex; justify-content:center; align-items:center; padding:7px 0;}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px;}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top;}
+th{background:#f0ebe1; font-weight:700; color:#241a10;}
+td a{color:var(--gold-d); word-break:break-all;}
+.src{font-size:12.5px; color:#9a8f7d; margin-top:30px; border-top:1px solid var(--line); padding-top:12px;}
+/* 작성례 박스 */
+.formbox{border:1px solid var(--line);border-radius:11px;margin:14px 0;overflow:hidden;background:#fff;}
+details.sec{border:1px solid var(--line); border-radius:11px; margin:18px 0; background:#fff; overflow:hidden;}
+details.sec>summary{cursor:pointer; list-style:none; padding:14px 17px 14px 15px; background:var(--box); border-left:4px solid var(--gold); font-family:'Nanum Myeongjo',serif; font-size:18px; font-weight:700; color:var(--gold-d); line-height:1.55;}
+details.sec>summary::-webkit-details-marker{display:none;}
+details.sec>summary .sub{display:block; font-family:'Pretendard',sans-serif; font-size:13.5px; font-weight:400; color:var(--muted); margin-top:3px;}
+details.sec>summary::after{content:"펼치기 ▾"; float:right; font-family:'Pretendard',sans-serif; font-size:12.5px; font-weight:700; color:#1d5aa6; background:#fff; border:1px solid var(--line); border-radius:20px; padding:2px 10px; margin-left:8px;}
+details.sec[open]>summary::after{content:"접기 ▴";}
+details.sec>summary:hover{background:#f2ede3;}
+.secbody{padding:4px 17px 16px;}
+.secbody>h3:first-of-type{margin-top:14px;}
+.toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 17px; margin:8px 0 22px;}
+.toc .tct{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:9px;}
+.toc ol{margin:0; padding-left:20px;}
+.toc li{margin:5px 0; font-size:14.5px;}
+a.cl,td a.cl,a.go,td a.go{color:#1d5aa6;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;word-break:keep-all;}
+a.cl:hover,a.go:hover{color:#123f78;}
+.toc a{text-decoration:none; border-bottom:1px dotted var(--gold);}
+.allbtn{display:inline-block; margin-top:11px; font-size:13.5px; font-weight:700; color:#1d5aa6; background:var(--box); border:1px solid var(--line); border-radius:8px; padding:7px 14px; cursor:pointer;}
+.allbtn:hover{background:#f2ede3;}
+.fold-btn{width:100%;text-align:left;background:#f0ebe1;border:none;border-bottom:1px solid var(--line);padding:13px 15px;font-family:'Pretendard',sans-serif;font-size:15px;font-weight:700;color:#241a10;cursor:pointer;display:flex;align-items:center;gap:9px;}
+.fold-btn:hover{background:#ebe4d6;}
+.fold-btn .tag{margin-bottom:0;}
+.fold-btn .chev{margin-left:auto;color:var(--gold-d);transition:.2s;}
+.formbox.open .fold-btn .chev{transform:rotate(180deg);}
+.fold-body{display:none;padding:13px 15px;}
+.formbox.open .fold-body{display:block;}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold);border-radius:5px;padding:2px 9px;}
+.tag.cred{background:#5a9a72;}
+.tag.debt{background:#d9694a;}
+.form{background:#fff;border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:12px 0;font-family:'D2Coding','Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;color:#1a1a1a;overflow-x:auto;}
+.ft{display:block;text-align:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:16px;letter-spacing:2px;margin-bottom:12px;color:#241a10;}
+.howto{font-size:14px;color:#4a5b66;background:#f3f6f8;border-radius:7px;padding:9px 13px;margin:6px 0 4px;}
+.form-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px;}
+.form-tools button{font-family:'Pretendard',sans-serif;font-size:13px;font-weight:700;color:var(--gold-d);background:#fff;border:1px solid var(--gold);border-radius:8px;padding:7px 13px;cursor:pointer;transition:.15s;}
+.form-tools button:hover{background:var(--gold);color:#fff;}
+.lawbox{background:#f0ebe1;border-radius:9px;padding:13px 16px;margin:14px 0;font-size:14.5px;line-height:1.75;}
+.lawbox .ll{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold-d);border-radius:5px;padding:2px 9px;margin-right:7px;}
+.hire{background:linear-gradient(180deg,#fcf6ea,#f6ecd8); border:1.5px solid var(--gold); border-radius:13px; padding:17px 20px; margin:22px 0;}
+.hire .ht{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:7px;}
+.hire p{margin:7px 0; font-size:15px; line-height:1.8;}
+.cta{display:block;text-align:center;background:var(--gold-d);color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:15px;border-radius:11px;margin:18px 0;font-family:'Nanum Myeongjo',serif;letter-spacing:1px;}
+.cta:hover{background:#5e3f24;}
+@media print{
+  .backbar{display:none !important;}
+  body{background:#fff; max-width:100%;}
+  .tldr,.case,.warn,.tip,.cost,.steps li,.tnote,.sit,.flow,.flow li,.lawbox,.hire{background:#fff !important; border-color:#ccc !important;}
+  .tnote{display:none;}
+  .term{border:none; color:inherit; font-weight:inherit;}
+  .term>.bub{display:inline !important; position:static; width:auto; background:none; color:inherit; box-shadow:none; padding:0; font-size:inherit; line-height:inherit;}
+  .term>.bub::before{content:" ("; }
+  .term>.bub::after{content:")"; border:none; position:static;}
+  .fold-body{display:block !important;}.fold-btn .chev{display:none;}.form-tools{display:none;}
+  details.sec:not([open])>*{display:block !important;}
+  details.sec>summary::after{display:none;} .allbtn,.toc{display:none !important;}
+  .cta{background:#fff !important; color:#241a10 !important; border:1px solid #ccc;}
+}
+.cl{color:var(--gold-d);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold-d);}
+.cl:hover{background:#fbf5e8;}
+.tip .cl,.tip .cl b{color:var(--tip-ink);}
+.tip .cl{border-bottom-color:var(--tip-ink);}
+.warn .cl,.warn .cl b{color:var(--warn-ink);}
+.warn .cl{border-bottom-color:var(--warn-ink);}
+@media (max-width:680px){table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%;}table.stk tr:first-child{display:none;}table.stk tr{border:1px solid var(--line);border-radius:9px;margin:10px 0;overflow:hidden;background:#fff;}table.stk td{border:none;border-top:1px solid var(--line);padding:8px 12px;}table.stk td:first-child{border-top:none;background:#f0ebe1;}table.stk td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px;}table.stk td:first-child::before{display:none;}}
+@media (max-width:520px){.secbody{padding:4px 10px 14px;}.fold-body{padding:10px 8px;}.form{padding:12px 10px;font-size:12.5px;}}
+.ct a,.wt a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+</style>
+</head>
+<body>
+<script src="sanlaw-header.js"></script>
+<nav class="backbar" aria-label="페이지 이동" style="position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--paper,#fffdf9);border-bottom:1px solid var(--line,#e7e0d4);margin:-28px -18px 22px;padding:11px 18px">
+  <a href="index.html#practice" onclick="if(history.length>1){history.back();return false;}" style="display:inline-flex;align-items:center;gap:5px;background:var(--gold-d,#7a5230);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px">← 뒤로</a>
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">🏠 홈</a>
+  <a href="index.html#practice" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">📋 업무 분야</a>
+</nav>
+
+
+<h1>[민사신청 6-7] 어음·수표를 잃어버렸어요 — 공시최고와 제권판결(잃어버린 증권을 무효로 하고 돈 받기)</h1>
+
+<div class="tnote">어려운 법률용어에는 <b>점선 밑줄</b>이 그어져 있습니다. <b>PC는 마우스를 올리면</b>, <b>휴대폰은 손가락으로 톡 터치하면</b> 쉬운 설명이 뜹니다. (인쇄하면 괄호로 함께 나옵니다.)</div>
+
+<div class="hire">
+<div class="ht">이 매뉴얼을 끝까지 읽으시는 분께</div>
+<p>거래처에서 받은 1천만원짜리 <span class="term">약속어음<span class="bub">발행인이 정해진 날(만기)에 정해진 돈을 지급하겠다고 약속하며 만든 증권입니다.</span></span>을 잃어버렸습니다. 누가 주워서 은행에 내밀면 돈이 그쪽으로 갈 수도 있고, 만기는 다가옵니다. 어음·수표는 종이 자체가 권리이기 때문에, 잃어버리면 법원에서 「이 증권은 무효」라는 <span class="term">제권판결<span class="bub">공시최고 기간 안에 아무도 권리를 신고하지 않을 때, 증권을 무효로 하거나 그 권리를 잃게 하는 판결입니다.</span></span>을 받아야 비로소 종이 없이 돈을 청구할 수 있습니다. 다만 <span class="term">공시최고<span class="bub">법원이 「권리가 있는 사람은 기간 안에 신고하라, 신고하지 않으면 권리를 잃는다」고 공고하는 절차입니다.</span></span>는 3개월 넘게 걸리고, 기일에 나가지 않으면 신청이 취하된 것으로 됩니다. 이 매뉴얼은 분실 직후 할 일부터 신청서, 기일, 판결 뒤 돈을 받는 길, 그리고 어음을 정당하게 가진 사람이 권리를 지키는 방법까지 이어서 담았습니다. 이 매뉴얼은 의뢰인이 직접 법원에 신청할 수 있도록 모든 서류 양식, 비용, 요건을 구체적으로 담았습니다. 하지만 소송은 살아있는 생물과 같아 상대방의 격렬한 저항이 뒤따릅니다. 혼자 진행하시다가 막히는 부분이 생기거나 방어막이 필요할 때, 언제든 이 매뉴얼을 들고 사무실을 찾아주십시오. 혼자 짊어지신 무거운 짐, 제가 든든한 법률적 조타수가 되어 함께 헤쳐 나가겠습니다.</p>
+</div>
+
+<div class="tldr">
+<div class="tt">⭐ 30초 결론부터</div>
+<ul>
+<li>잃어버린 날 바로 <b>경찰 분실신고</b>를 하고 발행인·지급은행에 알립니다. 그다음 <b><span class="term">지급지<span class="bub">어음·수표에 「지급지」로 적힌 지역입니다. 잃어버린 증권의 공시최고는 이 지역을 관할하는 지방법원에 신청합니다.</span></span></b>(어음·수표에 적힌 지급지) 지방법원에 <b>공시최고 신청</b>을 합니다(민사소송법 §476②·§492).</li>
+<li>신청할 수 있는 사람은 잃어버리지 않았다면 권리를 행사할 수 있었던 <b><span class="term">최종소지인<span class="bub">어음·수표가 여러 사람 손을 거쳤을 때 마지막으로 정당하게 넘겨받아 가지고 있던 사람입니다. 잃어버리지 않았다면 그 증권으로 돈을 청구할 수 있었던 사람입니다.</span></span></b>입니다. 맡긴 사람이 가져가 버린 것(횡령)이나 속아서 넘긴 것(편취)은 「분실·도난」이 아니어서 신청할 수 없습니다(판례 ②).</li>
+<li>비용은 인지 1,000원(전자 900원) + <span class="term">송달료<span class="bub">법원이 소송서류를 우편으로 보내는 비용을 미리 맡겨 두는 돈. 남으면 사건이 끝난 뒤 돌려받습니다.</span></span> 16,920원 = <b>17,920원</b>입니다. 공고는 법원 홈페이지에 하므로 신문 공고비가 들지 않습니다.</li>
+<li>공고가 끝난 날부터 <b>3개월 뒤</b> 공시최고기일이 열리고, 신청인이 <b>출석해 진술</b>해야 제권판결이 납니다. 두 번 나가지 않으면 신청이 취하된 것으로 봅니다(§483·§484·§486).</li>
+<li>제권판결이 나면 그 증권은 무효가 되고, 신청인은 증권 없이 발행인 등에게 권리를 주장할 수 있습니다(§496·§497). 증권을 가진 다른 사람도 그 뒤에는 청구할 수 없으므로(판례 ①), 증권을 가진 사람은 <b>기일 전에 <span class="term">권리신고<span class="bub">공시최고 기간 안에 「그 증권(또는 권리)은 내 것이다」라고 법원에 알리는 것입니다. 신고하지 않으면 제권판결로 권리를 잃을 수 있습니다.</span></span></b>를 해야 합니다.</li>
+</ul>
+</div>
+
+<div class="toc">
+<div class="tct">이 카드에 담긴 것 — 필요한 곳만 펼쳐 보십시오</div>
+<ol>
+<li><a href="#s1">지금 어떤 상황인가요?</a></li>
+<li><a href="#s2">잃어버린 어음·수표를 제권판결로 정리하기까지 — 전체 길 한눈에 보기</a></li>
+<li><a href="#s12" style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</a></li>
+<li><a href="#s3">먼저 알아두면 헷갈리지 않는 다섯 가지</a></li>
+<li><a href="#s4">가상사례로 따라가기 — 거래처에서 받은 약속어음 1,000만원을 잃어버린 경우</a></li>
+<li><a href="#s5">관련 법령 — 쉬운 풀이</a></li>
+<li><a href="#s6">판례로 보기 — 제권판결이 나면 어음을 가진 사람도 청구 못 한다 · 횡령·편취는 「분실」이 아니다</a></li>
+<li><a href="#s7">⏰ 기한·시효 정리 — 놓치면 안 되는 날짜들</a></li>
+<li><a href="#s8">어음·수표를 잃어버린 분 — 처음부터 끝까지 상세 절차</a></li>
+<li><a href="#s9">어음·수표를 가지고 있는 분(다른 사람이 공시최고를 한 경우) — 대응 절차</a></li>
+<li><a href="#s10">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</a></li>
+<li><a href="#s11">고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</a></li>
+<li><a href="#s13">💰 비용 — 인지·송달료, 계산 과정 그대로</a></li>
+</ol>
+<span class="allbtn" id="allBtn" role="button" tabindex="0">전체 펼치기</span>
+</div>
+
+<h2 id="s1">지금 어떤 상황인가요?</h2>
+<div class="sit-wrap">
+<div class="sit"><span class="sl">상황 ① · 받은 어음·수표를 잃어버리거나 도난당한 사람</span>→ 분실신고·발행인 연락 → 지급지 법원에 <b>공시최고신청</b>(<a class="go" href="#f1">작성례 ①</a>) → 3개월 뒤 기일 출석 → 제권판결 → 발행인에게 청구. 만기가 먼저 오면 발행인에게 공탁을 요구하거나 담보를 내고 받을 수 있습니다(민법 §522).</div>
+<div class="sit"><span class="sl">상황 ② · 내가 발행한 어음·수표를 회수하지 못한 발행인</span>→ 지급은행에서 받은 <b><span class="term">미제시증명서<span class="bub">지급은행이 「이 어음·수표는 아직 지급을 청구받은 적이 없다」고 확인해 주는 서류입니다. 자기앞수표는 「미지급증명서」를 받습니다.</span></span></b>(<span class="term">자기앞수표<span class="bub">은행이 자기 앞으로 발행해 지급을 보증하는 수표입니다. 현금처럼 쓰여 잃어버리면 곧바로 은행에 알려야 합니다.</span></span>는 <b>미지급증명서</b>)를 붙여 공시최고신청. 부도 처리를 피하려는 목적의 신청은 받아들여지지 않고, 거짓으로 받은 제권판결은 취소됩니다(민사소송실무 2026).</div>
+<div class="sit"><span class="sl">상황 ③ · 그 어음·수표를 정당하게 가지고 있는 사람</span>→ 공시최고기일까지(늦어도 제권판결 전까지) <b>권리신고</b>와 증권 제출(<a class="go" href="#f3">작성례 ③</a>). 이미 제권판결이 났다면 안 날부터 1개월 안에 <b>제권판결에 대한 불복의 소</b>(<a class="go" href="#f4">작성례 ④</a>).</div>
+</div>
+<p>약속어음·수표·주권·창고증권처럼 증권 자체에 권리가 담긴 <span class="term">유가증권<span class="bub">어음·수표·주권처럼 종이(증권) 자체에 돈을 받을 권리가 담겨 있어, 증권을 가져야 권리를 행사할 수 있는 것입니다.</span></span>은 잃어버리면 권리를 행사할 수 없고, 주운 사람이 증권을 내밀 위험도 있습니다. 그래서 법은 잃어버리거나 도난당한 증권을 법원의 <b>공시최고</b>(「이 증권을 가진 사람은 정한 날까지 신고하라, 신고하지 않으면 무효로 한다」는 공고)를 거쳐 <b>제권판결</b>로 무효로 할 수 있게 했습니다(민법 §521, 민사소송법 §492). 제권판결이 나면 신청인은 증권 없이도 증권상의 권리를 주장할 수 있습니다(§497). 공시최고 허가까지는 <span class="term">사법보좌관<span class="bub">소송비용액확정·공시최고 허가 등 법이 정한 재판 사무를 판사 대신 처리하는 법원공무원입니다. 그 처분에는 이의신청할 수 있습니다.</span></span>이, 공시최고기일과 제권판결은 단독판사가 맡습니다. 시·군법원에는 관할이 없습니다(민사소송실무 2026).</p>
+
+<details class="sec" id="s2"><summary>잃어버린 어음·수표를 제권판결로 정리하기까지 — 전체 길 한눈에 보기<span class="sub">8단계 순서도 — 단계마다 해당 작성례·카드로 이동할 수 있습니다</span></summary>
+<div class="secbody">
+<div class="flow">
+<div class="fl-t">분실 직후 조치에서 돈을 받기까지</div>
+<div class="node"><span class="num">0</span><b>바로 분실신고와 연락</b> — 경찰서(또는 LOST112)에 분실·도난 신고를 하고 접수증을 받습니다. 발행인과 지급은행에 분실 사실을 알립니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">1</span><b>증권 내용을 확인합니다</b> — 종류·번호·금액·발행일·만기·지급지·지급장소·발행인·수취인·배서인. 기억이 불확실하면 발행인에게 <b>발행증명서</b>(<a class="go" href="#f2">작성례 ②</a>)를 받습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">2</span><b>지급지 법원에 신청합니다</b> — 증권에 적힌 지급지 관할 지방법원(전속관할)에 <b><a class="go" href="#f1">작성례 ①</a></b>. 인지 1,000원, 송달료 3회분.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">3</span><b>공시최고 허가와 공고</b> — 법원이 요건을 확인해 허가하고 법원 홈페이지에 공고합니다. 공고가 끝난 날부터 3개월 뒤로 기일이 정해집니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">4</span><b>(만기가 먼저 오면)</b> — 발행인에게 어음금을 공탁하게 하거나, 상당한 담보를 제공하고 지급받을 수 있습니다(민법 §522).</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">5</span><b>공시최고기일에 출석</b> — 신청 이유와 제권판결을 구하는 취지를 진술합니다(§486). 권리신고가 없으면 제권판결이 선고됩니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">6</span><b>제권판결 정본으로 청구</b> — 제권판결 정본을 보여 주고 발행인 등에게 지급을 청구합니다(§497). 거절하면 어음금 소송·<span class="term">지급명령<span class="bub">법원이 재판을 열지 않고 서류만 보고 「돈을 지급하라」고 내리는 명령. 받은 사람이 2주 안에 이의하지 않으면 확정판결과 같은 효력이 생깁니다.</span></span>(<a class="cl" href="민2-1_대여금.html">민2-1 카드</a>).</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">7</span><b>시효를 지킵니다</b> — 약속어음 발행인에 대한 청구는 만기일부터 3년, 수표는 제시기간이 지난 뒤 6개월입니다. 공시최고 중에도 시효는 흐릅니다.</div>
+</div>
+<div class="warn"><span class="wt">⚠ 기일에 나가지 않으면 처음부터 다시 해야 합니다</span>공시최고기일에 신청인이 나가지 않으면 1회에 한해 2개월 안의 새 기일이 정해지고, 그 새 기일에도 나가지 않으면 <b>신청을 취하한 것으로 봅니다</b>(민사소송법 §483·§484). 3개월 넘게 기다린 절차가 사라지므로 기일 통지서를 받으면 달력에 꼭 적어 두십시오.</div>
+
+</div></details>
+
+<details class="sec" id="s12"><summary><span style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</span><span class="sub">신청할 때 · 신청인·상대방별(주체별) 추가 서류 · 제권판결 뒤 — 돈 받기에 필요한 서류, 발급 화면 바로가기</span></summary>
+<div class="secbody">
+<p style="font-size:13.5px;color:var(--muted)">'바로가기'를 누르면 발급·조회 화면으로 이동합니다. 로그인(공동인증서·간편인증) 화면이 먼저 뜰 수 있습니다. 첫 화면으로 열리면 옆에 적은 <b>찾아가기 경로</b>대로 메뉴를 누르십시오. 증거 서류는 <b>원본은 내가 보관</b>하고 사본을 냅니다.</p>
+<h3>① 신청서를 낼 때 — 누구나 준비할 것</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>무엇을</th><th>서류</th><th>어디서 · 찾아가기 경로</th></tr>
+<tr><td data-l="무엇을"><b>분실·도난 사실</b></td><td data-l="서류">분실신고 접수증(도난이면 도난신고 접수증), 또는 신문 분실광고 사본</td><td data-l="어디서 · 찾아가기 경로"><a href="https://www.lost112.go.kr" target="_blank" rel="noopener">경찰청 유실물 종합안내(LOST112)</a> / 가까운 경찰서<br><span style="font-size:12.5px;color:var(--muted)">도난신고 접수증은 도난 장소 관할 경찰관서에서 발급합니다. 화재로 없어졌으면 소방서 화재증명원</span></td></tr>
+<tr><td data-l="무엇을"><b>증서의 내용과 최종소지인</b></td><td data-l="서류">발행증명서(작성례 ②), 증권 사본이 있으면 그 사본</td><td data-l="어디서 · 찾아가기 경로">발행인(회사·개인)에게 요청<br><span style="font-size:12.5px;color:var(--muted)">번호·금액·발행일·만기·지급지·지급장소·발행인·수취인·배서인</span></td></tr>
+<tr><td data-l="무엇을"><b>아직 지급되지 않았다는 사실</b></td><td data-l="서류">미제시증명서(약속어음·당좌수표), 미지급증명서(자기앞수표)</td><td data-l="어디서 · 찾아가기 경로">지급은행·발행은행 창구<br><span style="font-size:12.5px;color:var(--muted)">발행인이 신청할 때는 꼭 필요합니다(민사소송실무 2026)</span></td></tr>
+<tr><td data-l="무엇을"><b>신청인 확인</b></td><td data-l="서류">신분증, (법인) 법인 등기사항증명서</td><td data-l="어디서 · 찾아가기 경로">대법원 인터넷등기소<br><span style="font-size:12.5px;color:var(--muted)">외국인은 여권·외국인등록증. 해외 거주 외국 법인은 본국 등기 서류와 번역문</span></td></tr>
+<tr><td data-l="무엇을"><b>주권이라면</b></td><td data-l="서류">회사의 법인 등기사항증명서(본점 소재지 — 관할 확인), 주주명부 확인서</td><td data-l="어디서 · 찾아가기 경로">인터넷등기소 / 회사<br><span style="font-size:12.5px;color:var(--muted)">관할은 본점 소재지 지방법원</span></td></tr>
+<tr><td data-l="무엇을"><b>비용 납부</b></td><td data-l="서류">인지 납부 영수필확인서, 송달료 납부서</td><td data-l="어디서 · 찾아가기 경로">법원 안 은행(수납은행) 또는 <a href="https://ecfs.scourt.go.kr" target="_blank" rel="noopener">전자소송포털</a>(전자소송이면 화면에서 바로 납부)<br><span style="font-size:12.5px;color:var(--muted)">전자소송으로 내면 인지액이 10분의 9로 줄어듭니다(민사소송 등 인지법 §16)</span></td></tr>
+<tr><td data-l="무엇을"><b>사건 진행 확인</b></td><td data-l="서류">사건번호로 진행 내용 조회</td><td data-l="어디서 · 찾아가기 경로"><a href="https://www.scourt.go.kr/portal/information/events/search/search.jsp" target="_blank" rel="noopener">대법원 나의 사건검색</a> / <a href="https://ecfs.scourt.go.kr" target="_blank" rel="noopener">전자소송포털</a> → 나의 전자소송</td></tr>
+</table></div>
+<h3>② 신청인·상대방이 누구냐에 따라 더 필요한 서류 (주체별)</h3>
+<p style="font-size:13.5px;color:var(--muted)">법원은 「신청할 자격이 있는 사람이 냈는지」를 봅니다. 해당하는 줄만 보십시오.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>누가</th><th>신청할 때</th><th>제권판결 뒤</th></tr>
+<tr><td data-l="누가"><b>성년 내국인(본인)</b></td><td data-l="신청할 때">신분증. 전자소송은 공동인증서·금융인증서·간편인증 중 하나로 가입</td><td data-l="결정 뒤">신분증. 다른 사람이 법원·공탁소·등기소에 가면 위임장</td></tr>
+<tr><td data-l="누가"><b>미성년자</b></td><td data-l="신청할 때">부모가 <b>공동으로</b> 법정대리인이 되어 신청 — 미성년자의 <a href="https://efamily.scourt.go.kr/pt/PtFrrpApplrInfoInqW.do?menuFg=03" target="_blank" rel="noopener">기본증명서</a>·<a href="https://efamily.scourt.go.kr/pt/PtFrrpApplrInfoInqW.do?menuFg=02" target="_blank" rel="noopener">가족관계증명서</a>(상세)<br><span style="font-size:12.5px;color:var(--muted)">부모가 이혼했으면 친권자가 적힌 기본증명서</span></td><td data-l="결정 뒤">부모가 법정대리인으로 — 가족관계증명서(상세)</td></tr>
+<tr><td data-l="누가"><b>피성년후견인·피한정후견인</b></td><td data-l="신청할 때">후견등기사항전부증명서(<a href="https://egdrs.scourt.go.kr/pt/ApplrInfoInqUi.do" target="_blank" rel="noopener">전자후견등기시스템</a>) — 성년후견인(대리권 있는 한정후견인)이 신청</td><td data-l="결정 뒤">후견등기사항전부증명서, 후견인 신분증</td></tr>
+<tr><td data-l="누가"><b>재외국민(해외 거주 한국인)</b></td><td data-l="신청할 때">국내 <b>송달장소·송달영수인</b> 신고(민사소송법 §184) — 해외로 법원 서류를 보내면 몇 달씩 걸립니다<br>국내 가족 등에게 서류 작성·제출을 맡기면 위임장(재외공관 확인 또는 <span class="term">아포스티유<span class="bub">외국 관공서 문서를 우리나라에서 쓸 수 있도록 그 나라가 확인해 붙여 주는 증명.</span></span>)</td><td data-l="결정 뒤"><a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12600000038" target="_blank" rel="noopener">정부24 — 재외국민등록부등본</a> 또는 여권 사본, 위임장(재외공관 확인·아포스티유)</td></tr>
+<tr><td data-l="누가"><b>외국인</b></td><td data-l="신청할 때">여권·외국인등록증, 외국어 문서는 <b>번역문</b><br>상대방이 해외에 있으면 해외송달(번역문 첨부) — 헤이그 송달협약국은 중앙당국을 거쳐 수개월이 걸립니다</td><td data-l="결정 뒤"><a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000027" target="_blank" rel="noopener">정부24 — 외국인등록 사실증명</a> 또는 여권 사본, 위임장·번역문(아포스티유)<br><span style="font-size:12.5px;color:var(--muted)">공탁금을 찾을 때 외국인은 여권·외국인등록증과 서명 또는 인감 확인 서류를 냅니다</span></td></tr>
+<tr><td data-l="누가"><b>상대방이 사망한 경우</b></td><td data-l="신청할 때">상속인 전원을 상대로 — 사망한 사람의 <a href="https://efamily.scourt.go.kr/pt/PtFrrpApplrInfoInqW.do?menuFg=03" target="_blank" rel="noopener">기본증명서</a>·<a href="https://efamily.scourt.go.kr/pt/PtFrrpApplrInfoInqW.do?menuFg=02" target="_blank" rel="noopener">가족관계증명서</a>·<a href="https://efamily.scourt.go.kr/pt/PtFrrpApplrInfoInqW.do?menuFg=06" target="_blank" rel="noopener">친양자입양관계증명서</a>(상세), 2008년 전 상속관계는 <a href="https://efamily.scourt.go.kr/pt/PtJjkpApplrInfoInqW.do?menuFg=10" target="_blank" rel="noopener">제적등본</a><br><span style="font-size:12.5px;color:var(--muted)">사망한 사람을 상대로 낸 신청·소송은 무효가 됩니다. 사망 여부부터 확인하십시오</span></td><td data-l="결정 뒤">상속인에게 송달·통지</td></tr>
+<tr><td data-l="누가"><b>법인(회사 등)</b></td><td data-l="신청할 때">법인등기사항전부증명서(대표자 확인, <a href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a> → 법인)</td><td data-l="결정 뒤">법인등기사항전부증명서, 위임장, 법인 인감증명서</td></tr>
+<tr><td data-l="누가"><b>종중·교회·입주자대표회의 등(법인 아닌 사단)</b></td><td data-l="신청할 때">정관·규약, 대표자 선임 회의록(민사소송법 §52)</td><td data-l="결정 뒤">정관·규약, 대표자 자격 서류</td></tr>
+</table></div>
+<h3>③ 제권판결 뒤 — 돈 받기에 필요한 서류</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>무엇을</th><th>서류</th><th>어디서 · 찾아가기 경로</th></tr>
+<tr><td data-l="무엇을"><b>제권판결</b></td><td data-l="서류">제권판결 정본(송달받은 것)</td><td data-l="어디서 · 찾아가기 경로">공시최고 법원 — <a href="https://ecfs.scourt.go.kr" target="_blank" rel="noopener">전자소송포털</a> 또는 민원실<br><span style="font-size:12.5px;color:var(--muted)">사건 진행은 </span><a href="https://www.scourt.go.kr/portal/information/events/search/search.jsp" target="_blank" rel="noopener">대법원 나의 사건검색</a></td></tr>
+<tr><td data-l="무엇을"><b>공탁금이 있으면</b></td><td data-l="서류">공탁금 출급청구서, 제권판결 정본</td><td data-l="어디서 · 찾아가기 경로">발행인이 공탁한 공탁소 — <a class="cl" href="공4-2_공탁금_회수청구.html">공4-2 카드</a></td></tr>
+<tr><td data-l="무엇을"><b>지급을 거절하면</b></td><td data-l="서류">어음금 청구 소장·지급명령신청서, 제권판결 정본</td><td data-l="어디서 · 찾아가기 경로">발행인 주소지 법원 또는 지급지 법원(민사소송법 §9) — <a class="cl" href="민2-1_대여금.html">민2-1 카드</a></td></tr>
+</table></div>
+<div class="tip"><span class="pt">💡 이어지는 카드</span> 제권판결 뒤 돈을 받지 못하면 <b><a class="cl" href="민2-1_대여금.html">민2-1 카드</a></b>(소송 비용 계산)와 <b><a class="cl" href="민2-4_물품대금_공사대금.html">민2-4 카드</a></b>(물품대금)를, 발행인이 공탁한 돈을 찾으려면 <b><a class="cl" href="공4-2_공탁금_회수청구.html">공4-2 카드</a></b>를 보십시오.</div>
+</div></details>
+
+<details class="sec" id="s3"><summary>먼저 알아두면 헷갈리지 않는 다섯 가지<span class="sub">최종소지인만, 분실·도난·멸실만 · 관할은 「지급지」 법원 — 전속관할 · 무엇을 소명하나 · 3개월 공고, 그리고 출석 · 제권판결의 힘</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>최종소지인만, 분실·도난·멸실만</b> — 신청인은 증권을 잃지 않았다면 그 증권으로 권리를 행사할 수 있었던 <b>최종소지인</b>입니다(민사소송법 §493, 대법원 70마694). 「분실·도난」은 내 뜻과 상관없이 증권을 잃은 경우를 말하므로, 맡긴 사람이 돌려주지 않고 가져가 버렸거나(횡령) 속아서 넘긴 경우(편취)는 공시최고를 할 수 없습니다(판례 ②). 그런 경우에는 가져간 사람을 상대로 증권 반환·손해배상을 청구해야 합니다.</li>
+<li><b>관할은 「지급지」 법원 — 전속관할</b> — 어음·수표는 증권에 적힌 <b>지급지</b>를 관할하는 지방법원, 지급지가 없으면 발행인의 보통재판적이 있는 곳(주권은 회사 본점 소재지)의 지방법원이 관할하고 다른 법원은 안 됩니다(§476②③). 관할을 어기면 나중에 제권판결이 취소될 수 있습니다(§490②5호).</li>
+<li><b>무엇을 소명하나</b> — ① 증권의 등본, 또는 증권의 존재와 중요한 내용을 알 수 있는 사항(§494①) — 보통 발행인의 <b>발행증명서</b> ② 잃어버린 사실(§494②) — 경찰 분실·도난신고 접수증, 신문 분실광고, 화재증명서 ③ 내가 최종소지인이라는 사실 — 발행증명서에 최종소지인을 신청인으로 적어 발행인의 확인을 받는 것이 실무입니다(민사소송실무 2026).</li>
+<li><b>3개월 공고, 그리고 출석</b> — 공고는 법원 홈페이지 공고란에 하고, 공시최고기일은 공고가 끝난 날부터 <b>3개월 뒤</b>로 정합니다(§481). 기일에 신청인이 출석해 진술해야 하고(§486), 정당한 이유가 없으면 결정으로 각하, 있으면 제권판결을 선고합니다(§487). 기일이 지난 뒤라도 제권판결 전에 권리신고가 들어오면 그 권리는 잃지 않습니다(§482).</li>
+<li><b>제권판결의 힘</b> — 제권판결은 그 증권을 <b>무효</b>로 하고(§496), 신청인이 증권을 가진 것과 같은 지위를 회복시킵니다(§497). 그 뒤에는 증권을 가진 사람도 증권으로 청구할 수 없고, 제권판결을 취소하는 불복의 소에서 이겨야만 다시 권리를 행사할 수 있습니다(판례 ①). 다만 제권판결이 신청인을 진짜 권리자로 확정하는 것은 아닙니다(민사소송실무 2026).</li>
+</ol>
+</div></details>
+
+<details class="sec" id="s4"><summary>가상사례로 따라가기 — 거래처에서 받은 약속어음 1,000만원을 잃어버린 경우<span class="sub">단계 · 할 일 · 근거·서류 · 비용·날짜를 한 표로 — 처음부터 끝까지 따라가 보기</span></summary>
+<div class="secbody">
+<p>정○○ 씨는 거래처 ㈜○○가 발행해 배서해 준 약속어음(액면 1,000만원, 만기 2027. 4. 30.(금), 지급지 수원시, 지급장소 ○○은행 ○○지점)을 2027. 2. 10.(수) 잃어버렸습니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>단계</th><th>할 일</th><th>근거·서류</th><th>비용·날짜</th></tr>
+<tr><td data-l="단계"><b>① 분실신고</b></td><td data-l="할 일">2027. 2. 10.(수) 경찰서에 분실신고(접수증), 발행인 ㈜○○와 ○○은행에 분실 사실을 알림</td><td data-l="근거·서류">LOST112 / 민법 §521</td><td data-l="비용·날짜">—</td></tr>
+<tr><td data-l="단계"><b>② 발행증명서</b></td><td data-l="할 일">2027. 2. 15.(월) ㈜○○에서 어음의 내용과 「최종소지인 정○○」을 확인한 발행증명서를 받음</td><td data-l="근거·서류"><a class="go" href="#f2">작성례 ②</a> / 민사소송법 §494</td><td data-l="비용·날짜">—</td></tr>
+<tr><td data-l="단계"><b>③ 신청</b></td><td data-l="할 일">2027. 2. 17.(수) 지급지(수원시) 관할 수원지방법원에 공시최고 신청</td><td data-l="근거·서류"><a class="go" href="#f1">작성례 ①</a> / §476②·§492</td><td data-l="비용·날짜">인지 1,000원 + 송달료 16,920원 = 17,920원</td></tr>
+<tr><td data-l="단계"><b>④ 허가·공고</b></td><td data-l="할 일">2027. 3. 3.(수) 공시최고 허가 → 2027. 3. 5.(금) 법원 홈페이지 공고</td><td data-l="근거·서류">§478·§480</td><td data-l="비용·날짜">공고비 0원</td></tr>
+<tr><td data-l="단계"><b>⑤ 만기 도래</b></td><td data-l="할 일">2027. 4. 30.(금) 만기 — 정○○ 씨는 ㈜○○에 어음금을 공탁해 달라고 요구 → ㈜○○가 법원 공탁소에 1,000만원 공탁</td><td data-l="근거·서류">민법 §522</td><td data-l="비용·날짜">—</td></tr>
+<tr><td data-l="단계"><b>⑥ 공시최고기일</b></td><td data-l="할 일">공고일부터 3개월이 지난 2027. 6. 15.(화) 기일 — 정○○ 씨 출석·진술, 권리신고 없음 → 제권판결 선고</td><td data-l="근거·서류">§481·§486·§487</td><td data-l="비용·날짜">—</td></tr>
+<tr><td data-l="단계"><b>⑦ 정본 수령</b></td><td data-l="할 일">2027. 6. 25.(금) 제권판결 정본 송달받음</td><td data-l="근거·서류">§489</td><td data-l="비용·날짜">—</td></tr>
+<tr><td data-l="단계"><b>⑧ 돈 받기</b></td><td data-l="할 일">제권판결 정본으로 ㈜○○가 한 공탁금을 출급청구(공탁 안 했으면 ㈜○○에 지급청구)</td><td data-l="근거·서류">§497 / <a class="cl" href="공4-2_공탁금_회수청구.html">공4-2 카드</a></td><td data-l="비용·날짜">—</td></tr>
+<tr><td data-l="단계"><b>(지급을 거절하면)</b></td><td data-l="할 일">만기 다음 날부터 3년인 2030. 4. 30.(화)까지 어음금 청구 소송·지급명령</td><td data-l="근거·서류">어음법 §70①·§77 / <a class="cl" href="민2-1_대여금.html">민2-1 카드</a></td><td data-l="비용·날짜">소송 비용</td></tr>
+</table></div>
+<div class="tip"><span class="pt">💡 공시최고 중에 어음을 가진 사람이 나타나면</span>누군가 그 어음을 가지고 권리신고를 하면 법원은 그 권리에 관한 재판이 끝날 때까지 절차를 멈추거나, 그 권리를 남겨 둔 채 제권판결을 합니다(§485). 그때는 어음을 가진 사람과 누가 진짜 권리자인지를 소송으로 다투게 됩니다. 분실 직후 경찰 신고와 발행인 연락을 해 두면 어음이 어디서 나타났는지 추적하는 데 도움이 됩니다.</div>
+<p style="font-size:13px;color:var(--muted)">※ 가상사례의 인명·날짜·금액은 설명을 위해 만든 것입니다. 표 안의 <b>작성례</b>·<b>카드 번호</b>를 누르면 그 서류·카드로 바로 이동합니다.</p>
+</div></details>
+
+<details class="sec" id="s5"><summary>관련 법령 — 쉬운 풀이<span class="sub">증서의 실효 민법 §521·§522 · 공시최고 민사소송법 §475~§489 · 증권무효 §492~§497 · 불복 §490·§491 · 공고 민사소송규칙 §142 · 시효 어음법 §70 · 수표법 §29·§51</span></summary>
+<div class="secbody">
+<div class="lawbox"><span class="ll"><a href="https://www.law.go.kr/법령/민법/제521조" target="_blank">민법 제521조 · 제522조</a> — 증서의 실효 · 공탁과 변제</span>멸실한 증서나 소지인의 점유를 이탈한 증서는 공시최고의 절차에 의하여 무효로 할 수 있습니다. 공시최고의 신청이 있는 때에는 채무자로 하여금 채무의 목적물을 공탁하게 할 수 있고, 소지인이 상당한 담보를 제공하면 변제하게 할 수 있습니다.</div>
+<div class="lawbox"><span class="ll"><a href="https://www.law.go.kr/법령/민사소송법/제476조" target="_blank">민사소송법 제476조 · 제492조 · 제493조</a> — 관할 · 신청인</span>증권의 무효선고를 위한 공시최고는 증권에 표시된 이행지(어음·수표의 지급지)의 지방법원, 이행지 표시가 없으면 발행인의 보통재판적이 있는 곳의 지방법원이 관할하며 전속관할입니다. 무기명증권·배서로 이전할 수 있는 증권은 최종소지인이 신청할 수 있습니다.</div>
+<div class="lawbox"><span class="ll"><a href="https://www.law.go.kr/법령/민사소송법/제494조" target="_blank">민사소송법 제494조 · 제477조</a> — 신청서와 <span class="term">소명<span class="bub">판사가 「아마 그럴 것이다」라고 일단 믿을 수 있을 정도로 보여 주는 것. 완전한 증명보다 가볍고, 바로 확인할 수 있는 자료로 합니다.</span></span></span>신청인은 증서의 등본을 제출하거나 증서의 존재와 중요한 취지를 충분히 알리기에 필요한 사항을 제시하고, 증서가 도난·분실되거나 없어진 사실 등 신청의 원인이 되는 사실을 소명해야 합니다. 신청은 서면으로 하고 신청의 이유와 제권판결을 청구하는 취지를 밝혀야 합니다.</div>
+<div class="lawbox"><span class="ll"><a href="https://www.law.go.kr/법령/민사소송법/제481조" target="_blank">민사소송법 제480조 · 제481조 · 민사소송규칙 제142조</a> — 공고 · 기간</span>공시최고는 대법원규칙이 정하는 바에 따라 공고합니다(법원 게시판·관보·공보·신문·전자통신매체 가운데 하나 — 실무는 법원 홈페이지 공고란). 공시최고의 기간은 공고가 끝난 날부터 3월 뒤로 정해야 합니다.</div>
+<div class="lawbox"><span class="ll"><a href="https://www.law.go.kr/법령/민사소송법/제483조" target="_blank">민사소송법 제482조 ~ 제487조</a> — 기일 · 신고 · 제권판결</span>기일이 끝난 뒤에도 제권판결 전에 신고하면 권리를 잃지 않습니다. 신청인이 기일에 나오지 않으면 1회에 한해 2월 안의 새 기일을 정하고, 새 기일에도 나오지 않으면 취하한 것으로 봅니다. 다투는 신고가 있으면 절차를 중지하거나 그 권리를 유보하고 제권판결을 합니다. 신청인은 기일에 출석해 진술해야 합니다.</div>
+<div class="lawbox"><span class="ll"><a href="https://www.law.go.kr/법령/민사소송법/제497조" target="_blank">민사소송법 제496조 · 제497조</a> — 제권판결의 효력</span>제권판결에서는 증권 또는 증서의 무효를 선고합니다. 제권판결이 내려진 때에는 신청인은 증권 또는 증서에 따라 의무를 지는 사람에게 증권 또는 증서에 따른 권리를 주장할 수 있습니다.</div>
+<div class="lawbox"><span class="ll"><a href="https://www.law.go.kr/법령/민사소송법/제490조" target="_blank">민사소송법 제490조 · 제491조</a> — 불복의 소</span>제권판결에는 상소할 수 없고, 공시최고를 허가하지 않을 경우였는데 허가한 때, 공고·기간 위반, 전속관할 위반, 신고가 있었는데도 법률에 어긋나는 판결을 한 때, 거짓 또는 부정한 방법으로 받은 때 등에는 신청인을 상대로 공시최고 법원에 소를 낼 수 있습니다. 제권판결이 있다는 것을 안 날부터 1월 안(불변기간), 선고일부터 3년 안에 내야 합니다.</div>
+</div></details>
+
+<details class="sec" id="s6"><summary>판례로 보기 — 제권판결이 나면 어음을 가진 사람도 청구 못 한다 · 횡령·편취는 「분실」이 아니다<span class="sub">제권판결로 무효가 된 어음의 소지인(94다18614) · 횡령·편취당한 어음과 제권판결 취소(87다카2445)</span></summary>
+<div class="secbody">
+<div class="case">
+<span class="ct">○ 판례 ① 제권판결이 나면 그 어음을 가진 사람도 어음금을 청구할 수 없다 — <a class="cl" href="https://www.law.go.kr/LSW/precSc.do?query=94%EB%8B%A418614" target="_blank" rel="noopener">대법원 1994. 10. 11. 선고 94다18614 판결</a></span>
+<p><b>[사실관계]</b> 원고 회사는 피고가 1992. 9. 30. 발행한 약속어음을 다른 사람에게서 배서받아 가지고 있었고, 지급기일인 1993. 1. 5. 지급을 청구했지만 거절당했습니다. 한편 발행인인 피고는 법원에 그 어음에 대한 공시최고를 신청해 1993. 6. 5. 제권판결을 받았습니다. 원고 회사가 어음금을 청구했지만 원심은 받아들이지 않았습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 제권판결은 그 뒤로 어음을 무효로 하고 신청인에게 어음을 가진 것과 같은 지위를 회복시키는 것이어서, 어음을 가진 사람은 무효가 된 어음으로 어음금을 청구할 수 없다고 보았습니다. 신청인이 발행인이든 소지인이든 같고, 공시최고 전에 어음을 정당하게 취득한 사람이라도 제권판결을 취소하는 불복의 소에서 이기지 않는 한 같다고 하여 상고를 기각했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 어음·수표를 정당하게 가지고 있는데 발행인 등이 공시최고를 했다면 <b>공시최고기일까지(늦어도 제권판결 전에) 권리신고</b>(<a class="go" href="#f3">작성례 ③</a>)를 하십시오. 이미 제권판결이 났다면 안 날부터 1개월 안에 불복의 소(<a class="go" href="#f4">작성례 ④</a>)를 내야 합니다. 공시최고 공고는 법원 홈페이지 공고란에 올라옵니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ② 횡령·편취당한 어음은 공시최고를 할 수 없고, 그렇게 받은 제권판결은 취소된다 — <a class="cl" href="https://www.law.go.kr/LSW/precSc.do?query=87%EB%8B%A4%EC%B9%B42445" target="_blank" rel="noopener">대법원 1989. 7. 11. 선고 87다카2445 판결</a></span>
+<p><b>[사실관계]</b> 피고는 거래처가 물품대금을 주려고 피고 앞으로 발행해 피고의 직원에게 건넨 약속어음을, 그 직원이 피고에게 넘기지 않고 가지고 달아나자 「도난」당했다며 공시최고를 신청했고, 법원은 제권판결을 했습니다. 그 어음을 가진 원고가 제권판결의 취소를 청구했고, 원심은 원고의 청구를 받아들였습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 도난·분실이란 증권을 점유한 사람의 뜻에 의하지 않고 증권의 소지를 잃은 경우를 말하는데, 신청서의 기재로 보아도 이 사건은 직원에게 <b>횡령</b>당한 경우가 명백하므로, 법률상 공시최고를 허가하지 아니할 경우에 해당한다고 보았습니다(현행 민사소송법 §490②1호). 제권판결을 취소한 원심을 유지했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 맡긴 사람이 가져가 버렸거나 속아서 넘겨준 어음이라면 공시최고 대신 가져간 사람을 상대로 <b>어음 반환·손해배상</b>을 청구하고, 필요하면 <span class="term">처분금지가처분<span class="bub">소송 중 상대가 부동산을 팔거나 담보로 잡히지 못하게 법원이 등기부에 막아 두는 결정.</span></span>을 검토하십시오. 사실과 다르게 「분실」로 신청하면 제권판결이 취소되고 거짓 신청으로 책임을 질 수 있습니다(대법원 97다16985, 민사소송실무 2026).</p>
+</div>
+</div></details>
+
+<details class="sec" id="s7"><summary>⏰ 기한·시효 정리 — 놓치면 안 되는 날짜들<span class="sub">공시최고기간 3개월 · 새 기일 2개월 · 불복의 소 1개월(3년) · 약속어음 3년 · 배서인 1년 · 수표 6개월</span></summary>
+<div class="secbody">
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>구분</th><th>① 언제부터 (기산일)</th><th>② 근거</th><th>③ 말일이 휴일이면</th><th>④ 최종 만료일</th></tr>
+<tr><td data-l="구분"><b>공시최고기일</b></td><td data-l="① 언제부터 (기산일)">공고가 끝난 날</td><td data-l="② 근거">민사소송법 §481</td><td data-l="③ 말일이 휴일이면">—</td><td data-l="④ 최종 만료일">그날부터 <b>3개월 뒤</b>로 정함. 예) 2027. 3. 5.(금) 공고 → 2027. 6. 5.(토) 이후 기일</td></tr>
+<tr><td data-l="구분"><b>불출석 뒤 새 기일</b></td><td data-l="① 언제부터 (기산일)">처음 공시최고기일</td><td data-l="② 근거">§483②·§484</td><td data-l="③ 말일이 휴일이면">—</td><td data-l="④ 최종 만료일"><b>2개월</b> 안. 새 기일에도 안 나오면 취하 간주</td></tr>
+<tr><td data-l="구분"><b>제권판결 불복의 소</b></td><td data-l="① 언제부터 (기산일)">제권판결이 있다는 것을 안 날(제척·거짓·재심 사유는 그 사유를 안 날)</td><td data-l="② 근거">§491①③④</td><td data-l="③ 말일이 휴일이면">불변기간</td><td data-l="④ 최종 만료일"><b>1개월</b> 안, 선고일부터 <b>3년</b>이 지나면 불가</td></tr>
+<tr><td data-l="구분"><b>약속어음 발행인에 대한 청구</b></td><td data-l="① 언제부터 (기산일)">만기일(첫날 불산입 — 다음 날부터 셈)</td><td data-l="② 근거">어음법 §70①·§77①8호·§78① · §73</td><td data-l="③ 말일이 휴일이면">만료일이 평일이면 그대로</td><td data-l="④ 최종 만료일"><b>3년</b>. 예) 만기 2027. 4. 30.(금) → 2030. 4. 30.(화) 만료</td></tr>
+<tr><td data-l="구분"><b>배서인에 대한 <span class="term">상환청구<span class="bub">어음·수표가 지급 거절되었을 때 배서인 등 앞사람들에게 대신 돈을 달라고 청구하는 것입니다.</span></span></b></td><td data-l="① 언제부터 (기산일)">거절증서 날짜(무비용상환 문구가 있으면 만기일)</td><td data-l="② 근거">어음법 §70②</td><td data-l="③ 말일이 휴일이면">같음</td><td data-l="④ 최종 만료일"><b>1년</b></td></tr>
+<tr><td data-l="구분"><b>수표 <span class="term">지급제시<span class="bub">어음·수표를 지급할 은행 등에 내보이며 돈을 달라고 하는 것입니다.</span></span> · 상환청구</b></td><td data-l="① 언제부터 (기산일)">수표에 적힌 발행일</td><td data-l="② 근거">수표법 §29①·§51①</td><td data-l="③ 말일이 휴일이면">—</td><td data-l="④ 최종 만료일">국내 수표는 발행일부터 <b>10일</b> 안에 제시, 상환청구권은 제시기간이 지난 뒤 <b>6개월</b></td></tr>
+</table></div>
+<div class="warn"><span class="wt">⏰ 공시최고를 하는 동안에도 어음 시효는 흐릅니다</span>약속어음 발행인에 대한 청구권은 만기일부터 <b>3년</b>(어음법 §70①·§78①), 배서인에 대한 상환청구권은 거절증서 날짜부터 <b>1년</b>(§70②), 수표의 상환청구권은 제시기간(발행일부터 10일)이 지난 뒤 <b>6개월</b>입니다(수표법 §29①·§51①). 시효는 권리를 행사할 수 있었던 날부터 각각 진행합니다. 공시최고에 3개월 이상 걸리므로 만기가 가까우면 민법 §522의 공탁 요구나 담보 제공 변제를 함께 검토하고, 제권판결 뒤에는 바로 청구하십시오.</div>
+<div class="tip"><span class="pt">💡 시효가 지났다고 바로 포기하지 마십시오</span>시효는 상대가 재판에서 <b>시효를 주장(<span class="term">원용<span class="bub">시효가 지났다는 사실을 상대가 재판 등에서 주장하는 것. 주장하지 않으면 법원이 알아서 판단하지 않습니다.</span></span>)해야</b> 법원이 판단합니다. 시효가 지난 것을 알면서 발행인이 「지급하겠다」는 뜻을 분명히 밝혔다면 시효 이익을 포기한 것이 되어 청구할 수 있습니다. 어음상 권리가 시효로 사라졌더라도 발행인이 얻은 이익의 반환을 구하는 길(이득상환청구권, 어음법 §79)이 있는지 함께 따져 보십시오.</div>
+</div></details>
+
+<details class="sec" id="s8"><summary>어음·수표를 잃어버린 분 — 처음부터 끝까지 상세 절차<span class="sub">분실신고 · 발행인·은행 연락 · 발행증명서 · 관할 확인 · 신청서 · 비용 · 허가·공고 · 만기 대응 · 기일 출석 · 제권판결 · 청구</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>잃어버린 날 바로 신고합니다</b> — 경찰서 또는 LOST112에 분실·도난 신고를 하고 <b>접수증</b>을 받습니다. 도난신고접수증은 도난 장소를 관할하는 경찰관서에서 발급합니다(민사소송실무 2026). 발행인과 지급은행에도 분실 사실과 어음 번호를 알립니다.</li>
+<li><b>증권의 내용을 확정합니다</b> — 종류(약속어음·당좌수표·자기앞수표 등), 번호, 금액, 발행일, 만기, 지급지, 지급장소, 발행인, 수취인, 배서인을 적습니다. 사본이 없으면 발행인에게 <b>발행증명서</b>(<a class="go" href="#f2">작성례 ②</a>)를 부탁하고, 「최종소지인 ○○○」을 적어 확인받습니다. 자기앞수표는 발행은행에서 <b>미지급증명서</b>를 받습니다.</li>
+<li><b>관할 법원을 확인합니다</b> — 증권에 적힌 <b>지급지</b>를 관할하는 지방법원(지원)입니다. 지급지가 없으면 발행인의 보통재판적(주소지·본점)이 있는 곳의 지방법원입니다(§476②). 서울특별시처럼 지급지 안에 지방법원이 여럿이면 접수 전 법원 민원실에 어느 법원인지 확인하십시오. 시·군법원에는 낼 수 없습니다.</li>
+<li><b>신청서를 씁니다</b> — <b><a class="go" href="#f1">작성례 ①</a></b> — 신청취지에 「<span class="term">별지 목록<span class="bub">소장·판결문에 부동산 표시를 따로 붙인 종이. 등기부와 한 글자도 다르지 않게 적어야 합니다.</span></span> 기재 증서에 대하여 공시최고를 하고 그 증서의 무효를 선고한다는 제권판결을 구합니다」, 신청이유에 언제 어디서 어떻게 잃었는지, 내가 최종소지인인 이유를 씁니다. 별지 목록(증서의 중요한 취지)을 몇 장 더 붙이는 것이 관례입니다.</li>
+<li><b>제출하고 비용을 냅니다</b> — 인지 1,000원(전자 900원), 송달료 3회분. 전자소송(민사신청 → 공시최고)으로도 낼 수 있습니다. 사건번호는 「20○○카공○○○」입니다.</li>
+<li><b>허가와 공고를 확인합니다</b> — 법원이 요건을 확인해 허가하면 법원 홈페이지 공고란에 공고하고 기일을 정합니다. <span class="term">보정명령<span class="bub">소장 등에 빠진 것이나 잘못을 정해진 기간 안에 고치라는 법원의 명령.</span></span>이 오면 기간 안에 보탭니다. 허가하지 않는 결정에는 즉시항고할 수 있습니다(§478①).</li>
+<li><b>만기가 먼저 오면</b> — 발행인(채무자)에게 어음금을 <b>공탁</b>하게 하거나, 신청인이 <b>상당한 담보</b>를 제공하고 지급받을 수 있습니다(민법 §522). 공탁되었다면 제권판결 뒤 그 공탁금을 출급청구합니다.</li>
+<li><b>공시최고기일에 출석합니다</b> — 기일 통지서에 적힌 날 신분증을 가지고 출석해 신청 이유와 제권판결을 구하는 취지를 진술합니다(§486). 못 나가면 미리 기일변경신청을 하십시오(1회, 2개월 안의 새 기일). 새 기일에도 안 나가면 취하로 봅니다.</li>
+<li><b>제권판결을 받습니다</b> — 권리신고가 없으면 그 자리에서 제권판결이 선고되고, 요지가 공고되며 정본이 송달됩니다(§487·§489). 제권판결에는 상소가 없습니다.</li>
+<li><b>돈을 받습니다</b> — 제권판결 정본을 발행인·지급인에게 제시해 지급을 청구합니다(§497). 공탁금이 있으면 공탁소에 출급청구합니다. 거절하면 어음금 청구 소송·지급명령(<a class="cl" href="민2-1_대여금.html">민2-1 카드</a>)을 내고, 시효(약속어음 발행인 3년)를 넘기지 않도록 하십시오.</li>
+</ol>
+<div class="tip"><span class="pt">💡 주권을 잃어버렸다면</span>주권도 공시최고 대상이고, 관할은 회사 본점 소재지 지방법원입니다(민사소송실무 2026). 전국 규모 회사라도 본점이 지방이면 그 지방법원에 내야 합니다. 제권판결을 받은 뒤 회사에 주권 재발행을 청구할 수 있습니다(상법 §360②).</div>
+</div></details>
+
+<details class="sec" id="s9"><summary>어음·수표를 가지고 있는 분(다른 사람이 공시최고를 한 경우) — 대응 절차<span class="sub">공고 확인 · 기일 전 권리신고·증권 제출 · 다투는 신고 뒤 소송 · 제권판결 뒤 불복의 소 · 거짓 신청 책임</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>공고를 확인합니다</b> — 내가 가진 어음·수표가 지급 거절되면서 「제권판결」이나 「공시최고」 이야기를 들었다면 법원 홈페이지 공고란에서 증권 번호로 공시최고 공고를 찾아봅니다. 공고에는 사건번호·신청인·기일이 적혀 있습니다.</li>
+<li><b>기일까지 권리신고와 증권 제출</b> — 공시최고기일까지 그 법원에 <b>권리신고서</b>(<a class="go" href="#f3">작성례 ③</a>)를 내고 증권 원본을 제출합니다(§479②·§495). 기일이 지났더라도 <b>제권판결 전</b>이면 권리를 잃지 않습니다(§482). 원본은 법원 안내에 따라 제시하고 사본을 붙입니다.</li>
+<li><b>신고 뒤에는 소송으로 다툽니다</b> — 다투는 신고가 있으면 법원은 그 권리에 대한 재판이 확정될 때까지 절차를 중지하거나, 내 권리를 유보하고 제권판결을 합니다(§485). 신청인을 상대로 어음 소유 확인·어음금 청구 등 소송을 진행합니다.</li>
+<li><b>이미 제권판결이 났다면 1개월 안에 불복의 소</b> — 제권판결이 나면 내 증권은 무효가 되어 청구할 수 없습니다(판례 ①). 횡령·편취인데 분실로 신청했거나(판례 ②), 내가 신고했는데도 판결이 났거나, 거짓·부정한 방법으로 받은 경우 등에는 제권판결이 있다는 것을 안 날부터 <b>1개월</b> 안에 공시최고 법원에 신청인을 상대로 <b>불복의 소</b>(<a class="go" href="#f4">작성례 ④</a>)를 냅니다(§490②·§491). 선고일부터 3년이 지나면 낼 수 없습니다.</li>
+<li><b>거짓 신청에 대한 책임</b> — 증권을 넘겨준 사람이 「분실」했다며 거짓으로 공시최고를 신청해 제권판결을 받았다면 불복의 소 사유가 되고(대법원 97다16985), 그 과정의 불법행위로 인한 손해배상을 함께 청구할 수 있습니다(민사소송실무 2026).</li>
+</ol>
+</div></details>
+
+<details class="sec" id="s10"><summary>서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오<span class="sub">공시최고신청서(증권) · 발행증명서 · 권리신고서 · 제권판결에 대한 불복의 소 소장 (Word·인쇄)</span></summary>
+<div class="secbody">
+<div class="formbox" id="f1"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ① · 잃어버린 사람이 지급지 법원에</span>공시최고신청서 (약속어음·수표 무효선고)<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_s67_sin" data-file="공시최고신청서(증권).docx">
+<div class="fe-title">공 시 최 고 신 청</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">신청인</span><input class="fi" placeholder="○○○" aria-label="신청인 성명(법인이면 상호·명칭)"> (주민등록번호 <input class="fi w14" placeholder="○○○○○○-○○○○○○○" aria-label="신청인 주민등록번호(법인은 법인등록번호)">)</p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="신청인 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="휴대전화 010-○○○○-○○○○" aria-label="신청인 연락처"></p>
+<div class="fe-gap"></div>
+<div class="fe-h">신 청 취 지</div>
+<textarea class="fta" rows="5" aria-label="신청취지">별지 목록 기재 증서에 대하여 공시최고를 하고, 그 증서의 무효를 선고한다는 제권판결을 구합니다.</textarea>
+<div class="fe-h">신 청 이 유</div>
+<textarea class="fta" rows="14" aria-label="신청이유">1. 신청인은 별지 목록 기재 약속어음의 최종소지인입니다. 신청인은 20○○. ○○. ○○. 위 어음을 배서인 ○○○로부터 물품대금의 지급을 위하여 배서·교부받아 소지하고 있었습니다(소갑 제1호증 발행증명서).
+2. 그런데 신청인은 20○○. ○○. ○○. ○○시경 ○○(장소)에서 위 어음이 든 서류봉투를 잃어버렸습니다(또는: 도난당하였습니다). 신청인은 같은 날 ○○경찰서에 분실신고를 하였고(소갑 제2호증 분실신고 접수증), 발행인과 지급은행에도 분실 사실을 알렸습니다.
+3. 위 어음은 아직 지급되지 않았습니다(소갑 제3호증 미제시증명서 — 해당하면).
+4. 따라서 민사소송법 제492조에 따라 공시최고를 거쳐 위 증서의 무효를 선고하는 제권판결을 구합니다.</textarea>
+<div class="fe-h">별 지 목 록 (증서의 중요한 취지)</div>
+<textarea class="fta" rows="11" aria-label="별지 목록">1. 종    류: 약속어음 (또는 당좌수표·자기앞수표·주권)
+2. 번    호: 자가○○○○○○○○
+3. 액    면: 금 ○○○원
+4. 발 행 일: 20○○. ○○. ○○.
+5. 발 행 지: ○○시
+6. 지 급 기 일(만기): 20○○. ○○. ○○.
+7. 지 급 지: ○○시(○○특별시)
+8. 지급장소: ○○은행 ○○지점
+9. 발 행 인: ○○○ (주식회사 ○○)
+10. 수 취 인: ○○○
+11. 배 서 인: ○○○ → 신청인(최종소지인)</textarea>
+<div class="fe-h">소 명 방 법</div>
+<textarea class="fta" rows="5" aria-label="소명방법">1. 소갑 제1호증 발행증명서(증서의 중요한 취지·최종소지인 확인)
+2. 소갑 제2호증 분실(도난)신고 접수증 또는 신문 분실광고
+3. 소갑 제3호증 미제시증명서(자기앞수표는 미지급증명서) — 해당하면</textarea>
+<div class="fe-h">첨 부 서 류</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 위 소명방법 넣기">&nbsp;1. 위 소명방법</span><span>각 1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 별지 목록 넣기">&nbsp;2. 별지 목록</span><span>5통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="3. 송달료 납부서 넣기">&nbsp;3. 송달료 납부서</span><span>1통</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="신청일"></div>
+<p class="fe-sign">위 신청인 <input class="fi" placeholder="○○○" aria-label="신청인 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○지방법원 (○○지원)" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>증권에 적힌 <b>지급지</b>를 관할하는 지방법원(지원)에 냅니다. 지급지가 없으면 발행인의 주소지 법원입니다(민사소송법 §476②). 전속관할이므로 다른 법원에 내면 안 됩니다. 시·군법원에는 낼 수 없습니다.<br>인지 <b>1,000원</b>(전자 900원), 송달료 신청인 1명 × <b>3회분</b>입니다. 공고는 법원 홈페이지에 하므로 공고비가 없습니다.<br><b>발행인</b>이 신청하면 지급은행의 <b>미제시증명서</b>가 필요하고, 다른 사람이 지급제시했다가 부도 처리되었다면 그 사람에게서 증권을 회수했다는 <b>회수증명서</b>를 내라는 보정명령이 나옵니다(민사소송실무 2026).<br>맡긴 사람이 가져가 버렸거나(횡령) 속아서 넘긴 경우(편취)는 신청할 수 없습니다(대법원 87다카2445).<br>공시최고기일에 꼭 <b>출석</b>하십시오. 두 번 나오지 않으면 취하로 봅니다(§483·§484).</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_s67_sin')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_s67_sin')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_s67_sin')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_s67_sin')">↺ 지우기</button></div><div class="fe-meta">※ 법원에 게시된 공식 양식이 따로 없는 서면이어서 법원공무원교육원 「민사소송실무」(2026)의 기재 항목대로 만든 작성례입니다. 📎 출처: 법원 비치 「공시최고신청서」(전산양식 A2380)의 항목과 법원공무원교육원 「민사소송실무」(2026) 공시최고 기재례(증서의 중요한 취지 — 종류·번호·액면·발행일·발행인) · 근거: 민법 제521조 · 민사소송법 제476조·제477조·제492조~제494조 · 민사소송 등 인지법 제9조 제5항 제1호</div>
+<div class="howto"><b>쓰는 요령</b> — 별지 목록의 번호·금액·날짜는 발행증명서와 한 글자도 다르지 않게 적으십시오.</div>
+</div></div>
+<div class="formbox" id="f2"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ② · 발행인에게 부탁해 받는 서면</span>발행증명서 (증서의 중요한 취지·최종소지인 확인)<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_s67_bal" data-file="발행증명서(어음수표).docx">
+<div class="fe-title">발 행 증 명 서</div>
+<div class="fe-gap"></div>
+<p class="fe-p">아래 증서는 본인(본 회사)이 발행한 것으로서 그 중요한 취지가 다음과 같고, 그 최종소지인이 아래 사람임을 확인합니다.</p>
+<div class="fe-h">증 서 의 중 요 한 취 지</div>
+<textarea class="fta" rows="9" aria-label="증서의 중요한 취지">1. 종    류: 약속어음
+2. 번    호: 자가○○○○○○○○
+3. 액    면: 금 ○○○원
+4. 발 행 일: 20○○. ○○. ○○.
+5. 지 급 기 일: 20○○. ○○. ○○.
+6. 지 급 지: ○○시
+7. 지급장소: ○○은행 ○○지점
+8. 수 취 인: ○○○</textarea>
+<div class="fe-h">최 종 소 지 인</div>
+<p class="fe-p"><span class="fe-lb">성명(상호)</span><input class="fi" placeholder="○○○" aria-label="최종소지인 성명">&nbsp;&nbsp;<span class="fe-lb">주소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○" aria-label="최종소지인 주소"></p>
+<div class="fe-h">지 급 여 부</div>
+<p class="fe-p">위 증서는 현재까지 지급되지 않았습니다. <input class="fi wl" placeholder="(지급은행 미제시증명서 첨부 — 해당하면)" aria-label="지급 여부 메모"></p>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="발행일"></div>
+<p class="fe-sign">발행인 <input class="fi" placeholder="○○○" aria-label="발행인 상호·대표자 성명(인감 날인)"> (인감도장)</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>발행인(어음을 만든 사람·회사)에게 부탁해 받는 서면입니다. 증권의 사본이 없을 때 「증서의 존재와 중요한 취지」를 소명하는 자료가 됩니다(민사소송법 §494①).<br>무기명·배서증권은 최종소지인을 엄격히 증명하기 어려워, 발행증명서에 신청인을 최종소지인으로 적고 발행인의 확인을 받아 내는 것이 실무입니다(민사소송실무 2026).<br>발행인이 회사이면 법인 인감을 찍고 법인 인감증명서를 함께 받아 두면 좋습니다.<br>자기앞수표는 발행은행에서 「미지급증명서」를 받습니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_s67_bal')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_s67_bal')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_s67_bal')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_s67_bal')">↺ 지우기</button></div><div class="fe-meta">※ 법원에 게시된 공식 양식이 따로 없는 서면이어서 법원공무원교육원 「민사소송실무」(2026)의 기재 항목대로 만든 작성례입니다. 📎 출처: 법원공무원교육원 「민사소송실무」(2026) 공시최고 — 신청이유의 소명(발행인의 증명서에 최종소지인을 신청인으로 기재) 설명에 맞추어 정리 · 근거: 민사소송법 제493조·제494조</div>
+</div></div>
+<div class="formbox" id="f3"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ③ · 증권을 가진 사람이 기일까지</span>권리신고서 (공시최고 사건)<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_s67_sg" data-file="권리신고서(공시최고).docx">
+<div class="fe-title">권 리 신 고 서</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">사&nbsp;&nbsp;&nbsp;건</span><input class="fi wl" placeholder="20○○카공○○○ 공시최고" aria-label="사건번호와 사건명"></p>
+<p class="fe-p"><span class="fe-lb">신 청 인</span><input class="fi" placeholder="○○○ (공시최고 신청인)" aria-label="신 청 인"></p>
+<p class="fe-p"><span class="fe-lb">신 고 인</span><input class="fi" placeholder="○○○ (증권을 가진 사람)" aria-label="신 고 인"></p>
+<div class="fe-gap"></div>
+<p class="fe-p">위 사건에 관하여 신고인은 공시최고된 아래 증서에 관하여 다음과 같이 권리를 신고하고 증서를 제출합니다.</p>
+<div class="fe-h">신 고 하 는 권 리</div>
+<textarea class="fta" rows="4" aria-label="신 고 하 는 권 리">신고인은 공시최고된 별지 목록 기재 약속어음(번호 자가○○○○○○○○, 액면 ○○○원)의 정당한 소지인으로서 어음상의 권리를 가지고 있습니다.</textarea>
+<div class="fe-h">신 고 이 유</div>
+<textarea class="fta" rows="10" aria-label="신 고 이 유">1. 신고인은 20○○. ○○. ○○. ○○○로부터 ○○대금의 지급을 위하여 위 어음을 배서·교부받아 지금까지 소지하고 있습니다(을 제1호증 어음 사본, 을 제2호증 거래 자료).
+2. 신청인은 위 어음을 분실하였다고 주장하나, 위 어음은 신청인의 뜻에 따라 유통되어 신고인이 정당하게 취득한 것입니다(또는: 신청인이 ○○○에게 교부한 것으로 분실·도난이 아닙니다).
+3. 따라서 위 어음에 대한 제권판결을 하여서는 안 됩니다.</textarea>
+<div class="fe-h">첨 부 서 류</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 을 제1호증 약속어음 사본(원본은 법원의 안내에 따라 제시·제출) 넣기">&nbsp;1. 을 제1호증 약속어음 사본(원본은 법원의 안내에 따라 제시·제출)</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 을 제2호증 거래 자료 넣기">&nbsp;2. 을 제2호증 거래 자료</span><span>1통</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">위 신고인 <input class="fi" placeholder="○○○" aria-label="작성자 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○지방법원 (공시최고 법원)" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>공시최고기일까지, 늦어도 <b>제권판결이 선고되기 전</b>에 공시최고 법원에 냅니다(민사소송법 §479②·§482·§495).<br>증권 원본을 제출하라는 최고가 함께 공고되므로, 원본은 법원 안내에 따라 제시·제출하고 반환 방법을 확인하십시오.<br>신고가 있으면 법원은 그 권리에 관한 재판이 확정될 때까지 절차를 중지하거나 권리를 유보하고 제권판결을 합니다(§485). 그 뒤 신청인을 상대로 어음금·소유 확인 소송으로 다툽니다.<br>접수 전 법원 민원실에 인지·송달료 납부 여부를 확인하십시오.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_s67_sg')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_s67_sg')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_s67_sg')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_s67_sg')">↺ 지우기</button></div><div class="fe-meta">※ 법원에 게시된 공식 양식이 따로 없는 서면이어서 법원공무원교육원 「민사소송실무」(2026)의 기재 항목대로 만든 작성례입니다. 📎 출처: 법원공무원교육원 「민사소송실무」(2026) 권리 또는 청구의 신고에 맞추어 정리 · 근거: 민사소송법 제479조·제482조·제485조·제495조</div>
+<div class="howto"><b>쓰는 요령</b> — 증권 원본은 법원 안내에 따라 제시하고, 사본을 붙이십시오.</div>
+</div></div>
+<div class="formbox" id="f4"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ④ · 제권판결을 안 날부터 1개월 안에</span>제권판결에 대한 불복의 소 소장<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_s67_bul" data-file="제권판결불복의소_소장.docx">
+<div class="fe-title">소&nbsp;&nbsp;&nbsp;&nbsp;장</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">원고</span><input class="fi" placeholder="○○○" aria-label="원고 성명(법인이면 상호·명칭)"> (주민등록번호 <input class="fi w14" placeholder="○○○○○○-○○○○○○○" aria-label="원고 주민등록번호(법인은 법인등록번호)">)</p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="원고 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="휴대전화 010-○○○○-○○○○ / 전자우편 ○○○@○○○" aria-label="원고 연락처"></p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">피고</span><input class="fi" placeholder="○○○" aria-label="피고 성명(법인이면 상호·명칭)"> (주민등록번호 <input class="fi w14" placeholder="○○○○○○-○○○○○○○" aria-label="피고 주민등록번호(법인은 법인등록번호)">)</p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="피고 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="알면 적고, 모르면 비워 둡니다" aria-label="피고 연락처"></p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">제권판결에 대한 불복의 소</span></p>
+<p class="fe-p"><span class="fe-lb">소송목적의 값</span><input class="fi w14" placeholder="○○○원 (접수 전 민원실 확인)" aria-label="소송목적의 값">&nbsp;&nbsp;<span class="fe-lb">인지액</span><input class="fi w10" placeholder="○○○원" aria-label="인지액">&nbsp;&nbsp;<span class="fe-lb">송달료</span><input class="fi w10" placeholder="○○○원" aria-label="송달료"></p>
+<div class="fe-h">청 구 취 지</div>
+<textarea class="fta" rows="5" aria-label="청구취지">1. ○○지방법원이 20○○. ○○. ○○. 20○○카공○○○ 공시최고 사건에 관하여 별지 목록 기재 증서에 대하여 한 제권판결을 취소한다.
+2. 소송비용은 피고가 부담한다.
+라는 판결을 구합니다.</textarea>
+<div class="fe-h">청 구 원 인</div>
+<textarea class="fta" rows="16" aria-label="청구원인">1. 제권판결
+   피고는 별지 목록 기재 약속어음을 분실하였다며 공시최고를 신청하여 20○○. ○○. ○○. 위 제권판결을 받았습니다. 원고는 20○○. ○○. ○○. 위 어음의 지급을 청구하였다가 위 제권판결이 있다는 것을 처음 알았습니다.
+
+2. 불복 사유(해당하는 것만)
+   가. 법률상 공시최고절차를 허가하지 아니할 경우(민사소송법 제490조 제2항 제1호): 피고는 위 어음을 분실·도난당한 것이 아니라 ○○○에게 스스로 교부한 것입니다(대법원 1989. 7. 11. 선고 87다카2445 판결).
+   나. 거짓 또는 부정한 방법으로 제권판결을 받은 때(같은 항 제7호): 피고는 위 어음이 원고에게 유통된 사실을 알면서도 분실하였다고 거짓으로 신청하였습니다.
+   다. 권리신고가 있었음에도 법률에 어긋나는 판결을 한 때(같은 항 제6호)
+
+3. 원고의 권리
+   원고는 20○○. ○○. ○○. 위 어음을 배서·교부받은 정당한 소지인입니다(갑 제1호증).
+
+4. 따라서 위 제권판결의 취소를 구합니다.</textarea>
+<div class="fe-h">입 증 방 법</div>
+<textarea class="fta" rows="4" aria-label="입증방법">1. 갑 제1호증 약속어음 사본
+2. 갑 제2호증 제권판결 등본
+3. 갑 제3호증 거래 자료·지급거절 자료</textarea>
+<div class="fe-h">첨 부 서 류</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 위 입증방법 넣기">&nbsp;1. 위 입증방법</span><span>각 1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 소장 부본 넣기">&nbsp;2. 소장 부본</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="3. 송달료 납부서 넣기">&nbsp;3. 송달료 납부서</span><span>1통</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="소장 작성일"></div>
+<p class="fe-sign">위 원고 <input class="fi" placeholder="○○○" aria-label="원고 성명(서명란)"> (날인 또는 서명)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○지방법원 (공시최고 법원)" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>제권판결에는 상소할 수 없고, 이 소로만 다툽니다. <b>공시최고 법원</b>에 <b>공시최고 신청인</b>을 피고로 냅니다(민사소송법 §490②).<br>제권판결이 있다는 것을 <b>안 날부터 1개월</b>(불변기간) 안에 내야 하고, 제척·거짓·재심 사유는 그 사유를 안 날부터 셉니다. 선고일부터 <b>3년</b>이 지나면 낼 수 없습니다(§491).<br>거짓 신청으로 입은 손해배상 청구를 함께 낼 수 있습니다(민사소송실무 2026). 소가와 인지액은 접수 전 민원실에 확인하십시오.<br>해당하지 않는 불복 사유는 지우십시오. 불복 사유는 §490②1호~8호로 정해져 있습니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_s67_bul')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_s67_bul')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_s67_bul')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_s67_bul')">↺ 지우기</button><a href="forms/MS_민사_소장.hwp" download>⬇ 공식 원본 양식(hwp)</a></div><div class="fe-meta">※ 전자소송포털 양식모음 「[민사] 소장」과 같은 칸 구성으로 만든 작성례입니다. 공식 원본(hwp)의 청구취지는 돈을 청구하는 예시이므로, 원본에 쓰실 때는 이 작성례의 청구취지·청구원인으로 바꿔 적으십시오. 📎 출처: 전자소송포털 양식모음 「[민사] 소장」의 칸 구성 + 법원공무원교육원 「민사소송실무」(2026) 제권판결에 대한 불복의 소 · 근거: 민사소송법 제490조·제491조</div>
+</div></div>
+</div></details>
+
+<details class="sec" id="s11"><summary>고충은 덜어드리고, 끝까지 곁에서 돕겠습니다<span class="sub">이런 분께 이런 서류를 작성해 드립니다 — 어음·수표를 잃어버린 분 · 증권을 가지고 있는데 공시최고가 들어온 분 · 주권·기타 증권을 잃어버린 분</span></summary>
+<div class="secbody">
+<div class="hire">
+<p>공시최고는 관할 하나, 기일 출석 하나만 놓쳐도 석 달 넘게 기다린 절차가 처음으로 돌아갑니다. 본 사무소에서는 증권 내용과 분실 경위를 정리해 관할 법원에 신청서를 작성하고, 만기 대응(공탁 요구)과 기일 준비, 제권판결 뒤 청구까지 이어서 돕습니다.</p>
+<p style="margin-top:10px"><b>· 어음·수표를 잃어버린 분</b><br>① 관할·신청 자격 검토 ② <b>공시최고신청서</b>와 별지 목록 ③ 발행인에게 보낼 <b>발행증명서</b> 양식과 <b>공탁 요구서</b> ④ 제권판결 뒤 <b>지급청구·어음금 소장</b>까지 준비합니다.</p>
+<p style="margin-top:10px"><b>· 증권을 가지고 있는데 공시최고가 들어온 분</b><br><b>권리신고서</b>, 어음금 청구 소장, 제권판결이 났다면 <b>불복의 소 소장</b>을 작성해 드립니다.</p>
+<p style="margin-top:10px"><b>· 주권·기타 증권을 잃어버린 분</b><br>회사 본점 소재지 관할 확인, 공시최고신청서와 제권판결 뒤 재발행 청구서를 준비합니다.</p>
+</div>
+<div class="warn"><span class="wt">⚠ 「분실」이 아닌데 분실로 신청하면 안 됩니다</span>부도를 피하거나 넘겨준 어음을 무효로 만들려고 거짓으로 공시최고를 신청하면 제권판결이 취소되고 손해배상 책임을 지며, 형사처벌 대상이 될 수 있습니다. 횡령·편취는 증권 반환 청구 등 다른 길로 해결하십시오.</div>
+</div></details>
+
+<details class="sec" id="s13"><summary>💰 비용 — 인지·송달료, 계산 과정 그대로<span class="sub">인지 → 송달료 → 그 밖의 비용, 계산 과정을 표로</span></summary>
+<div class="secbody">
+<div class="cost">
+<span class="ct">💰 비용 — 인지·송달료, 계산 과정 그대로</span>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>항목</th><th>계산</th><th>금액</th></tr>
+<tr><td data-l="항목"><b>① 인지</b></td><td data-l="계산">1,000원 — 민사소송 등 인지법 §9⑤1호(공시최고)</td><td data-l="금액">1,000원</td></tr>
+<tr><td data-l="항목"><b>② 송달료</b></td><td data-l="계산">5,640원 × 신청인 1명 × 3회분 (공시최고기일 통지 2회 + 제권판결 송달 1회, 송달료 납부기준)</td><td data-l="금액">16,920원</td></tr>
+<tr><td data-l="항목"><b>③ 공고 비용</b></td><td data-l="계산">공시최고 공고는 법원 홈페이지 공고란에 게시하므로 신문 공고비를 내지 않습니다(공고방법예규 §3, 민사소송실무 2026)</td><td data-l="금액">0원</td></tr>
+<tr><td data-l="항목"><b>합계</b></td><td data-l="계산">1,000원 + 16,920원</td><td data-l="금액"><b>17,920원</b></td></tr>
+<tr><td data-l="항목"><b>전자소송으로 내면</b></td><td data-l="계산">인지 1,000원 × 9/10 = 900원 (인지법 §16②) + 송달료 16,920원</td><td data-l="금액">17,820원</td></tr>
+<tr><td data-l="항목"><b>신문 분실광고를 낼 때</b></td><td data-l="계산">분실 사실을 소명하는 방법의 하나(경찰 분실신고 접수증으로 갈음 가능) — 광고비는 신문사마다 다름</td><td data-l="금액">신문사 요금</td></tr>
+<tr><td data-l="항목"><b>제권판결 뒤 돈을 받지 못해 소송할 때</b></td><td data-l="계산">어음금 청구 소송·지급명령 비용 — <a class="cl" href="민2-1_대여금.html">민2-1 카드</a>의 계산과 같음</td><td data-l="금액">청구액에 따라</td></tr>
+</table></div>
+<span style="font-size:13px;color:var(--muted)">송달료는 공시최고기일 통지 2회와 제권판결 송달 1회, 신청인 1명 기준입니다(민사소송실무 2026). 공고는 법원 홈페이지에 하므로 공고비가 들지 않습니다. 발행인이 공탁한 공탁금을 찾는 절차는 <a class="cl" href="공4-2_공탁금_회수청구.html">공4-2 카드</a>를 보십시오.</span>
+<div style="margin-top:11px; padding-top:10px; border-top:1px dashed #cfe6d6; color:#c0392b; font-weight:600; line-height:1.8;">※ 사건 정보를 입력하면 <span class="term">인지대<span class="bub">소장을 낼 때 법원에 내는 수수료. 소가가 클수록 많아지고, 전자소송은 10% 깎아 줍니다.</span></span>·송달료를 포함한 예상 금액을 <a href="https://sanlaw.co.kr/tools-calculator.html" style="color:#c0392b; text-decoration:underline; font-weight:700;">🧮 비용 계산기</a>에서 미리 확인할 수 있습니다.</div>
+</div>
+</div></details>
+
+<a href="https://sanlaw.co.kr/tools-calculator.html" class="cta">🧮 내 사건 비용 미리 계산하기</a>
+<div class="cb-box" id="cbBox">
+<style>
+.cb-box{margin:20px auto;max-width:660px;background:#fbf6ec;border:1px solid #e3cfa8;border-radius:14px;padding:16px 16px 14px;box-sizing:border-box}
+.cb-box .cb-t{font-weight:800;font-size:16.5px;color:#5a3b1c;text-align:center;margin:0 0 10px}
+.cb-box .cb-l{display:block;font-size:13px;font-weight:700;color:#7a5230;margin:8px 0 4px}
+.cb-box .cb-l small{font-weight:400;color:#8a7a62}
+.cb-box textarea{width:100%;box-sizing:border-box;border:1px solid #d9c7a3;border-radius:10px;padding:9px 12px;font:14px/1.6 'Pretendard',-apple-system,'Malgun Gothic',sans-serif;color:#2a2118;background:#fff;resize:vertical}
+.cb-box #cbAuto{min-height:120px;background:#fffdf8}
+.cb-box #cbMsg{min-height:70px}
+.cb-box textarea:focus{outline:2px solid #c8862d;outline-offset:1px}
+.cb-box .cb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.cb-box .cb-row a{display:flex;align-items:center;justify-content:center;gap:6px;flex:1 1 150px;text-align:center;border-radius:999px;padding:12px 14px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.cb-box .cb-k{background:#FEE500;color:#3c1e1e}.cb-box .cb-p{background:#c8862d;color:#fff}.cb-box .cb-m{background:#3d5a80;color:#fff}
+.cb-box .cb-n{font-size:12px;color:#8a7a62;text-align:center;margin:8px 0 0;line-height:1.5}
+.cb-box .cb-row a{white-space:nowrap}
+@media(max-width:520px){.cb-box .cb-row a{flex-basis:100%;padding:11px 14px}.cb-box textarea{font-size:16px}}
+.cb-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,460px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media print{.cb-box{display:none}}
+</style>
+<div class="cb-t">💬 이 내용으로 상담하기</div>
+<label class="cb-l" for="cbAuto">① 보고 계신 내용 <small>(자동으로 옮겨집니다 · 고쳐 쓰셔도 됩니다)</small></label>
+<textarea id="cbAuto"></textarea>
+<label class="cb-l" for="cbMsg">② 덧붙일 말씀 <small>(내 상황·궁금한 점)</small></label>
+<textarea id="cbMsg" placeholder="예) 제 경우에도 해당하는지, 언제까지 해야 하는지 궁금합니다."></textarea>
+<div class="cb-row">
+<a class="cb-k" id="cbKakao" href="https://pf.kakao.com/_znJqX/chat" target="_blank" rel="noopener">💬 카카오톡으로 보내기</a>
+<a class="cb-m" id="cbMail" href="mailto:rokfbi01@gmail.com">✉️ 이메일로 보내기</a>
+<a class="cb-p" href="tel:01037480825">📞 전화 010-3748-0825</a>
+</div>
+<p class="cb-n">카카오톡은 대화창이 열리면 <b>붙여넣기</b>만 하시면 됩니다 (PC: Ctrl+V · 휴대폰: 입력칸을 길게 눌러 붙여넣기).</p>
+<script>
+(function(){
+  var box=document.getElementById('cbBox'); if(!box) return;
+  var au=document.getElementById('cbAuto'), ta=document.getElementById('cbMsg'), dirty=false, last='';
+  if(box.getAttribute('data-msg') && !ta.value) ta.value=box.getAttribute('data-msg');
+  function clean(el){ if(!el) return ''; var c=el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.bub,script,style,button,.cb-box,.tt'),function(x){x.parentNode.removeChild(x);});
+    [].forEach.call(c.querySelectorAll('br'),function(x){x.parentNode.replaceChild(document.createTextNode(' '),x);});
+    return (c.textContent||'').replace(/\s+/g,' ').trim(); }
+  function title(){ return clean(document.querySelector('h1'))||document.title; }
+  function generic(){
+    var s=clean(document.querySelector('.tldr')||document.querySelector('.lead')||document.querySelector('main p'));
+    s=s.replace(/^⭐?\s*30초 결론부터\s*/,'');
+    var parts=s.split(/(?<=[.?!])\s+/), sum='';
+    for(var i=0;i<parts.length && sum.length<170;i++){ sum+=(sum?' ':'')+parts[i]; }
+    if(sum.length>240) sum=sum.slice(0,238)+'…';
+    return '보신 페이지: '+title()+(sum?'\n요약: '+sum:'');
+  }
+  function build(){
+    var body=''; try{ body=(typeof window.cbSummary==='function')?window.cbSummary():generic(); }catch(e){ body=generic(); }
+    return '[홈페이지 상담 문의]\n'+body;
+  }
+  function refresh(){ if(dirty) return; var v=build(); if(v!==last){ au.value=v; last=v; } }
+  au.addEventListener('input',function(){ dirty=true; });
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(refresh,350); }
+  document.addEventListener('change',function(e){ if(!box.contains(e.target)) later(); });
+  document.addEventListener('click',function(e){ if(!box.contains(e.target)) later(); });
+  window.addEventListener('hashchange',later);
+  refresh(); setTimeout(refresh,1500);
+  function full(){ refresh(); var m=ta.value.trim(); return au.value+(m?'\n\n덧붙일 말씀: '+m:''); }
+  function toast(m){ var t=document.createElement('div'); t.className='cb-toast'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },6500); }
+  function copy(text){
+    var ok=false;
+    try{ var x=document.createElement('textarea'); x.value=text; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); ok=document.execCommand('copy'); document.body.removeChild(x); }catch(e){}
+    if(!ok && navigator.clipboard && window.isSecureContext){ ok=true; navigator.clipboard.writeText(text).catch(function(){}); }
+    return ok;
+  }
+  document.getElementById('cbKakao').addEventListener('click',function(){
+    var ok=copy(full());
+    toast(ok?'상담 내용을 복사했습니다. 카카오톡 대화창에 붙여넣기 하시면 됩니다.':'카카오톡 창이 열리면 위 상담 내용을 복사해 붙여넣어 주세요.');
+  });
+  document.getElementById('cbMail').addEventListener('click',function(){
+    this.href='mailto:rokfbi01@gmail.com?subject='+encodeURIComponent('[홈페이지] '+title()+' 상담 문의')+'&body='+encodeURIComponent(full());
+  });
+})();
+</script>
+</div>
+
+
+
+<div class="src">
+근거 — 민법 제521조·제522조 · 민사소송법 제475조~제497조 · 민사소송규칙 제142조·제143조 · 민사소송 등 인지법 제9조·제16조 · 어음법 제70조·제72조·제73조·제77조·제78조·제79조 · 수표법 제29조·제51조 · 상법 제360조 · 『민사소송실무』(법원공무원교육원, 2026) 제38장 공시최고절차 · 대법원 1994. 10. 11. 선고 94다18614 판결 · 대법원 1989. 7. 11. 선고 87다카2445 판결.<br>
+※ 가상사례의 인명·날짜·금액은 설명을 위한 것입니다. 법령·판례는 국가법령정보센터·사법정보공개포털 원문과 대조했습니다. 본 자료는 일반적인 법률정보로, 개별 사건의 법률자문이 아니며 결과를 보장하지 않습니다.
+</div>
+<style>
+/* ── 양식 작성기(Form Engine) 2026-12-06 — 공식 양식 모양 그대로 화면에서 빈칸 채우기 → Word(.docx)·인쇄 ── */
+.fe{background:#fff;border:1px solid #cdc3b1;border-radius:4px;padding:30px 30px 24px;margin:12px auto;max-width:660px;font-family:'Batang','바탕','Nanum Myeongjo','Noto Serif KR',serif;font-size:14.5px;line-height:1.95;color:#111;box-shadow:0 1px 5px rgba(60,40,10,.08);word-break:keep-all;overflow-wrap:anywhere;}
+.fe::after{content:"";display:block;clear:both;}
+.fe-stamp{float:right;border:1px solid #333;padding:3px 10px;font-size:12.5px;line-height:1.55;margin:0 0 8px 12px;text-align:center;white-space:nowrap;}
+.fe-title{text-align:center;font-size:21px;font-weight:700;letter-spacing:.1em;margin:2px 0 0;}
+.fe-sub{text-align:center;font-size:14px;margin:0 0 6px;}
+.fe-h{clear:both;text-align:center;font-weight:700;letter-spacing:.45em;margin:18px 0 6px;}
+.fe-p{margin:1px 0;}
+.fe-gap{height:.8em;}
+.fe-ind{padding-left:6.8em;}
+.fe-ind2{padding-left:1.6em;}
+.fe-lb{display:inline-block;min-width:6.8em;font-weight:700;}
+.fe-att{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:1px 0;}
+.fe-att>span:last-child{white-space:nowrap;}
+.fe .fx{width:15px;height:15px;margin:0 6px 0 0;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-off{color:#b3a993;text-decoration:line-through;}
+.fe select.fi{width:auto;padding:0 2px;}
+.fe-date{text-align:center;margin:18px 0 8px;}
+.fe-sign{text-align:right;margin:6px 0;}
+.fe-court{text-align:right;font-weight:700;margin:14px 0 8px;}
+.fe-note{border:1px solid #555;padding:8px 13px;font-size:13px;line-height:1.75;margin-top:14px;}
+.fe-pb{clear:both;border:0;border-top:2px dashed #b9ab92;margin:26px -30px 18px;height:0;position:relative;}
+.fe-pb::after{content:"여기서 다음 장(별지)으로 넘어갑니다";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:#fff;padding:0 8px;font-family:'Pretendard',sans-serif;font-size:11.5px;color:#8a7a5c;white-space:nowrap;}
+.fe .fi{font:inherit;line-height:1.5;border:0;border-bottom:1.5px solid #b08d57;background:#fff6df;color:#0b3d91;padding:0 4px;margin:0 1px;width:7.5em;max-width:100%;border-radius:3px 3px 0 0;box-sizing:border-box;vertical-align:baseline;}
+.fe .fi.w2{width:2.7em;}.fe .fi.w3{width:3.8em;}.fe .fi.w5{width:5.6em;}.fe .fi.w10{width:10.5em;}.fe .fi.w14{width:14.5em;}.fe .fi.wl{width:calc(100% - 7em);min-width:9em;}
+.fe .fi:focus{outline:2px solid #1d5aa6;outline-offset:1px;background:#fff;}
+.fe .fi::placeholder{color:#a8977a;opacity:1;}
+.fe .fta{display:block;width:100%;box-sizing:border-box;font:inherit;line-height:1.85;border:1px dashed #b08d57;border-radius:4px;background:#fffcf3;color:#0b3d91;padding:8px 10px;min-height:10em;resize:vertical;}
+.fe .fta:focus{outline:2px solid #1d5aa6;background:#fff;}
+.fe-meta{font-family:'Pretendard',sans-serif;font-size:12px;color:#7a6c55;line-height:1.6;margin:6px auto 0;max-width:660px;}
+.fe-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px auto 4px;max-width:660px;}
+.fe-tools button,.fe-tools a{font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:700;color:#7a5a1c;background:#fff;border:1px solid #b08d57;border-radius:8px;padding:8px 13px;cursor:pointer;text-decoration:none;line-height:1.4;}
+.fe-tools button:hover,.fe-tools a:hover{background:#b08d57;color:#fff;}
+.fe-tools .fe-main{background:#1d5aa6;border-color:#1d5aa6;color:#fff;}
+.fe-tools .fe-main:hover{background:#164a8c;}
+.fe-tbw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0;}
+.fe-tb{width:100%;min-width:480px;border-collapse:collapse;font-size:13.5px;line-height:1.6;table-layout:fixed;}
+.fe-tb th,.fe-tb td{border:1px solid #333;padding:4px 6px;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere;}
+.fe-tb th{background:#f3efe6;font-weight:700;text-align:center;}
+.fe-tb .fi{width:100%;margin:0;}
+.fe-tb .fi.w5{width:5.6em;}
+.fe .fck{width:15px;height:15px;margin:0 2px 0 4px;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-sm{font-size:12.5px;line-height:1.7;}
+.fe-help{font-family:'Pretendard',sans-serif;font-size:13px;color:#4a3f2e;background:#f3f7fd;border-left:4px solid #1d5aa6;border-radius:0 8px 8px 0;padding:9px 13px;margin:10px auto;max-width:660px;line-height:1.75;}
+@media (max-width:520px){
+  .fe{padding:20px 13px 16px;font-size:13.5px;line-height:1.9;}
+  .fe-title{font-size:18px;}
+  .fe-ind{padding-left:1.4em;}
+  .fe-lb{min-width:0;margin-right:.3em;}
+  .fe-pb{margin:22px -13px 16px;}
+  .fe-stamp{font-size:11.5px;padding:2px 7px;}
+  .fe .fi.wl{width:100%;}
+  .fe-tb{min-width:0;font-size:12.5px;}
+  .fe-tb th,.fe-tb td{padding:3px 4px;}
+  .fe-tb .fi.w5{width:100%;}
+}
+@media print{
+  .fe .fx,.fe-off{display:none !important;}
+  .fe-tools,.fe-help,.fe-meta{display:none !important;}
+  .fe{box-shadow:none;border:0;padding:0;}
+  .fe .fi,.fe .fta{border:0;background:none;color:#000;}
+}
+</style>
+<script>
+/* 양식 작성기 — 입력한 내용은 저장·전송하지 않고, 이 브라우저 안에서만 파일로 만듭니다. */
+(function(){
+  if(window.FE) return;
+  var W_TXT=9638, LB=1900; /* A4(11906) − 좌우 여백 20mm(1134×2), 단위 twip */
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function blank(el){var n=Math.max(3,Math.round((el.offsetWidth||80)/14));return new Array(n+1).join('　').slice(0,Math.min(n,10));}
+  function val(el){var v=(el.value||'').replace(/\s+$/,'');return v?v:blank(el);}
+  /* 화면의 한 줄(블록)을 [{t:글자,b:굵게,br:줄바꿈}] 조각으로 */
+  function segs(node,bold,out){
+    out=out||[];
+    node.childNodes.forEach(function(c){
+      if(c.nodeType===3){var t=c.nodeValue.replace(/[\t\r\n ]+/g,' ');if(t)out.push({t:t,b:bold});}
+      else if(c.nodeType===1){
+        var tg=c.tagName;
+        if(tg==='INPUT'){if(c.classList.contains('fck')){out.push({t:c.checked?'■':'□',b:bold});return;}if(c.type==='checkbox'||c.type==='radio')return;out.push({t:val(c),b:bold,f:!!c.value});}
+        else if(tg==='SELECT'){var o=c.options[c.selectedIndex];out.push({t:o?o.text:'',b:bold});}
+        else if(c.classList&&c.classList.contains('fe-lb')){out.push({t:c.textContent.replace(/\s+/g,' ').trim(),b:true,tab:1});}
+        else if(c.classList&&c.classList.contains('fe-no')){out.push({t:c.getAttribute('data-n')||c.textContent,b:bold});}
+        else if(tg==='BR'){out.push({br:1});}
+        else if(tg==='B'||tg==='STRONG'){segs(c,true,out);}
+        else if(tg==='TEXTAREA'){}
+        else segs(c,bold,out);
+      }
+    });
+    return out;
+  }
+  function trimSegs(a){
+    while(a.length&&a[0].t!==undefined&&!a[0].t.trim()){a.shift();}
+    if(a.length&&a[0].t!==undefined)a[0].t=a[0].t.replace(/^ +/,'');
+    var l=a.length-1; if(l>=0&&a[l].t!==undefined)a[l].t=a[l].t.replace(/ +$/,'');
+    return a;
+  }
+  /* ── 블록 목록(데이터) 만들기: 화면 모양과 출력 모양을 같은 자료에서 ── */
+  function blocks(fe){
+    var B=[],no=0;
+    Array.prototype.forEach.call(fe.children,function(el){
+      var c=el.classList;
+      if(c.contains('fe-h'))no=0;
+      var ck=el.querySelector('input.fx');
+      if(ck&&!ck.checked)return;
+      var nn=el.querySelector('.fe-no');
+      if(nn){no++;nn.setAttribute('data-n',no+'.');}
+      if(c.contains('fe-pb')){B.push({k:'pb'});return;}
+      var tb=el.tagName==='TABLE'?el:(c.contains('fe-tbw')?el.querySelector('table'):null);
+      if(tb){var cw=(tb.getAttribute('data-cols')||'').split(',').map(Number).filter(function(n){return n>0;});var R=[];
+        Array.prototype.forEach.call(tb.rows,function(tr){var row=[];Array.prototype.forEach.call(tr.cells,function(td){row.push({s:trimSegs(segs(td,td.tagName==='TH')),h:td.tagName==='TH',cs:td.colSpan||1});});R.push(row);});
+        var n=0;if(R.length)R[0].forEach(function(x){n+=x.cs;});if(cw.length!==n){cw=[];for(var i=0;i<n;i++)cw.push(1);}
+        B.push({k:'tbl',cw:cw,R:R});return;}
+      if(el.tagName==='TEXTAREA'){(el.value||'').split('\n').forEach(function(line){B.push({k:'p',s:[{t:line}],pre:1});});return;}
+      if(c.contains('fe-gap')){B.push({k:'p',s:[]});return;}
+      if(c.contains('fe-att')){var sp=el.children;B.push({k:'att',s:trimSegs(segs(sp[0],false)),r:trimSegs(segs(sp[1],false))});return;}
+      if(c.contains('fe-note')){var lines=[[]];segs(el,false).forEach(function(x){if(x.br)lines.push([]);else lines[lines.length-1].push(x);});B.push({k:'note',L:lines.map(trimSegs).filter(function(l){return l.length;})});return;}
+      var k='p';
+      ['stamp','title','sub','h','date','sign','court'].forEach(function(n){if(c.contains('fe-'+n))k=n;});
+      B.push({k:k,s:trimSegs(segs(el,false)),ind:c.contains('fe-ind')?1:(c.contains('fe-ind2')?2:0)});
+    });
+    return B;
+  }
+  /* ── Word(.docx) 만들기 ── */
+  function run(x,o){
+    if(x.br)return '<w:r><w:br/></w:r>';
+    if(x.tab){return run({t:x.t,b:x.b},o)+'<w:r><w:tab/></w:r>';}
+    var rp='';if(x.b||o.b)rp+='<w:b/>';if(o.sz)rp+='<w:sz w:val="'+o.sz+'"/><w:szCs w:val="'+o.sz+'"/>';if(o.sp)rp+='<w:spacing w:val="'+o.sp+'"/>';
+    return '<w:r>'+(rp?'<w:rPr>'+rp+'</w:rPr>':'')+'<w:t xml:space="preserve">'+esc(x.t)+'</w:t></w:r>';
+  }
+  function para(s,o){
+    o=o||{};var pp='';
+    var lt=s.some(function(x){return x.tab;});
+    if(o.tab)pp+='<w:tabs><w:tab w:val="right" w:pos="'+(o.tabPos||W_TXT)+'"/></w:tabs>';
+    else if(lt)pp+='<w:tabs><w:tab w:val="left" w:pos="'+LB+'"/></w:tabs>';
+    if(o.bdr)pp+='<w:pBdr><w:top w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:left w:val="single" w:sz="6" w:space="4" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:right w:val="single" w:sz="6" w:space="4" w:color="000000"/></w:pBdr>';
+    pp+='<w:spacing w:before="'+(o.before||0)+'" w:after="'+(o.after||0)+'"/>';
+    if(o.indL||o.indR)pp+='<w:ind w:left="'+(o.indL||0)+'" w:right="'+(o.indR||0)+'"/>';
+    if(o.jc)pp+='<w:jc w:val="'+o.jc+'"/>';
+    if(o.keep)pp+='<w:keepNext/>';
+    var r=s.map(function(x){return run(x,o);}).join('');
+    if(o.tail)r+='<w:r><w:tab/></w:r>'+o.tail.map(function(x){return run(x,o);}).join('');
+    return '<w:p><w:pPr>'+pp+'</w:pPr>'+r+'</w:p>';
+  }
+  function docXml(B){
+    var b=[];
+    B.forEach(function(x){
+      switch(x.k){
+        case 'pb':b.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');break;
+        case 'tbl':(function(){var tot=x.cw.reduce(function(a,v){return a+v;},0);var gw=x.cw.map(function(v){return Math.round(W_TXT*v/tot);});
+          var t='<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:color="000000"/></w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+gw.map(function(v){return '<w:gridCol w:w="'+v+'"/>';}).join('')+'</w:tblGrid>';
+          x.R.forEach(function(row){t+='<w:tr>';var ci=0;row.forEach(function(cell){var w=0;for(var k=0;k<cell.cs;k++)w+=gw[ci+k]||0;ci+=cell.cs;
+            t+='<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(cell.cs>1?'<w:gridSpan w:val="'+cell.cs+'"/>':'')+(cell.h?'<w:shd w:val="clear" w:color="auto" w:fill="F3EFE6"/>':'')+'<w:vAlign w:val="center"/></w:tcPr>'+para(cell.s,{sz:19,jc:cell.h?'center':null,b:cell.h?1:0,before:20,after:20})+'</w:tc>';});t+='</w:tr>';});
+          b.push(t+'</w:tbl>');b.push(para([],{after:40}));})();break;
+        case 'stamp':b.push(para(x.s,{jc:'center',indL:W_TXT-2600,bdr:1,sz:20,after:60}));break;
+        case 'title':b.push(para(x.s,{jc:'center',b:1,sz:32,sp:30,before:120,after:40}));break;
+        case 'sub':b.push(para(x.s,{jc:'center',sz:22,after:160}));break;
+        case 'h':b.push(para(x.s,{jc:'center',b:1,sz:24,before:240,after:100,keep:1}));break;
+        case 'date':b.push(para(x.s,{jc:'center',before:280,after:120}));break;
+        case 'sign':b.push(para(x.s,{jc:'right',indR:200,after:40}));break;
+        case 'court':b.push(para(x.s,{jc:'right',b:1,sz:24,before:200,after:160}));break;
+        case 'att':b.push(para(x.s,{tab:1,tail:x.r}));break;
+        case 'note':
+          b.push('<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/></w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="'+W_TXT+'"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="'+W_TXT+'" w:type="dxa"/></w:tcPr>'+x.L.map(function(l){return para(l,{sz:20});}).join('')+'</w:tc></w:tr></w:tbl>');
+          b.push(para([],{}));break;
+        default:b.push(para(x.s,{indL:x.ind===1?LB:(x.ind===2?320:0)}));
+      }
+    });
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+b.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  }
+  var STY='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="바탕" w:eastAsia="바탕" w:hAnsi="바탕" w:cs="바탕"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="312" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="a"><w:name w:val="Normal"/></w:style></w:styles>';
+  var CT='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  var RELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  var DRELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  /* 압축하지 않는(store) zip — 외부 라이브러리 없이 */
+  var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+  function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+  function u8(s){return new TextEncoder().encode(s);}
+  function zip(files){
+    var parts=[],central=[],off=0;
+    function h16(v){return [v&255,(v>>>8)&255];}function h32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+    files.forEach(function(f){
+      var name=u8(f[0]),data=u8(f[1]),crc=crc32(data);
+      var loc=[].concat(h32(0x04034b50),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0));
+      parts.push(new Uint8Array(loc),name,data);
+      central.push([].concat(h32(0x02014b50),h16(20),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0),h16(0),h16(0),h16(0),h32(0),h32(off)),name);
+      off+=loc.length+name.length+data.length;
+    });
+    var cdSize=0,cd=[];central.forEach(function(x){var a=Array.isArray(x)?new Uint8Array(x):x;cd.push(a);cdSize+=a.length;});
+    var end=new Uint8Array([].concat(h32(0x06054b50),h16(0),h16(0),h16(files.length),h16(files.length),h32(cdSize),h32(off),h16(0)));
+    return new Blob(parts.concat(cd,[end]),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  }
+  function fe(id){return document.getElementById(id);}
+  function toast(m){if(window._toast){_toast(m);return;}alert(m);}
+  function save(blob,fn){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+  /* ── 인쇄용 A4 문서 ── */
+  function printHtml(B,title){
+    function s2h(s){return s.map(function(x){return x.br?'<br>':(x.tab?'<b class="lb">'+esc(x.t)+'</b>':(x.b?'<b>'+esc(x.t)+'</b>':esc(x.t)));}).join('');}
+    var h=B.map(function(x){
+      switch(x.k){
+        case 'pb':return '<div class="pb"></div>';
+        case 'tbl':var tot=x.cw.reduce(function(a,v){return a+v;},0);return '<table class="tb"><colgroup>'+x.cw.map(function(v){return '<col style="width:'+(100*v/tot).toFixed(2)+'%">';}).join('')+'</colgroup>'+x.R.map(function(r){return '<tr>'+r.map(function(c){var tg=c.h?'th':'td';return '<'+tg+(c.cs>1?' colspan="'+c.cs+'"':'')+'>'+(s2h(c.s)||'&nbsp;')+'</'+tg+'>';}).join('')+'</tr>';}).join('')+'</table>';
+        case 'att':return '<div class="att"><span>'+s2h(x.s)+'</span><span>'+s2h(x.r)+'</span></div>';
+        case 'note':return '<div class="note">'+x.L.map(s2h).join('<br>')+'</div>';
+        default:return '<div class="'+x.k+(x.ind?' ind'+x.ind:'')+(x.pre?' pre':'')+'">'+(s2h(x.s)||'&nbsp;')+'</div>';
+      }
+    }).join('');
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4;margin:20mm;}body{margin:0;font-family:"Batang","바탕","Nanum Myeongjo",serif;font-size:11pt;line-height:1.6;color:#000;word-break:keep-all;}.stamp{float:right;border:1px solid #000;padding:2pt 8pt;font-size:10pt;}.title{text-align:center;font-size:16pt;font-weight:700;letter-spacing:1.5pt;margin-top:6pt;}.sub{text-align:center;margin-bottom:8pt;}.h{clear:both;text-align:center;font-weight:700;font-size:12pt;margin:12pt 0 5pt;page-break-after:avoid;}.ind1{padding-left:33.5mm;}.lb{display:inline-block;min-width:33.5mm;}.ind2{padding-left:5.6mm;}.pre{white-space:pre-wrap;}.att{display:flex;justify-content:space-between;gap:10pt;}.date{text-align:center;margin:14pt 0 6pt;}.sign{text-align:right;margin-right:4mm;}.court{text-align:right;font-weight:700;font-size:12pt;margin:10pt 0 8pt;}.note{border:1px solid #000;padding:5pt 8pt;font-size:10pt;margin-top:10pt;}.pb{page-break-after:always;height:0;}.tb{width:100%;border-collapse:collapse;table-layout:fixed;margin:4pt 0 6pt;}.tb th,.tb td{border:1px solid #000;padding:2pt 4pt;font-size:9.5pt;line-height:1.45;vertical-align:middle;}.tb th{background:#eee;}</style></head><body>'+h+'</body></html>';
+  }
+  function renum(f){var no=0;Array.prototype.forEach.call(f.children,function(el){if(el.classList.contains('fe-h'))no=0;var ck=el.querySelector('input.fx');var nn=el.querySelector('.fe-no');if(!nn)return;if(ck&&!ck.checked){el.classList.add('fe-off');nn.textContent='–';return;}el.classList.remove('fe-off');no++;nn.textContent=no+'.';});}
+  document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('fx')){var f=t.closest('.fe');if(f)renum(f);}});
+  document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.fe').forEach(renum);});
+  window.FE={
+    docx:function(id){var f=fe(id);if(!f)return;var B=blocks(f);var blob=zip([['[Content_Types].xml',CT],['_rels/.rels',RELS],['word/document.xml',docXml(B)],['word/_rels/document.xml.rels',DRELS],['word/styles.xml',STY]]);save(blob,f.getAttribute('data-file')||'서류.docx');toast('Word 파일을 내려받았습니다 — 한글·워드에서 열어 확인하세요');},
+    print:function(id){var f=fe(id);if(!f)return;var doc=printHtml(blocks(f),f.getAttribute('data-file')||'서류');var w=window.open('','_blank');if(w){w.document.open();w.document.write(doc);w.document.close();w.focus();setTimeout(function(){w.print();},350);return;}var fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);fr.contentDocument.open();fr.contentDocument.write(doc);fr.contentDocument.close();setTimeout(function(){fr.contentWindow.focus();fr.contentWindow.print();setTimeout(function(){fr.remove();},2000);},350);},
+    text:function(id){var f=fe(id);if(!f)return '';return blocks(f).map(function(x){if(x.k==='pb')return '\n──────── (다음 장) ────────\n';if(x.k==='tbl')return x.R.map(function(r){return r.map(function(c){return c.s.map(function(y){return y.br?' ':y.t;}).join('');}).join(' | ');}).join('\n');if(x.k==='att')return x.s.map(function(y){return y.t;}).join('')+'    '+x.r.map(function(y){return y.t;}).join('');if(x.k==='note')return x.L.map(function(l){return l.map(function(y){return y.t;}).join('');}).join('\n');var t=(x.s||[]).map(function(y){return y.br?'\n':(y.tab?y.t+'  ':y.t);}).join('');if(x.k==='title'||x.k==='sub'||x.k==='h'||x.k==='date')t='          '+t;return t;}).join('\n');},
+    copy:function(id){var t=FE.text(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('서류 내용을 복사했습니다');},function(){toast('복사하지 못했습니다');});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('서류 내용을 복사했습니다');}catch(e){}a.remove();}},
+    reset:function(id){var f=fe(id);if(!f)return;if(!confirm('이 서류에 적은 내용을 모두 지울까요?'))return;f.querySelectorAll('input.fi').forEach(function(i){i.value='';});f.querySelectorAll('textarea.fta').forEach(function(t){t.value=t.defaultValue;});}
+  };
+})();
+</script>
+<script>
+(function(){
+  var terms=document.querySelectorAll('.term');
+  terms.forEach(function(t){
+    t.setAttribute('tabindex','0');
+    t.addEventListener('click',function(e){e.stopPropagation();var w=t.classList.contains('on');terms.forEach(function(x){x.classList.remove('on');});if(!w)t.classList.add('on');});
+  });
+  document.addEventListener('click',function(){terms.forEach(function(x){x.classList.remove('on');});});
+})();
+
+(function(){
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var el=document.querySelector(a.getAttribute('href'));
+      if(el&&el.tagName==='DETAILS')el.open=true;
+    });
+  });
+  var btn=document.getElementById('allBtn');
+  if(!btn)return;
+  function toggleAll(){
+    var opening=btn.textContent.indexOf('펼치기')>-1;
+    document.querySelectorAll('details.sec').forEach(function(d){d.open=opening;});
+    document.querySelectorAll('.formbox').forEach(function(fb){
+      fb.classList.toggle('open',opening);
+      var body=fb.querySelector('.fold-body');
+      if(body)body.style.display=opening?'block':'none';
+    });
+    btn.textContent=opening?'전체 접기':'전체 펼치기';
+  }
+  btn.addEventListener('click',toggleAll);
+  btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAll();}});
+})();
+(function(){
+  /* 인쇄할 때 접힌 섹션도 함께 나오도록 — 인쇄 전 모두 펼치고, 인쇄 후 원래대로 */
+  var secs=document.querySelectorAll('details.sec');
+  var btn=document.getElementById('allBtn');
+  var saved=null;
+  function sync(){
+    if(!btn||saved)return;
+    var all=secs.length>0;
+    secs.forEach(function(d){if(!d.open)all=false;});
+    btn.textContent=all?'전체 접기':'전체 펼치기';
+  }
+  secs.forEach(function(d){d.addEventListener('toggle',sync);});
+  window.addEventListener('beforeprint',function(){
+    if(saved)return;
+    saved=[];
+    secs.forEach(function(d){saved.push(d.open);d.open=true;});
+  });
+  window.addEventListener('afterprint',function(){
+    if(!saved)return;
+    var s=saved;
+    secs.forEach(function(d,i){d.open=s[i];});
+    saved=null;
+    setTimeout(sync,0);
+  });
+})();
+function toggleFold(b){var fb=b.parentElement;var body=b.nextElementSibling;var open=fb.classList.toggle('open');if(body){body.style.display=open?'block':'none';}}
+(function(){
+  /* 같은 카드 안 링크(작성례 ①·💰 비용·목차) — 접힌 섹션과 작성례를 펼친 뒤 그 자리로 이동 */
+  function openTo(el){
+    for(var p=el;p;p=p.parentElement){
+      if(p.tagName==='DETAILS')p.open=true;
+      if(p.classList&&p.classList.contains('formbox')&&!p.classList.contains('open')){p.classList.add('open');var fb=p.querySelector('.fold-body');if(fb)fb.style.display='block';}
+    }
+  }
+  function go(id,smooth){
+    var el=id&&document.getElementById(id); if(!el)return false;
+    openTo(el);
+    var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({behavior:(smooth&&!rm)?'smooth':'auto',block:'start'});
+    return true;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null; if(!a)return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1));
+    if(go(id,true)){e.preventDefault();if(history.replaceState)history.replaceState(null,'','#'+id);}
+  });
+  if(location.hash){var h=decodeURIComponent(location.hash.slice(1));setTimeout(function(){go(h,false);},60);}
+})();
+function _ft(id){var e=document.getElementById(id);return e?e.innerText.replace(/\n{3,}/g,'\n\n').trim():'';}
+function _toast(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#241a10;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:200;opacity:0;transition:.2s';document.body.appendChild(d);requestAnimationFrame(function(){d.style.opacity='1';});setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove();},200);},1600);}
+function copyForm(id){var t=_ft(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){_toast('작성례가 복사되었습니다');},function(){_fb(t);});}else{_fb(t);}}
+function _fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');_toast('작성례가 복사되었습니다');}catch(e){_toast('복사 실패 — 직접 선택해 주세요');}document.body.removeChild(a);}
+function printForm(id){var t=_ft(id).replace(/</g,'&lt;');var w=window.open('','_blank');w.document.write('<pre style="font-family:Nanum Myeongjo,serif;font-size:14px;white-space:pre-wrap;padding:24px;line-height:1.6">'+t+'</pre>');w.document.close();w.focus();w.print();}
+function downloadForm(id,fn){var t=_ft(id);var b=new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a);},120);_toast('작성례를 내려받았습니다');}
+</script>
+<script>
+/* 2026-11-16 메일 단추 — PC에 메일 프로그램이 연결되어 있지 않으면 mailto 링크가 크롬 첫 화면만 여는 일이 많다.
+   그래서 PC에서는 Gmail 편지쓰기 화면을 받는 사람·제목·본문을 채워 새 탭으로 바로 열고, 내용은 복사해 둔다(네이버·다음 메일용).
+   휴대폰은 메일 앱이 그대로 열리므로 손대지 않는다. */
+(function(){
+  if(window.__sanMailFix) return; window.__sanMailFix=1;
+  if(/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)) return;
+  function qp(s,k){ var m=s.match(new RegExp('(?:^|&)'+k+'=([^&]*)','i')); if(!m) return ''; try{ return decodeURIComponent(m[1]); }catch(e){ return m[1]; } }
+  function copy(t){ try{ var x=document.createElement('textarea'); x.value=t; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); var ok=document.execCommand('copy'); document.body.removeChild(x); return ok; }catch(e){ return false; } }
+  function toast(m){ var t=document.createElement('div'); t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100001;max-width:min(92vw,480px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },8000); }
+  document.addEventListener('click',function(e){
+    var a=(e.target&&e.target.closest)?e.target.closest('a[href^="mailto:"]'):null; if(!a||e.defaultPrevented) return;
+    var h=a.getAttribute('href').slice(7), i=h.indexOf('?'), to, q=i<0?'':h.slice(i+1);
+    try{ to=decodeURIComponent(i<0?h:h.slice(0,i)); }catch(x){ to=i<0?h:h.slice(0,i); }
+    var su=qp(q,'subject'), body=qp(q,'body'), keep=body.length, b, u, note='\n\n…(내용이 길어 일부만 담았습니다. 전체 내용은 복사되어 있으니 붙여넣어 주세요.)';
+    for(;;){ b=keep<body.length?body.slice(0,keep)+note:body;
+      u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+(su?'&su='+encodeURIComponent(su):'')+(b?'&body='+encodeURIComponent(b):'');
+      if(u.length<7500||keep<300) break; keep=Math.floor(keep*0.75); }
+    e.preventDefault();
+    var copied=body?copy(body):false;
+    var w=window.open(u,'_blank'); if(w){ try{ w.opener=null; }catch(x){} } else { location.href=u; return; }
+    toast('Gmail 편지쓰기 창을 열었습니다. 받는 사람·제목·내용이 채워져 있으니 확인하고 보내기만 누르시면 됩니다.'+(copied?' 네이버·다음 메일을 쓰시면 내용이 복사되어 있으니 그 메일 본문에 붙여넣기(Ctrl+V) 하세요.':' 다른 메일을 쓰시면 받는 사람을 '+to+' 로 적어 보내 주세요.'));
+  });
+})();
+</script>
+</body>
+</html>
