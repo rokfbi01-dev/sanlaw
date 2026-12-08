@@ -16361,26 +16361,41 @@ body.sx-simple .sx-feeNote{display:block;}   /* 수임 범위·협의조정·당
   .mbtn:hover,.mbtn:focus-visible{filter:brightness(1.04) saturate(1.2);transform:translateY(-3px);box-shadow:0 9px 18px rgba(30,40,80,.24);outline:none;}
   .mbtn:focus-visible{box-shadow:0 0 0 3px #1f6fe0,0 9px 18px rgba(30,40,80,.24);}
   .mbtn:active{transform:translateY(1px);border-bottom-width:2px;box-shadow:0 1px 3px rgba(30,40,80,.2);}
-  /* 단추마다 다른 밝은 색(7색이 차례로 돌아감) + 같은 계열 진한 글씨 */
-  .mgrid>.mbtn:nth-child(7n+1){background:linear-gradient(180deg,#8fd6ff,#5cc2f7);color:#062f4b;} /* 하늘 */
-  .mgrid>.mbtn:nth-child(7n+2){background:linear-gradient(180deg,#ffc679,#ffa646);color:#452000;} /* 주황 */
-  .mgrid>.mbtn:nth-child(7n+3){background:linear-gradient(180deg,#c2ec7c,#9ddb4b);color:#1d3a00;} /* 연두 */
-  .mgrid>.mbtn:nth-child(7n+4){background:linear-gradient(180deg,#d3bfff,#b598ff);color:#2b0f6e;} /* 보라 */
-  .mgrid>.mbtn:nth-child(7n+5){background:linear-gradient(180deg,#ffc2da,#ff9cc3);color:#5a0b30;} /* 분홍 */
-  .mgrid>.mbtn:nth-child(7n+6){background:linear-gradient(180deg,#fff08a,#ffd84a);color:#3d2e00;} /* 노랑 */
-  .mgrid>.mbtn:nth-child(7n+7){background:linear-gradient(180deg,#a6f0dc,#62dbba);color:#003d2e;} /* 민트 */
-  .mgrid>.mbtn .ref{color:inherit;opacity:.85;}
-  .mgrid>.mbtn:hover,.mgrid>.mbtn:focus-visible{color:inherit;}
-  /* 분야 제목 띠 — 분야마다 진한 색 바탕 + 흰 글씨로 또렷하게 구분 */
-  .mcat>h3{color:#fff;font-size:15.5px;border-bottom:0;}
-  .mcat.re>h3{background:#1f6fe0;color:#fff;}
-  .mcat.corp>h3{background:#c25600;color:#fff;}
-  .mcat.civil>h3{background:#2e7d32;color:#fff;}
-  .mcat.family>h3{background:#6a3fd1;color:#fff;}
-  .mcat.type>h3{background:#c2185b;color:#fff;}
-  .mcat.type>h3 small{color:#ffe3ef;}
-  .mcat.re{border-color:#1f6fe0;} .mcat.corp{border-color:#c25600;} .mcat.civil{border-color:#2e7d32;}
-  .mcat.family{border-color:#6a3fd1;} .mcat.type{border-color:#c2185b;}
+  /* 메인메뉴 단추 — 분야마다 한 가지 색(부동산 청 · 법인 적 · 민사 그린 · 가사 황 · 등기유형 보라), 흰 글씨(황은 진한 글씨) */
+  .mbtn{border:0;border-bottom:4px solid rgba(0,0,0,.18);color:#111;font-weight:800;text-shadow:none;
+    box-shadow:0 3px 8px rgba(30,40,80,.16);transition:transform .12s,box-shadow .12s,filter .12s;}
+  .mbtn .ref{color:inherit;opacity:.92;font-size:10.5px;font-weight:600;}
+  .mbtn:hover,.mbtn:focus-visible{filter:brightness(1.06);transform:translateY(-3px);box-shadow:0 9px 18px rgba(30,40,80,.24);outline:none;}
+  .mbtn:focus-visible{box-shadow:0 0 0 3px #ffd84d,0 9px 18px rgba(30,40,80,.24);}
+  .mbtn:active{transform:translateY(1px);border-bottom-width:2px;box-shadow:0 1px 3px rgba(30,40,80,.2);}
+  .mcat.re .mbtn,.mcat.re .mbtn:hover{background:linear-gradient(180deg,#4c9bff,#2a78ee);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3);}
+  .mcat.corp .mbtn,.mcat.corp .mbtn:hover{background:linear-gradient(180deg,#ff6b6b,#e8434b);color:#111;}
+  .mcat.civil .mbtn,.mcat.civil .mbtn:hover{background:linear-gradient(180deg,#2fbf73,#17994f);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3);}
+  .mcat.family .mbtn,.mcat.family .mbtn:hover{background:linear-gradient(180deg,#ffe066,#ffc928);color:#111;}
+  .mcat.type .mbtn,.mcat.type .mbtn:hover{background:linear-gradient(180deg,#a98bff,#8560f2);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3);}
+  /* 분야 제목 띠 — 같은 색의 연한 바탕 + 진한 글씨(눈이 덜 피로하게), 상자 테두리도 같은 색 */
+  .mcat>h3{font-size:15.5px;}
+  .mcat.re>h3{background:#e6f0ff;border-bottom:1px solid #b9d3ff;color:#1a5fd0;}
+  .mcat.corp>h3{background:#ffecec;border-bottom:1px solid #ffc2c2;color:#c62f37;}
+  .mcat.civil>h3{background:#e5f7ec;border-bottom:1px solid #b2e3c6;color:#13813f;}
+  .mcat.family>h3{background:#fff6d1;border-bottom:1px solid #f5dc80;color:#7a5600;}
+  .mcat.type>h3{background:#f1ecff;border-bottom:1px solid #d3c5ff;color:#6237d4;}
+  .mcat.type>h3 small{color:#6b5a99;}
+  .mcat.re{border-color:#b9d3ff;} .mcat.corp{border-color:#ffc2c2;} .mcat.civil{border-color:#b2e3c6;}
+  .mcat.family{border-color:#f5dc80;} .mcat.type{border-color:#d3c5ff;}
+
+  /* 아래쪽 두 펼침 단추 — 사무소 정보 설정 = 황색, 채권·세금 면제·감면 기준 안내 = 적색 */
+  details.office-set,details.exempt-set{overflow:hidden;}
+  details.office-set>summary,details.exempt-set>summary{margin:-4px -14px 0;padding:12px 14px !important;font-weight:800 !important;
+    border-radius:9px 9px 0 0;transition:filter .12s;}
+  details.office-set:not([open])>summary,details.exempt-set:not([open])>summary{border-radius:9px;margin-bottom:-4px;}
+  details.office-set>summary:hover,details.exempt-set>summary:hover{filter:brightness(1.06);}
+  details.office-set{border-color:#f0c419 !important;}
+  details.office-set>summary{background:linear-gradient(180deg,#ffe066,#ffc928);color:#111 !important;}
+  details.office-set>summary .hint{color:#222;}
+  details.exempt-set{border-color:#e8434b !important;}
+  details.exempt-set>summary{background:linear-gradient(180deg,#ff6b6b,#e8434b);color:#111 !important;}
+  details.exempt-set>summary .hint,details.exempt-set>summary .hint *{color:#222 !important;}
 
   /* 칸 아래 설명 — 「분양받은 아파트인가요?」처럼 네모 상자로 묶음(팁 상자: 연한 파랑 바탕 + 왼쪽 파란 줄) */
   .scene .line>.hint:not(:empty){background:#eef5fb;border:1px solid #c9dcef;border-left:4px solid #4f86bd;border-radius:7px;
