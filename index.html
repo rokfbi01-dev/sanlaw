@@ -3354,7 +3354,7 @@ footer.fitg .foot-top{padding-bottom:16px !important;}
     if(need(1)>avail){ lo=0.2; hi=1; best=lo; for(k=0;k<8;k++){ mid=(lo+hi)/2; if(need(mid)<=avail){ best=mid; lo=mid; } else hi=mid; } }
     else if(w>768){ /* PC: 빈 공간만큼 키워 화면을 채운다(최대 1.6배) — 휴대폰은 그대로 */
       var wmax=Infinity; parts.forEach(function(p,i){ wmax=Math.min(wmax, cw[i]*0.97/w0[i]); });
-      var cap=(u[0]==='#practice'||u[0]==='#tax-partner')?1:1.15; /* PC 확대 한도 — 업무 분야·세무 안내는 키우지 않음 */
+      var cap=(u[0]==='#practice'||u[0]==='#tax-partner')?1:(u[0]==='#gov-links')?1.45:1.15; /* PC 확대 한도 — 업무 분야·세무 안내는 키우지 않음. 2026-12-09 유용사이트는 넓은 화면에서 최대 1.45배 */
       lo=1; hi=Math.max(1,Math.min(cap,wmax)); for(k=0;k<8;k++){ mid=(lo+hi)/2; if(need(mid)<=avail*0.97){ best=mid; lo=mid; } else hi=mid; }
       if(best<1.03) best=1;
     }

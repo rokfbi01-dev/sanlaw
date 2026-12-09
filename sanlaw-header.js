@@ -9,11 +9,22 @@
   var ps=document.createElement('style');
   ps.textContent='header.subbar{display:none!important}'
     +'#sanlaw-top-sp{height:var(--sl-top,96px)}'
-    +'.backbar{top:var(--sl-top,0px)!important}'
+    +'html{--slz:1;--slzi:1;--slzl:1.15;--slzli:.8696}'   /* 2026-12-09 넓은 화면: 화면 폭에 맞춰 본문을 최대 1.45배까지 키움(머리글은 그대로) */
+    +'@media screen and (min-width:1100px){html{--slz:1.05;--slzi:0.9524;--slzl:1.2075;--slzli:0.8282}}'
+    +'@media screen and (min-width:1150px){html{--slz:1.1;--slzi:0.9091;--slzl:1.265;--slzli:0.7905}}'
+    +'@media screen and (min-width:1210px){html{--slz:1.15;--slzi:0.8696;--slzl:1.3225;--slzli:0.7561}}'
+    +'@media screen and (min-width:1260px){html{--slz:1.2;--slzi:0.8333;--slzl:1.38;--slzli:0.7246}}'
+    +'@media screen and (min-width:1310px){html{--slz:1.25;--slzi:0.8;--slzl:1.4375;--slzli:0.6957}}'
+    +'@media screen and (min-width:1365px){html{--slz:1.3;--slzi:0.7692;--slzl:1.495;--slzli:0.6689}}'
+    +'@media screen and (min-width:1420px){html{--slz:1.35;--slzi:0.7407;--slzl:1.5525;--slzli:0.6441}}'
+    +'@media screen and (min-width:1470px){html{--slz:1.4;--slzi:0.7143;--slzl:1.61;--slzli:0.6211}}'
+    +'@media screen and (min-width:1520px){html{--slz:1.45;--slzi:0.6897;--slzl:1.6675;--slzli:0.5997}}'
+    +'body{zoom:var(--slz)}#sanlaw-top,#sanlaw-top-sp{zoom:var(--slzi)}'
+    +'.backbar{top:calc(var(--sl-top,0px) / var(--slz))!important}'
     +'html{scroll-padding-top:calc(var(--sl-top,0px) + 8px)}'
-    +'html.sl-large body{zoom:1.15}'   /* 화면 전체를 1.15배로 — 폭은 화면에 맞춰 다시 배치되므로 옆으로 넘치지 않음 */
-    +'html.sl-large #sanlaw-top,html.sl-large #sanlaw-top-sp{zoom:.8696}'   /* 머리글은 원래 크기 그대로 */
-    +'html.sl-large .backbar{top:calc(var(--sl-top,0px) / 1.15)!important}'
+    +'html.sl-large body{zoom:var(--slzl)}'   /* 화면 전체를 1.15배로 — 폭은 화면에 맞춰 다시 배치되므로 옆으로 넘치지 않음 */
+    +'html.sl-large #sanlaw-top,html.sl-large #sanlaw-top-sp{zoom:var(--slzli)}'   /* 머리글은 원래 크기 그대로 */
+    +'html.sl-large .backbar{top:calc(var(--sl-top,0px) / var(--slzl))!important}'
     +'html.sl-large table{display:block;max-width:100%;overflow-x:auto}'   /* 큰 글씨일 때 넓은 표는 표 안에서만 옆으로 밀어 보게 */
     +'@media print{#sanlaw-top,#sanlaw-top-sp{display:none!important}}';
   (document.head||document.documentElement).appendChild(ps);
