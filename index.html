@@ -1172,12 +1172,16 @@ header .brand .toggle[aria-pressed="true"]{background:#53739a}
   }
   function fit(){
     if(ui.querySelector('.ss-open')) return;
+    /* 2026-12-09 배율을 재는 동안 스크롤바를 잠시 숨긴다 — 스크롤바(약 15px)가 폭을 줄여 줄바꿈이 늘면
+       맞는 배율로 줄여도 1~2px 넘쳐 첫 화면 오른쪽에 스크롤바가 남던 문제 */
+    main.style.overflowY='hidden';
     article.style.zoom=1;
-    if(shell.classList.contains('large') || main.scrollHeight<=main.clientHeight) return;
+    if(shell.classList.contains('large') || main.scrollHeight<=main.clientHeight){ main.style.overflowY=''; return; }
     /* 2026-11-29 줄인 뒤 줄바꿈이 풀려 남는 공간까지 쓰도록, 실제로 들어가는 가장 큰 배율을 찾는다 */
     var lo=.3, hi=1, mid, k;
     for(k=0;k<8;k++){ mid=(lo+hi)/2; article.style.zoom=mid; if(main.scrollHeight<=main.clientHeight) lo=mid; else hi=mid; }
     article.style.zoom=lo;
+    main.style.overflowY='';
   }
 
   measureBars();
