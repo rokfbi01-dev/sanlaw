@@ -22,3 +22,16 @@
 # 자주 고치는 스크립트도 같은 규칙을 적용합니다
 /*.js
   Cache-Control: public, max-age=0, must-revalidate
+
+# ══════════════════════════════════════════════════════════════
+#  보안 헤더 (2026-12-09 추가)
+#  X-Frame-Options / frame-ancestors : 다른 사이트가 우리 화면을 몰래 끼워 넣는 것(클릭재킹) 차단
+#  Strict-Transport-Security         : 한 번 접속한 브라우저는 1년 동안 https로만 접속
+#  Permissions-Policy                : 카메라·마이크·위치·결제 기능을 쓰지 않음을 선언
+#  (X-Content-Type-Options·Referrer-Policy 는 Cloudflare 가 이미 붙여 보냄 — 중복 방지 위해 생략)
+# ══════════════════════════════════════════════════════════════
+/*
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
