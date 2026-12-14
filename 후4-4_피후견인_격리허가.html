@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[후견 4-4] 부모님을 요양시설에 모셔야 해요 — 피후견인 격리 허가 | 산 법무사 김재섭</title>
+<meta name="description" content="피후견인을 요양원·요양병원·정신병원에 모실 때 — 거소 결정 권한, 출입이 막힌 곳이면 「격리」로 보아 가정법원 허가(민법 §947의2②), 사후 허가 없음, 정신건강복지법 보호의무자 입원 요건(2026. 10. 8. 시행판), 가족의 강제입원과 감금죄, 판례 2건, 격리 허가 청구서 작성례.">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#2b2b2b; --muted:#6b6b6b; --line:#e7e0d4;
+  --gold:#a47148; --gold-d:#7a5230; --paper:#fffdf9; --box:#f8f5ee;
+  --warn-bg:#fdf2ee; --warn-line:#d9694a; --warn-ink:#9c3a22;
+  --tip-bg:#eef4f8; --tip-line:#5a8db0; --tip-ink:#2f5b78;
+  --ok-bg:#eef6f0; --ok-line:#5a9a72; --ok-ink:#2f6a47;
+}
+*{box-sizing:border-box}
+body{font-family:'Pretendard',sans-serif; color:var(--ink); line-height:1.85; max-width:820px; margin:0 auto; padding:28px 18px 80px; background:var(--paper); font-size:16px; word-break:keep-all;}
+h1{font-family:'Nanum Myeongjo',serif; font-size:25px; font-weight:800; line-height:1.65; color:#241a10; margin:6px 0 20px; padding-bottom:14px; border-bottom:2px solid var(--gold);}
+h2{font-family:'Nanum Myeongjo',serif; font-size:20px; font-weight:700; color:var(--gold-d); margin:34px 0 12px; padding-left:11px; border-left:4px solid var(--gold);}
+h3{font-size:16.5px; font-weight:700; color:#241a10; margin:20px 0 8px;}
+p{margin:9px 0;}
+b,strong{font-weight:700;}
+.term{position:relative; color:var(--gold-d); font-weight:600; border-bottom:1px dotted var(--gold-d); cursor:help; outline:none;}
+.term>.bub{display:none; position:absolute; left:0; bottom:155%; z-index:30; width:min(280px,82vw); background:#241a10; color:#fff; font-weight:400; font-size:13px; line-height:1.6; text-align:left; padding:10px 13px; border-radius:9px; box-shadow:0 8px 22px rgba(0,0,0,.28); white-space:normal;}
+.term>.bub::after{content:""; position:absolute; left:18px; top:100%; border:7px solid transparent; border-top-color:#241a10;}
+.term:hover>.bub, .term:focus>.bub, .term.on>.bub{display:block;}
+.tnote{font-size:12.5px; color:var(--tip-ink); background:#eef4f8; border-radius:7px; padding:8px 12px; margin:10px 0 16px;}
+.tnote::before{content:"👆 안내  "; font-weight:700;}
+.tldr{background:linear-gradient(180deg,#fcf6ea,#faf0dc); border:1.5px solid var(--gold); border-radius:14px; padding:18px 20px; margin:8px 0 26px;}
+.tldr .tt{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:17px; margin-bottom:8px;}
+.tldr ul{margin:8px 0 0; padding-left:4px; list-style:none;}
+.tldr li{margin:7px 0; padding-left:22px; position:relative;}
+.tldr li::before{content:"\25B8"; color:var(--gold); position:absolute; left:4px; font-weight:700;}
+.case{background:var(--box); border-radius:10px; padding:14px 16px; margin:14px 0; border-left:4px solid #b9a98c;}
+.case .ct{font-weight:700; color:var(--gold-d); display:block; margin-bottom:5px;}
+.warn{background:var(--warn-bg); border:1px solid #f0c9bd; border-left:4px solid var(--warn-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.warn .wt{font-weight:700; color:var(--warn-ink); display:block; margin-bottom:4px;}
+.tip{background:var(--tip-bg); border:1px solid #cfe0ea; border-left:4px solid var(--tip-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.tip .pt{font-weight:700; color:var(--tip-ink); display:block; margin-bottom:4px;}
+.cost{background:var(--ok-bg); border:1px solid #cfe6d6; border-left:4px solid var(--ok-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.cost .ct{font-weight:700; color:var(--ok-ink); display:block; margin-bottom:4px;}
+.steps{counter-reset:st; margin:14px 0; padding:0; list-style:none;}
+.steps li{position:relative; padding:10px 12px 10px 46px; margin:8px 0; background:#faf7f0; border:1px solid var(--line); border-radius:9px;}
+.steps li::before{counter-increment:st; content:counter(st); position:absolute; left:12px; top:12px; width:24px; height:24px; line-height:24px; text-align:center; background:var(--gold); color:#fff; border-radius:50%; font-weight:700; font-size:13px;}
+.sit-wrap{display:flex; gap:12px; margin:14px 0;}
+.sit{flex:1; background:#f8f5ee; border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:10px; padding:13px 15px; font-size:14.5px; line-height:1.75;}
+.sit .sl{display:block; font-weight:700; color:var(--gold-d); margin-bottom:6px; font-size:14px;}
+@media (max-width:680px){ .sit-wrap{flex-direction:column;} }
+/* 전체 길 흐름도 (A-1 추가 — 기존 톤 재활용) */
+.flow{background:linear-gradient(180deg,#faf7f0,#f6f1e6); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin:16px 0;}
+.flow .fl-t{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:18px; text-align:center; letter-spacing:.3px;}
+.flow .node{position:relative; background:#fff; border:1px solid #e3d8c4; border-radius:11px; padding:15px 18px 15px 56px; font-size:14.5px; line-height:1.72; box-shadow:0 2px 6px rgba(122,82,48,.07);}
+.flow .node .num{position:absolute; left:15px; top:14px; width:30px; height:30px; line-height:30px; text-align:center; background:linear-gradient(145deg,#a47148,#7a5230); color:#fff; border-radius:50%; font-weight:800; font-size:15px; font-family:'Nanum Myeongjo',serif; box-shadow:0 2px 5px rgba(122,82,48,.3);}
+.flow .node b{color:#241a10;}
+.flow .down{display:flex; justify-content:center; align-items:center; padding:7px 0;}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px;}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top;}
+th{background:#f0ebe1; font-weight:700; color:#241a10;}
+td a{color:var(--gold-d); word-break:break-all;}
+.src{font-size:12.5px; color:#9a8f7d; margin-top:30px; border-top:1px solid var(--line); padding-top:12px;}
+/* 작성례 박스 */
+.formbox{border:1px solid var(--line);border-radius:11px;margin:14px 0;overflow:hidden;background:#fff;}
+details.sec{border:1px solid var(--line); border-radius:11px; margin:18px 0; background:#fff; overflow:hidden;}
+details.sec>summary{cursor:pointer; list-style:none; padding:14px 17px 14px 15px; background:var(--box); border-left:4px solid var(--gold); font-family:'Nanum Myeongjo',serif; font-size:18px; font-weight:700; color:var(--gold-d); line-height:1.55;}
+details.sec>summary::-webkit-details-marker{display:none;}
+details.sec>summary .sub{display:block; font-family:'Pretendard',sans-serif; font-size:13.5px; font-weight:400; color:var(--muted); margin-top:3px;}
+details.sec>summary::after{content:"펼치기 ▾"; float:right; font-family:'Pretendard',sans-serif; font-size:12.5px; font-weight:700; color:#1d5aa6; background:#fff; border:1px solid var(--line); border-radius:20px; padding:2px 10px; margin-left:8px;}
+details.sec[open]>summary::after{content:"접기 ▴";}
+details.sec>summary:hover{background:#f2ede3;}
+.secbody{padding:4px 17px 16px;}
+.secbody>h3:first-of-type{margin-top:14px;}
+.toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 17px; margin:8px 0 22px;}
+.toc .tct{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:9px;}
+.toc ol{margin:0; padding-left:20px;}
+.toc li{margin:5px 0; font-size:14.5px;}
+.toc a{text-decoration:none; border-bottom:1px dotted var(--gold);}
+.allbtn{display:inline-block; margin-top:11px; font-size:13.5px; font-weight:700; color:#1d5aa6; background:var(--box); border:1px solid var(--line); border-radius:8px; padding:7px 14px; cursor:pointer;}
+.allbtn:hover{background:#f2ede3;}
+.fold-btn{width:100%;text-align:left;background:#f0ebe1;border:none;border-bottom:1px solid var(--line);padding:13px 15px;font-family:'Pretendard',sans-serif;font-size:15px;font-weight:700;color:#241a10;cursor:pointer;display:flex;align-items:center;gap:9px;}
+.fold-btn:hover{background:#ebe4d6;}
+.fold-btn .tag{margin-bottom:0;}
+.fold-btn .chev{margin-left:auto;color:var(--gold-d);transition:.2s;}
+.formbox.open .fold-btn .chev{transform:rotate(180deg);}
+.fold-body{display:none;padding:13px 15px;}
+.formbox.open .fold-body{display:block;}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold);border-radius:5px;padding:2px 9px;}
+.tag.cred{background:#5a9a72;}
+.tag.debt{background:#d9694a;}
+.form{background:#fff;border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:12px 0;font-family:'D2Coding','Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;color:#1a1a1a;overflow-x:auto;}
+.ft{display:block;text-align:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:16px;letter-spacing:2px;margin-bottom:12px;color:#241a10;}
+.howto{font-size:14px;color:#4a5b66;background:#f3f6f8;border-radius:7px;padding:9px 13px;margin:6px 0 4px;}
+.form-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px;}
+.form-tools button{font-family:'Pretendard',sans-serif;font-size:13px;font-weight:700;color:var(--gold-d);background:#fff;border:1px solid var(--gold);border-radius:8px;padding:7px 13px;cursor:pointer;transition:.15s;}
+.form-tools button:hover{background:var(--gold);color:#fff;}
+.lawbox{background:#f0ebe1;border-radius:9px;padding:13px 16px;margin:14px 0;font-size:14.5px;line-height:1.75;}
+.lawbox .ll{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold-d);border-radius:5px;padding:2px 9px;margin-right:7px;}
+.hire{background:linear-gradient(180deg,#fcf6ea,#f6ecd8); border:1.5px solid var(--gold); border-radius:13px; padding:17px 20px; margin:22px 0;}
+.hire .ht{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:7px;}
+.hire p{margin:7px 0; font-size:15px; line-height:1.8;}
+.cta{display:block;text-align:center;background:var(--gold-d);color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:15px;border-radius:11px;margin:18px 0;font-family:'Nanum Myeongjo',serif;letter-spacing:1px;}
+.cta:hover{background:#5e3f24;}
+@media print{
+  .backbar{display:none !important;}
+  body{background:#fff; max-width:100%;}
+  .tldr,.case,.warn,.tip,.cost,.steps li,.tnote,.sit,.flow,.flow li,.lawbox,.hire{background:#fff !important; border-color:#ccc !important;}
+  .tnote{display:none;}
+  .term{border:none; color:inherit; font-weight:inherit;}
+  .term>.bub{display:inline !important; position:static; width:auto; background:none; color:inherit; box-shadow:none; padding:0; font-size:inherit; line-height:inherit;}
+  .term>.bub::before{content:" ("; }
+  .term>.bub::after{content:")"; border:none; position:static;}
+  .fold-body{display:block !important;}.fold-btn .chev{display:none;}.form-tools{display:none;}
+  details.sec:not([open])>*{display:block !important;}
+  details.sec>summary::after{display:none;} .allbtn,.toc{display:none !important;}
+  .cta{background:#fff !important; color:#241a10 !important; border:1px solid #ccc;}
+}
+.cl{color:var(--gold-d);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold-d);}
+.cl:hover{background:#fbf5e8;}
+.tip .cl,.tip .cl b{color:var(--tip-ink);}
+.tip .cl{border-bottom-color:var(--tip-ink);}
+.warn .cl,.warn .cl b{color:var(--warn-ink);}
+.warn .cl{border-bottom-color:var(--warn-ink);}
+</style>
+</head>
+<body>
+<script src="sanlaw-header.js"></script>
+<nav class="backbar" aria-label="페이지 이동" style="position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--paper,#fffdf9);border-bottom:1px solid var(--line,#e7e0d4);margin:-28px -18px 22px;padding:11px 18px">
+  <a href="index.html#practice" onclick="if(history.length>1){history.back();return false;}" style="display:inline-flex;align-items:center;gap:5px;background:var(--gold-d,#7a5230);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px">← 뒤로</a>
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">🏠 홈</a>
+  <a href="index.html#practice" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">📋 업무 분야</a>
+</nav>
+
+
+<h1>[후견 4-4] 부모님을 요양시설에 모셔야 해요 — 피후견인 격리 허가</h1>
+
+<div class="tnote">어려운 법률용어에는 <b>점선 밑줄</b>이 그어져 있습니다. <b>PC는 마우스를 올리면</b>, <b>휴대폰은 손가락으로 톡 터치하면</b> 쉬운 설명이 뜹니다. (인쇄하면 괄호로 함께 나옵니다.)</div>
+
+<div class="hire">
+<div class="ht">이 매뉴얼을 끝까지 읽으시는 분께</div>
+<p>이 매뉴얼은 의뢰인이 직접 법원에 신청할 수 있도록 모든 서류 양식, 비용, 요건을 구체적으로 담았습니다. 하지만 소송은 살아있는 생물과 같아 상대방의 격렬한 저항이 뒤따릅니다. 혼자 진행하시다가 막히는 부분이 생기거나 방어막이 필요할 때, 언제든 이 매뉴얼을 들고 사무실을 찾아주십시오. 혼자 짊어지신 무거운 짐, 제가 든든한 법률적 조타수가 되어 함께 헤쳐 나가겠습니다.</p>
+</div>
+
+<div class="tldr">
+<div class="tt">⭐ 30초 결론부터</div>
+<ul>
+<li>어디서 살지는 먼저 <b>부모님 본인</b>이 정합니다(민법 §947의2①). 본인이 정할 수 없으면 개시 심판에서 <span class="term">신상결정 권한<span class="bub">거주지·의료·복지서비스처럼 몸과 생활에 관한 결정을 후견인이 대신할 수 있는 권한. 개시 심판에서 범위를 정하고(민법 §938③), 후견등기에 적힙니다.</span></span>(거소 결정)을 받은 후견인이 요양원 입소를 결정할 수 있습니다.</li>
+<li>다만 치료 등의 목적으로 정신병원이나 그 밖의 장소에 <b><span class="term">격리<span class="bub">치료 등의 목적으로 피후견인을 정신병원이나 그 밖의 장소에 두어 스스로 자유롭게 드나들 수 없게 하는 것. 장소가 병원이든 시설이든 출입이 막혀 있으면 격리에 해당합니다.</span></span></b>하려면 반드시 가정법원 허가를 받아야 합니다(§947의2②). 자유롭게 드나들 수 없게 관리되는 곳(폐쇄병동, 잠금장치가 있는 치매전담실 등)이면 이름이 요양원이어도 격리에 해당할 수 있습니다.</li>
+<li>격리 허가에는 의료행위와 달리 <b>사후 허가 규정이 없습니다</b>. 입소·입원 <b>전에</b> 청구하십시오.</li>
+<li>정신의료기관 입원은 가정법원 허가와 별도로 정신건강복지법 절차도 지켜야 합니다. 후견인은 1순위 <span class="term">보호의무자<span class="bub">정신질환자의 입원 등을 신청할 수 있는 사람. 민법상 후견인이 부양의무자보다 앞선 순위입니다(정신건강복지법 §39).</span></span>이지만(정신건강복지법 §39), <span class="term">정신건강의학과전문의<span class="bub">정신과 전문의. 보호의무자에 의한 입원은 전문의의 입원 필요 진단이 있어야 합니다.</span></span>의 진단과 기간 제한이 있습니다(§43).</li>
+<li>절차 없이 가족이 강제로 입원시키면 <b>감금죄</b>가 될 수 있습니다(대법원 2015도8429). 비용은 허가 청구 1건 <b>61,400원</b>.</li>
+</ul>
+</div>
+
+<div class="toc">
+<div class="tct">이 카드에 담긴 것 — 필요한 곳만 펼쳐 보십시오</div>
+<ol>
+<li><a href="#s1">지금 어떤 상황인가요?</a></li>
+<li><a href="#s2">시설·병원 입소 — 허가가 필요한지 한눈에 보기</a></li>
+<li><a href="#s10" style="color:#1d5aa6">준비할 서류와 발급처</a></li>
+<li><a href="#s3">핵심 세 가지</a></li>
+<li><a href="#s4">자세히 — 격리의 뜻 · 정신건강복지법 입원 · 법원이 보는 것</a></li>
+<li><a href="#s5">관련 법령 — 쉬운 풀이</a></li>
+<li><a href="#s6">판례로 보기 — 절차 없는 강제입원</a></li>
+<li><a href="#s7">상세 절차 · 비용 · 기한</a></li>
+<li><a href="#s8">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</a></li>
+<li><a href="#s9">고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</a></li>
+</ol>
+<span class="allbtn" id="allBtn" role="button" tabindex="0">전체 펼치기</span>
+</div>
+
+<h2 id="s1">지금 어떤 상황인가요?</h2>
+
+<div class="sit-wrap">
+<div class="sit"><span class="sl">상황 ① · 출입이 자유로운 일반 요양원에 모시려 함</span>→ 후견인에게 거소 결정 권한이 있으면 <b>후견인이 결정</b>할 수 있고, 출입이 막히지 않는 한 격리 허가는 필요 없습니다. 다만 본인의 뜻을 최대한 듣고 그 과정을 기록해 두십시오.</div>
+<div class="sit"><span class="sl">상황 ② · 배회가 심해 잠금장치가 있는 치매전담실이 필요</span>→ 스스로 드나들 수 없으면 격리에 해당할 수 있으므로 <b>입소 전에 격리 허가</b>를 청구하십시오(작성례 ②).</div>
+<div class="sit"><span class="sl">상황 ③ · 정신과 폐쇄병동 입원이 필요하다는 진단</span>→ 가정법원 <b>격리 허가</b>와 정신건강복지법의 <b>보호의무자에 의한 입원</b> 요건을 모두 갖추어야 합니다(작성례 ①).</div>
+<div class="sit"><span class="sl">상황 ④ · 다른 가족이 부모님을 몰래 병원에 입원시킴</span>→ 후견인은 본인의 퇴원을 신청할 수 있고(정신건강복지법 §43⑨), 절차 없는 강제입원은 감금죄 문제가 됩니다. 법원에 후견감독(처분명령·조사)을 요청하십시오.</div>
+</div>
+
+<h2 id="s2">시설·병원 입소 — 허가가 필요한지 한눈에 보기</h2>
+
+<div class="flow">
+<div class="fl-t">5단계 판단</div>
+<div class="node"><span class="num">1</span><b>본인이 정할 수 있나</b> — 본인이 이해하고 뜻을 밝힐 수 있으면 본인이 정합니다. 본인이 동의하는 입소라도 출입 통제가 있으면 허가를 받는 쪽이 안전합니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">2</span><b>후견인에게 거소 결정 권한이 있나</b> — <span class="term">후견등기사항증명서<span class="bub">누가 누구의 후견인인지, 권한이 어디까지인지 적힌 공적 증명서. 은행·관공서에서 후견인 자격을 증명할 때 냅니다.</span></span>의 신상결정 권한에 「거주·이전에 관한 결정」이 있는지 확인합니다. 없으면 권한범위 변경 청구가 먼저입니다(§938④).</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">3</span><b>출입이 막히는 곳인가</b> — 병원이든 요양시설이든 <b>자유로운 출입이 불가능하게 관리</b>되면 격리입니다. 시설에 출입 관리 방식을 서면으로 받아 두십시오.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">4</span><b>격리 허가 청구</b> — 전문의 소견서(입원 필요성·기간)와 함께 청구합니다. 법원은 <span class="term">사건본인<span class="bub">후견 사건에서 보호를 받는 당사자(피후견인)를 법원 서류에서 부르는 말. 청구하는 사람(청구인)과 구별합니다.</span></span>의 진술을 듣습니다(가사소송법 §45의3①8호).</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">5</span><b>허가 · 정기 보고</b> — 허가 주문에 치료 상황을 6개월마다 보고하라는 지시가 붙기도 합니다(김성우, 『후견실무』 주문례). 보고 기한을 지키십시오.</div>
+</div>
+
+<div class="warn"><span class="wt">⚠ 여기서 가장 많이 놓치는 것</span>① <b>「요양원이니 격리가 아니다」라는 단정</b> — 이름이 아니라 출입 방식으로 판단합니다. ② <b>입원 뒤에 허가 청구</b> — 격리에는 사후 허가 규정이 없습니다. ③ <b>보호의무자 서류 누락</b> — 정신의료기관은 입원 신청서와 보호의무자 확인 서류를 받아야 합니다(정신건강복지법 §43①). 후견등기사항증명서가 그 확인 서류입니다. ④ <b>퇴원 요구를 무시</b> — 본인이나 보호의무자가 퇴원을 신청하면 병원은 원칙적으로 지체 없이 퇴원시켜야 합니다(§43⑨).</div>
+
+<details class="sec" id="s10"><summary><span style="color:#1d5aa6">준비할 서류와 발급처</span><span class="sub">① 청구서 ② 의학 ③ 시설 ④ 필요성 ⑤ 입원 서류</span></summary>
+<div class="secbody">
+<p style="font-size:13.5px;color:var(--muted)">전자소송포털 양식모음의 공식 양식 「피성년후견인 격리허가심판청구」의 첨부서류와 요양감호기관 기재란(2026. 12. 14. 대조)을 기준으로 시설 자료를 보탰습니다. 한정후견인은 「피한정후견인」 격리 허가로 같은 절차를 밟습니다(민법 §959의6). 사건본인이나 청구인이 외국인이면 주민등록번호 칸에 외국인등록번호를, 등록기준지 칸에 국적을 적습니다(법원 양식). 외국인 가족과의 관계는 사건본인의 가족관계증명서(상세)에 나오면 그것으로 소명하고, 나오지 않으면 본국 관공서의 친족관계 증명서에 번역문을 붙입니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table>
+<tr><th>구분</th><th>서류</th><th>바로가기 · 찾아가기 경로</th></tr>
+<tr><td><b>① 청구서</b></td><td><b>피성년후견인 격리허가심판청구서</b></td><td><a href="https://ecfs.scourt.go.kr/psp/index.on?m=PSP720M24" target="_blank" rel="noopener">전자소송포털 양식모음 — 검색창에 「피성년후견인 격리허가심판청구」</a> · 이 카드 작성례 ①·②</td></tr>
+<tr><td><b>② 의학 자료</b></td><td>정신건강의학과전문의 소견서(입원 필요성·예상 기간), 진단서, 장기요양인정서</td><td>진료 병원 · <a href="https://www.longtermcare.or.kr" target="_blank" rel="noopener">노인장기요양보험(국민건강보험공단)</a></td></tr>
+<tr><td><b>③ 시설 자료</b></td><td>병원·시설의 병동(생활실) 출입 관리 방식 안내, 비용 안내, 입소계약서 초안</td><td>입원·입소 예정 기관</td></tr>
+<tr><td><b>④ 필요성</b></td><td>실종·사고 기록, 간병 일지, 가족 의견서</td><td>경찰서(실종 신고 확인) · 가족</td></tr>
+<tr><td><b>⑤ 정신의료기관 입원</b></td><td>보호의무자 입원등 신청서(병원 비치), 보호의무자 확인 서류(후견등기사항증명서)</td><td>입원 병원 · <a class="cl" href="후2-2_후견등기.html">후견등기 카드</a></td></tr>
+<tr><td><b>공통</b></td><td>사건본인 가족관계증명서·기본증명서(상세), 주민등록등(초)본, 후견등기사항전부증명서</td><td><a href="https://efamily.scourt.go.kr/pt/PtFrrpApplrInfoInqW.do?menuFg=02" target="_blank" rel="noopener">가족관계증명서</a> · <a href="https://efamily.scourt.go.kr/pt/PtFrrpApplrInfoInqW.do?menuFg=03" target="_blank" rel="noopener">기본증명서</a> · <a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000015" target="_blank" rel="noopener">주민등록표 등·초본</a></td></tr>
+</table></div>
+</div></details>
+
+<h2 id="s3">핵심 세 가지</h2>
+
+<ol class="steps">
+<li><b>거소 결정과 격리는 다르다</b><br>살 곳을 정하는 것은 신상결정 권한의 문제이고, 드나들 자유를 빼앗는 것은 격리 허가의 문제입니다. 후견인이 신상결정 권한을 받았더라도 격리는 법원 허가가 필요합니다(한국성년후견지원본부 2026 교육과정).</li>
+<li><b>허가는 미리</b><br>격리 허가에는 사후 허가 단서가 없습니다(§947의2② — ④와 비교). 사고 위험이 급박하면 정신건강복지법의 응급입원(의사와 경찰관의 동의, 3일 이내 — §50)을 이용하고, 계속 입원이 필요하면 즉시 허가를 청구하십시오.</li>
+<li><b>두 법을 함께 지킨다</b><br>가정법원 허가는 후견인의 권한을 점검하는 것이고, 정신건강복지법은 병원의 입원 요건을 정합니다. 하나만 갖추면 위법이 될 수 있습니다.</li>
+</ol>
+
+<details class="sec" id="s4"><summary>자세히 — 격리의 뜻 · 정신건강복지법 입원 · 법원이 보는 것<span class="sub">민법 §947의2② · 정신건강복지법 §39·§43</span></summary>
+<div class="secbody">
+<h3>① 격리에 해당하나 — 판단표</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table>
+<tr><th>장소</th><th>출입 방식</th><th>격리 허가</th></tr>
+<tr><td>일반 요양원·요양병원 일반병실</td><td>스스로 드나들 수 있음(외출은 안내·동행)</td><td>보통 필요 없음 — 거소 결정 권한으로 입소</td></tr>
+<tr><td>요양원 치매전담실</td><td>출입문 잠금장치로 관리</td><td><b>필요할 수 있음</b> — 허가 청구 권장</td></tr>
+<tr><td>정신의료기관 폐쇄병동</td><td>출입 통제</td><td><b>필요</b> + 정신건강복지법 입원 요건</td></tr>
+<tr><td>자택</td><td>문을 잠가 못 나가게 함</td><td><b>필요</b> — 허가 없이 하면 감금 문제</td></tr>
+</table></div>
+<p style="font-size:13.5px">격리란 공간이 폐쇄적인지와 상관없이 피후견인이 자유롭게 드나들 수 없게 관리되는 상태를 말하고, 후견인의 자의적 판단으로 사실상 감금되는 것을 막으려는 규정입니다(한국성년후견지원본부 2026 교육과정).</p>
+<h3>② 정신의료기관 「보호의무자에 의한 입원」 — 2026. 10. 8. 시행 법률 기준</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table>
+<tr><th>단계</th><th>요건</th><th>근거</th></tr>
+<tr><td>신청</td><td>보호의무자 2명 이상(다툼이 있으면 선순위 2명 이상, 1명뿐이면 1명)의 신청 + 전문의의 입원 필요 진단</td><td>정신건강복지법 §43①</td></tr>
+<tr><td>진단 입원</td><td>입원치료를 받을 정도의 정신질환 + 자신이나 남을 해칠 위험 — 두 가지 모두에 대한 진단을 적은 권고서. 진단을 위해 2주 범위에서 입원</td><td>§43②③</td></tr>
+<tr><td>치료 입원</td><td>서로 다른 정신의료기관 소속 전문의 2명 이상(국공립 등 1명 포함)의 일치된 소견</td><td>§43④</td></tr>
+<tr><td>기간</td><td>처음 3개월 이내, 1차 연장 3개월 이내, 그 뒤 6개월 이내씩 — 연장마다 전문의 2명 일치 진단 + 보호의무자 동의서 + 시·군·구청장 심사</td><td>§43⑤⑥</td></tr>
+<tr><td>퇴원</td><td>본인이나 보호의무자가 신청하면 지체 없이 퇴원(위험 요건이 있으면 거부 가능 — 거부 사유·심사청구 방법을 서면 통지)</td><td>§43⑨⑩</td></tr>
+</table></div>
+<p style="font-size:13.5px">후견인은 부양의무자보다 앞선 보호의무자이지만(§39②), 피성년후견인·피한정후견인 본인이나 정신질환자를 상대로 소송 중인 사람 등은 보호의무자가 될 수 없습니다(§39①). 2026. 4. 7. 개정으로 보호의무자 결격사유 일부(§39①2호)가 삭제되었으니 병원 안내를 최신판으로 확인하십시오.</p>
+<div class="tip"><span class="pt">💡 법원이 보는 것</span>격리의 목적(치료·보호), 다른 덜 제한적인 방법이 없는지, 기간, 본인의 의사, 비용 부담 능력, 후견인의 면회·보고 계획. 청구원인에 「얼마 동안, 어떤 상태가 되면 퇴원(퇴소)할지」를 적어 두면 좋습니다.</div>
+<div class="tip"><span class="pt">💡 입원하면 법원도 알게 됩니다</span>피후견인이 정신의료기관 등에 입원해 입원적합성심사위원회가 그 사실을 관할 가정법원에 통지하면, 법원 담당자는 즉시 판사에게 보고하고 판사의 후견감독 조사명령에 따라 조사합니다(재판예규 「후견사건의 처리에 관한 예규」 제8조제2항). 격리 허가 없이 입원시킨 경우 이 조사에서 드러나므로, 미리 허가를 받아 두십시오.</div>
+</div></details>
+
+<details class="sec" id="s5"><summary>관련 법령 — 쉬운 풀이<span class="sub">민법 §938·§947의2 · 가사소송규칙 §36·§38의3 · 정신건강복지법 §39·§43</span></summary>
+<div class="secbody">
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민법/제947조의2" target="_blank" rel="noopener">민법 §947의2 ①② (신상결정 · 격리 허가)</a></span>피성년후견인은 상태가 허락하는 범위에서 스스로 신상을 결정합니다. 성년후견인이 치료 등의 목적으로 정신병원이나 그 밖의 다른 장소에 격리하려면 가정법원의 허가를 받아야 합니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민법/제938조" target="_blank" rel="noopener">민법 §938③④ (신상결정 권한의 범위)</a></span>가정법원은 후견인이 신상에 관하여 결정할 수 있는 권한(거소·의료·복지서비스 등)의 범위를 정하고 변경할 수 있습니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/가사소송규칙/제38조의3" target="_blank" rel="noopener">가사소송규칙 §38의3 (격리치료등의 허가와 지시)</a></span>격리를 허가할 때 법원은 신상보호·재산관리에 필요한 사항을 지시할 수 있고, 언제든 허가·지시를 취소하거나 바꿀 수 있습니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/가사소송규칙/제36조" target="_blank" rel="noopener">가사소송규칙 §36①1호 다목 (즉시항고)</a></span>격리 허가 심판에는 피후견인·친족·후견인·감독인·검사·지방자치단체장이 즉시항고를 할 수 있습니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/정신건강증진및정신질환자복지서비스지원에관한법률/제39조" target="_blank" rel="noopener">정신건강복지법 §39 (보호의무자)</a></span>민법상 후견인 또는 부양의무자가 보호의무자가 되고, 순위는 후견인 다음 부양의무자 순입니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/정신건강증진및정신질환자복지서비스지원에관한법률/제43조" target="_blank" rel="noopener">정신건강복지법 §43 (보호의무자에 의한 입원등)</a></span>보호의무자의 신청과 전문의 진단, 2주 진단입원, 전문의 2명 일치 소견, 3개월·3개월·6개월 기간 제한과 연장 심사, 퇴원 신청 시 퇴원 의무를 정합니다.</div>
+</div></details>
+
+<details class="sec" id="s6"><summary>판례로 보기 — 절차 없는 강제입원<span class="sub">대법원 2015도8429 · 헌법재판소 2014헌가9</span></summary>
+<div class="secbody">
+<div class="case">
+<span class="ct">○ 아들이 어머니를 강제로 정신병원에 — 공동존속감금 유죄 유지 — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=187691" target="_blank" rel="noopener">대법원 2015. 10. 29. 선고 2015도8429 판결</a></span>
+<p><b>[사실관계]</b> 어머니와 5년 반 동안 연락 없이 지내던 아들 등이 재산분할 분쟁 중인 어머니를 응급이송차량에 강제로 태워 정신병원에 입원시켰고, 다른 병원으로 옮겨 다시 입원시켰습니다. 입원 결정은 정신건강의학과 전문의들이 했지만, 정신과 전문의가 직접 대면 진찰하기 전에 강제로 데려간 것이었습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 보호의무자에 의한 입원은 보호의무자의 동의 외에 전문의가 직접 대면해 진찰하고 입원이 필요하다고 진단한 다음 병원장이 결정해야 하고, 그런 요건을 갖춘 입원에 저항할 때 비로소 상당한 범위의 물리력이 허용된다고 했습니다. 아들은 치료가 아닌 다른 목적으로 전문의를 이용해 어머니를 강제입원시킨 것이어서 위법성이 없다고 볼 수 없다며 공동존속감금 유죄를 유지했습니다. 다만 직접 진찰해 입원을 결정한 전문의들에 대해서는 감금의 고의를 단정하기 어렵다며 파기했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 가족이라도, 후견인이라도 <b>절차 없이 데려가 가두면 범죄</b>가 됩니다. 정신과 입원이 필요하면 먼저 본인을 설득해 자발적 치료를 시도하고, 안 되면 전문의 진찰 → 정신건강복지법 입원 요건 → 가정법원 격리 허가 순서를 지키십시오.</p>
+</div>
+<div class="case">
+<span class="ct">○ 보호의무자 2명 동의만으로 강제입원 — 헌법불합치 — <a href="https://search.ccourt.go.kr" target="_blank" rel="noopener">헌법재판소 2016. 9. 29. 선고 2014헌가9 결정</a></span>
+<p><b>[사실관계]</b> 2013년 11월경 자녀 2명의 동의와 정신건강의학과 전문의의 입원 진단으로 정신의료기관에 강제입원된 사람이 「입원할 정도의 정신질환이 없는데 보호의무자 동의로 입원되었다」며 법원에 인신보호 구제를 청구하고, 근거 조항인 구 정신보건법 §24에 대해 위헌법률심판 제청을 신청했습니다.</p>
+<p><b>[법원의 판단]</b> 헌법재판소는 재판관 전원일치로, 보호의무자 2명의 동의와 전문의 1명의 진단만으로 본인 의사와 상관없이 입원시킬 수 있게 한 조항이 제도의 악용·남용 가능성이 있고 신체의 자유를 침해한다며 <span class="term">헌법불합치<span class="bub">법률이 헌법에 어긋나지만 바로 효력을 없애면 혼란이 생기므로, 국회가 정한 기한까지 고치도록 하는 헌법재판소 결정.</span></span> 결정을 했습니다. 이후 법이 바뀌어 지금은 서로 다른 기관 전문의 2명의 일치 소견, 기간 제한과 심사 절차가 들어갔습니다(정신건강복지법 §43).</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 정신병원 입원은 「가족이 동의하면 된다」는 시대가 지났습니다. 후견인도 법이 정한 진단·기간·심사 절차와 가정법원 허가를 모두 거쳐야 하고, 입원 뒤에도 퇴원 가능성을 계속 점검해야 합니다.</p>
+</div>
+</div></details>
+
+<details class="sec" id="s7"><summary>상세 절차 · 비용 · 기한<span class="sub">본인과 대화 · 권한 확인 · 소견 · 청구 · 보고 · 4단 기한표</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>① 본인과 대화</b><br>왜 시설(병원)이 필요한지 설명하고 본인의 뜻을 듣습니다. 자발적 입소·입원이 가능하면 그것이 먼저입니다.</li>
+<li><b>② 권한·장소 확인</b><br>후견등기사항증명서의 거소 결정 권한과, 시설의 출입 관리 방식을 확인합니다.</li>
+<li><b>③ 전문의 소견</b><br>입원·입소 필요성과 예상 기간을 적은 소견서를 받습니다.</li>
+<li><b>④ 격리 허가 청구</b><br>입소·입원 전에 청구합니다. 정신의료기관이면 보호의무자 입원 신청 준비를 함께 합니다.</li>
+<li><b>⑤ 허가 뒤</b><br>입원(입소)하고, 면회·치료 상황을 기록해 주문이 정한 주기와 후견사무보고서에 보고합니다. 상태가 나아지면 퇴원·퇴소를 검토합니다.</li>
+</ol>
+<div class="cost"><span class="ct">💰 격리 허가 — 최소 비용 (계산 과정)</span>
+<b>① 인지</b> <span class="term">라류 가사비송사건<span class="bub">가사소송법 §2①2호 가목에 열거된 사건. 후견 관련 허가·선임·변경·보수 사건이 모두 여기에 속하고, 인지는 1건(사건본인 1명)당 5,000원입니다.</span></span> 1건 5,000원 × 사건본인 1명 = <b>5,000원</b>(가사소송수수료규칙 §3①)<br>
+<b>② <span class="term">송달료<span class="bub">법원이 서류를 우편으로 보낼 비용을 미리 내는 돈. 2026. 7. 1.부터 1회 5,640원이고, 후견 관련 청구서 양식은 10회분 납부를 안내합니다.</span></span></b> 5,640원 × 10회분(법원 양식 유의사항) = <b>56,400원</b><br>
+<b>③ 소견서·진단서</b> 병원마다 다름<br>
+<b>④ 시설 비용</b> 장기요양등급·본인부담률에 따라 다름 — 국민건강보험공단 안내 확인<br>
+<b>합계 최소</b> ① + ② = <b>61,400원</b>(소견서·시설 비용 별도)</div>
+<h3>⏰ 놓치면 되돌릴 수 없는 기한 — 4단 확인표</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table>
+<tr><th>무엇</th><th>① 기산일</th><th>② 근거</th><th>③ 말일 처리</th><th>④ 만료·효과</th></tr>
+<tr><th>TH격리 허가</th><td>입원·입소 예정일</td><td>민법 §947의2②</td><td>사후 허가 규정 없음</td><td>입원·입소 <b>전</b></td></tr>
+<tr><th>TH보호의무자 입원 — 진단 입원</th><td>입원일</td><td>정신건강복지법 §43③</td><td>—</td><td><b>2주</b> 범위</td></tr>
+<tr><th>TH보호의무자 입원 — 치료 입원</th><td>최초 입원일</td><td>정신건강복지법 §43⑤</td><td>연장마다 전문의 2명 진단·동의서·심사</td><td>3개월 → 3개월 → 6개월씩</td></tr>
+<tr><th>TH허가·불허가 즉시항고</th><td>심판을 고지받은 날</td><td>가사소송법 §43⑤, 가사소송규칙 §27·§36</td><td>첫날은 빼고 셉니다(민법 §157). 마지막 날이 토·일·공휴일이면 그다음 날(민법 §161)</td><td><b>14일</b></td></tr>
+</table></div>
+<p style="font-size:13.5px">연관 절차: 시설비를 마련하려고 집을 팔아야 하면 <a class="cl" href="후4-2_거주부동산_매도허가.html">거주 부동산 처분 허가 카드</a>, 입원 중 위험한 수술이 필요하면 <a class="cl" href="후4-3_의료행위_동의허가.html">의료행위 동의 허가 카드</a>, 후견인이 부당하게 격리하고 있다면 <a class="cl" href="후5-1_후견인_변경.html">후견인 변경 카드</a>를 보십시오.</p>
+</div></details>
+
+<details class="sec" id="s8"><summary>서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오<span class="sub">격리 허가 청구서(병원) · 격리 허가 청구서(요양원)</span></summary>
+<div class="secbody">
+<div class="formbox"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ① · 후견인(정신병원 입원)</span>피성년후견인 격리에 대한 허가 청구<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f1" data-file="격리허가청구_병원.docx">
+<p class="fe-p fe-sm" style="text-align:right">인지 5,000원 ×사건본인 수</p>
+<div class="fe-title">피성년후견인 격리에 대한 허가 청구</div>
+<div class="fe-tbw"><table class="fe-tb" data-cols="24,76"><tr><th>청구인</th><td><input class="fi" placeholder="○○○" aria-label="청구인 성명"> (연락 가능한 전화번호: <input class="fi" placeholder="010-○○○○-○○○○" aria-label="청구인 전화번호">)</td></tr><tr><th>주민등록번호<br>(외국인등록번호)</th><td><input class="fi" placeholder="○○○○○○-○○○○○○○" aria-label="청구인 주민등록번호"></td></tr><tr><th>주소</th><td><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○" aria-label="청구인 주소"></td></tr><tr><th>사건본인과의 관계</th><td><input class="fi" placeholder="자녀(성년후견인)" aria-label="사건본인과의 관계"></td></tr><tr><th>사건본인</th><td><input class="fi" placeholder="○○○" aria-label="사건본인 성명"></td></tr><tr><th>주민등록번호<br>(외국인등록번호)</th><td><input class="fi" placeholder="○○○○○○-○○○○○○○" aria-label="사건본인 주민등록번호"></td></tr><tr><th>주소</th><td><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○" aria-label="사건본인 주소"></td></tr><tr><th>등록기준지</th><td><input class="fi wl" placeholder="○○시 ○○구" aria-label="사건본인 등록기준지"><br><span class="fe-sm">(외국인의 경우 국적 기재)</span></td></tr></table></div>
+<p class="fe-p">후견감독사건 <input class="fi w10" placeholder="20○○느단(후감)○○○○" aria-label="후견감독사건 번호"> <span class="fe-sm">(기본후견감독사건 번호 — 개시 심판 뒤 법원이 보낸 「후견감독절차 안내문」에 적힌 번호)</span></p>
+<div class="fe-h">청 구 취 지</div>
+<textarea class="fta" rows="4" style="min-height:7.0em" aria-label="청구취지">청구인이 사건본인을 치료 등의 목적으로 ○○병원(대표자 ○○○, 주소: ○○시 ○○구 ○○로 ○○)에 입원, 격리하는 것을 허가한다.</textarea>
+<p class="fe-p">라는 심판을 구합니다.</p>
+<div class="fe-h">청 구 원 인</div>
+<textarea class="fta" rows="12" style="min-height:21.0em" aria-label="청구원인">1. 사건본인에 대하여 20○○. ○○. ○○. ○○가정법원 20○○느단(후개)○○○○호로 성년후견개시 심판이 있었고, 성년후견인으로 청구인이 선임되었습니다.
+2. 그런데 사건본인은 현재 인지기능 저하로 일상생활, 건강관리 등의 능력이 부족한 상태로서 밤에 집을 나가 길을 잃는 일이 20○○년에만 ○회 있었고, 가스레인지를 켠 채 잠드는 등 일반적인 간병으로는 사건본인을 보호하기 힘든 상황입니다.
+3. 이에 대하여 ○○병원 정신건강의학과 전문의 ○○○ 또한 사건본인에 대하여 입원치료(입원기간: ○○개월)가 필요하다는 의견입니다(소견서 첨부).
+4. 사건본인에게 입원의 필요성을 설명하였고, 사건본인은 「집이 좋다」고 말하면서도 치료를 받겠다는 뜻도 밝혔습니다. 청구인은 매주 면회하고 상태가 좋아지면 퇴원·재가 돌봄으로 바꾸겠습니다.
+5. 따라서 청구인은 사건본인의 적절한 치료와 재활, 의료보호를 위하여 사건본인을 ○○병원에 격리하려 하므로, 그 허가를 구합니다.</textarea>
+<div class="fe-tbw"><table class="fe-tb" data-cols="24,76"><tr><th>요양감호기관<br>명칭</th><td><input class="fi wl" placeholder="○○병원(○○요양원)" aria-label="요양감호기관 명칭"></td></tr><tr><th>주소 또는 소재지</th><td><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○" aria-label="요양감호기관 주소"></td></tr><tr><th>법인등록번호</th><td><input class="fi" placeholder="○○○○○○-○○○○○○○" aria-label="요양감호기관 법인등록번호"></td></tr><tr><th>대표자</th><td><input class="fi" placeholder="○○○" aria-label="요양감호기관 대표자"></td></tr></table></div>
+<div class="fe-h">첨 부 서 류</div>
+<textarea class="fta" rows="5" style="min-height:8.8em" aria-label="첨부서류">1. 사건본인의 가족관계증명서(상세) 및 기본증명서(상세) 각 1통
+2. 사건본인의 주민등록등(초)본 각 1통
+3. 사건본인의 후견등기사항전부증명서(말소 및 폐쇄사항 포함) 1통
+4. 사건본인에 대하여 입원 치료가 필요하다는 점과 입원 치료 기간 등을 확인할 수 있는 자료(전문의 소견서 등) 1부
+5. 기타(소명자료: 병원 안내문(병동 출입 방식), 실종 신고 기록 등) 각 1부</textarea>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">청구인 <input class="fi" placeholder="○○○" aria-label="청구인 서명란"> (서명 또는 날인)</p>
+<p class="fe-p"><input class="fi w10" placeholder="○○가정법원" aria-label="제출 법원"> 귀중</p>
+<div class="fe-h">◇ 유의사항 ◇</div>
+<p class="fe-p fe-sm">1. 청구서에는 수입인지 5,000원×(사건본인 수)를 납부 후 전자납부서를 제출하여야 합니다.</p>
+<p class="fe-p fe-sm">2. 송달료는 10회분을 송달료 수납 은행에 납부하시고 납부서를 첨부하시기 바랍니다.</p>
+<p class="fe-p fe-sm">3. 관할법원: 성년후견ㆍ한정후견 개시의 심판, 특정후견의 심판, 미성년후견인ㆍ임의후견감독인 선임 심판을 한 가정법원(관할변경 및 이송된 경우에는 변경된 가정법원, 항고법원이 후견개시 등의 심판을 한 경우에는 그 제1심 법원인 가정법원)입니다.</p>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f1')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f1')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f1')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f1')">↺ 지우기</button><a href="https://ecfs.scourt.go.kr/psp/index.on?m=PSP720M24" target="_blank" rel="noopener">⬇ 전자소송포털 원본 양식(「피성년후견인 격리허가심판청구」 검색)</a></div><div class="fe-meta">📎 양식 원문 대조: 전자소송포털 양식모음 공식 양식(2026. 12. 14. 내려받아 한 칸씩 대조) — 근거: 민법 제947조의2 제2항, 가사소송법 제2조제1항제2호가목 21) · 공식 양식: 전자소송포털 양식모음(가사) 「피성년후견인 격리허가심판청구」 · <a href="https://seoul.scourt.go.kr/slfamily/civil_complaint/civil_06/index_03.html" target="_blank" rel="noopener">서울가정법원 후견과 양식 목록</a></div>
+<div class="howto"><b>쓰는 요령</b> — 청구취지에 병원 이름·대표자·주소를 정확히 적으십시오. 청구원인은 「일반 간병으로 보호하기 어려운 구체적 사정 → 전문의 의견(기간) → 본인의 뜻 → 면회·퇴원 계획」 순서로 씁니다.</div>
+</div></div>
+<div class="formbox"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag debt">작성례 ② · 후견인(치매전담실)</span>같은 양식 — 출입이 통제되는 요양원 치매전담실 입소 허가<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f2" data-file="격리허가청구_요양원.docx">
+<p class="fe-p fe-sm" style="text-align:right">인지 5,000원 ×사건본인 수</p>
+<div class="fe-title">피성년후견인 격리에 대한 허가 청구</div>
+<div class="fe-tbw"><table class="fe-tb" data-cols="24,76"><tr><th>청구인</th><td><input class="fi" placeholder="○○○" aria-label="청구인 성명"> (연락 가능한 전화번호: <input class="fi" placeholder="010-○○○○-○○○○" aria-label="청구인 전화번호">)</td></tr><tr><th>주민등록번호<br>(외국인등록번호)</th><td><input class="fi" placeholder="○○○○○○-○○○○○○○" aria-label="청구인 주민등록번호"></td></tr><tr><th>주소</th><td><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○" aria-label="청구인 주소"></td></tr><tr><th>사건본인과의 관계</th><td><input class="fi" placeholder="자녀(성년후견인)" aria-label="사건본인과의 관계"></td></tr><tr><th>사건본인</th><td><input class="fi" placeholder="○○○" aria-label="사건본인 성명"></td></tr><tr><th>주민등록번호<br>(외국인등록번호)</th><td><input class="fi" placeholder="○○○○○○-○○○○○○○" aria-label="사건본인 주민등록번호"></td></tr><tr><th>주소</th><td><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○" aria-label="사건본인 주소"></td></tr><tr><th>등록기준지</th><td><input class="fi wl" placeholder="○○시 ○○구" aria-label="사건본인 등록기준지"><br><span class="fe-sm">(외국인의 경우 국적 기재)</span></td></tr></table></div>
+<p class="fe-p">후견감독사건 <input class="fi w10" placeholder="20○○느단(후감)○○○○" aria-label="후견감독사건 번호"> <span class="fe-sm">(기본후견감독사건 번호 — 개시 심판 뒤 법원이 보낸 「후견감독절차 안내문」에 적힌 번호)</span></p>
+<div class="fe-h">청 구 취 지</div>
+<textarea class="fta" rows="4" style="min-height:7.0em" aria-label="청구취지">청구인이 사건본인을 요양 및 보호의 목적으로 ○○요양원(대표자 ○○○, 주소: ○○시 ○○구 ○○로 ○○)의 출입이 통제되는 치매전담실에 입소시켜 격리하는 것을 허가한다.</textarea>
+<p class="fe-p">라는 심판을 구합니다.</p>
+<div class="fe-h">청 구 원 인</div>
+<textarea class="fta" rows="12" style="min-height:21.0em" aria-label="청구원인">1. 사건본인에 대하여 20○○. ○○. ○○. ○○가정법원 20○○느단(후개)○○○○호로 성년후견개시 심판이 있었고, 성년후견인으로 청구인이 선임되었습니다. 위 심판은 청구인에게 사건본인의 거소 결정 권한을 부여하였습니다.
+2. 사건본인은 중증 치매(장기요양 ○등급)로 혼자 생활할 수 없고, 낮 동안 배회하다 실종된 일이 있었습니다(실종 신고 기록 첨부).
+3. 청구인이 알아본 ○○요양원은 치매전담실의 출입문이 잠금장치로 관리되어 사건본인이 스스로 드나들 수 없으므로, 격리에 해당할 수 있다고 판단하여 허가를 구합니다.
+4. 요양원 비용은 사건본인의 연금과 예금으로 충당할 수 있고(비용 계획 첨부), 청구인은 매주 면회하며 사건본인이 원하면 공용 공간과 산책 프로그램을 이용하도록 요청하겠습니다.
+5. 따라서 사건본인의 안전과 보호를 위하여 위 요양원 치매전담실 입소를 허가하여 주시기 바랍니다.</textarea>
+<div class="fe-tbw"><table class="fe-tb" data-cols="24,76"><tr><th>요양감호기관<br>명칭</th><td><input class="fi wl" placeholder="○○병원(○○요양원)" aria-label="요양감호기관 명칭"></td></tr><tr><th>주소 또는 소재지</th><td><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○" aria-label="요양감호기관 주소"></td></tr><tr><th>법인등록번호</th><td><input class="fi" placeholder="○○○○○○-○○○○○○○" aria-label="요양감호기관 법인등록번호"></td></tr><tr><th>대표자</th><td><input class="fi" placeholder="○○○" aria-label="요양감호기관 대표자"></td></tr></table></div>
+<div class="fe-h">첨 부 서 류</div>
+<textarea class="fta" rows="5" style="min-height:8.8em" aria-label="첨부서류">1. 사건본인의 가족관계증명서(상세) 및 기본증명서(상세) 각 1통
+2. 사건본인의 주민등록등(초)본 각 1통
+3. 사건본인의 후견등기사항전부증명서(말소 및 폐쇄사항 포함) 1통
+4. 장기요양인정서, 의사 소견서 각 1부
+5. 요양원 입소 안내서(치매전담실 출입 관리 방식), 비용 계획서 각 1부</textarea>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">청구인 <input class="fi" placeholder="○○○" aria-label="청구인 서명란"> (서명 또는 날인)</p>
+<p class="fe-p"><input class="fi w10" placeholder="○○가정법원" aria-label="제출 법원"> 귀중</p>
+<div class="fe-h">◇ 유의사항 ◇</div>
+<p class="fe-p fe-sm">1. 청구서에는 수입인지 5,000원×(사건본인 수)를 납부 후 전자납부서를 제출하여야 합니다.</p>
+<p class="fe-p fe-sm">2. 송달료는 10회분을 송달료 수납 은행에 납부하시고 납부서를 첨부하시기 바랍니다.</p>
+<p class="fe-p fe-sm">3. 관할법원: 성년후견ㆍ한정후견 개시의 심판, 특정후견의 심판, 미성년후견인ㆍ임의후견감독인 선임 심판을 한 가정법원(관할변경 및 이송된 경우에는 변경된 가정법원, 항고법원이 후견개시 등의 심판을 한 경우에는 그 제1심 법원인 가정법원)입니다.</p>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f2')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f2')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f2')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f2')">↺ 지우기</button><a href="https://ecfs.scourt.go.kr/psp/index.on?m=PSP720M24" target="_blank" rel="noopener">⬇ 전자소송포털 원본 양식(「피성년후견인 격리허가심판청구」 검색)</a></div><div class="fe-meta">📎 양식 원문 대조: 전자소송포털 양식모음 공식 양식(2026. 12. 14. 내려받아 한 칸씩 대조) — 근거: 민법 제947조의2 제2항 · 공식 양식: 전자소송포털 양식모음(가사) 「피성년후견인 격리허가심판청구」 · <a href="https://seoul.scourt.go.kr/slfamily/civil_complaint/civil_06/index_03.html" target="_blank" rel="noopener">서울가정법원 후견과 양식 목록</a></div>
+<div class="howto"><b>쓰는 요령</b> — 시설이 「격리」에 해당하는 이유(출입문 잠금 등 관리 방식)를 시설 안내문으로 보여 주십시오. 비용을 어떻게 댈지와 면회 계획도 함께 적으면 보정이 줄어듭니다.</div>
+</div></div>
+</div></details>
+
+<h2 id="s9">고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</h2>
+
+<div class="hire">
+<p>부모님을 시설에 모시는 결정은 가족에게 가장 무거운 일 가운데 하나입니다. 본 사무소는 <b>허가가 필요한 경우인지</b>부터 함께 따져, 필요 없는 절차는 줄이고 꼭 필요한 절차는 빠짐없이 챙겨 드립니다.</p>
+<p style="margin-top:12px"><b>· 이렇게 도와드립니다</b><br>① 시설 출입 방식에 따른 격리 해당 여부 검토, ② 거소 결정 권한이 없을 때 권한범위 변경 청구서 작성, ③ <b>격리 허가 청구서</b> 작성과 보정 대응, ④ 다른 가족이 절차 없이 입원시킨 경우 법원 감독 요청 서면 작성을 지원합니다.</p>
+</div>
+
+<div class="warn"><span class="wt">⚠ 자력구제 금지 — 억지로 데려가거나 가두지 마십시오</span>본인이 원하지 않는데 차에 태워 데려가거나 집 문을 잠가 못 나가게 하는 것은 가족이라도 감금이 될 수 있습니다(대법원 2015도8429). 위험이 급박하면 112·119와 정신건강복지법의 응급 절차를 이용하고, 시설·병원 입소는 정식 허가와 입원 요건을 갖추어 진행하십시오.</div>
+
+<div class="cost"><span class="ct">💰 한눈에 보는 비용</span>
+<b>① 인지</b>: 5,000원 × 사건본인 수<br>
+<b>② 송달료</b>: 5,640원 × 10회 = 56,400원<br>
+<b>③ 합계</b>: 61,400원부터(소견서·시설 비용 별도)
+<div style="margin-top:11px; padding-top:10px; border-top:1px dashed #cfe6d6; color:#c0392b; font-weight:600; line-height:1.8;">※ 인지는 가사소송수수료규칙 §3(라류 1건 5,000원)과 §5(사건본인·청구 수만큼 합산)에 따르고, 전자소송으로 내면 10분의 9(1건 4,500원)입니다(§8). 송달료는 1회 단가(2026. 7. 1.부터 5,640원)가 바뀌면 달라집니다. 사건본인이 여러 명이거나 청구를 합치면 금액이 늘어나니 <a href="https://sanlaw.co.kr/tools-calculator.html" style="color:#c0392b; text-decoration:underline; font-weight:700;">🧮 비용 계산기</a>와 접수 법원 안내로 함께 확인하십시오.</div>
+</div>
+
+<a href="https://sanlaw.co.kr/tools-calculator.html" class="cta">🧮 비용 계산기 열기</a>
+
+<div class="cb-box" id="cbBox">
+<style>
+.cb-box{margin:20px auto;max-width:660px;background:#fbf6ec;border:1px solid #e3cfa8;border-radius:14px;padding:16px 16px 14px;box-sizing:border-box}
+.cb-box .cb-t{font-weight:800;font-size:16.5px;color:#5a3b1c;text-align:center;margin:0 0 10px}
+.cb-box .cb-l{display:block;font-size:13px;font-weight:700;color:#7a5230;margin:8px 0 4px}
+.cb-box .cb-l small{font-weight:400;color:#8a7a62}
+.cb-box textarea{width:100%;box-sizing:border-box;border:1px solid #d9c7a3;border-radius:10px;padding:9px 12px;font:14px/1.6 'Pretendard',-apple-system,'Malgun Gothic',sans-serif;color:#2a2118;background:#fff;resize:vertical}
+.cb-box #cbAuto{min-height:120px;background:#fffdf8}
+.cb-box #cbMsg{min-height:70px}
+.cb-box textarea:focus{outline:2px solid #c8862d;outline-offset:1px}
+.cb-box .cb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.cb-box .cb-row a{display:flex;align-items:center;justify-content:center;gap:6px;flex:1 1 150px;text-align:center;border-radius:999px;padding:12px 14px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.cb-box .cb-k{background:#FEE500;color:#3c1e1e}.cb-box .cb-p{background:#c8862d;color:#fff}.cb-box .cb-m{background:#3d5a80;color:#fff}
+.cb-box .cb-n{font-size:12px;color:#8a7a62;text-align:center;margin:8px 0 0;line-height:1.5}
+.cb-box .cb-row a{white-space:nowrap}
+@media(max-width:520px){.cb-box .cb-row a{flex-basis:100%;padding:11px 14px}.cb-box textarea{font-size:16px}}
+.cb-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,460px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media print{.cb-box{display:none}}
+</style>
+<div class="cb-t">💬 이 내용으로 상담하기</div>
+<label class="cb-l" for="cbAuto">① 보고 계신 내용 <small>(자동으로 옮겨집니다 · 고쳐 쓰셔도 됩니다)</small></label>
+<textarea id="cbAuto"></textarea>
+<label class="cb-l" for="cbMsg">② 덧붙일 말씀 <small>(내 상황·궁금한 점)</small></label>
+<textarea id="cbMsg" placeholder="예) 제 경우에도 해당하는지, 언제까지 해야 하는지 궁금합니다."></textarea>
+<div class="cb-row">
+<a class="cb-k" id="cbKakao" href="https://pf.kakao.com/_znJqX/chat" target="_blank" rel="noopener">💬 카카오톡으로 보내기</a>
+<a class="cb-m" id="cbMail" href="mailto:rokfbi01@gmail.com">✉️ 이메일로 보내기</a>
+<a class="cb-p" href="tel:01037480825">📞 전화 010-3748-0825</a>
+</div>
+<p class="cb-n">카카오톡은 대화창이 열리면 <b>붙여넣기</b>만 하시면 됩니다 (PC: Ctrl+V · 휴대폰: 입력칸을 길게 눌러 붙여넣기).</p>
+<script>
+(function(){
+  var box=document.getElementById('cbBox'); if(!box) return;
+  var au=document.getElementById('cbAuto'), ta=document.getElementById('cbMsg'), dirty=false, last='';
+  if(box.getAttribute('data-msg') && !ta.value) ta.value=box.getAttribute('data-msg');
+  function clean(el){ if(!el) return ''; var c=el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.bub,script,style,button,.cb-box,.tt'),function(x){x.parentNode.removeChild(x);});
+    [].forEach.call(c.querySelectorAll('br'),function(x){x.parentNode.replaceChild(document.createTextNode(' '),x);});
+    return (c.textContent||'').replace(/\s+/g,' ').trim(); }
+  function title(){ return clean(document.querySelector('h1'))||document.title; }
+  function generic(){
+    var s=clean(document.querySelector('.tldr')||document.querySelector('.lead')||document.querySelector('main p'));
+    s=s.replace(/^⭐?\s*30초 결론부터\s*/,'');
+    var parts=s.split(/(?<=[.?!])\s+/), sum='';
+    for(var i=0;i<parts.length && sum.length<170;i++){ sum+=(sum?' ':'')+parts[i]; }
+    if(sum.length>240) sum=sum.slice(0,238)+'…';
+    return '보신 페이지: '+title()+(sum?'\n요약: '+sum:'');
+  }
+  function build(){
+    var body=''; try{ body=(typeof window.cbSummary==='function')?window.cbSummary():generic(); }catch(e){ body=generic(); }
+    return '[홈페이지 상담 문의]\n'+body;
+  }
+  function refresh(){ if(dirty) return; var v=build(); if(v!==last){ au.value=v; last=v; } }
+  au.addEventListener('input',function(){ dirty=true; });
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(refresh,350); }
+  document.addEventListener('change',function(e){ if(!box.contains(e.target)) later(); });
+  document.addEventListener('click',function(e){ if(!box.contains(e.target)) later(); });
+  window.addEventListener('hashchange',later);
+  refresh(); setTimeout(refresh,1500);
+  function full(){ refresh(); var m=ta.value.trim(); return au.value+(m?'\n\n덧붙일 말씀: '+m:''); }
+  function toast(m){ var t=document.createElement('div'); t.className='cb-toast'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },6500); }
+  function copy(text){
+    var ok=false;
+    try{ var x=document.createElement('textarea'); x.value=text; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); ok=document.execCommand('copy'); document.body.removeChild(x); }catch(e){}
+    if(!ok && navigator.clipboard && window.isSecureContext){ ok=true; navigator.clipboard.writeText(text).catch(function(){}); }
+    return ok;
+  }
+  document.getElementById('cbKakao').addEventListener('click',function(){
+    var ok=copy(full());
+    toast(ok?'상담 내용을 복사했습니다. 카카오톡 대화창에 붙여넣기 하시면 됩니다.':'카카오톡 창이 열리면 위 상담 내용을 복사해 붙여넣어 주세요.');
+  });
+  document.getElementById('cbMail').addEventListener('click',function(){
+    this.href='mailto:rokfbi01@gmail.com?subject='+encodeURIComponent('[홈페이지] '+title()+' 상담 문의')+'&body='+encodeURIComponent(full());
+  });
+})();
+</script>
+</div>
+
+<div class="src">
+근거 — 민법 제938조·제947조의2·제959조의6 · 가사소송법 제2조·제43조·제45조의3 · 가사소송규칙 제27조·제36조·제38조의3 · 가사소송수수료규칙 제3조 · 정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률 제39조·제43조·제50조(2026. 10. 8. 시행) · 대법원 2015. 10. 29. 선고 2015도8429 판결 · 헌법재판소 2016. 9. 29. 선고 2014헌가9 결정 · 법무사연수원 「2026 성년후견실무」 참고자료 19 · 한국성년후견지원본부 「2026 전문가(법무사) 성년후견인 양성 교육과정」(격리의 뜻) · 김성우 『후견실무』(주문례) · 후견사건의 처리에 관한 예규(재특 2014-1) 제8조제2항 · 송달료규칙의 시행에 따른 업무처리요령(재일 87-4, 재판예규 제1950호) 별표 1(후견 사건 10회) · 전자소송포털 양식모음(가사) 공식 양식(2026. 12. 14. 대조)
+</div>
+<style>
+/* ── 양식 작성기(Form Engine) 2026-12-06 — 공식 양식 모양 그대로 화면에서 빈칸 채우기 → Word(.docx)·인쇄 ── */
+.fe{background:#fff;border:1px solid #cdc3b1;border-radius:4px;padding:30px 30px 24px;margin:12px auto;max-width:660px;font-family:'Batang','바탕','Nanum Myeongjo','Noto Serif KR',serif;font-size:14.5px;line-height:1.95;color:#111;box-shadow:0 1px 5px rgba(60,40,10,.08);word-break:keep-all;overflow-wrap:anywhere;}
+.fe::after{content:"";display:block;clear:both;}
+.fe-stamp{float:right;border:1px solid #333;padding:3px 10px;font-size:12.5px;line-height:1.55;margin:0 0 8px 12px;text-align:center;white-space:nowrap;}
+.fe-title{text-align:center;font-size:21px;font-weight:700;letter-spacing:.1em;margin:2px 0 0;}
+.fe-sub{text-align:center;font-size:14px;margin:0 0 6px;}
+.fe-h{clear:both;text-align:center;font-weight:700;letter-spacing:.45em;margin:18px 0 6px;}
+.fe-p{margin:1px 0;}
+.fe-gap{height:.8em;}
+.fe-ind{padding-left:6.8em;}
+.fe-ind2{padding-left:1.6em;}
+.fe-lb{display:inline-block;min-width:6.8em;font-weight:700;}
+.fe-att{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:1px 0;}
+.fe-att>span:last-child{white-space:nowrap;}
+.fe .fx{width:15px;height:15px;margin:0 6px 0 0;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-off{color:#b3a993;text-decoration:line-through;}
+.fe select.fi{width:auto;padding:0 2px;}
+.fe-date{text-align:center;margin:18px 0 8px;}
+.fe-sign{text-align:right;margin:6px 0;}
+.fe-court{text-align:right;font-weight:700;margin:14px 0 8px;}
+.fe-note{border:1px solid #555;padding:8px 13px;font-size:13px;line-height:1.75;margin-top:14px;}
+.fe-pb{clear:both;border:0;border-top:2px dashed #b9ab92;margin:26px -30px 18px;height:0;position:relative;}
+.fe-pb::after{content:"여기서 다음 장(별지)으로 넘어갑니다";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:#fff;padding:0 8px;font-family:'Pretendard',sans-serif;font-size:11.5px;color:#8a7a5c;white-space:nowrap;}
+.fe .fi{font:inherit;line-height:1.5;border:0;border-bottom:1.5px solid #b08d57;background:#fff6df;color:#0b3d91;padding:0 4px;margin:0 1px;width:7.5em;max-width:100%;border-radius:3px 3px 0 0;box-sizing:border-box;vertical-align:baseline;}
+.fe .fi.w2{width:2.7em;}.fe .fi.w3{width:3.8em;}.fe .fi.w5{width:5.6em;}.fe .fi.w10{width:10.5em;}.fe .fi.w14{width:14.5em;}.fe .fi.wl{width:calc(100% - 7em);min-width:9em;}
+.fe .fi:focus{outline:2px solid #1d5aa6;outline-offset:1px;background:#fff;}
+.fe .fi::placeholder{color:#a8977a;opacity:1;}
+.fe .fta{display:block;width:100%;box-sizing:border-box;font:inherit;line-height:1.85;border:1px dashed #b08d57;border-radius:4px;background:#fffcf3;color:#0b3d91;padding:8px 10px;min-height:10em;resize:vertical;}
+.fe .fta:focus{outline:2px solid #1d5aa6;background:#fff;}
+.fe-meta{font-family:'Pretendard',sans-serif;font-size:12px;color:#7a6c55;line-height:1.6;margin:6px auto 0;max-width:660px;}
+.fe-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px auto 4px;max-width:660px;}
+.fe-tools button,.fe-tools a{font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:700;color:#7a5a1c;background:#fff;border:1px solid #b08d57;border-radius:8px;padding:8px 13px;cursor:pointer;text-decoration:none;line-height:1.4;}
+.fe-tools button:hover,.fe-tools a:hover{background:#b08d57;color:#fff;}
+.fe-tools .fe-main{background:#1d5aa6;border-color:#1d5aa6;color:#fff;}
+.fe-tools .fe-main:hover{background:#164a8c;}
+.fe-tbw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0;}
+.fe-tb{width:100%;min-width:480px;border-collapse:collapse;font-size:13.5px;line-height:1.6;table-layout:fixed;}
+.fe-tb th,.fe-tb td{border:1px solid #333;padding:4px 6px;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere;}
+.fe-tb th{background:#f3efe6;font-weight:700;text-align:center;}
+.fe-tb .fi{width:100%;}
+.fe-tb .fi.w5{width:5.6em;}
+.fe .fck{width:15px;height:15px;margin:0 2px 0 4px;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-sm{font-size:12.5px;line-height:1.7;}
+.fe-help{font-family:'Pretendard',sans-serif;font-size:13px;color:#4a3f2e;background:#f3f7fd;border-left:4px solid #1d5aa6;border-radius:0 8px 8px 0;padding:9px 13px;margin:10px auto;max-width:660px;line-height:1.75;}
+@media (max-width:520px){
+  .fe{padding:20px 13px 16px;font-size:13.5px;line-height:1.9;}
+  .fe-title{font-size:18px;}
+  .fe-ind{padding-left:1.4em;}
+  .fe-lb{min-width:0;margin-right:.3em;}
+  .fe-pb{margin:22px -13px 16px;}
+  .fe-stamp{font-size:11.5px;padding:2px 7px;}
+  .fe .fi.wl{width:100%;}
+  .fe-tb{min-width:0;font-size:12.5px;}
+  .fe-tb th,.fe-tb td{padding:3px 4px;}
+  .fe-tb .fi.w5{width:100%;}
+}
+@media print{
+  .fe .fx,.fe-off{display:none !important;}
+  .fe-tools,.fe-help,.fe-meta{display:none !important;}
+  .fe{box-shadow:none;border:0;padding:0;}
+  .fe .fi,.fe .fta{border:0;background:none;color:#000;}
+}
+</style>
+<script>
+/* 양식 작성기 — 입력한 내용은 저장·전송하지 않고, 이 브라우저 안에서만 파일로 만듭니다. */
+(function(){
+  if(window.FE) return;
+  var W_TXT=9638, LB=1900; /* A4(11906) − 좌우 여백 20mm(1134×2), 단위 twip */
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function blank(el){var n=Math.max(3,Math.round((el.offsetWidth||80)/14));return new Array(n+1).join('　').slice(0,Math.min(n,10));}
+  function val(el){var v=(el.value||'').replace(/\s+$/,'');return v?v:blank(el);}
+  /* 화면의 한 줄(블록)을 [{t:글자,b:굵게,br:줄바꿈}] 조각으로 */
+  function segs(node,bold,out){
+    out=out||[];
+    node.childNodes.forEach(function(c){
+      if(c.nodeType===3){var t=c.nodeValue.replace(/[\t\r\n ]+/g,' ');if(t)out.push({t:t,b:bold});}
+      else if(c.nodeType===1){
+        var tg=c.tagName;
+        if(tg==='INPUT'){if(c.classList.contains('fck')){out.push({t:c.checked?'■':'□',b:bold});return;}if(c.type==='checkbox'||c.type==='radio')return;out.push({t:val(c),b:bold,f:!!c.value});}
+        else if(tg==='SELECT'){var o=c.options[c.selectedIndex];out.push({t:o?o.text:'',b:bold});}
+        else if(c.classList&&c.classList.contains('fe-lb')){out.push({t:c.textContent.replace(/\s+/g,' ').trim(),b:true,tab:1});}
+        else if(c.classList&&c.classList.contains('fe-no')){out.push({t:c.getAttribute('data-n')||c.textContent,b:bold});}
+        else if(tg==='BR'){out.push({br:1});}
+        else if(tg==='B'||tg==='STRONG'){segs(c,true,out);}
+        else if(tg==='TEXTAREA'){}
+        else segs(c,bold,out);
+      }
+    });
+    return out;
+  }
+  function trimSegs(a){
+    while(a.length&&a[0].t!==undefined&&!a[0].t.trim()){a.shift();}
+    if(a.length&&a[0].t!==undefined)a[0].t=a[0].t.replace(/^ +/,'');
+    var l=a.length-1; if(l>=0&&a[l].t!==undefined)a[l].t=a[l].t.replace(/ +$/,'');
+    return a;
+  }
+  /* ── 블록 목록(데이터) 만들기: 화면 모양과 출력 모양을 같은 자료에서 ── */
+  function blocks(fe){
+    var B=[],no=0;
+    Array.prototype.forEach.call(fe.children,function(el){
+      var c=el.classList;
+      if(c.contains('fe-h'))no=0;
+      var ck=el.querySelector('input.fx');
+      if(ck&&!ck.checked)return;
+      var nn=el.querySelector('.fe-no');
+      if(nn){no++;nn.setAttribute('data-n',no+'.');}
+      if(c.contains('fe-pb')){B.push({k:'pb'});return;}
+      var tb=el.tagName==='TABLE'?el:(c.contains('fe-tbw')?el.querySelector('table'):null);
+      if(tb){var cw=(tb.getAttribute('data-cols')||'').split(',').map(Number).filter(function(n){return n>0;});var R=[];
+        Array.prototype.forEach.call(tb.rows,function(tr){var row=[];Array.prototype.forEach.call(tr.cells,function(td){row.push({s:trimSegs(segs(td,td.tagName==='TH')),h:td.tagName==='TH',cs:td.colSpan||1});});R.push(row);});
+        var n=0;if(R.length)R[0].forEach(function(x){n+=x.cs;});if(cw.length!==n){cw=[];for(var i=0;i<n;i++)cw.push(1);}
+        B.push({k:'tbl',cw:cw,R:R});return;}
+      if(el.tagName==='TEXTAREA'){(el.value||'').split('\n').forEach(function(line){B.push({k:'p',s:[{t:line}],pre:1});});return;}
+      if(c.contains('fe-gap')){B.push({k:'p',s:[]});return;}
+      if(c.contains('fe-att')){var sp=el.children;B.push({k:'att',s:trimSegs(segs(sp[0],false)),r:trimSegs(segs(sp[1],false))});return;}
+      if(c.contains('fe-note')){var lines=[[]];segs(el,false).forEach(function(x){if(x.br)lines.push([]);else lines[lines.length-1].push(x);});B.push({k:'note',L:lines.map(trimSegs).filter(function(l){return l.length;})});return;}
+      var k='p';
+      ['stamp','title','sub','h','date','sign','court'].forEach(function(n){if(c.contains('fe-'+n))k=n;});
+      B.push({k:k,s:trimSegs(segs(el,false)),ind:c.contains('fe-ind')?1:(c.contains('fe-ind2')?2:0)});
+    });
+    return B;
+  }
+  /* ── Word(.docx) 만들기 ── */
+  function run(x,o){
+    if(x.br)return '<w:r><w:br/></w:r>';
+    if(x.tab){return run({t:x.t,b:x.b},o)+'<w:r><w:tab/></w:r>';}
+    var rp='';if(x.b||o.b)rp+='<w:b/>';if(o.sz)rp+='<w:sz w:val="'+o.sz+'"/><w:szCs w:val="'+o.sz+'"/>';if(o.sp)rp+='<w:spacing w:val="'+o.sp+'"/>';
+    return '<w:r>'+(rp?'<w:rPr>'+rp+'</w:rPr>':'')+'<w:t xml:space="preserve">'+esc(x.t)+'</w:t></w:r>';
+  }
+  function para(s,o){
+    o=o||{};var pp='';
+    var lt=s.some(function(x){return x.tab;});
+    if(o.tab)pp+='<w:tabs><w:tab w:val="right" w:pos="'+(o.tabPos||W_TXT)+'"/></w:tabs>';
+    else if(lt)pp+='<w:tabs><w:tab w:val="left" w:pos="'+LB+'"/></w:tabs>';
+    if(o.bdr)pp+='<w:pBdr><w:top w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:left w:val="single" w:sz="6" w:space="4" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:right w:val="single" w:sz="6" w:space="4" w:color="000000"/></w:pBdr>';
+    pp+='<w:spacing w:before="'+(o.before||0)+'" w:after="'+(o.after||0)+'"/>';
+    if(o.indL||o.indR)pp+='<w:ind w:left="'+(o.indL||0)+'" w:right="'+(o.indR||0)+'"/>';
+    if(o.jc)pp+='<w:jc w:val="'+o.jc+'"/>';
+    if(o.keep)pp+='<w:keepNext/>';
+    var r=s.map(function(x){return run(x,o);}).join('');
+    if(o.tail)r+='<w:r><w:tab/></w:r>'+o.tail.map(function(x){return run(x,o);}).join('');
+    return '<w:p><w:pPr>'+pp+'</w:pPr>'+r+'</w:p>';
+  }
+  function docXml(B){
+    var b=[];
+    B.forEach(function(x){
+      switch(x.k){
+        case 'pb':b.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');break;
+        case 'tbl':(function(){var tot=x.cw.reduce(function(a,v){return a+v;},0);var gw=x.cw.map(function(v){return Math.round(W_TXT*v/tot);});
+          var t='<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:color="000000"/></w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+gw.map(function(v){return '<w:gridCol w:w="'+v+'"/>';}).join('')+'</w:tblGrid>';
+          x.R.forEach(function(row){t+='<w:tr>';var ci=0;row.forEach(function(cell){var w=0;for(var k=0;k<cell.cs;k++)w+=gw[ci+k]||0;ci+=cell.cs;
+            t+='<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(cell.cs>1?'<w:gridSpan w:val="'+cell.cs+'"/>':'')+(cell.h?'<w:shd w:val="clear" w:color="auto" w:fill="F3EFE6"/>':'')+'<w:vAlign w:val="center"/></w:tcPr>'+para(cell.s,{sz:19,jc:cell.h?'center':null,b:cell.h?1:0,before:20,after:20})+'</w:tc>';});t+='</w:tr>';});
+          b.push(t+'</w:tbl>');b.push(para([],{after:40}));})();break;
+        case 'stamp':b.push(para(x.s,{jc:'center',indL:W_TXT-2600,bdr:1,sz:20,after:60}));break;
+        case 'title':b.push(para(x.s,{jc:'center',b:1,sz:32,sp:30,before:120,after:40}));break;
+        case 'sub':b.push(para(x.s,{jc:'center',sz:22,after:160}));break;
+        case 'h':b.push(para(x.s,{jc:'center',b:1,sz:24,before:240,after:100,keep:1}));break;
+        case 'date':b.push(para(x.s,{jc:'center',before:280,after:120}));break;
+        case 'sign':b.push(para(x.s,{jc:'right',indR:200,after:40}));break;
+        case 'court':b.push(para(x.s,{jc:'right',b:1,sz:24,before:200,after:160}));break;
+        case 'att':b.push(para(x.s,{tab:1,tail:x.r}));break;
+        case 'note':
+          b.push('<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/></w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="'+W_TXT+'"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="'+W_TXT+'" w:type="dxa"/></w:tcPr>'+x.L.map(function(l){return para(l,{sz:20});}).join('')+'</w:tc></w:tr></w:tbl>');
+          b.push(para([],{}));break;
+        default:b.push(para(x.s,{indL:x.ind===1?LB:(x.ind===2?320:0)}));
+      }
+    });
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+b.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  }
+  var STY='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="바탕" w:eastAsia="바탕" w:hAnsi="바탕" w:cs="바탕"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="312" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="a"><w:name w:val="Normal"/></w:style></w:styles>';
+  var CT='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  var RELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  var DRELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  /* 압축하지 않는(store) zip — 외부 라이브러리 없이 */
+  var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+  function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+  function u8(s){return new TextEncoder().encode(s);}
+  function zip(files){
+    var parts=[],central=[],off=0;
+    function h16(v){return [v&255,(v>>>8)&255];}function h32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+    files.forEach(function(f){
+      var name=u8(f[0]),data=u8(f[1]),crc=crc32(data);
+      var loc=[].concat(h32(0x04034b50),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0));
+      parts.push(new Uint8Array(loc),name,data);
+      central.push([].concat(h32(0x02014b50),h16(20),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0),h16(0),h16(0),h16(0),h32(0),h32(off)),name);
+      off+=loc.length+name.length+data.length;
+    });
+    var cdSize=0,cd=[];central.forEach(function(x){var a=Array.isArray(x)?new Uint8Array(x):x;cd.push(a);cdSize+=a.length;});
+    var end=new Uint8Array([].concat(h32(0x06054b50),h16(0),h16(0),h16(files.length),h16(files.length),h32(cdSize),h32(off),h16(0)));
+    return new Blob(parts.concat(cd,[end]),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  }
+  function fe(id){return document.getElementById(id);}
+  function toast(m){if(window._toast){_toast(m);return;}alert(m);}
+  function save(blob,fn){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+  /* ── 인쇄용 A4 문서 ── */
+  function printHtml(B,title){
+    function s2h(s){return s.map(function(x){return x.br?'<br>':(x.tab?'<b class="lb">'+esc(x.t)+'</b>':(x.b?'<b>'+esc(x.t)+'</b>':esc(x.t)));}).join('');}
+    var h=B.map(function(x){
+      switch(x.k){
+        case 'pb':return '<div class="pb"></div>';
+        case 'tbl':var tot=x.cw.reduce(function(a,v){return a+v;},0);return '<table class="tb"><colgroup>'+x.cw.map(function(v){return '<col style="width:'+(100*v/tot).toFixed(2)+'%">';}).join('')+'</colgroup>'+x.R.map(function(r){return '<tr>'+r.map(function(c){var tg=c.h?'th':'td';return '<'+tg+(c.cs>1?' colspan="'+c.cs+'"':'')+'>'+(s2h(c.s)||'&nbsp;')+'</'+tg+'>';}).join('')+'</tr>';}).join('')+'</table>';
+        case 'att':return '<div class="att"><span>'+s2h(x.s)+'</span><span>'+s2h(x.r)+'</span></div>';
+        case 'note':return '<div class="note">'+x.L.map(s2h).join('<br>')+'</div>';
+        default:return '<div class="'+x.k+(x.ind?' ind'+x.ind:'')+(x.pre?' pre':'')+'">'+(s2h(x.s)||'&nbsp;')+'</div>';
+      }
+    }).join('');
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4;margin:20mm;}body{margin:0;font-family:"Batang","바탕","Nanum Myeongjo",serif;font-size:11pt;line-height:1.6;color:#000;word-break:keep-all;}.stamp{float:right;border:1px solid #000;padding:2pt 8pt;font-size:10pt;}.title{text-align:center;font-size:16pt;font-weight:700;letter-spacing:1.5pt;margin-top:6pt;}.sub{text-align:center;margin-bottom:8pt;}.h{clear:both;text-align:center;font-weight:700;font-size:12pt;margin:12pt 0 5pt;page-break-after:avoid;}.ind1{padding-left:33.5mm;}.lb{display:inline-block;min-width:33.5mm;}.ind2{padding-left:5.6mm;}.pre{white-space:pre-wrap;}.att{display:flex;justify-content:space-between;gap:10pt;}.date{text-align:center;margin:14pt 0 6pt;}.sign{text-align:right;margin-right:4mm;}.court{text-align:right;font-weight:700;font-size:12pt;margin:10pt 0 8pt;}.note{border:1px solid #000;padding:5pt 8pt;font-size:10pt;margin-top:10pt;}.pb{page-break-after:always;height:0;}.tb{width:100%;border-collapse:collapse;table-layout:fixed;margin:4pt 0 6pt;}.tb th,.tb td{border:1px solid #000;padding:2pt 4pt;font-size:9.5pt;line-height:1.45;vertical-align:middle;}.tb th{background:#eee;}</style></head><body>'+h+'</body></html>';
+  }
+  function renum(f){var no=0;Array.prototype.forEach.call(f.children,function(el){if(el.classList.contains('fe-h'))no=0;var ck=el.querySelector('input.fx');var nn=el.querySelector('.fe-no');if(!nn)return;if(ck&&!ck.checked){el.classList.add('fe-off');nn.textContent='–';return;}el.classList.remove('fe-off');no++;nn.textContent=no+'.';});}
+  document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('fx')){var f=t.closest('.fe');if(f)renum(f);}});
+  document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.fe').forEach(renum);});
+  window.FE={
+    docx:function(id){var f=fe(id);if(!f)return;var B=blocks(f);var blob=zip([['[Content_Types].xml',CT],['_rels/.rels',RELS],['word/document.xml',docXml(B)],['word/_rels/document.xml.rels',DRELS],['word/styles.xml',STY]]);save(blob,f.getAttribute('data-file')||'서류.docx');toast('Word 파일을 내려받았습니다 — 한글·워드에서 열어 확인하세요');},
+    print:function(id){var f=fe(id);if(!f)return;var doc=printHtml(blocks(f),f.getAttribute('data-file')||'서류');var w=window.open('','_blank');if(w){w.document.open();w.document.write(doc);w.document.close();w.focus();setTimeout(function(){w.print();},350);return;}var fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);fr.contentDocument.open();fr.contentDocument.write(doc);fr.contentDocument.close();setTimeout(function(){fr.contentWindow.focus();fr.contentWindow.print();setTimeout(function(){fr.remove();},2000);},350);},
+    text:function(id){var f=fe(id);if(!f)return '';return blocks(f).map(function(x){if(x.k==='pb')return '\n──────── (다음 장) ────────\n';if(x.k==='tbl')return x.R.map(function(r){return r.map(function(c){return c.s.map(function(y){return y.br?' ':y.t;}).join('');}).join(' | ');}).join('\n');if(x.k==='att')return x.s.map(function(y){return y.t;}).join('')+'    '+x.r.map(function(y){return y.t;}).join('');if(x.k==='note')return x.L.map(function(l){return l.map(function(y){return y.t;}).join('');}).join('\n');var t=(x.s||[]).map(function(y){return y.br?'\n':(y.tab?y.t+'  ':y.t);}).join('');if(x.k==='title'||x.k==='sub'||x.k==='h'||x.k==='date')t='          '+t;return t;}).join('\n');},
+    copy:function(id){var t=FE.text(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('서류 내용을 복사했습니다');},function(){toast('복사하지 못했습니다');});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('서류 내용을 복사했습니다');}catch(e){}a.remove();}},
+    reset:function(id){var f=fe(id);if(!f)return;if(!confirm('이 서류에 적은 내용을 모두 지울까요?'))return;f.querySelectorAll('input.fi').forEach(function(i){i.value='';});f.querySelectorAll('textarea.fta').forEach(function(t){t.value=t.defaultValue;});}
+  };
+})();
+</script>
+<script>
+(function(){
+  var terms=document.querySelectorAll('.term');
+  terms.forEach(function(t){
+    t.setAttribute('tabindex','0');
+    t.addEventListener('click',function(e){e.stopPropagation();var w=t.classList.contains('on');terms.forEach(function(x){x.classList.remove('on');});if(!w)t.classList.add('on');});
+  });
+  document.addEventListener('click',function(){terms.forEach(function(x){x.classList.remove('on');});});
+})();
+
+(function(){
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var el=document.querySelector(a.getAttribute('href'));
+      if(el&&el.tagName==='DETAILS')el.open=true;
+    });
+  });
+  var btn=document.getElementById('allBtn');
+  if(!btn)return;
+  function toggleAll(){
+    var opening=btn.textContent.indexOf('펼치기')>-1;
+    document.querySelectorAll('details.sec').forEach(function(d){d.open=opening;});
+    document.querySelectorAll('.formbox').forEach(function(fb){
+      fb.classList.toggle('open',opening);
+      var body=fb.querySelector('.fold-body');
+      if(body)body.style.display=opening?'block':'none';
+    });
+    btn.textContent=opening?'전체 접기':'전체 펼치기';
+  }
+  btn.addEventListener('click',toggleAll);
+  btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAll();}});
+})();
+(function(){
+  /* 인쇄할 때 접힌 섹션도 함께 나오도록 — 인쇄 전 모두 펼치고, 인쇄 후 원래대로 */
+  var secs=document.querySelectorAll('details.sec');
+  var btn=document.getElementById('allBtn');
+  var saved=null;
+  function sync(){
+    if(!btn||saved)return;
+    var all=secs.length>0;
+    secs.forEach(function(d){if(!d.open)all=false;});
+    btn.textContent=all?'전체 접기':'전체 펼치기';
+  }
+  secs.forEach(function(d){d.addEventListener('toggle',sync);});
+  window.addEventListener('beforeprint',function(){
+    if(saved)return;
+    saved=[];
+    secs.forEach(function(d){saved.push(d.open);d.open=true;});
+  });
+  window.addEventListener('afterprint',function(){
+    if(!saved)return;
+    var s=saved;
+    secs.forEach(function(d,i){d.open=s[i];});
+    saved=null;
+    setTimeout(sync,0);
+  });
+})();
+function toggleFold(b){var fb=b.parentElement;var body=b.nextElementSibling;var open=fb.classList.toggle('open');if(body){body.style.display=open?'block':'none';}}
+function _ft(id){var e=document.getElementById(id);return e?e.innerText.replace(/\n{3,}/g,'\n\n').trim():'';}
+function _toast(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#241a10;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:200;opacity:0;transition:.2s';document.body.appendChild(d);requestAnimationFrame(function(){d.style.opacity='1';});setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove();},200);},1600);}
+function copyForm(id){var t=_ft(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){_toast('작성례가 복사되었습니다');},function(){_fb(t);});}else{_fb(t);}}
+function _fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');_toast('작성례가 복사되었습니다');}catch(e){_toast('복사 실패 — 직접 선택해 주세요');}document.body.removeChild(a);}
+function printForm(id){var t=_ft(id).replace(/</g,'&lt;');var w=window.open('','_blank');w.document.write('<pre style="font-family:Nanum Myeongjo,serif;font-size:14px;white-space:pre-wrap;padding:24px;line-height:1.6">'+t+'</pre>');w.document.close();w.focus();w.print();}
+function downloadForm(id,fn){var t=_ft(id);var b=new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a);},120);_toast('작성례를 내려받았습니다');}
+</script>
+<script>
+/* 2026-11-16 메일 단추 — PC에 메일 프로그램이 연결되어 있지 않으면 mailto 링크가 크롬 첫 화면만 여는 일이 많다.
+   그래서 PC에서는 Gmail 편지쓰기 화면을 받는 사람·제목·본문을 채워 새 탭으로 바로 열고, 내용은 복사해 둔다(네이버·다음 메일용).
+   휴대폰은 메일 앱이 그대로 열리므로 손대지 않는다. */
+(function(){
+  if(window.__sanMailFix) return; window.__sanMailFix=1;
+  if(/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)) return;
+  function qp(s,k){ var m=s.match(new RegExp('(?:^|&)'+k+'=([^&]*)','i')); if(!m) return ''; try{ return decodeURIComponent(m[1]); }catch(e){ return m[1]; } }
+  function copy(t){ try{ var x=document.createElement('textarea'); x.value=t; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); var ok=document.execCommand('copy'); document.body.removeChild(x); return ok; }catch(e){ return false; } }
+  function toast(m){ var t=document.createElement('div'); t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100001;max-width:min(92vw,480px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },8000); }
+  document.addEventListener('click',function(e){
+    var a=(e.target&&e.target.closest)?e.target.closest('a[href^="mailto:"]'):null; if(!a||e.defaultPrevented) return;
+    var h=a.getAttribute('href').slice(7), i=h.indexOf('?'), to, q=i<0?'':h.slice(i+1);
+    try{ to=decodeURIComponent(i<0?h:h.slice(0,i)); }catch(x){ to=i<0?h:h.slice(0,i); }
+    var su=qp(q,'subject'), body=qp(q,'body'), keep=body.length, b, u, note='\n\n…(내용이 길어 일부만 담았습니다. 전체 내용은 복사되어 있으니 붙여넣어 주세요.)';
+    for(;;){ b=keep<body.length?body.slice(0,keep)+note:body;
+      u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+(su?'&su='+encodeURIComponent(su):'')+(b?'&body='+encodeURIComponent(b):'');
+      if(u.length<7500||keep<300) break; keep=Math.floor(keep*0.75); }
+    e.preventDefault();
+    var copied=body?copy(body):false;
+    var w=window.open(u,'_blank'); if(w){ try{ w.opener=null; }catch(x){} } else { location.href=u; return; }
+    toast('Gmail 편지쓰기 창을 열었습니다. 받는 사람·제목·내용이 채워져 있으니 확인하고 보내기만 누르시면 됩니다.'+(copied?' 네이버·다음 메일을 쓰시면 내용이 복사되어 있으니 그 메일 본문에 붙여넣기(Ctrl+V) 하세요.':' 다른 메일을 쓰시면 받는 사람을 '+to+' 로 적어 보내 주세요.'));
+  });
+})();
+</script>
+</body>
+</html>
