@@ -285,6 +285,21 @@
 @media print{.scene details>summary::after{display:none;}}
 </style>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style id="ty-subcall-20261216">
+/* 2026-12-16 마스터님 지시 — 「세부원인」 안내문을 청색 상자로 눈에 띄게(문구는 그대로). 처음 색(#0b3d91)은 너무 진하고, 60%로 낮춘 #6d8bbd는 흐려 글씨가 어른거림 → 하늘색 계통의 맑은 청색 #1976d2(흰 글씨 대비 4.6:1) */
+.ty-subcall{display:block;flex-basis:100%;margin-top:6px;padding:10px 13px;border-radius:7px;background:#1976d2;color:#fff;font-size:14px;font-weight:700;line-height:1.65;box-shadow:0 1px 2px rgba(25,118,210,.25);}
+.ty-subcall .n{color:#fff7b0;font-weight:800;}
+@media (max-width:560px){.ty-subcall{font-size:13.5px;padding:9px 11px;}}
+/* 2026-12-16 등기유형에서 넘어온 화면 맨 위 띠 */
+.ty-from{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0 12px;padding:10px 13px;border-radius:7px;background:#e9f0fa;border:1px solid #c3d3ea;border-left:5px solid #1976d2;color:#1f3b66;font-size:14px;line-height:1.6;}
+.ty-from b{color:#163a72;}
+.ty-fromback{flex:0 0 auto;padding:6px 14px;border-radius:999px;border:1px solid #1976d2;background:#fff;color:#1565c0;font-weight:700;font-size:13px;cursor:pointer;}
+.ty-fromback:hover{background:#1976d2;color:#fff;}
+@media (max-width:560px){.ty-from{font-size:13.5px;}.ty-fromback{width:100%;}}
+@media print{.ty-from{display:none !important;}}
+.ty-from .ty-fromhint{flex-basis:100%;font-size:13px;line-height:1.6;color:#33507a;}
+@media print{.ty-subcall{background:#fff;color:#0b3d91;border:2px solid #0b3d91;box-shadow:none;}.ty-subcall .n{color:#0b3d91;}}
+</style>
 </head>
 <body>
 <script src="sanlaw-header.js"></script>
@@ -3459,7 +3474,10 @@
     <div class="card blue"><h2>③ 공과금 (VAT 비과세)</h2><div class="body">
       <table class="t">
         <tr id="ty_licRow"><td><span id="ty_licLbl">등록면허세</span> <span class="hint" id="ty_licNote"></span></td><td><input class="cell" id="ty_lic" type="number" oninput="calcTy(true)"></td></tr>
-        <tr id="ty_eduRow"><td>지방교육세 <span class="hint">(등록면허세의 20%)</span><span class="law" title="지방세법 제151조제1항제2호 — 등록에 대한 등록면허세액의 100분의 20">지방세법 §151①2호</span></td><td><input class="cell" id="ty_edu" type="number" oninput="calcTy(true)"></td></tr>
+        <tr id="ty_eduRow"><td>지방교육세 <span class="hint" id="ty_eduHint">(등록면허세의 20%)</span><span class="law" id="ty_eduLaw" title="지방세법 제151조제1항제2호 — 등록에 대한 등록면허세액의 100분의 20">지방세법 §151①2호</span></td><td><input class="cell" id="ty_edu" type="number" oninput="calcTy(true)"></td></tr>
+        <tr id="ty_nongRow" style="display:none;"><td>농어촌특별세 <span class="hint" id="ty_nongNote"></span><span class="law" title="농어촌특별세법 제5조제1항제6호 — 취득세 표준세율을 1천분의 20으로 적용하여 산출한 취득세액의 100분의 10">농특세법 §5①6호</span></td><td><input class="cell" id="ty_nong" type="number" oninput="calcTy(true)"></td></tr>
+        <tr id="ty_bondRow" style="display:none;"><td>국민주택채권 매입액 <span class="hint" id="ty_bondNote"></span></td><td class="auto" id="ty_bondCell">0 원</td></tr>
+        <tr id="ty_bondLossRow" style="display:none;"><td>채권 할인손실 <span class="hint">(매입액 × 맨 위 할인율)</span><span class="law" title="등기할 때 의무적으로 사야 하는 국민주택채권의 매입률표입니다. 대부분 곧바로 되팔기 때문에 실제 부담은 「사고 팔 때 생기는 차액(할인손실)」뿐입니다.">주택도시기금법 시행령 [별표]</span></td><td class="auto" id="ty_bondLossCell">0 원</td></tr>
         <tr><td>등기신청수수료 <span class="hint" id="ty_regNote"></span></td><td class="auto" id="ty_regCell">0 원</td></tr>
         <tr><td>우편·증명서 발급 등</td><td><input class="cell" id="ty_post" type="number" value="0" oninput="calcTy(true)"></td></tr>
         <tr class="subtot"><td>공과금계</td><td id="ty_publicSum">0 원</td></tr>
@@ -5090,7 +5108,7 @@ function goMenu(){document.querySelectorAll('.scene').forEach(s=>s.classList.rem
    상담 신청은 「엑셀 견적서 저장」을 누르실 때만 받는다(exportExcel 참조).
    ※ 종전에는 화면 진입 자체를 막아, 계산만 해 보려는 분들이 상담폼에
      아무 값이나 넣고 통과하는 일이 잦았다. 2026-08 구조 변경. */
-function openScenario(name){ _doOpenScenario(name); foldInit(); }
+function openScenario(name){ document.querySelectorAll('.ty-from').forEach(function(e){e.remove();}); _doOpenScenario(name); foldInit(); }   /* 2026-12-16 등기유형에서 넘어온 띠는 다른 화면을 열 때 지운다 */
 function _doOpenScenario(name){
   document.getElementById('menu').style.display='none';
   document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
@@ -13258,7 +13276,7 @@ function tyCur(){
     const ov=TYS.cause&&t.o[TYS.cause];   /* 원인별 판정(원인별 대장) — [규칙번호, 메모, 신청하는 사람, 세금 구분] */
     base=ov?Object.assign({},TY.RR[ov[0]],{note:TY.NT[ov[1]],actor:TY.NT[ov[2]],tax:TY.NT[ov[3]]}):t.r;
     if(t.w){elec=false;eform=false;why='인터넷등기소 신청서에 이 등기의 유형이 없습니다 — 일반 서면(방문) 신청입니다'+(t.r.ev?' (부동산등기기록례집 '+t.r.ev+')':'')+'.';}
-    else{elec=!causes.length||t.el.indexOf(TYS.cause)>=0;
+    else{elec=!causes.length||!TYS.cause||t.el.indexOf(TYS.cause)>=0;   /* 2026-12-16 원인을 아직 고르지 않았으면(빈칸) 전자신청을 막지 않는다 */
     if(!elec)why='「'+TYS.cause+'」 원인은 전자신청 원인 목록에 없습니다(e-Form은 가능). 상속·증여·유증 등이 여기에 해당합니다.';}}
   else if(c==='corp'){const row=TY.CORP[TYS.i];name=row[1];grp=row[0];causes=row[3];
     const k=Math.max(0,causes.indexOf(TYS.cause));base=TY.CR[row[4][k]];
@@ -13301,8 +13319,8 @@ function tyPickers(){
   }
   const cur=tyCur();
   if(cur.causes.length){
-    if(cur.causes.indexOf(TYS.cause)<0)TYS.cause=cur.causes[0];
-    h+='<div class="line"><span class="lbl">등기원인</span><select id="ty_cause" style="max-width:100%;" onchange="tySet(\'cause\',this.value)">'+cur.causes.map(x=>'<option'+(x===TYS.cause?' selected':'')+'>'+tyEsc(x)+'</option>').join('')+'</select>'
+    if(TYS.cause!==''&&cur.causes.indexOf(TYS.cause)<0)TYS.cause='';   /* 2026-12-16 처음에는 빈칸 — 원인을 직접 골라야 전용 계산 화면으로 넘어갈 수 있다(첫 원인이 미리 골라져 있으면 그 원인은 고를 수가 없음) */
+    h+='<div class="line"><span class="lbl">등기원인</span><select id="ty_cause" style="max-width:100%;" onchange="tySet(\'cause\',this.value)"><option value=""'+(TYS.cause===''?' selected':'')+'>— 등기원인을 고르십시오 —</option>'+cur.causes.map(x=>'<option'+(x===TYS.cause?' selected':'')+'>'+tyEsc(x)+'</option>').join('')+'</select>'
       +((c!=='re'&&c!=='corp')?'<span class="hint">'+(c==='mv'?'인터넷등기소 화면에는 원인 고르는 칸이 없어, 신청서에 적는 원인을 등기신청양식 기재례대로 보여 드립니다':'서면 신청서에 적는 원인 — 등기신청양식·부동산등기기록례집 기재례')+'</span>':'')+'</div>';
   }else TYS.cause='';
   const cur2=tyCur();
@@ -13310,13 +13328,15 @@ function tyPickers(){
     h+='<div class="line"><span class="lbl">세부 내용</span><select id="ty_opt" style="max-width:100%;" onchange="tySet(\'opt\',this.value)">'+cur2.base.opts.map((o,ix)=>'<option value="'+ix+'"'+(ix===TYS.opt?' selected':'')+'>'+tyEsc(o[0])+'</option>').join('')+'</select><span class="hint">보수 조항이 내용에 따라 달라집니다</span></div>';
   }
   if(cur2.subs.length){
+    {const _J=TYS.cause?tyJumpInfo():null;   /* 2026-12-16 매매·증여처럼 경우에 따라 계산 화면이 갈리는 원인 */
+     if(_J&&_J.all.length>1&&TYS.sub==='')h+='<div class="line" style="border:none;padding-bottom:0;"><span class="ty-subcall">이 원인은 경우에 따라 계산 화면이 다릅니다 — 바로 아래 「세부원인」에서 해당하는 경우를 고르시면 세금·채권·수수료까지 계산하는 화면으로 바로 넘어갑니다.</span></div>';}
     const G={'기록례':[],'등기신청양식':[],'계산기':[],'실무교재':[]};
     cur2.subs.forEach(x=>{const s=TY_SUB.SB[x][1];G[s.indexOf('기록례')===0?'기록례':s.indexOf('계산기')===0?'계산기':s.indexOf('실무교재')===0?'실무교재':'등기신청양식'].push(x);});
     const GL={'기록례':'부동산등기기록례집','등기신청양식':'등기신청양식(인터넷등기소 게시)','계산기':'이 계산기의 전용 화면','실무교재':'실무교재(인터넷등기소 원인 목록에 없는 원인)'};
     let o='<option value="">— 고르지 않음(선택 사항) —</option>';
     ['계산기','실무교재','등기신청양식','기록례'].forEach(g=>{if(!G[g].length)return;o+='<optgroup label="'+GL[g]+' '+G[g].length+'건">';
       G[g].forEach(x=>{const e=TY_SUB.SB[x];o+='<option value="'+x+'"'+(String(x)===String(TYS.sub)?' selected':'')+'>'+tyEsc(e[0])+(g==='계산기'?'':' ('+tyEsc(e[1].replace('등기신청양식 ','양식 '))+')')+'</option>';});o+='</optgroup>';});
-    h+='<div class="line"><span class="lbl">세부원인</span><select id="ty_sub" style="max-width:100%;" onchange="tySet(\'sub\',this.value)">'+o+'</select><span class="hint">같은 원인 안의 구체적인 경우 '+cur2.subs.length+'가지 — 고르면 기재례·주의할 점·전용 화면을 아래 「근거」에 보여 드립니다. 보수는 위 유형·원인으로 계산합니다</span></div>';
+    h+='<div class="line"><span class="lbl">세부원인</span><select id="ty_sub" style="max-width:100%;" onchange="tySet(\'sub\',this.value)">'+o+'</select><span class="ty-subcall">같은 원인 안의 구체적인 경우 <b class="n">'+cur2.subs.length+'가지</b> — 고르면 기재례·주의할 점·전용 화면을 아래 「근거」에 보여 드립니다. 보수는 위 유형·원인으로 계산합니다</span></div>';
   }
   if(c==='mv')h+='<div class="line"><span class="lbl"></span><label class="checks"><input type="checkbox" id="ty_mvUnreg"'+(TYS.mvU?' checked':'')+' onchange="TYS.mvU=this.checked;tyRender()"> 담보권설정자가 미등기 외국법인입니다</label></div>';
   return h;
@@ -13329,6 +13349,155 @@ function tySet(k,v){
   else if(k==='opt'){TYS.opt=parseInt(v,10)||0;}
   else if(k==='sub'){TYS.sub=v;}
   tyRender();
+  tyMaybeJump(k);   /* 2026-12-16 원인을 고르면 전용 계산 화면으로 */
+}
+/* ═══════════ 2026-12-16 마스터님 지시 — 원인을 고르면 공과금(세금·채권·수수료)까지 계산하는 전용 화면으로 바로 넘어간다 ═══════════
+   ▸ 넘어가는 때: 이용자가 등기원인·세부 내용·세부원인을 직접 고른 때(원인이 없는 유형은 유형을 고른 때).
+   ▸ 같은 원인 안에서 경우에 따라 화면이 갈리면(매매 → 매매·신규 분양, 증여 → 증여·부담부증여) 세부원인을 고를 때 넘어간다.
+   ▸ TY_NOJUMP — 연결된 전용 화면과 등기 종류가 달라 공과금이 맞지 않는 조합은 넘어가지 않는다(가등기에 의한 본등기의 매매 외 원인,
+     신탁재산의 귀속, 고유재산으로 된 뜻의 등기, 건물 표시변경·경정의 신축·증축). 이것들은 2단계에서 이 화면 안에 공과금 계산을 넣는다.
+   ▸ 넘어간 화면 맨 위에 고른 유형·원인과 「등기유형으로 돌아가기」 띠만 붙인다. 다른 화면의 계산·문구는 바꾸지 않는다. */
+const TY_NOJUMP={'소유권이전청구권가등기에의한본등기':['교환분할합병','대물반환','기타'],'소유권이전':['신탁재산의귀속'],
+  '수탁자의 고유재산으로 된 뜻의 등기':'*','건물표시변경':'*','건물표시경정':'*','구분건물로변경(증축)':'*'};
+const TY_REDIRECT={'소유권이전청구권가등기에의한본등기|매매':'매매','소유권이전청구권이전청구권가등기에의한본등기|매매':'매매',
+  '소유권이전|교환':'매매','소유권이전|대물변제':'매매','소유권이전|양도담보':'매매'};   /* 2026-12-16 3단계 — 지방세법 §10의5③1호 「대물변제, 교환, 양도담보 등 유상거래」 → 매매와 같은 세율(§11①7호·8호)·채권(별표 부표 15호 가목) */
+const TY_JUMPHINT={   /* 넘어간 화면에서 「매매가」 칸에 넣을 금액 — 지방세법 시행령 §18의4①1호 */
+  '소유권이전|교환':'교환은 매매와 같은 유상거래라 세율이 같습니다(지방세법 §10의5③1호). 「매매가」 칸에는 서로 바꾸는 두 부동산의 시가인정액 중 높은 가액(추가로 주고받은 돈·넘겨받은 빚은 더하고 뺍니다)을 넣으십시오 — 지방세법 시행령 §18의4①1호 나목.',
+  '소유권이전|대물변제':'대물변제는 매매와 같은 유상거래라 세율이 같습니다(지방세법 §10의5③1호). 「매매가」 칸에는 대물변제액(따로 더 준 돈 포함)을 넣되, 시가인정액보다 적으면 시가인정액을 넣으십시오 — 지방세법 시행령 §18의4①1호 가목.',
+  '소유권이전|양도담보':'양도담보는 매매와 같은 유상거래라 세율이 같습니다(지방세법 §10의5③1호). 「매매가」 칸에는 양도담보로 담보하는 채무액(따로 더 준 돈 포함)을 넣되, 시가인정액보다 적으면 시가인정액을 넣으십시오 — 지방세법 시행령 §18의4①1호 다목.'};   /* 매매를 원인으로 한 본등기 = 매매 이전과 같은 공과금 */
+function tyJumpOk(l){return !!(l&&SCENARIO[l]&&SCENARIO[l].full!=='foreign'&&SCENARIO[l].full!=='ty');}
+function tyJumpInfo(){
+  const cur=tyCur(), r=cur.r||{}, base=cur.base||{}, c=TYS.cause;
+  if(TYS.cat==='re'){const nj=TY_NOJUMP[cur.name];if(nj==='*'||(nj&&nj.indexOf(c)>=0))return {main:'',all:[]};}
+  {const _fx=tyFix();if(_fx&&_fx.stay)return {main:'',all:[]};}   /* 2026-12-16 3단계 — 민법법인 출자·재산 증가: 법인 변경 화면은 영리법인 세율(1,000분의 4)뿐이라 이 화면에서 비영리 세율로 계산 */
+  let main=TY_REDIRECT[cur.name+'|'+c]||r.link||base.link||'';
+  if(!tyJumpOk(main))main='';
+  const all=main?[main]:[];
+  if(TYS.cat==='re')cur.subs.forEach(x=>{const l=TY_SUB.SB[x][3];if(tyJumpOk(l)&&all.indexOf(l)<0)all.push(l);});   /* 부동산만 — 법인 세부원인은 원인과 상관없이 그 등기 종류 전체 목록이라 갈림 판단에 쓰지 않는다 */
+  return {main:main,all:all};
+}
+function tyMaybeJump(k){
+  const cur=tyCur(); let lk='';
+  if(k==='sub'){if(TYS.sub==='')return;const e=TY_SUB.SB[+TYS.sub];if(!e||!tyJumpOk(e[3]))return;lk=e[3];}
+  else if(k==='cause'||k==='opt'||(k==='i'&&!cur.causes.length)){
+    if(cur.causes.length&&!TYS.cause)return;
+    const J=tyJumpInfo();if(!J.main||J.all.length>1)return;lk=J.main;}
+  else return;
+  tyJump(lk);
+}
+function tyPick(sel,val){
+  const el=document.getElementById(sel);
+  if(el&&el.tagName==='SELECT'){if([].some.call(el.options,o=>o.value===val)&&el.value!==val){el.value=val;el.dispatchEvent(new Event('change',{bubbles:true}));}return;}
+  const r=document.querySelector('input[name="'+sel+'"][value="'+val+'"]');
+  if(r&&!r.disabled&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));}
+}
+const TY_CALCFN={'true':'calcSale',inherit:'calcInherit',bequest:'calcBequest',gift:'calcGift',burden:'calcBurden',mortgage:'calcMortgage',
+  mortgageCancel:'calcMortCancel',mortgageAdd:'calcMortgageAdd',gadeungi:'calcGadeungi',sintak:'calcSintak',preserve:'calcPreserve',right:'calcRight',
+  division:'calcDivision',partition:'calcPartition',nakchal:'calcNakchal',etcacq:'calcEtcAcq',presale:'calcSale'};
+/* 넘어간 화면의 선택칸을 고른 원인에 맞춰 둔다(그 화면에 있는 칸만, 뜻이 분명한 것만) */
+function tyPreset(lk,f){
+  const has=(x,w)=>!!x&&x.indexOf(w)>=0, c=f.cause, sub=f.sub, t=f.type;
+  if(lk==='상속'){const m={'상속':'law','재산상속':'law','유산상속':'law','호주상속':'law','협의분할에 의한 상속':'agree','협의분할에 의한 재산상속':'agree','조정분할에 의한 상속':'mediate','심판분할에 의한 상속':'judge'};
+    if(m[c])tyPick('s_cause',m[c]);if(has(sub,'2010.12.31'))tyPick('s_taxMode','reg');}
+  else if(lk==='증여'){const rel=has(sub,'배우자')?'spouse':has(sub,'세대생략')?'lineal2':has(sub,'부모↔자녀')?'lineal1':has(sub,'그 밖의 관계')?'other':'';if(rel)tyPick('gv_relation',rel);}
+  else if(lk==='유증(유언에 의한 소유권이전)'){if(has(sub,'포괄유증'))tyPick('bq_kind','pogwal');else if(has(sub,'특정유증'))tyPick('bq_kind','teukjeong');}
+  else if(lk==='이혼 재산분할(소유권이전)'){if(has(sub,'사실혼'))tyPick('dv_marriage','defacto');else if(has(sub,'이혼'))tyPick('dv_marriage','legal');}
+  else if(lk==='공유물분할(소유권이전)'){if(has(sub,'합유물'))tyPick('pt_kind','joint');else if(has(sub,'공유물분할'))tyPick('pt_kind','share');}
+  else if(lk==='경매·공매 낙찰(촉탁등기)'){if(c==='공매'||has(sub,'공매'))tyPick('nk_kind','onbid');else if(c==='매각'||has(sub,'법원 경매'))tyPick('nk_kind','court');}
+  else if(lk==='기타 취득원인(환매·건축물이전 등)'){if(c==='환매'||has(sub,'환매'))tyPick('ea_type','repurchase');else if(c==='회사합병'||has(sub,'합병'))tyPick('ea_type','merger');}
+  else if(lk==='전세권·지상권 설정'){tyPick('rt_type',(t==='지상권설정'||has(sub,'지상권'))?'지상권':'전세권');}
+  else if(lk==='가등기'){tyPick('ga_type',has(sub,'담보가등기')?'debt':'own');}
+  else if(lk==='신탁등기'){let v='';
+    if(['신탁','신탁(위탁자의 신탁선언에 의한 신탁)','재신탁'].indexOf(c)>=0||t==='신탁재산처분에 의한 신탁'||t==='신탁재산회복에 의한 신탁'||has(sub,'신탁·재신탁'))v='Ⅰ-4(1)';
+    if(c==='수탁자경질'||c==='수탁자임무종료')v='T5';
+    if(t==='신탁등기말소'||has(sub,'신탁등기 말소'))v='Ⅰ-4(4)';
+    if(t==='신탁원부기록변경'||has(sub,'신탁원부 변경'))v=has(f.opt,'담보신탁')?'T8':'Ⅰ-4(2)';
+    if(v)tyPick('st_trustType',v);}
+  else if(lk==='소유권보존'){if(has(t,'집합건물')||has(sub,'구분건물'))tyPick('pr_bform','apt');}
+  else if(lk==='법인설립'&&TYS.cat==='corp'){   /* 2026-12-16 3단계 — 민법법인은 비영리법인(민법 §32) → 설립 화면의 「비영리법인 설립(§28①6호 나목)」을 켠다. 회사는 끈다. 특수법인은 그대로 */
+    const g=(TY.CORP[TYS.i]||[])[0]||'', np=document.getElementById('co_nonprofit');
+    if(np){const want=g==='민법법인'?true:/회사$/.test(g)?false:null;if(want!==null&&np.checked!==want){np.checked=want;if(typeof calcCorp==='function')calcCorp();}}}
+  else if(lk==='매매'){const _p=document.getElementById('ps_on');if(_p&&_p.checked){_p.checked=false;if(typeof togglePresale==='function')togglePresale();}}   /* 앞서 「신규 분양」으로 갔다 와도 일반 매매로 연다 */
+  /* 신청 방법(전자·e-Form·서면) — 그 화면에 같은 방법이 있으면 이어서 쓴다 */
+  const sc=document.querySelector('.scene.active');const ms=sc&&sc.querySelector('select[id$="regMethod"]');
+  if(ms&&f.m)tyPick(ms.id,f.m);
+  const fn=TY_CALCFN[String(SCENARIO[lk].full)];if(fn&&typeof window[fn]==='function')window[fn]();
+}
+function tyJump(lk){
+  const cur=tyCur(), se=TYS.sub!==''?TY_SUB.SB[+TYS.sub]:null;
+  const f={type:cur.name,cause:(TYS.cause&&TYS.cause!==TY_ETCX)?TYS.cause:'',opt:cur.optLab||'',sub:se?se[0]:'',m:TYS.m};
+  const path=[f.type,f.cause,f.opt,f.sub].filter(Boolean);
+  openScenario(lk);
+  try{tyPreset(lk,f);}catch(e){}
+  const sc=document.querySelector('.scene.active');if(!sc)return;
+  const d=document.createElement('div');d.className='ty-from';
+  d.innerHTML='<span>「등기유형으로 찾기」에서 고르신 <b>'+tyEsc(path.join(' › '))+'</b> — 세금·채권·수수료까지 계산하는 화면으로 넘어왔습니다.</span><button type="button" class="ty-fromback">‹ 등기유형으로 돌아가기</button>';
+  {const _h=TY_JUMPHINT[cur.name+'|'+f.cause];if(_h){const _s=document.createElement('span');_s.className='ty-fromhint';_s.textContent='※ '+_h;d.insertBefore(_s,d.querySelector('button'));}}
+  d.querySelector('button').onclick=function(){const nm=Object.keys(SCENARIO).find(k=>SCENARIO[k].full==='ty'&&SCENARIO[k].ty===TYS.cat);if(nm)openScenario(nm);};
+  const back=sc.querySelector(':scope > .back');
+  if(back)back.insertAdjacentElement('afterend',d);else sc.insertBefore(d,sc.firstChild);
+}
+/* ═══════════ 2026-12-16 마스터님 지시(3단계) — 이 화면 안의 공과금 보강 ═══════════
+   원칙: 국가법령정보센터 현행 원문, 사법정보공개포털 등기예규·등기선례로 확인한 것만 넣는다.
+         확인되지 않은 것은 종전대로 「직접 입력」(자동 계산 안 함)으로 둔다. 짐작으로 넣지 않는다.
+   ▸ 등록면허세 — 지방세법 §28①(2026.7.1. 시행) 1호 다목3)·5)·마목·단서, 2호 나목, 5호, 6호 나목, 7호 가·나목, §26②2호
+   ▸ 취득세 — 지방세법 §9①·③2호, §11①3호·③, §151①1호, 농어촌특별세법 §5①6호·§4 11호·시행령 §4⑤
+   ▸ 국민주택채권 — 주택도시기금법 시행령 별표(비고 2·4, 부표 15호 가목·다목), 같은 법 시행규칙 별표 1
+   ▸ 등기예규 제1875호 2항(분필등기도 등록면허세 대상 — 국가가 대위촉탁하면 면제), 7항(세금이 면제돼도 채권은 따로 판단)
+   ▸ 등기예규 제1790호 §8 — 회사(법인)의 지배인 등기는 §28①6호 바목(건당 40,200원): 종전 값 그대로
+   ▸ 「지배인」 구분(개인 영업주의 지배인등기부, 상업등기법 §11①4호)은 법인 등기(6호)가 아니므로 6호 바목을 쓰지 않는다 */
+const TY_EX26='0원 — 지방세법 §26②2호(행정구역·지번·계량단위 변경 등으로 인한 단순한 표시변경·경정은 등록면허세를 부과하지 않음)';
+const TY_EX26C=['지번변경','면적단위환산','행정구역및지번변경','행정구역명칭변경','관할전속에 의한 행정구역명칭변경'];
+function tyFix(){
+  const c=TYS.cat, cs=TYS.cause||'';
+  if(c==='re'){
+    const t=TY.RE[TYS.i]; if(!t)return null; const n=t.n;
+    if(/^(임차권설정|임차권이전|임차권이전청구권가등기에의한본등기)$/.test(n)&&!/신탁/.test(cs))
+      return {lic:'r02',ln:'월 임대차금액 × 1,000분의 2(6,000원보다 적으면 6,000) · 지방세법 §28①1호 다목5)·같은 항 단서'};
+    if(n==='지역권설정'&&!/신탁/.test(cs))
+      return {lic:'r02',ln:'요역지 가액 × 1,000분의 2(6,000원보다 적으면 6,000) · 지방세법 §28①1호 다목3)·같은 항 단서'};
+    if(n==='근저당권이전'||n==='저당권이전')
+      return {bond:true,bondAuto:/회사합병/.test(cs)?'회사합병으로 승계한 권리의 등기 — 매입 면제(주택도시기금법 시행규칙 별표 1 제5호)':/신탁/.test(cs)?'신탁에 따른 저당권 이전 — 매입 대상에서 제외(시행령 별표 부표 15호 다목 (나))':''};
+    if(n==='근저당권설정청구권가등기에의한본등기'&&!/신탁/.test(cs))return {bond:true,bondAuto:''};
+    if(/^(토지표시변경|토지표시경정|건물표시변경|건물표시경정)$/.test(n)&&TY_EX26C.indexOf(cs)>=0)return {lic:'ex0',ln:TY_EX26};
+    if(n==='토지분필'&&cs==='분할')return {lic:'r6n',cntLab:'분할 후 필지 수',ln:'건당 6,000 × 분할 후 필지 수 · 지방세법 §28①1호 마목 — 1필지가 2필지로 나뉘면 2건(지방세관계법 운영예규 법28-4 4호). 국가가 대위하여 촉탁하는 분필등기는 면제(등기예규 제1875호 2항)'};
+    if(n==='토지합필'&&cs==='합병')return {lic:'r6n',cntLab:'합병 전 필지 수',ln:'건당 6,000 × 합병 전 필지 수 · 지방세법 §28①1호 마목 — 2필지가 1필지로 합쳐지면 2건(지방세관계법 운영예규 법28-4 4호)'};
+    if(n==='건물표시변경'&&(cs==='구조변경'||cs==='지붕바꿈'))return {lic:'r6000',ln:'건당 6,000 × 부동산 수 · 지방세법 §28①1호 마목 — 고쳐 지어도(개수) 면적이 늘지 않고 구조 표시만 바뀌는 경우(지방세관계법 운영예규 법28-12 4호). 면적이 늘었다면 늘어난 부분은 취득세 대상(§11③)이니 원인 「증축」으로 계산하십시오'};
+    if((n==='건물표시변경'&&/^(증축|신축|부속건물신축)$/.test(cs))||(n==='구분건물로변경(증축)'&&/^(증축|신축)$/.test(cs)))
+      return {lic:'acqB',tbLab:n==='구분건물로변경(증축)'?'':(cs==='증축'?'늘어난 부분의 과세표준(공사비 등 취득가격)':'신축한 부분의 과세표준(공사비 등 취득가격)'),
+        ln:'과세표준 × 1,000분의 28 · 지방세법 '+(cs==='증축'?'§11③(늘어난 면적 부분을 원시취득으로 봄)·§11①3호':'§11①3호(원시취득)')+' — 법인이 과밀억제권역에서 취득하는 등 중과(§13) 대상이면 세율이 다릅니다. 국민주택채권 매입 대상(별표 부표 15호)이 아닙니다'};
+    if(n==='소유권이전'&&cs==='시효취득')   /* 지방세관계법 운영예규 법28-12 1호 — 취득시효를 원인으로 한 소유권 등기는 §11①2호(무상취득) 세율 */
+      return {lic:'acqM',ln:'지방세법 §11①2호(무상취득) — 시효취득에 이 세율을 적용(지방세관계법 운영예규 법28-12 1호). 국민주택채권도 사야 하지만(등기선례 제4-235호) 매입 구간(별표 부표 15호 가목 「소유권 이전」·나목 「무상 취득」)을 정한 예규·선례가 없어 계산하지 않았습니다 — 매입할 은행에서 확인하십시오'};
+    if(n==='소유권이전'&&(cs==='상속인부존재 확정'||cs==='소유권포기'))
+      return {lic:'acq0',ln:'0원 — 국가가 취득('+(cs==='소유권포기'?'민법 §252②':'민법 §1058①')+'): 취득세 비과세(지방세법 §9①) · 국민주택채권 매입 면제(주택도시기금법 시행령 별표 2호 가목)'};
+    if(n==='소유권이전'&&cs==='신탁재산의귀속'){
+      const sel=document.getElementById('ty_trTo'), v=sel?sel.value:'';
+      if(v==='w')return {ch:'tr',lic:'tr0',ln:'취득세 0원(지방세법 §9③2호 — 신탁 종료로 수탁자에서 위탁자에게 이전) + 신탁등기 말소 건당 6,000 × 부동산 수(§28①1호 마목) · 국민주택채권 매입 대상 아님(별표 부표 15호 가목 (나))'};
+      return {ch:'tr'};
+    }
+    return null;
+  }
+  if(c==='corp'){
+    const row=TY.CORP[TYS.i]; if(!row)return null; const g=row[0], n=row[1];
+    if(g==='합자조합')return {lic:'cman',stay:true,ln:'자동 계산하지 않습니다 — 합자조합은 법인이 아니라 조합이어서(상법 §86의2) 법인 등기 세율(지방세법 §28①6호)을 쓸지, 그 밖의 등기(§28①14호 건당 12,000)·지배인 선임(7호 나목 건당 12,000)을 쓸지 정한 예규·선례·대법원 판례가 없습니다. 과세관청이 법인 세율을 적용한 사례도 있어 관할 시·군·구 세무과 확인 후 넣으십시오'};
+    if(g==='민법법인'&&n==='설립등기')return {lic:'cNP',ln:'재산가액 × 1,000분의 2(112,500원보다 적으면 112,500) · 지방세법 §28①6호 나목1) — 위 금액 칸에 출연재산 가액을 넣으십시오'};
+    if(g==='민법법인'&&n==='변경등기'&&cs==='출자/자산사항의 변경'&&TYS.opt===2){   /* 운영예규 법28-10 — 재산의 총액이 변경된 경우 증가분 */
+      const sel=document.getElementById('ty_npUp'), v=sel?sel.value:'';
+      if(v==='up')return {ch:'np',lic:'cNP',stay:true,tbLab:'늘어난 자산 총액',ln:'늘어난 자산 총액 × 1,000분의 2(112,500원보다 적으면 112,500) · 지방세법 §28①6호 나목2), 지방세관계법 운영예규 법28-10(재산의 총액이 변경된 경우 그 증가분)'};
+      return {ch:'np'};}
+    if(g==='민법법인'&&n==='변경등기'&&cs==='출자/자산사항의 변경'&&TYS.opt===0)return {lic:'cNP',stay:true,ln:'늘어난 출자·재산가액 × 1,000분의 2(112,500원보다 적으면 112,500) · 지방세법 §28①6호 나목2) — 민법법인은 비영리법인(민법 §32)이라 영리법인 세율(가목 1,000분의 4)을 쓰지 않습니다'};
+    if(g==='상호'&&(n==='신설등기'||(n==='변경등기'&&cs==='상호 양도')))return {lic:'c787',ln:'건당 78,700 · 지방세법 §28①7호 가목(상호의 '+(n==='신설등기'?'설정':'취득')+')'};
+    if(g==='지배인'&&(n==='선임등기'||n==='소멸등기'))return {lic:'c12',ln:'건당 12,000 · 지방세법 §28①7호 나목(지배인의 '+(n==='선임등기'?'선임':'대리권의 소멸')+')'};
+    if(g==='지배인')return {lic:'cman',ln:'자동 계산하지 않습니다 — 개인 영업주의 지배인 등기는 법인 등기(§28①6호)가 아니고, 7호에는 선임·대리권 소멸만 세율이 있습니다. 관할 시·군·구 세무과 확인 후 넣으십시오'};
+    return null;
+  }
+  if(c==='fa'){
+    if(TYS.i===2)return {lic:'fa1',ln:'채권금액 × 1,000분의 1(9,000원보다 적으면 9,000) · 지방세법 §28①5호 가목·같은 항 단서 — 공장재단 저당권 설정은 국민주택채권 매입 대상 아님(등기선례 제200410-6호 주)'};
+    if([4,5,6,7,8,9].indexOf(TYS.i)>=0)return {lic:'fa9',ln:'건당 9,000 · 지방세법 §28①5호 나목(그 밖의 등기)'};
+    return null;
+  }
+  if(c==='sh'&&TYS.i===6)return {lic:'sh2'};
+  return null;
 }
 /* 화면 다시 그리기 — 입력칸은 규칙(r)에 맞는 것만 */
 function tyRender(){
@@ -13372,12 +13541,22 @@ function tyRender(){
   if(add.indexOf('X')>=0)h+='<div class="line"><span class="lbl">외국인 임원 등 가산(§14②)</span>'+tyPct('ty_frc',1)+'<span class="hint">'+TY_ADDTXT.X+'</span></div>';
   h+='<div class="line"><span class="lbl">난이도·당사자 가산</span>'+tyPct('ty_adj',1)+'<span class="hint">§2②각호(특별히 복잡·장기·조사 필요·당사자 5인 이상)에 해당하면 기본보수의 100%까지 — 사유가 겹쳐도 한 번만(§10③'+(TYS.cat==='corp'||TYS.cat==='lt'?'·§14⑥':TYS.cat==='mv'?'·§17②':'')+')</span></div>';
   if(add.indexOf('v')>=0)h+='<div class="line"><span class="lbl">확인서면·보증서</span><select id="ty_v" onchange="calcTy()"><option value="0">해당 없음</option><option value="120000">등기필정보 분실 — 본인확인서면 120,000</option><option value="200000">동일인보증서 200,000</option></select> 대상 '+tyStep('ty_vn',1,1).replace('class="stepper"','class="stepper" style="display:inline-flex;"')+'<span class="hint">§10⑤ 대상 인원 1인 또는 부동산 1개를 넘으면 초과마다 30,000원</span></div>';
+  {const fx=tyFix();   /* 2026-12-16 3단계 — 공과금 계산에 필요한 칸 */
+   if(fx&&fx.tbLab&&!tierP)h='<div class="line"><span class="lbl">'+tyEsc(fx.tbLab)+'(원)</span><input type="text" inputmode="numeric" class="amt" id="ty_tb" placeholder="0" oninput="calcTy()"></div>'+h;   /* 세금 계산 금액은 맨 위에 */
+   if(fx&&fx.ch==='tr')h='<div class="line"><span class="lbl">신탁재산을 받는 사람</span><select id="ty_trTo" onchange="calcTy()"><option value="">— 고르십시오 —</option><option value="w">위탁자(신탁이 끝나 맡긴 사람에게 돌아옴)</option><option value="o">위탁자 아닌 사람(수익자 등)</option></select><span class="hint">위탁자에게 돌아오면 취득세가 없습니다(지방세법 §9③2호). 그 밖의 사람이면 세금을 직접 넣으십시오</span></div>'+h;
+   if(fx&&fx.cntLab)h+='<div class="line"><span class="lbl">'+tyEsc(fx.cntLab)+'</span>'+tyStep('ty_tc',2,1)+'<span class="hint">등록면허세 건수 — 지방세관계법 운영예규 법28-4 4호</span></div>';
+   if(fx&&fx.ch==='np'){const _v=(document.getElementById('ty_npUp')||{}).value||'';h='<div class="line"><span class="lbl">자산 총액의 변경</span><select id="ty_npUp" onchange="tyRender()">'+[['','— 고르십시오 —'],['up','자산 총액이 늘었습니다'],['other','줄었거나 그 밖의 사항만 바뀌었습니다']].map(o=>'<option value="'+o[0]+'"'+(o[0]===_v?' selected':'')+'>'+o[1]+'</option>').join('')+'</select><span class="hint">늘었으면 늘어난 금액의 1,000분의 2(지방세법 §28①6호 나목2)), 그 밖에는 건당 40,200원(바목)</span></div>'+h;}
+   if(fx&&fx.lic==='acqM')h+='<div class="line"><span class="lbl"></span><label class="checks"><input type="checkbox" id="ty_mNp" onchange="calcTy()"> 취득하는 사람이 비영리사업자 — 1,000분의 28 <span class="hint">(지방세법 §11①2호 단서·시행령 §22)</span></label></div>'
+     +'<div class="line"><span class="lbl"></span><label class="checks"><input type="checkbox" id="ty_mMid" onchange="calcTy()"> 조정대상지역 주택으로 시가표준액 3억원 이상 — 중과 1,000분의 120 <span class="hint">(지방세법 §13의2②·시행령 §28의6① — 무상취득 중과)</span></label></div>';
+   if(fx&&(fx.lic==='acqB'||fx.lic==='acqM'))h+='<div class="line"><span class="lbl"></span><label class="checks"><input type="checkbox" id="ty_nongEx" onchange="calcTy()"> 국민주택규모 이하 주거용 건물(서민주택)·농가주택 — 농어촌특별세 비과세 <span class="hint">(농어촌특별세법 §4 11호·시행령 §4⑤⑥)</span></label></div>';
+   if(fx&&fx.bond&&!fx.bondAuto)h+='<div class="line"><span class="lbl"></span><label class="checks"><input type="checkbox" id="ty_bondEx" onchange="calcTy()"> 국민주택채권 매입 면제 대상 <span class="hint">(금융기관 상호간 합병·자산이전, 회사합병으로 승계한 권리 — 시행규칙 별표 1 / 농업인 등의 농지 저당권 이전 — 시행령 별표 3호 마목)</span></label></div>';}
   document.getElementById('ty_inputs').innerHTML=h;
   /* 공과금 입력칸 표시 */
-  const lic=r.lic||(cur.base&&cur.base.lic)||'';
+  const _fx0=tyFix();
+  const lic=(_fx0&&_fx0.lic)||r.lic||(cur.base&&cur.base.lic)||'';
   document.getElementById('ty_licRow').style.display=lic==='none'?'none':'table-row';
-  document.getElementById('ty_eduRow').style.display=(lic==='none'||lic==='acq')?'none':'table-row';
-  document.getElementById('ty_midLine').style.display=(r.mid||lic==='cCap')?'':'none';
+  document.getElementById('ty_eduRow').style.display=(lic==='none'||lic==='acq'||lic==='acq0')?'none':'table-row';
+  document.getElementById('ty_midLine').style.display=(r.mid||lic==='cCap'||lic==='cNP')?'':'none';
   /* 대행료 Ⅸ */
   const grp=(TYS.cat==='corp'||TYS.cat==='lt')?'corp':'reTransfer';
   let e='';
@@ -13394,6 +13573,7 @@ function calcTy(fromEdit){
   const sc=document.getElementById('scene-유형별');if(!sc)return;
   const cur=tyCur(), r=cur.r||{}, base=cur.base||{};
   const add=(r.add||'')+(base.add||'');
+  const fx=tyFix();   /* 2026-12-16 3단계 공과금 보강 */
   const m=TYS.m||'e', mi=m==='p'?0:(m==='o'?2:1);
   const amt=numOf((document.getElementById('ty_amt')||{}).value)||0;
   const apps=Math.max(1,val('ty_apps')||1), cnt=Math.max(1,val('ty_cnt')||1);
@@ -13421,9 +13601,9 @@ function calcTy(fromEdit){
   const fA=Math.round(feeRaw*pct('ty_adj')); tyRowSet('fA',fA,'× '+Math.round(pct('ty_adj')*100)+'% · §2②→§10③'); fee+=fA;
   const vb=pct('ty_v'); const fV=vb>0?vb+Math.max(0,val('ty_vn')-1)*30000:0; tyRowSet('fV',fV,(vb===200000?'동일인보증서':'본인확인서면')+' · §10⑤'); fee+=fV;
   /* 2026-11-18 — 보수기준 §25①2호(Ⅸ-2) 신고·납부 대행. 세금이 없는 등기(lic none)는 줄을 숨긴다 */
-  {const _lic=(r&&r.lic)||(cur&&cur.base&&cur.base.lic)||'';const _row=document.getElementById('ty_taxRow');
+  {const _lic=(fx&&fx.lic)||(r&&r.lic)||(cur&&cur.base&&cur.base.lic)||'';const _row=document.getElementById('ty_taxRow');
    const _on=_lic!=='none';if(_row)_row.style.display=_on?'':'none';
-   const _lb=document.getElementById('ty_taxLbl');if(_lb)_lb.textContent=_lic==='acq'?'취득세':'등록면허세';
+   const _lb=document.getElementById('ty_taxLbl');if(_lb)_lb.textContent=/^acq/.test(_lic)?'취득세':'등록면허세';
    const _tv=(_on&&chk('ty_f_tax'))?FLAT['Ⅸ-2']:0;const _tc=document.getElementById('ty_taxCell');if(_tc)_tc.textContent=won(_tv);fee+=_tv;}
   if(chk('ty_f_trip'))fee+=val('ty_tripFee');
   EXTRA_AGENT.forEach(([id,nm,code])=>{const c=document.getElementById('tyck_'+id);if(c&&c.checked){const q=Math.max(1,parseInt(document.getElementById('tyqt_'+id).value)||1);fee+=FLAT[code]*q;}});
@@ -13440,12 +13620,27 @@ function calcTy(fromEdit){
   });
   document.getElementById('ty_regCell').textContent=won(rf);
   document.getElementById('ty_regNote').textContent=rn?'('+rn+')':'';
-  const lic=r.lic||base.lic||'';
+  const lic=(fx&&fx.lic)||r.lic||base.lic||'';
   const mid=chk('ty_mid')?3:1;
+  const tb=document.getElementById('ty_tb')?(numOf(document.getElementById('ty_tb').value)||0):amt;   /* 세금 과세표준(따로 받는 칸이 없으면 위 금액) */
+  let eduB=0,nongB=0;
   let lv=0,ln='';
   const licAmt=r.k==='sum'?amt:amt;
-  if(lic==='r02'){lv=Math.max(6000,taxLocal(licAmt*0.002));ln='과세표준 × 1,000분의 2(최저 6,000) · 지방세법 §28①1호';}
-  else if(lic==='r6000'){lv=6000*cnt;ln='건당 6,000 × 부동산 '+cnt+'개 · 지방세법 §28①1호마목';}
+  if(lic==='r02'){lv=Math.max(6000,taxLocal(licAmt*0.002));ln=(fx&&fx.ln)||'과세표준 × 1,000분의 2(최저 6,000) · 지방세법 §28①1호';}
+  else if(lic==='ex0'||lic==='acq0'){lv=0;ln=fx.ln;}
+  else if(lic==='tr0'){lv=6000*cnt;ln=fx.ln;}
+  else if(lic==='r6n'){const _n=Math.max(1,val('ty_tc')||1);lv=6000*_n;ln=fx.ln.replace('× 분할 후 필지 수','× '+_n+'필지').replace('× 합병 전 필지 수','× '+_n+'필지');}
+  else if(lic==='fa1'){lv=Math.max(9000,taxLocal(amt*0.001));ln=fx.ln;}
+  else if(lic==='fa9'){lv=9000*apps;ln=fx.ln;}
+  else if(lic==='cNP'){lv=Math.max(112500,taxLocal(tb*0.002))*mid;ln=fx.ln+(mid>1?' × 300%(대도시 중과 · §28②)':'');}
+  else if(lic==='c787'){lv=78700*apps;ln=fx.ln;}
+  else if(lic==='c12'){lv=12000*apps;ln=fx.ln;}
+  else if(lic==='acqB'){lv=taxLocal(tb*0.028);eduB=taxLocal(tb*0.0016);nongB=chk('ty_nongEx')?0:taxTrim(tb*0.002);ln=fx.ln;}
+  else if(lic==='acqM'){   /* 무상취득 — 지방교육세 §151①1호 (표준세율 − 2%) × 20% / 중과 12%는 §11①7호나목 4% 기준 0.4% · 농특세 §5①6호 2% 기준 × 10%(중과분 8% 포함 — 증여 화면과 같은 계산) */
+    const np=chk('ty_mNp'), mid=!np&&chk('ty_mMid'), rate=np?0.028:(mid?0.12:0.035);
+    lv=taxLocal(tb*rate);eduB=taxLocal(tb*(mid?0.004:(np?0.0016:0.003)));nongB=chk('ty_nongEx')?0:taxTrim(tb*(0.02+(mid?0.08:0))*0.1);
+    ln='과세표준 × 1,000분의 '+(rate*1000)+(np?'(비영리사업자, §11①2호 단서)':mid?'(조정대상지역 3억원 이상 주택 중과, §13의2②)':'')+' · '+fx.ln+(np&&chk('ty_mMid')?' ※ 비영리사업자에게 무상취득 중과가 적용되는지는 정한 기준이 없어 1,000분의 28로 계산했습니다':'');}
+  else if(lic==='r6000'){lv=6000*cnt;ln=(fx&&fx.ln)?fx.ln.replace('× 부동산 수','× 부동산 '+cnt+'개'):'건당 6,000 × 부동산 '+cnt+'개 · 지방세법 §28①1호마목';}
   else if(lic==='sh2'){lv=Math.max(15000,taxLocal(amt*0.002));ln='채권금액 × 1,000분의 2(그 밖의 등기 세율 15,000원보다 적으면 15,000) · 지방세법 §28①2호 나목·같은 항 단서';}
   else if(lic==='sh15'){lv=15000*apps;ln='건당 15,000 · 지방세법 §28①2호 다목(선박 그 밖의 등기)';}
   else if(lic==='mv'){lv=Math.max(9000,taxLocal(amt*0.001));ln='채권금액 × 1천분의 1(최저 9,000) · 지방세법 §28①5호의2';}
@@ -13454,12 +13649,31 @@ function calcTy(fromEdit){
   else if(lic==='c402'){lv=40200*apps*((r.mid==='branch')?mid:1);ln='건당 40,200'+(r.mid==='branch'&&mid>1?' × 300%(대도시 지점 설치 중과)':'')+' · 지방세법 §28①6호';}
   else if(lic==='c1125'){lv=112500*apps*((r.mid==='transfer')?mid:1);ln='건당 112,500'+(r.mid==='transfer'&&mid>1?' × 300%(대도시 전입 중과)':'')+' · 지방세법 §28①6호';}
   else if(lic==='acq'){ln=TYS.cat==='sh'?'선박 소유권 보존·이전은 취득세 대상 — 선박 종류·취득 원인마다 세율이 달라 자동 계산하지 않습니다. 관할 시·군·구 세무과 확인 후 넣으십시오':'소유권 보존·이전은 취득세 대상 — 아래 「전용 화면」에서 계산하시거나 직접 넣으십시오';}
-  else if(lic==='rman'||lic==='cman'){ln='이 등기는 세율·과세표준을 자동 계산하지 않습니다 — 관할 시·군·구 세무과 확인 후 넣으십시오';}
+  else if(lic==='rman'||lic==='cman'){ln=(fx&&fx.ln)||'이 등기는 세율·과세표준을 자동 계산하지 않습니다 — 관할 시·군·구 세무과 확인 후 넣으십시오';}
   const le=document.getElementById('ty_lic'),ee=document.getElementById('ty_edu');
-  if(!fromEdit){le.value=lv;ee.value=(lic==='acq')?0:taxLocal(lv*0.2);}
+  const ne=document.getElementById('ty_nong');
+  if(!fromEdit){le.value=lv;ee.value=(lic==='acq'||lic==='acq0')?0:((lic==='acqB'||lic==='acqM')?eduB:taxLocal(lv*0.2));if(ne)ne.value=nongB;}
   document.getElementById('ty_licNote').textContent=ln;
-  document.getElementById('ty_licLbl').textContent=lic==='acq'?'취득세 등(직접 입력)':'등록면허세';
-  const pub=rf+val('ty_lic')+(lic==='acq'?0:val('ty_edu'))+val('ty_post')+pubCustomSum('scene-유형별');
+  document.getElementById('ty_licLbl').textContent=lic==='acq'?'취득세 등(직접 입력)':(lic==='acq0'||lic==='acqB'||lic==='acqM')?'취득세':lic==='tr0'?'등록면허세(신탁등기 말소)':'등록면허세';
+  /* 2026-12-16 3단계 — 줄 표시·설명(지방교육세 근거가 취득세와 등록면허세에서 다름) */
+  document.getElementById('ty_licRow').style.display=lic==='none'?'none':'table-row';
+  document.getElementById('ty_eduRow').style.display=(lic==='none'||lic==='acq'||lic==='acq0')?'none':'table-row';
+  {const eh=document.getElementById('ty_eduHint'),el=document.getElementById('ty_eduLaw');
+   const _mR=chk('ty_mNp')?28:(chk('ty_mMid')?40:35);   /* 중과 12%의 교육세 기준은 §11①7호나목 1,000분의 40 */
+   if(eh)eh.textContent=lic==='acqB'?'(과세표준 × (1,000분의 28 − 1,000분의 20) × 100분의 20 = 과세표준 × 0.16%)':lic==='acqM'?'(과세표준 × (1,000분의 '+_mR+' − 1,000분의 20) × 100분의 20 = 과세표준 × '+((_mR-20)*0.02).toFixed(2).replace(/0$/,'')+'%)':'(등록면허세의 20%)';
+   if(el){el.textContent=(lic==='acqB'||lic==='acqM')?'지방세법 §151①1호':'지방세법 §151①2호';el.title=(lic==='acqB'||lic==='acqM')?'지방세법 제151조제1항제1호 — (취득세 표준세율 − 1천분의 20) × 과세표준 × 100분의 20':'지방세법 제151조제1항제2호 — 등록에 대한 등록면허세액의 100분의 20';}}
+  document.getElementById('ty_nongRow').style.display=(lic==='acqB'||lic==='acqM')?'table-row':'none';
+  {const nn=document.getElementById('ty_nongNote');if(nn)nn.textContent=(lic==='acqM'&&!chk('ty_nongEx')&&!chk('ty_mNp')&&chk('ty_mMid'))?'(과세표준 × (1,000분의 20 + 중과분 1,000분의 80) × 100분의 10 = 과세표준 × 1.0%)':(lic==='acqB'||lic==='acqM')?(chk('ty_nongEx')?'(서민주택·농가주택 — 비과세)':'(과세표준 × 1,000분의 20 × 100분의 10 = 과세표준 × 0.2%)'):'';}
+  /* 국민주택채권 — 저당권 설정·이전(설정금액 2천만원 이상, 설정금액의 1,000분의 10, 매입 10억원 한도, 만원 미만 5천원 이상 올림) [주택도시기금법 시행령 별표 부표 15호 다목·비고 4] */
+  let bondBuy=0,bondLoss=0;
+  {const on=!!(fx&&fx.bond);document.getElementById('ty_bondRow').style.display=on?'table-row':'none';document.getElementById('ty_bondLossRow').style.display=on?'table-row':'none';
+   if(on){const ex=fx.bondAuto||(chk('ty_bondEx')?'매입 면제 대상으로 고르셨습니다':'');
+     if(!ex&&amt>=20000000){let b=amt*0.01;if(b>1000000000)b=1000000000;bondBuy=Math.round(b/10000)*10000;}
+     bondLoss=Math.round(bondBuy*val('bondRate')/100);
+     document.getElementById('ty_bondCell').textContent=won(bondBuy);
+     document.getElementById('ty_bondNote').textContent=ex?'(0원 — '+ex+')':(amt>0&&amt<20000000)?'(0원 — 채권액 2천만원 미만은 매입 대상 아님)':'('+amt.toLocaleString('ko-KR')+' × 1,000분의 10'+(amt*0.01>1000000000?' → 10억원 한도':'')+' · 만원 단위 — 공과금계엔 아래 할인손실만)';
+     document.getElementById('ty_bondLossCell').textContent=won(bondLoss)+' ('+val('bondRate')+'%)';}}
+  const pub=rf+val('ty_lic')+((lic==='acq'||lic==='acq0')?0:val('ty_edu'))+((lic==='acqB'||lic==='acqM')?val('ty_nong'):0)+bondLoss+val('ty_post')+pubCustomSum('scene-유형별');
   document.getElementById('ty_publicSum').textContent=won(pub);
   const vat=Math.round(fee*0.1);
   document.getElementById('ty_t_fee').textContent=won(fee);
