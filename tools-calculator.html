@@ -399,11 +399,28 @@ tr.pl-row td:last-child{min-width:220px;}
 (function(){
   var ENDPOINT="/api/consult", TTL=12*60*60*1000, KEY="sanlaw_calc_unlock", HTML=document.documentElement;
   var ADMIN_KEY="sanlaw_calc_admin";
-  // 관리자(대표님) 전용 우회: 아래 주소로 한 번만 접속하면 이 기기에서는 영구적으로 상담폼 없이 계산기를 바로 사용합니다.
-  // https://sanlaw.co.kr/tools-calculator.html?admin=san0622
+  // 관리자(대표님) 기기 등록: 주소 뒤에 ?admin=(비밀번호)를 붙여 기기마다 한 번만 접속하면, 그 기기는 상담폼 없이 계산기를 바로 사용합니다.
+  // 2026-12-17 — 비밀번호는 소스에 적지 않는다. ADMIN_HASH는 비밀번호로 만든 확인용 암호값(PBKDF2-SHA256)이라 거꾸로 풀 수 없다.
+  //   비밀번호를 바꾸려면 새 비밀번호로 암호값을 다시 만들어 ADMIN_HASH만 바꾼다. 이미 등록된 기기는 그대로 관리자 기기로 남는다.
+  var ADMIN_SALT="sanlaw-calc-admin-2026", ADMIN_ITER=150000,
+      ADMIN_HASH="ff113a81920d49471fcee8f2bfceddbb2baae24fb1337cedf638dacab4e7fa50";
   try{
-    var qs=new URLSearchParams(location.search);
-    if(qs.get('admin')==='san0622'){ localStorage.setItem(ADMIN_KEY,'1'); }
+    var qs=new URLSearchParams(location.search), apw=qs.get('admin');
+    if(apw && window.crypto && crypto.subtle && window.TextEncoder){
+      var aenc=new TextEncoder();
+      crypto.subtle.importKey('raw',aenc.encode(apw),'PBKDF2',false,['deriveBits'])
+      .then(function(k){ return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:aenc.encode(ADMIN_SALT),iterations:ADMIN_ITER},k,256); })
+      .then(function(b){
+        var h=Array.prototype.map.call(new Uint8Array(b),function(x){ return ('0'+x.toString(16)).slice(-2); }).join('');
+        if(h===ADMIN_HASH){
+          try{ localStorage.setItem(ADMIN_KEY,'1'); }catch(e){}
+          qs.delete('admin'); var rest=qs.toString();
+          location.replace(location.pathname+(rest?'?'+rest:'')+location.hash);   /* 주소창에서 비밀번호를 지우고 관리자 화면으로 다시 연다 */
+        } else {
+          alert('관리자 주소의 비밀번호가 맞지 않습니다.');
+        }
+      }).catch(function(){});
+    }
   }catch(e){}
   function isAdmin(){ try{ return localStorage.getItem(ADMIN_KEY)==='1'; }catch(e){ return false; } }
   var pending=null, consultMode=false;
