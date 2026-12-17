@@ -244,6 +244,35 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
     .nclamp,.hclamp{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important;display:block!important;-webkit-line-clamp:unset!important;}}
   @media print{header .ratebar,.actions,.back,.note,details.ref{display:none;}.print-hide{display:none!important;}select{border:none;-webkit-appearance:none;appearance:none;}.stepper button{display:none;}body{background:#fff;}.card,.total{box-shadow:none;}}
   @media(max-width:560px){.line .lbl{flex-basis:100%;}input.amt{min-width:0;}}
+/* 2026-12-17 부동산마다 따로 입력 */
+.plBox{border:1px solid var(--line);border-radius:8px;background:#fffdf7;padding:8px 10px;margin:4px 0 10px;}
+.plGuide{font-size:12.5px;color:#4a4335;line-height:1.6;background:#eef6fc;border-left:3px solid #3d8fd6;border-radius:4px;padding:6px 9px;margin-bottom:4px;}
+.plRow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-bottom:1px dashed var(--line);}
+.plNo{font-weight:800;color:var(--gold-d);font-size:17px;min-width:20px;}
+.plSel{max-width:100%;min-width:0;font-size:14px;padding:4px 6px;}
+.plF{display:inline-flex;align-items:center;gap:5px;font-size:13px;flex-wrap:wrap;}
+.plL{font-weight:700;color:#4a4335;white-space:nowrap;}
+.plF input.plAmt{flex:0 1 150px;min-width:110px;width:150px;}
+.plF input.plS{width:52px;text-align:center;padding:2px 4px;}
+.plF input.plSx{width:110px;padding:2px 6px;}
+.plW{font-size:12px;color:#6b6252;white-space:nowrap;}
+.plDel{border:1px solid #cbbf9f;background:#fff;border-radius:4px;padding:2px 10px;cursor:pointer;margin-left:auto;}
+.plAdd{border:1px solid var(--gold);background:#fff;color:var(--gold-d);border-radius:6px;padding:5px 14px;cursor:pointer;font-weight:700;margin:8px 0 4px;}
+.plSum{font-size:12.5px;line-height:1.7;color:#4a4335;background:#f6f1e3;border-radius:5px;padding:6px 9px;margin-top:4px;}
+.plBondRow .plBt{flex-basis:100%;}
+.plCalc{flex-basis:100%;font-size:12.5px;color:#4a4335;line-height:1.65;background:#f6f1e3;border-radius:5px;padding:5px 9px;}
+.plLocked{background:#efe7d6 !important;}
+tr.pl-row td{background:#fbf8f0;font-size:13px;vertical-align:top;}
+tr.pl-row.pl-hide{display:none;}
+tr.pl-tog td{padding:4px 8px;background:#fbf8f0;}
+.plFold{color:var(--fold-c,#1a5bb5);background:var(--fold-bg,#eef4fb);border:1px solid var(--fold-bd,#b9d2ee);border-radius:999px;padding:3px 13px;font-size:12.5px;font-weight:700;cursor:pointer;}
+@media print{ tr.pl-row.pl-hide{display:table-row;} tr.pl-tog{display:none;} }
+.plTx{display:grid;grid-template-columns:minmax(0,auto) 110px;justify-content:end;align-items:center;column-gap:6px;margin:2px 0;}
+.plTx .hint{text-align:right;white-space:nowrap;}
+tr.pl-row td:last-child{min-width:220px;}
+.plTx input.cell{width:110px;}
+.plTxSum{text-align:right;font-weight:700;margin-top:3px;}
+@media (max-width:560px){ table.t td[id$="bondLossCell"]{white-space:normal;} .plF input.plAmt{width:130px;flex-basis:130px;} .plTx{grid-template-columns:1fr;justify-items:end;row-gap:1px;margin:3px 0;} .plTx .hint{font-size:11px;line-height:1.3;} .plTx input.cell{width:96px;} tr.pl-row td:last-child{min-width:0;} .plSel{width:100%;} }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <style id="qpill-20261116">
@@ -768,13 +797,13 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
     </div></div>
 
     <div class="card pink"><h2>② 국민주택채권 <span class="tag chk">확인필요</span><span class="law" title="매입률표(주택·토지·건물·무상)는 주택도시기금법 시행령 [별표]에 따라 전 구간이 계산기에 내장되어 있습니다(참고표에서 실제 값을 확인하실 수 있습니다). 다만 ① 면제·일부면제 대상(종교단체·사립학교·농어업인·정비사업조합·중소기업 등 20여 항목)은 사안별이라 자동판정하지 않고, ② 할인율은 매일 바뀌므로 사무소가 확인한 당일 값이 화면 위에 자동으로 들어갑니다(기준일 표시 확인). 그래서 이 두 가지만 확인이 필요합니다.">사유: 면제대상·할인율만</span></h2><div class="body">
-      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다.</div>
+      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다. 대상은 아래 <b>「채권 면제 대상 보기」</b>를 펼쳐 확인하십시오.</div>
       <div class="note">부동산 종류에 따라 입력칸이 바뀝니다 — <b>주택</b>=주택공시가격 / <b>주택외</b>=토지공시가격+건물시가표준액(각각 매입률) / <b>농지</b>=토지공시가격. 매입률은 직접 입력.</div>
       <div id="bondBody"></div>
       <div class="line"><span class="lbl">지역</span><div class="radios"><label><input type="radio" name="region" value="metro" checked onchange="calcBondSale()"> 특별시·광역시</label><label><input type="radio" name="region" value="other" onchange="calcBondSale()"> 기타지역</label></div></div>
       <div id="bondShare"></div>
       <div class="line"><span class="lbl">채권 매입금(원)</span><input type="number" class="amt" id="bondBuy" placeholder="0" oninput="calcSale()"><span class="hint">자동 합산(직접 수정 가능)</span></div>
-      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details>
+      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details><div class="bondExMount"></div>
     </div></div>
 
     <div class="card blue"><h2>③ 공과금 (VAT 비과세) <span class="tag chk">확인필요</span><span class="law" title="취득세 세율 자체는 지방세법 §11①에 확정되어 있습니다. 다만 주택 유상거래(§11①8호)의 세율 구간을 판정하는 기준(주택 수 산정 등)이 사안별로 달라 그 부분만 확인이 필요합니다.">사유: 주택 세율구간 판정</span></h2><div class="body"><div class="note" id="taxNote">매매 세금 자동 계산 — ① 취득세: 주택 6억↓ <b>1%</b> / 6~9억 <b>1~3%</b>(가액×2÷3억−3) / 9억↑ <b>3%</b>(§11①8호) · 주택외 <b>4%</b> / 농지 <b>3%</b>(§11①7호). 중과 — 조정 2주택·비조정 3주택 <b>8%</b> / 조정 3주택↑·법인 <b>12%</b>(§13의2)<br>② 지방교육세: 주택 <b>취득세의 10%</b>(세율 × 50% × 20%) · 주택외 <b>0.4%</b> / 농지 <b>0.2%</b>((표준세율 − 2%) × 20%) · 주택 중과 <b>0.4%</b>(§151①1호)<br>③ 농어촌특별세: <b>0.2%</b>(중과 8% → 0.6% · 12% → 1.0%, 농특세법 §5①6호) — 국민주택규모(85㎡) 이하 주택은 <b>0</b>(§4 11호)<br>④ 국민주택채권: 주택·토지·건물 시가표준액 구간별 매입(주택도시기금법 시행령 별표 부표 15호 가목)<br>⑤ 등기신청수수료: 부동산마다 <b>18,000(서면)·15,000(e-Form)·10,000(전자)</b>(수수료규칙 §5의2①)<br>생애최초 12억↓ <b>최대 200만(소형·저가 300만)</b> 공제·중과배제(지특법 §36의3).<br><b>지분 이전이면</b> 세율은 <b>부동산 전체 금액</b>으로 정하고(§11①8호 후단), 그 세율을 <b>지분 상당 과세표준</b>에만 곱합니다(§11②).<br><b style="color:var(--seal);">대도시 법인 5년 내 취득(§13②)</b> — 과밀억제권역에서 법인을 설립·지점 설치하거나 그곳으로 전입한 뒤 <b>5년 이내</b>에 그 지역 부동산을 사면 중과됩니다. 주택 외 <b>4%→8%</b> · 농지 <b>3%→5%</b> · 주택은 <b>12%</b>(§13②괄호→§13의2①1호). 지방교육세도 <b>3배</b>(§151①1호 가목, 주택 제외). <span class="hint">▸ 「대도시 중과 제외 업종」에 직접 사용할 목적이면 일반세율입니다(§13②단서·시행령 §26). 업종 판정은 사안별이라 자동으로 하지 않으니, 해당하면 체크를 해제하십시오.</span><br><b>법인 아닌 사단·재단도 「법인」입니다</b> — 종중·교회·사찰이 <b>주택</b>을 사면 <b>12%</b>입니다 <span class="law" title="지방세법 §13의2①1호 — 법인에는 국세기본법 §13에 따른 법인으로 보는 단체, 부동산등기법 §49①3호에 따른 법인 아닌 사단·재단 등 개인이 아닌 자를 포함한다">§13의2①1호 괄호</span>.<br><b>지방교육세</b> — 주택 유상거래는 세율×10%, 주택 외는 (표준세율−2%)×20% <span class="law" title="지방세법 §151①1호 본문 및 괄호">§151①1호</span>.</div>
@@ -924,13 +953,13 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
     </div></div>
 
     <div class="card pink"><h2>② 국민주택채권 <span class="tag chk">확인필요</span><span class="law" title="매입률표(주택·토지·건물·무상)는 주택도시기금법 시행령 [별표]에 따라 전 구간이 계산기에 내장되어 있습니다(참고표에서 실제 값을 확인하실 수 있습니다). 다만 ① 면제·일부면제 대상(종교단체·사립학교·농어업인·정비사업조합·중소기업 등 20여 항목)은 사안별이라 자동판정하지 않고, ② 할인율은 매일 바뀌므로 사무소가 확인한 당일 값이 화면 위에 자동으로 들어갑니다(기준일 표시 확인). 그래서 이 두 가지만 확인이 필요합니다.">사유: 면제대상·할인율만</span></h2><div class="body">
-      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다.</div>
+      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다. 대상은 아래 <b>「채권 면제 대상 보기」</b>를 펼쳐 확인하십시오.</div>
       <div class="note">부동산 종류에 따라 입력칸 전환(주택/주택외=토지+건물/농지). 상속도 매입대상이며, 일부 면제·감액 케이스는 직접 조정.</div>
       <div id="s_bondBody"></div>
       <div class="line"><span class="lbl">지역</span><div class="radios"><label><input type="radio" name="s_region" value="metro" checked onchange="calcBondInherit()"> 특별시·광역시</label><label><input type="radio" name="s_region" value="other" onchange="calcBondInherit()"> 기타지역</label></div></div>
       <div id="s_bondShare"></div>
       <div class="line"><span class="lbl">채권 매입금(원)</span><input type="number" class="amt" id="s_bondBuy" placeholder="0" oninput="calcInherit()"><span class="hint">자동 합산(직접 수정 가능)</span></div>
-      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details>
+      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details><div class="bondExMount"></div>
     </div></div>
 
     <div class="card blue"><h2>③ 공과금 (VAT 비과세) <span class="tag A">A</span></h2><div class="body">
@@ -1034,13 +1063,13 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
     </div></div>
 
     <div class="card pink"><h2>② 국민주택채권 <span class="tag chk">확인필요</span><span class="law" title="매입률표(주택·토지·건물·무상)는 주택도시기금법 시행령 [별표]에 따라 전 구간이 계산기에 내장되어 있습니다(참고표에서 실제 값을 확인하실 수 있습니다). 다만 ① 면제·일부면제 대상(종교단체·사립학교·농어업인·정비사업조합·중소기업 등 20여 항목)은 사안별이라 자동판정하지 않고, ② 할인율은 매일 바뀌므로 사무소가 확인한 당일 값이 화면 위에 자동으로 들어갑니다(기준일 표시 확인). 그래서 이 두 가지만 확인이 필요합니다.">사유: 면제대상·할인율만</span></h2><div class="body">
-      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다.</div>
+      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다. 대상은 아래 <b>「채권 면제 대상 보기」</b>를 펼쳐 확인하십시오.</div>
       <div class="note">부동산 종류에 따라 입력칸 전환(주택/주택외=토지+건물/농지). 상속도 매입대상이며, 일부 면제·감액 케이스는 직접 조정.</div>
       <div id="bq_bondBody"></div>
       <div class="line"><span class="lbl">지역</span><div class="radios"><label><input type="radio" name="bq_region" value="metro" checked onchange="calcBondBequest()"> 특별시·광역시</label><label><input type="radio" name="bq_region" value="other" onchange="calcBondBequest()"> 기타지역</label></div></div>
       <div id="bq_bondShare"></div>
       <div class="line"><span class="lbl">채권 매입금(원)</span><input type="number" class="amt" id="bq_bondBuy" placeholder="0" oninput="calcBequest()"><span class="hint">자동 합산(직접 수정 가능)</span></div>
-      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details>
+      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details><div class="bondExMount"></div>
     </div></div>
 
     <div class="card blue"><h2>③ 공과금 (VAT 비과세) <span class="tag A">A</span></h2><div class="body">
@@ -1215,13 +1244,13 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
     </div></div>
 
     <div class="card pink"><h2>② 국민주택채권 <span class="tag chk">확인필요</span><span class="law" title="매입률표(주택·토지·건물·무상)는 주택도시기금법 시행령 [별표]에 따라 전 구간이 계산기에 내장되어 있습니다(참고표에서 실제 값을 확인하실 수 있습니다). 다만 ① 면제·일부면제 대상(종교단체·사립학교·농어업인·정비사업조합·중소기업 등 20여 항목)은 사안별이라 자동판정하지 않고, ② 할인율은 매일 바뀌므로 사무소가 확인한 당일 값이 화면 위에 자동으로 들어갑니다(기준일 표시 확인). 그래서 이 두 가지만 확인이 필요합니다.">사유: 면제대상·할인율만</span></h2><div class="body">
-      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다.</div>
+      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다. 대상은 아래 <b>「채권 면제 대상 보기」</b>를 펼쳐 확인하십시오.</div>
       <div class="note">증여는 <b>시가표준액</b> 기준 매입(주택/주택외=토지+건물 분리). 매입률 직접 입력.</div>
       <div id="gv_bondBody"></div>
       <div class="line"><span class="lbl">지역</span><div class="radios"><label><input type="radio" name="gv_region" value="metro" checked onchange="calcBondGift()"> 특별시·광역시</label><label><input type="radio" name="gv_region" value="other" onchange="calcBondGift()"> 기타지역</label></div></div>
       <div id="gv_bondShare"></div>
       <div class="line"><span class="lbl">채권 매입금(원)</span><input type="number" class="amt" id="gv_bondBuy" placeholder="0" oninput="calcGift()"><span class="hint">자동 합산(직접 수정 가능)</span></div>
-      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details>
+      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details><div class="bondExMount"></div>
     </div></div>
 
     <div class="card blue"><h2>③ 공과금 (VAT 비과세) <span class="tag A">A</span></h2><div class="body">
@@ -1514,7 +1543,7 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
     </div></div>
 
     <div class="card pink"><h2>② 국민주택채권 <span class="tag chk">확인필요</span><span class="law" title="매입률표(주택·토지·건물·무상)는 주택도시기금법 시행령 [별표]에 따라 전 구간이 계산기에 내장되어 있습니다(참고표에서 실제 값을 확인하실 수 있습니다). 다만 ① 면제·일부면제 대상(종교단체·사립학교·농어업인·정비사업조합·중소기업 등 20여 항목)은 사안별이라 자동판정하지 않고, ② 할인율은 매일 바뀌므로 사무소가 확인한 당일 값이 화면 위에 자동으로 들어갑니다(기준일 표시 확인). 그래서 이 두 가지만 확인이 필요합니다.">사유: 면제대상·할인율만</span></h2><div class="body">
-      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다.</div>
+      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다. 대상은 아래 <b>「채권 면제 대상 보기」</b>를 펼쳐 확인하십시오.</div>
       <div class="note" style="border-left:3px solid var(--seal);">▸ <b>공유물을 공유지분율에 따라 분할하여 이전등기를 하는 경우에는 국민주택채권을 사지 않습니다</b> <span class="law" title="주택도시기금법 시행령 [별표] 부표 15호 가목 (나) — 「공유물을 공유지분율에 따라 분할하여 이전등기를 하는 경우와 신탁 또는 신탁종료에 따라 수탁자 또는 위탁자에게 소유권이전등기를 하는 경우는 제외한다」(2026-11-19 국가법령정보센터 확인)">별표 부표 15호 가목 (나)</span> <span class="tag A">A</span>.<br>· <b>지분율보다 더 많이 가져가는 부분</b>이 있으면 <b>그 넘는 부분만</b> 채권을 삽니다 <span class="law" title="2026년 국민주택채권 업무편람(국토교통부·주택도시기금, 2026.6.) 70쪽 사례 45 — 공유물을 공유지분율에 따라 분할하는 것이 아닌 소유권 이전에 해당, 본인지분의 초과분에 대해서만 채권매입">업무편람 70쪽</span> <span class="tag A">A</span>. 요율은 「유상취득」 요율입니다. 아래에서 「지분을 넘는 부분」을 고르고, <b>넘는 부분의 시가표준액</b>만 넣으십시오 <span class="law" title="법제처 찾기쉬운 생활법령정보 「공유물 분할에 의한 소유권 이전등기」(2026.10.15. 기준) — 공유지분을 초과해 분할하는 경우에는 그 초과된 면적에 대해 유상취득에 해당하는 국민주택채권을 매입해야 합니다.">생활법령정보</span> <span class="tag B">B</span></div>
       <div class="line"><span class="lbl">매입 요율</span><div class="radios" onchange="calcBondPartition()">
         <label><input type="radio" name="pt_bondKind" value="none" checked> 지분율대로 분할 — 매입 제외</label>
@@ -1523,7 +1552,7 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
       <div class="line" id="pt_bldgLine" style="display:none;"><span class="lbl">건물분 시가표준액(원)</span><input type="number" class="amt" id="pt_bondStdBldg" placeholder="0" oninput="calcBondPartition()"><span class="hint">상가 등 <b>주택이 아닌 건물</b>이 있을 때만 넣으십시오. 위 칸에는 <b>땅(부속토지)</b> 금액을 넣습니다 <span class="law" title="2026년 국민주택채권 업무편람(국토교통부·주택도시기금, 2026.6.) 56쪽 — 주택 및 토지외의 부동산은 주택외의 토지에 정착된 건축물만을 뜻하며, 부속토지는 「토지」 구간 적용 / 68쪽 사례 38 — (부속토지 개별공시지가 산정액 × 토지 구간 매입율) + (건물 시가표준액 × 주택및토지외의 부동산 구간 매입율)">업무편람</span> <span class="tag A">A</span> <span id="pt_bondPctBldg" class="hint"></span></span></div>
       <div class="line"><span class="lbl">지역</span><div class="radios"><label><input type="radio" name="pt_region" value="metro" checked onchange="calcBondPartition()"> 특별시·광역시</label><label><input type="radio" name="pt_region" value="other" onchange="calcBondPartition()"> 기타지역</label></div></div>
       <div class="line"><span class="lbl">채권 매입금(원)</span><input type="number" class="amt" id="pt_bondBuy" placeholder="0" oninput="calcPartition()"><span class="hint">자동 산출(직접 수정 가능)</span></div>
-      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details>
+      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details><div class="bondExMount"></div>
     </div></div>
 
     <div class="card blue"><h2>③ 공과금 (VAT 비과세) <span class="tag A">A</span></h2><div class="body">
@@ -1648,14 +1677,14 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
     </div></div>
 
     <div class="card pink"><h2>② 국민주택채권 <span class="tag chk">확인필요</span><span class="law" title="매입률표(주택·토지·건물·무상)는 주택도시기금법 시행령 [별표]에 따라 전 구간이 계산기에 내장되어 있습니다(참고표에서 실제 값을 확인하실 수 있습니다). 다만 ① 면제·일부면제 대상(종교단체·사립학교·농어업인·정비사업조합·중소기업 등 20여 항목)은 사안별이라 자동판정하지 않고, ② 할인율은 매일 바뀌므로 사무소가 확인한 당일 값이 화면 위에 자동으로 들어갑니다(기준일 표시 확인). 그래서 이 두 가지만 확인이 필요합니다.">사유: 면제대상·할인율만</span></h2><div class="body">
-      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다.</div>
+      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다. 대상은 아래 <b>「채권 면제 대상 보기」</b>를 펼쳐 확인하십시오.</div>
       <div class="note" style="border-left:3px solid var(--seal);">▸ 경매·공매 낙찰은 <b>대가를 지급하고 취득</b>하는 것이므로 <b>유상 소유권이전 요율</b>이 적용됩니다. 무상취득 요율이 아닙니다.</div>
       <div class="line" style="display:none;"><div class="radios"><label><input type="radio" name="nk_bondKind" value="paid" checked> 유상</label></div></div>
       <div class="line"><span class="lbl" id="nk_bondStdLbl">시가표준액(원)</span><input type="number" class="amt" id="nk_bondStd" placeholder="0" oninput="calcBondNakchal()"><span class="hint">토지 공시지가·주택 공시가격 · 부동산마다 개별 산정 <span id="nk_bondPct" class="hint"></span></span></div>
       <div class="line" id="nk_bldgLine" style="display:none;"><span class="lbl">건물분 시가표준액(원)</span><input type="number" class="amt" id="nk_bondStdBldg" placeholder="0" oninput="calcBondNakchal()"><span class="hint">상가 등 <b>주택이 아닌 건물</b>이 있을 때만 넣으십시오. 위 칸에는 <b>땅(부속토지)</b> 금액을 넣습니다 <span class="law" title="2026년 국민주택채권 업무편람(국토교통부·주택도시기금, 2026.6.) 56쪽 — 주택 및 토지외의 부동산은 주택외의 토지에 정착된 건축물만을 뜻하며, 부속토지는 「토지」 구간 적용 / 70쪽 사례 46 — 법원경매에 의해 낙찰 받은 부동산 취득시 채권매입기준: 시가표준액">업무편람</span> <span class="tag A">A</span> <span id="nk_bondPctBldg" class="hint"></span></span></div>
       <div class="line"><span class="lbl">지역</span><div class="radios"><label><input type="radio" name="nk_region" value="metro" checked onchange="calcBondNakchal()"> 특별시·광역시</label><label><input type="radio" name="nk_region" value="other" onchange="calcBondNakchal()"> 기타지역</label></div></div>
       <div class="line"><span class="lbl">채권 매입금(원)</span><input type="number" class="amt" id="nk_bondBuy" placeholder="0" oninput="calcNakchal()"><span class="hint">자동 산출(직접 수정 가능)</span></div>
-      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details>
+      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details><div class="bondExMount"></div>
     </div></div>
 
     <div class="card blue"><h2>③ 공과금 (VAT 비과세) <span class="tag A">A</span></h2><div class="body">
@@ -1776,13 +1805,13 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
     </div></div>
 
     <div class="card pink"><h2>② 국민주택채권 <span class="tag chk">확인필요</span><span class="law" title="매입률표(주택·토지·건물·무상)는 주택도시기금법 시행령 [별표]에 따라 전 구간이 계산기에 내장되어 있습니다(참고표에서 실제 값을 확인하실 수 있습니다). 다만 ① 면제·일부면제 대상(종교단체·사립학교·농어업인·정비사업조합·중소기업 등 20여 항목)은 사안별이라 자동판정하지 않고, ② 할인율은 매일 바뀌므로 사무소가 확인한 당일 값이 화면 위에 자동으로 들어갑니다(기준일 표시 확인). 그래서 이 두 가지만 확인이 필요합니다.">사유: 면제대상·할인율만</span></h2><div class="body">
-      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다.</div>
+      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다. 대상은 아래 <b>「채권 면제 대상 보기」</b>를 펼쳐 확인하십시오.</div>
       <div class="note" style="border-left:3px solid var(--seal);">▸ <b>이혼에 따른 재산분할(협의이혼·재판상 이혼)로 받는 부동산은 「상속·증여 그 밖의 무상취득」 요율로 채권을 삽니다</b> <span class="law" title="2026년 국민주택채권 업무편람(국토교통부·주택도시기금, 2026.6.) 68쪽 사례 36 — 협의이혼, 재판상이혼, 시효취득에 의한 소유권 이전: 채권매입(상속·증여 그 밖의 무상으로 취득하는 경우의 매입율 적용) / 82쪽 사례 1 — 협의 이혼(재판상 이혼 포함)으로 취득한 부동산에 대한 소유권이전등기: 「상속(증여, 그 밖의 무상으로 취득하는 경우를 포함)」 구간 매입율 적용">업무편람 68·82쪽</span> <span class="law" title="대법원 2003. 8. 19. 선고 2003두4331 판결 — 이혼에 따른 재산분할을 원인으로 한 부동산이전등기는 무상의 승계취득으로서 (구)지방세법 제128조의 등록세 비과세대상에 포함되지 아니하고, 제131조제1항제5호의 공유물 분할에도 해당하지 아니한다. / 주택도시기금법 시행령 [별표] 부표 15호 나목 — 상속(증여 그 밖의 무상으로 취득하는 경우를 포함한다)">대법원 2003두4331 · 별표 부표 15호 나목</span> <span class="tag A">A</span>.</div>
       <div class="line"><span class="lbl">매입 요율</span><div class="radios"><label><input type="radio" name="dv_bondKind" value="free" checked> 무상취득 요율(18/28/42 · 14/25/39)</label></div></div>
       <div id="dv_bondBody"></div>
       <div class="line"><span class="lbl">지역</span><div class="radios"><label><input type="radio" name="dv_region" value="metro" checked onchange="calcBondDivision()"> 특별시·광역시</label><label><input type="radio" name="dv_region" value="other" onchange="calcBondDivision()"> 기타지역</label></div></div>
       <div class="line"><span class="lbl">채권 매입금(원)</span><input type="number" class="amt" id="dv_bondBuy" placeholder="0" oninput="calcDivision()"><span class="hint">자동 합산(직접 수정 가능)</span></div>
-      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details>
+      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details><div class="bondExMount"></div>
     </div></div>
 
     <div class="card blue"><h2>③ 공과금 (VAT 비과세) <span class="tag A">A</span></h2><div class="body">
@@ -1892,10 +1921,10 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
     </div></div>
 
     <div class="card pink"><h2>② 국민주택채권 <span class="tag chk">확인필요</span><span class="law" title="매입률표(주택·토지·건물·무상)는 주택도시기금법 시행령 [별표]에 따라 전 구간이 계산기에 내장되어 있습니다(참고표에서 실제 값을 확인하실 수 있습니다). 다만 ① 면제·일부면제 대상(종교단체·사립학교·농어업인·정비사업조합·중소기업 등 20여 항목)은 사안별이라 자동판정하지 않고, ② 할인율은 매일 바뀌므로 사무소가 확인한 당일 값이 화면 위에 자동으로 들어갑니다(기준일 표시 확인). 그래서 이 두 가지만 확인이 필요합니다.">사유: 면제대상·할인율만</span></h2><div class="body">
-      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다.</div>
+      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다. 대상은 아래 <b>「채권 면제 대상 보기」</b>를 펼쳐 확인하십시오.</div>
       <div class="note">부담부증여는 <b>부담부분(유상)</b>과 <b>증여부분(무상)</b>을 나누어 채권을 삽니다. 매입률 구간은 나눈 금액이 아니라 <b>전체 시가표준액</b>(토지·건물은 각각의 시가표준액)으로 정하고, 부담부분에는 유상 요율, 증여부분에는 무상(증여) 요율을 곱합니다. 매입률은 계산기가 표에서 자동으로 고릅니다. <span class="law" title="국토교통부 주택기금과 담당 주택도시기금 「매입대상금액조회」 — 매입용도 「부동산 등기(부담부 증여[주택]/[토지]/[주택, 토지 外])」 화면과 같은 방식(2026-11-19 확인: 주택 4억·부담 2억·서울 → 520만+840만=1,360만 / 토지 2억+건물 1억·부담 1억 → 367만+747만=1,114만). 근거 주택도시기금법 시행령 §8② [별표].">주택도시기금 매입대상금액조회 방식</span> <span class="tag A">A</span></div> <div class="line" id="bv_bsHouse"><span class="lbl">주택 시가표준액(원)</span><input type="number" class="amt" id="bv_bondStd" placeholder="0" oninput="bvBondReset();calcBondBurden()"><span class="hint">주택공시가격(토지 포함)</span></div> <div class="line" id="bv_bsLand" style="display:none;"><span class="lbl">토지 시가표준액(원)</span><input type="number" class="amt" id="bv_bondStdLand" placeholder="0" oninput="bvBondReset();calcBondBurden()"><span class="hint">개별공시지가 × 면적</span></div> <div class="line" id="bv_bsBldg" style="display:none;"><span class="lbl">건물 시가표준액(원)</span><input type="number" class="amt" id="bv_bondStdBldg" placeholder="0" oninput="bvBondReset();calcBondBurden()"><span class="hint">토지만 증여하면 비워 두십시오</span></div> <div class="line"><span class="lbl">부담부분(원)</span><input type="number" class="amt" id="bv_bondDebtPart" placeholder="0" oninput="this.dataset.user=this.value?'1':'';bvBondReset();calcBondBurden()"><span class="hint">처음에는 위 채무부담액이 들어갑니다(고쳐 쓸 수 있음) <span class="tag chk">확인필요</span></span></div> <div class="line"><span class="lbl">증여부분(원)</span><span class="auto" id="bv_bondGiftPart" style="font-variant-numeric:tabular-nums;">0 원</span><span class="hint">시가표준액 − 부담부분 자동</span></div> <div class="line"><span class="lbl">지역</span><div class="radios"><label><input type="radio" name="bv_region" value="metro" checked onchange="calcBondBurden()"> 특별시·광역시</label><label><input type="radio" name="bv_region" value="other" onchange="calcBondBurden()"> 기타지역</label></div></div>
       <div class="line"><span class="lbl">채권 매입금(원)</span><input type="number" class="amt" id="bv_bondBuy" placeholder="0" oninput="this.dataset.user=this.value?'1':'';calcBurden()"><span class="hint" id="bv_bondNote">자동 합산</span></div> <div class="hint" id="bv_bondCalc" style="margin:2px 0 6px;line-height:1.6;"></div>
-      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details>
+      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details><div class="bondExMount"></div>
     </div></div>
 
     <div class="card blue"><h2>③ 공과금 (VAT 비과세) <span class="tag A">A</span></h2><div class="body">
@@ -1996,7 +2025,7 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
     <div class="card pink"><h2>② 국민주택채권 <span class="tag A">A</span></h2><div class="body">
       <div class="note">근저당권설정은 <b>채권최고액×10‰(1%)</b>으로 자동 매입(지역 무관). 채권최고액 <b>2천만원 미만이면 면제</b>, 매입금액 <b>10억원 한도</b>, 만원 단위 반올림 [A: 주택도시기금법 시행령 별표]. 면제·감면 사유 있으면 매입률을 0 또는 해당 값으로 직접 수정.</div>
       <div class="line"><span class="lbl">매입률(‰)</span><input type="number" id="mt_bondPct" placeholder="자동 10" step="0.1" style="width:120px;" oninput="calcMortgage('pct')"><span class="hint">저당권설정 10‰(1%) 자동·지역무관 [A]</span></div>
-      <div class="line"><span class="lbl">채권 매입금(원)</span><input type="number" class="amt" id="mt_bondBuy" placeholder="0" oninput="calcMortgage(true)"><span class="hint" id="mt_bondNote">채권최고액 × 매입률 자동</span></div>
+      <div class="line"><span class="lbl">채권 매입금(원)</span><input type="number" class="amt" id="mt_bondBuy" placeholder="0" oninput="calcMortgage(true)"><span class="hint" id="mt_bondNote">채권최고액 × 매입률 자동</span></div><div class="bondExMount"></div>
     </div></div>
 
     <div class="card blue"><h2>③ 공과금 (VAT 비과세) <span class="tag A">A</span></h2><div class="body">
@@ -2390,12 +2419,12 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
     </div></div>
 
     <div class="card pink"><h2>② 국민주택채권 <span class="tag chk">확인필요</span><span class="law" title="매입률표(주택·토지·건물·무상)는 주택도시기금법 시행령 [별표]에 따라 전 구간이 계산기에 내장되어 있습니다(참고표에서 실제 값을 확인하실 수 있습니다). 다만 ① 면제·일부면제 대상(종교단체·사립학교·농어업인·정비사업조합·중소기업 등 20여 항목)은 사안별이라 자동판정하지 않고, ② 할인율은 매일 바뀌므로 사무소가 확인한 당일 값이 화면 위에 자동으로 들어갑니다(기준일 표시 확인). 그래서 이 두 가지만 확인이 필요합니다.">사유: 면제대상·할인율만</span></h2><div class="body">
-      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다.</div>
+      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다. 대상은 아래 <b>「채권 면제 대상 보기」</b>를 펼쳐 확인하십시오.</div>
       <div class="note" style="border-left:3px solid var(--seal);">▸ <b>이미 설정된 근저당권과 같은 채권을 위해, 금액은 그대로 두고 담보(부동산)만 더하는 경우에는 국민주택채권을 사지 않습니다</b> <span class="law" title="2026년 국민주택채권 업무편람(국토교통부·주택도시기금, 2026.6.) 88쪽 사례 13 — 근저당권 설정금액 변동 없이 동일 채권을 위해 담보만 추가로 제공하는 경우에는 국민주택채권 매입대상 아님">업무편람 88쪽</span> <span class="tag A">A</span>.<br>· 채권최고액을 <b>늘리는</b> 경우에는 <b>늘어난 금액만</b> 기준으로 삽니다(늘어난 금액 × 10/1,000). 늘어난 금액이 <b>2천만원 미만이면 사지 않습니다</b> <span class="law" title="2026년 국민주택채권 업무편람(국토교통부·주택도시기금, 2026.6.) 88쪽 사례 10 — 저당권 증액으로 3,800만원이 되었다 하더라도 추가 설정금액이 1,900만원(2000만원 미만)이라면 채권매입 대상이 아님">업무편람 88쪽</span> <span class="tag A">A</span>.</div>
       <div class="line"><span class="lbl">채권 매입</span><div class="radios" onchange="calcMortgageAdd()">
         <label><input type="radio" name="ma_bondKind" value="none" checked> 금액 그대로, 담보만 추가 — 사지 않음</label>
         <label><input type="radio" name="ma_bondKind" value="inc"> 채권최고액을 늘림 — 늘어난 금액 기준</label></div></div>
-      <div class="line" id="ma_incLine" style="display:none;"><span class="lbl">늘어난 금액(원)</span><input type="number" class="amt" id="ma_bondInc" placeholder="0" oninput="calcMortgageAdd()"><span class="hint">새 채권최고액 − 종전 채권최고액</span></div>
+      <div class="line" id="ma_incLine" style="display:none;"><span class="lbl">늘어난 금액(원)</span><input type="number" class="amt" id="ma_bondInc" placeholder="0" oninput="calcMortgageAdd()"><span class="hint">새 채권최고액 − 종전 채권최고액</span></div><div class="bondExMount"></div>
       <div class="line"><span class="lbl">채권 매입금(원)</span><input type="number" class="amt" id="ma_bondBuy" placeholder="0" oninput="calcMortgageAdd(true)"><span class="hint" id="ma_bondNote">자동 산출(직접 수정 가능)</span></div>
     </div></div>
 
@@ -2596,13 +2625,13 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
     </div></div>
 
     <div class="card pink"><h2>② 국민주택채권 <span class="tag chk">확인필요</span><span class="law" title="매입률표(주택·토지·건물·무상)는 주택도시기금법 시행령 [별표]에 따라 전 구간이 계산기에 내장되어 있습니다(참고표에서 실제 값을 확인하실 수 있습니다). 다만 ① 면제·일부면제 대상(종교단체·사립학교·농어업인·정비사업조합·중소기업 등 20여 항목)은 사안별이라 자동판정하지 않고, ② 할인율은 매일 바뀌므로 사무소가 확인한 당일 값이 화면 위에 자동으로 들어갑니다(기준일 표시 확인). 그래서 이 두 가지만 확인이 필요합니다.">사유: 면제대상·할인율만</span></h2><div class="body">
-      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다.</div>
+      <div class="note alert"><span class="head">국민주택채권 — 실제로 내는 돈은 「할인손실」뿐입니다</span>등기할 때 <b>의무적으로 채권을 사야</b> 합니다. 다만 거의 모두 <b>그 자리에서 바로 되팔기</b> 때문에, 실제 부담은 <b>사고 팔 때 생기는 차액(할인손실)</b>뿐입니다. 매입금 전액을 내는 것이 아닙니다.<br>▸ <b>할인율은 매일 바뀝니다.</b> 화면 위 할인율 칸에는 사무소가 확인한 값이 자동으로 들어갑니다. 옆의 <b>기준일 표시</b>가 <b>등기하시는 날</b>과 같은지 확인해 주세요.<br>▸ <b>면제 대상일 수 있습니다.</b> 종교단체·사립학교법인·농어업인·정비사업조합·중소기업 등 <b>20여 항목</b>은 매입이 면제되거나 일부 면제됩니다. 해당될 수 있으면 <b>상담 때 꼭 말씀해 주십시오.</b> 계산기는 면제를 자동 판정하지 않습니다. 대상은 아래 <b>「채권 면제 대상 보기」</b>를 펼쳐 확인하십시오.</div>
       <div class="note"><b>건축물(주택·아파트·건물)의 소유권보존등기는 국민주택채권을 사지 않습니다.</b> 건축허가를 받을 때 이미 샀기 때문입니다 <span class="law" title="주택도시기금법 시행령 [별표] 부표 15호 가목 (가) — 「건축물의 소유권보존은 제외한다」(2026-11-19 국가법령정보센터 확인)">별표 부표 15호 가목 (가)</span> <span class="tag A">A</span>. 미등기 <b>토지</b>의 소유권보존등기만 토지 요율로 삽니다. 취득세는 전체 과세표준 합계 기준으로 계산됩니다.</div>
       <div id="pr_bondBody"></div>
       <div class="line"><span class="lbl">지역</span><div class="radios"><label><input type="radio" name="pr_region" value="metro" checked onchange="calcBondPreserve()"> 특별시·광역시</label><label><input type="radio" name="pr_region" value="other" onchange="calcBondPreserve()"> 기타지역</label></div></div>
       <div id="pr_bondShare"></div>
       <div class="line"><span class="lbl">채권 매입금(원)</span><input type="number" class="amt" id="pr_bondBuy" placeholder="0" oninput="calcPreserve(true)"><span class="hint">자동 합산(직접 수정 가능)</span></div>
-      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details>
+      <details class="ref"><summary>매입률 참고표 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 계산기에 내장된 실제 요율</span></summary><div class="refbody"><div class="bondRefMount"></div><p style="margin:8px 0 0;font-size:11.5px;color:#575041;line-height:1.6;"><b>근거</b> 주택도시기금법 §8②·시행령 §8② [별표] 부표 1(부동산 등기) — 위 표는 <b>계산기에 내장된 값을 그대로 출력</b>한 것입니다.<br><b>계산규칙</b> 5천원 미만 절사 / 5천원 이상 올림 → 만원 단위 · 각 부동산마다 개별 산정 · 공유지분은 지분율을 곱한 시가표준액으로 판정 · 공동주택은 세대당 시가표준액</p></div></details><div class="bondExMount"></div>
     </div></div>
 
     <div class="card blue"><h2>③ 공과금 (VAT 비과세) <span class="tag A">A</span></h2><div class="body"><div class="note" id="pr_taxNote">소유권보존 세금 자동 계산 — ① 취득세: 원시취득 <b>2.8%</b>(§11①3호)<br>② 지방교육세: <b>0.16%</b>((2.8% − 2%) × 20%, §151①1호)<br>③ 농어촌특별세: <b>0.2%</b>(농특세법 §5①6호) — 국민주택규모(85㎡) 이하 주택은 <b>0</b>(§4 11호)<br>④ 국민주택채권: 건축물 보존은 사지 않음(건축허가 때 삼 — 별표 부표 15호 가목 (가)) · 토지 보존만 토지 구간으로 매입<br>⑤ 등기신청수수료: 부동산마다 <b>18,000(서면)·15,000(e-Form)·10,000(전자)</b>(수수료규칙 §5의2①)</div>
@@ -3663,6 +3692,45 @@ const BOND_RATE={
    26-2회차: 종전에는 표를 HTML에 손으로 적어두어 「1.6~2.6억 / 2.6~6억 2줄 + 나머지는
    "현행 별표 확인 후 내장"」이라는 옛 문구가 표가 완성된 뒤에도 그대로 남아 있었다.
    → 화면이 코드와 영구히 일치하도록 자동생성으로 바꾼다. [A] */
+/* ★ 2026-12-17 국민주택채권 면제·일부면제 대상 — 마스터님 지시 「채권 설명란에 펼치기로」
+   [A] 주택도시기금법 시행령 [별표] 2호(매입의무 면제)·3호(일부 면제)·4호(최저매입금액) — 국가법령정보센터 원문(시행 2026.12.3.) 대조
+   [A] 주택도시기금법 시행규칙 §6①·② · [별표 1] 국민주택채권의 매입이 일부 면제되는 범위(1~12호) — 원문(시행 2023.3.1.) 대조
+   [A] 다른 법률의 면제 규정 예 — 도시 및 주거환경정비법 §68(건축규제의 완화 등에 관한 특례) */
+function bondExHtml(){
+  const li=function(t){return '<li style="margin:2px 0;">'+t+'</li>';};
+  const ul=function(a){return '<ul style="margin:4px 0 8px 18px;padding:0;">'+a.map(li).join('')+'</ul>';};
+  const law=function(txt,title){return ' <span class="law" title="'+title+'">'+txt+'</span>';};
+  return '<details class="ref"><summary>채권 면제 대상 보기 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span> <span class="hint">— 해당하면 채권을 사지 않거나 일부만 삽니다</span></summary><div class="refbody" style="font-size:13px;line-height:1.65;">'
+   +'<b>① 채권을 전혀 사지 않는 분</b>'+law('시행령 별표 2호','주택도시기금법 시행령 [별표] 2호 — 다음 각 목의 어느 하나에 해당하는 자에 대해서는 국민주택채권의 매입의무를 면제한다. 가. 국가기관 나. 지방자치단체 다. 제8조제1항에 따른 공공기관 라. 「지방공기업법」에 따른 지방공기업 마. 「한국자산관리공사 설립 등에 관한 법률」에 따른 한국자산관리공사 바. 「부동산투자회사법」에 따른 부동산투자회사 사. 「한국주택금융공사법」에 따라 설립된 한국주택금융공사')
+   +ul(['국가기관 · 지방자치단체','공공기관(시행령 §8①) · 지방공기업','한국자산관리공사 · 한국주택금융공사','부동산투자회사(리츠)'])
+   +'<b>② 이런 등기에는 채권을 사지 않습니다</b>'+law('시행령 별표 3호 가~차목','주택도시기금법 시행령 [별표] 3호 — 다음 각 목의 어느 하나에 해당하는 자에 대해서는 매입의무의 일부를 면제한다(가목~차목).')
+   +ul([
+     '<b>농어업인·임업인</b>이 농협·수협·산림조합에서 영농·축산·어업·산림개발자금을 융자받으면서 하는 <b>저당권 설정</b> · <b>주택건설사업자</b>가 국민주택규모 이하 주택 건설자금을 융자받으면서 하는 저당권 설정 <span class="hint">(가목)</span>',
+     '허가·등록된 <b>종교단체</b>, <b>사회복지법인</b>이 종교용·사회복지용 토지·건축물을 보존·이전등기 · <b>학교법인·사립학교경영자</b>가 교육용 토지·건축물을 보존·이전등기 <span class="hint">(나목)</span>',
+     '<b>건축허가 때 채권을 이미 산</b> 건축물의 사용승인 후 소유권보존등기 <span class="hint">(라목 — 매입사실 증명서 필요, 시행규칙 §6④)</span>',
+     '<b>농업인·어업인·영농조합법인·농업회사법인</b>이 <b>영농 목적으로 농지</b>를 취득하는 이전등기, 농지에 하는 저당권 설정·이전 <span class="hint">(마목)</span>',
+     '세금을 <b>나눠 내거나(분납·연부연납) 미루려고</b> 담보로 제공한 부동산의 저당권 설정 <span class="hint">(바목)</span>',
+     '<b>주택도시보증공사</b>가 보증업무로 하는 등기 <span class="hint">(사목)</span>',
+     '<b>국가유공자·보훈보상대상자·5·18민주유공자·제대군인·특수임무유공자</b>가 대부금과 관련해 담보로 제공하는 재산의 근저당권 설정 <span class="hint">(아목)</span>',
+     '<b>주택연금</b>(한국주택금융공사 주택담보노후연금 보증) 또는 연금방식 장기주택저당대출 가입자가 담보로 제공하는 주택의 근저당권 설정 <span class="hint">(자목)</span>',
+     '<b>부동산집합투자기구</b>(자본시장법 §229 2호)의 부동산등기 <span class="hint">(차목)</span>'])
+   +'<b>③ 일부 면제 — 국토교통부령으로 정한 분</b>'+law('시행규칙 §6① · 별표 1','주택도시기금법 시행규칙 제6조제1항 — 영 별표 제3호다목에 따라 제1종국민주택채권의 매입이 면제되는 자와 채권매입이 면제되는 항목은 별표 1과 같다. [별표 1] 국민주택채권의 매입이 일부 면제되는 범위 1~12호.')
+   +ul([
+     '<b>외국인투자기업</b> — 업무용 부동산 등기(외국인투자 촉진법 §9 해당이면 100%, 그 밖에는 외국인투자비율만큼)',
+     '<b>금융기관</b> — 채권회수 경매가 불가해 담보부동산을 직접 취득하는 등기, 금융기관끼리 합병·자산이전으로 인한 등기 등',
+     '<b>한국환경공단 · 조합공동사업법인(농협법) · 제주국제자유도시개발센터</b> — 업무용 부동산 등기',
+     '<b>언론기관</b>(신문·뉴스통신·방송사업자) — 언론사업에 직접 쓰는 부동산 등기(수익사업용 제외)',
+     '<b>회사 합병·분할</b>로 신설·존속 회사가 승계한 부동산 등기 · <b>중소기업</b>을 경영하는 분이 사업용 자산을 현물출자해 세운 법인의 등기',
+     '<b>정비사업조합</b>(재건축·재개발) · <b>소규모재건축조합</b> — 사업 완료 후 조합원 명의 대지 보존등기(늘어난 면적은 제외)',
+     '<b>중소기업</b>이 자기 부동산으로 금융기관·중소기업진흥공단 담보대출을 받으며 하는 저당권 설정',
+     '<span class="hint">그 밖에 신공항시설 건축허가, 1998~2001년 일정 기간에 처음 분양받은 85㎡ 이하 신축주택(50%) 등 — 기간이 지나 지금은 해당이 드뭅니다</span>'])
+   +'<b>④ 다른 법률로 면제되는 경우도 있습니다</b>'+law('예: 도시정비법 §68①','도시 및 주거환경정비법 제68조제1항 — 주거환경개선사업에 따른 건축허가를 받은 때와 부동산등기(소유권 보존등기 또는 이전등기로 한정한다)를 하는 때에는 「주택도시기금법」 제8조의 국민주택채권의 매입에 관한 규정을 적용하지 아니한다.')+'<br><span class="hint">예: <b>주거환경개선사업</b>에 따른 소유권 보존·이전등기는 채권을 사지 않습니다. 이처럼 개별 법률에 따로 정한 면제가 있으니, 사업·단체의 근거 법률을 알려 주시면 확인해 드립니다.</span><br><br>'
+   +'<b>⑤ 면제를 받는 방법</b>'+law('시행규칙 §6②·④','주택도시기금법 시행규칙 제6조제2항 — 채권매입을 일부 면제받으려는 자는 별지 제4호서식의 국민주택채권매입 일부면제 신청서에 면제대상임을 증명하는 서류를 첨부하여 (등기를 하는 경우) 해당 국가기관 또는 지방자치단체에 제출하여야 한다. 제4항 — 영 별표 제3호라목에 따라 매입의무를 면제받으려는 자는 별지 제6호서식의 제1종국민주택채권 매입사실 증명서(신청서)를 제출하여 증명을 받아야 한다.')
+   +'<br>· 면제 대상임을 증명하는 서류(예: 종교단체 등록증, 영농 확인 서류, 융자 확인서 등)를 갖추어 <b>국민주택채권매입 일부면제 신청서</b>와 함께 냅니다.<br>'
+   +'· 건축허가 때 산 채권으로 면제받으려면 <b>매입사실 증명서</b>를 받아 둡니다.<br><br>'
+   +'<span class="hint">▸ 채권은 최소 <b>1만원</b> 단위로 사며, 1만원 미만 끝수는 5천원 이상이면 1만원으로 올리고 5천원 미만이면 버립니다(시행령 별표 4호). ▸ 계산기는 면제를 <b>자동으로 판정하지 않습니다</b> — 해당하시면 채권 매입금 칸을 0 또는 면제 후 금액으로 고치십시오.</span>'
+   +'</div></details>';
+}
 function bondRefTable(){
   const won=n=>n>=1e8?(n/1e8).toLocaleString()+'억':(n/1e4).toLocaleString()+'만';
   const rows=(nm,key)=>{const t=BOND_RATE[key];let h='',lo=0;
@@ -4005,7 +4073,7 @@ const BSHARE={};
 const BS_FN={'':'calcBondSale','s_':'calcBondInherit','gv_':'calcBondGift','pr_':'calcBondPreserve','bq_':'calcBondBequest'};
 function bsData(p){if(!BSHARE[p])BSHARE[p]={on:false,trNum:1,trDen:1,list:[{n:'',num:1,den:2},{n:'',num:1,den:2}]};return BSHARE[p];}
 /* 이번 등기로 이전되는 지분율 (예: 1/2 → 0.5). 미설정·전부이전이면 1 */
-function bsTrRatio(p){const d=BSHARE[p];if(!d||!d.on)return 1;
+function bsTrRatio(p){if(PL_OV&&PL_OV.p===p&&PL_OV.tr!=null)return PL_OV.tr;const d=BSHARE[p];if(!d||!d.on)return 1;
   const a=numOf(d.trNum),b=numOf(d.trDen);
   return (isFinite(a)&&isFinite(b)&&b>0&&a>0&&a<=b)?a/b:1;}
 function bsSetTr(p,k,v){bsData(p)[k]=v;bsRun(p);}
@@ -4826,8 +4894,8 @@ function qn(id){const e=document.getElementById(id+'N');if(!e)return 1;const q=M
 function qnHtml(total,note){return won(total)+(note?'<br><span class="hint qnx">('+note+')</span>':'');}
 function qnCell(inp){const id=inp.id.replace(/N$/,'');qn(id);}
 
-function val(id){const el=document.getElementById(id);if(!el)return 0;const v=numOf(el.value);return isNaN(v)?0:v;}
-function radio(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:'';}
+function val(id){if(PL_OV&&PL_OV.v&&Object.prototype.hasOwnProperty.call(PL_OV.v,id))return PL_OV.v[id];const el=document.getElementById(id);if(!el)return 0;const v=numOf(el.value);return isNaN(v)?0:v;}
+function radio(name){if(PL_OV&&PL_OV.r&&Object.prototype.hasOwnProperty.call(PL_OV.r,name))return PL_OV.r[name];const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:'';}
 /* ═══════════════ 준주택 안내 토글 ═══════════════════════════════════
    [A] 주택법 §2 1호의2 · 같은 법 시행령 §4 — 준주택(기숙사·다중생활시설·
        노인복지주택·오피스텔)은 「주택법」 §2 1호의 주택이 아니다.
@@ -5697,7 +5765,8 @@ const D3_SEAL='<span class="hint">주민센터에서 발급합니다(인터넷 �
 function d3i(name,desc,where){
   return '<li>'+name+(desc?' — '+desc:'')+(where?' <span class="d3w">발급 ▸ '+where+'</span>':'')+'</li>';
 }
-function d3ledger(f){
+function d3ledger(f){ if(PL_LED) return PL_LED; return d3ledgerRaw(f); }   /* 2026-12-17 부동산마다 따로 입력 — 고른 종류의 대장을 모두 */
+function d3ledgerRaw(f){
   if(f==='apt') return '집합건축물대장(전유부·표제부), 대지권등록부, 대지권 목적 토지의 토지대장';
   if(f==='house') return '일반건축물대장, 토지대장';
   if(f==='forest') return '임야대장';   /* 공간정보관리법 시행령 §56① — 임야대장·임야도 등록 토지는 지번 앞에 「산」 */
@@ -12005,20 +12074,24 @@ const NT_MEET={
  '법인 해산·청산':[['m','주주총회의사록 <small>— 해산·청산인 선임, 청산종결(결산보고서 승인)</small>']],
  '그 밖의 등기':[['m','주주총회의사록·이사회의사록 <small>— 공고방법·발행할 주식의 총수 변경, 지배인 선임 등</small>'],['x','이사회의사록 <small>— 명의개서대리인 선임·변경(정관 변경이 없을 때)</small>']]
 };
-function ntChange(t){
+function ntChange(t,more){
   if(t==='무능력자·법정대리인 등기') return '';
   if(t==='외국회사 영업소 설치·변경·폐지')
     return ntTable('④ 공증을 받아야 하는 서류','— 외국회사 영업소',[
       ['m','본국 회사의 서류 — 본점 존재 증명·대표자 자격 증명·정관 등 <small>(본국 관청 또는 공증인의 인증, 아포스티유·영사확인)</small>','규칙 §163①'],
       ['x','위 서류의 번역문 · 위임장','규칙 §52⑤']],'');
   const L='공증인법 §66의2①';
-  const rows=(NT_MEET[t]||[['m','주주총회의사록·이사회의사록']]).map(function(r){ return [r[0],r[1],r[0]==='x'?'공증인법 시행령 §37의3②':L]; });
+  more=(more||[]).filter(function(k){return k!==t&&k!=='무능력자·법정대리인 등기'&&k!=='외국회사 영업소 설치·변경·폐지';});
+  const _all=[t].concat(more), _seenM={};
+  const rows=[];
+  _all.forEach(function(k){ (NT_MEET[k]||[['m','주주총회의사록·이사회의사록']]).forEach(function(r){ const s=r[0]+'|'+r[1]; if(_seenM[s])return; _seenM[s]=1; rows.push([r[0],r[1]+(more.length&&k!==t?' <small>— 「'+k+'」</small>':''),r[0]==='x'?'공증인법 시행령 §37의3②':L]); }); });
+  const _off=_all.indexOf('임원 선임·변경')>=0, _allBr=_all.every(function(k){return k==='지점 설치·이전';}), _anyN=_all.some(cdNeedNotary);
   return ntTable('④ 공증을 받아야 하는 서류와 아닌 서류','— 변경등기',rows.concat([
-    t==='지점 설치·이전'?null:['x','<small>자본금 10억원 미만 회사가 주주총회를 열지 않고</small> 서면결의·서면동의로 정한 경우 — 의사록 대신 주주 전원 동의서·서면결의서(각 개인인감 + 인감증명서) + 대표이사가 등기소 인감을 찍은 주주명부','상업등기선례 201809-3'],
+    _allBr?null:['x','<small>자본금 10억원 미만 회사가 주주총회를 열지 않고</small> 서면결의·서면동의로 정한 경우 — 의사록 대신 주주 전원 동의서·서면결의서(각 개인인감 + 인감증명서) + 대표이사가 등기소 인감을 찍은 주주명부','상업등기선례 201809-3'],
     ['x','바뀐 정관 <small>— 공증인의 인증은 처음 만든 정관(원시정관)에만 필요합니다</small>','상법 §292 · 『상업등기실무』(2026) 308쪽'],
-    t==='임원 선임·변경'?['c','취임승낙서·사임서 — 개인인감 + 인감증명서(또는 본인서명사실확인서·전자본인서명확인서), 또는 공증인의 인증','규칙 §154②→§104①']:null,
-    t==='임원 선임·변경'?['c','인감신고서 <small>(대표이사가 바뀔 때)</small> — 개인인감 + 인감증명서, 또는 공증인의 인증','규칙 §35②']:null,
-    ['x',cdNeedNotary(t)?'위임장 · 주민등록표 초본 · 공증용으로 준비하는 법인 인감증명서·법인등기사항증명서·주주명부':'위임장 · 정관 사본','규칙 §52①']
+    _off?['c','취임승낙서·사임서 — 개인인감 + 인감증명서(또는 본인서명사실확인서·전자본인서명확인서), 또는 공증인의 인증','규칙 §154②→§104①']:null,
+    _off?['c','인감신고서 <small>(대표이사가 바뀔 때)</small> — 개인인감 + 인감증명서, 또는 공증인의 인증','규칙 §35②']:null,
+    ['x',_anyN?'위임장 · 주민등록표 초본 · 공증용으로 준비하는 법인 인감증명서·법인등기사항증명서·주주명부':'위임장 · 정관 사본','규칙 §52①']
   ]),'<b>공증하지 않아도 되는 의사록</b>은 법이 정한 것뿐입니다(지점 설치·이전·폐지, 명의개서대리인 선임·변경, 지정 공익법인, 소규모 회사의 서면결의·서면동의). 주주가 모두 모여 소집 절차만 생략한 주주총회도 공증 대상입니다.');
 }
 /* 공증받을 때 공증사무소에 내는 서류 — 공증인법 §66의2②③ [A] · 실무 서류 구성은 『상업등기실무』(법무사연수원) 146~150쪽 [B] */
@@ -12112,17 +12185,59 @@ function renderDocsCorpSetup(){
 }
 function renderDocsCorpChange(){
   const t=document.getElementById('cv_type').value;
-  if(typeof entKey==='function'&&entKey('cv')!=='stock'&&entKey('cv')!=='farmco'){ document.getElementById('cv_docsBox').innerHTML=entChangeDocs(entKey('cv'),t); return; }   /* 2026-11-17 법인 종류별 */
+  const _ms=(typeof cvMultiSel==='function')?cvMultiSel():[];
+  if(typeof entKey==='function'&&entKey('cv')!=='stock'&&entKey('cv')!=='farmco'){ document.getElementById('cv_docsBox').innerHTML=entChangeDocs(entKey('cv'),t)+cvEntMore(entKey('cv'),t,_ms); return; }   /* 2026-11-17 법인 종류별 · 2026-12-17 함께 고른 변경등기 서류 */
   let body=CORP_DOCS[t]||(cdMeet('주총·이사회')+CD_COMMON+CD_OFFICE+CD_WHERE);
   /* 2026-10 — 사무소 서류(CD_OFFICE)는 ②칸으로, 발급처(CD_WHERE)는 맨 아래로 옮긴다 */
   body=body.split(CD_OFFICE).join('').split(CD_WHERE).join('').split(CD_COMMON).join(cdCommonFor(t));   /* 2026-11-17 공증용·등기소용 구분 */
   const A=(CORP_ATTACH[t]||CORP_ATTACH['그 밖의 등기']);
-  const _ms=(typeof cvMultiSel==='function')?cvMultiSel():[];
+  /* ★ 2026-12-17 마스터님 지시 — 「함께 하는 변경등기」를 고르면 그 등기의 서류도 함께 나오게 한다.
+       공통 서류(회사 서류·사무소 서류·발급처)는 한 번만, 결의 서류는 앞 유형과 같으면 빼고, 유형마다 더 필요한 서류만 덧붙인다.
+       등기소 첨부서류(③표)·공증 구분(④표)·서식도 고른 유형을 모두 합쳐 같은 서류는 한 번만 적는다. */
+  const _types=[t].concat(_ms.map(function(x){return x.t;}));
+  const _mk=['주총·이사회','주총','이사회'], _meets=_mk.map(function(k){return cdMeet(k);});
+  const _has={}; _mk.forEach(function(k,i){ if(body.indexOf(_meets[i])>=0) k.split('·').forEach(function(x){_has[x]=1;}); });   /* 앞 유형에서 이미 나온 회의체 */
+  let more='';
+  _ms.forEach(function(x){
+    let b=CORP_DOCS[x.t]; if(!b) return;
+    b=b.split(CD_OFFICE).join('').split(CD_WHERE).join('').split(CD_COMMON).join('');
+    _mk.forEach(function(k,i){ const m=_meets[i]; if(b.indexOf(m)<0) return;
+      if(k.split('·').every(function(x){return _has[x];})) b=b.split(m).join('');   /* 같은 회의체 결의 서류는 한 번만 */
+      else k.split('·').forEach(function(x){_has[x]=1;}); });
+    if(cdNeedNotary(x.t)&&!cdNeedNotary(t)&&body.indexOf('의사록 <b>공증용</b>')<0) b=cdCommonFor(x.t)+b;   /* 공증이 필요한 유형이 끼면 공증용 서류도 */
+    more+='<div class="cvx" style="border-top:1px dashed var(--line);margin-top:10px;padding-top:8px;"><b style="color:var(--gold-d);">▶ 함께 하는 「'+x.t+'」 등기에 더 필요한 서류</b><br>'+b+'</div>';
+  });
+  const _seen={}, att=[];
+  _types.forEach(function(k){ const a=(CORP_ATTACH[k]||CORP_ATTACH['그 밖의 등기']);
+    a.r.forEach(function(r){ const key=String(r[0]).replace(/<[^>]*>/g,'').replace(/\s+/g,''); if(_seen[key])return; _seen[key]=1; att.push(_ms.length&&k!==t?[r[0]+' <small>— 「'+k+'」</small>',r[1],r[2]]:r); }); });
+  const _fs=[], _fk={};
+  _types.forEach(function(k){ (STOCK_FORMS[k]||[]).forEach(function(f){ const key=JSON.stringify(f); if(_fk[key])return; _fk[key]=1; _fs.push(f); }); });
+  const _pages=_types.map(function(k){return (CORP_ATTACH[k]||CORP_ATTACH['그 밖의 등기']).p;}).filter(function(v,i,a){return v&&a.indexOf(v)===i;}).join(' · ');
   document.getElementById('cv_docsBox').innerHTML=
-    '<b>['+t+' 준비서류]</b><br>'+CD_HEAD+(typeof entFormBox==='function'?entFormBox(STOCK_FORMS[t]||[],''):'')
-    +(_ms.length?'<div class="d3note" style="margin:0 0 8px;">함께 하는 변경등기(<b>'+_ms.map(function(x){return x.t;}).join(', ')+'</b>)의 서류는 위 「변경 유형」에서 그 등기를 골라 확인하실 수 있습니다. 같은 서류(위임장·의사록 등)는 한 번만 내면 됩니다.</div>':'')
-    +d3corp({client:body,office:CD_OFFICE_L,attach:A.r.concat(CD_ATT_COMMON),src:t+' — '+A.p,notary:ntChange(t),prep:ntPrep(t)})
+    '<b>['+_types.join(' + ')+' 준비서류]</b><br>'+CD_HEAD+(typeof entFormBox==='function'?entFormBox(_fs,''):'')
+    +(_ms.length?'<div class="d3note" style="margin:0 0 8px;">고르신 등기 <b>'+_types.length+'건</b>을 한 번에 신청할 때의 서류입니다. <b>위임장·의사록·회사 서류처럼 같은 서류는 한 번만</b> 내고, 유형마다 더 필요한 서류는 ① 칸 아래 「▶ 함께 하는 … 등기에 더 필요한 서류」에 따로 적었습니다.</div>':'')
+    +d3corp({client:body+more,office:CD_OFFICE_L,attach:att.concat(CD_ATT_COMMON),src:_types.join(' · ')+' — '+_pages,notary:ntChange(t,_ms.map(function(x){return x.t;})),prep:(_types.some(cdNeedNotary)?ntPrep(_types.filter(cdNeedNotary)[0]):'')})
     +CD_WHERE;
+}
+/* 2026-12-17 — 주식회사 외 법인: 함께 고른 변경등기의 첨부서류 중 앞 표에 없는 것만 덧붙인다 */
+function cvEntRows(k,t){
+  var e=ENT[k], cat=CV_CAT[t]; if(!e||!cat) return null;
+  if(e.grp==='회사'){ var rows=(e.chg&&e.chg[cat])||null; if(cat==='branch'&&!rows) rows=[eR('지점 설치·이전·폐지를 결정한 서면(총사원 동의서·이사 결정서 등)','사무소 작성','상업등기규칙 §97·§119·§155')]; return rows; }
+  return entChgRows(k,cat);
+}
+function cvEntMore(k,t,ms){
+  if(!ms||!ms.length) return '';
+  var key=function(r){ return String(r[0]).replace(/<[^>]*>/g,'').replace(/\s+/g,''); };
+  var seen={}; (cvEntRows(k,t)||[]).forEach(function(r){ seen[key(r)]=1; });
+  var h='';
+  ms.forEach(function(x){
+    var rows=cvEntRows(k,x.t);
+    if(!rows){ h+='<div class="d3warn">함께 고르신 「'+x.t+'」은(는) '+ENT[k].nm+'에 해당하지 않거나 사안마다 달라 상담 때 확인합니다.</div>'; return; }
+    rows=rows.filter(function(r){ var s=key(r); if(seen[s]) return false; seen[s]=1; return true; });
+    h+='<div class="d3" style="margin-top:8px;"><div class="d3sec d3a"><div class="d3h">함께 하는 「'+x.t+'」 등기에 더 첨부하는 서류 <span class="d3hs">— 앞 표에 있는 서류(위임장·영수필확인서 등)는 한 번만 냅니다</span></div><div class="d3b">'
+      +(rows.length?entTable(rows):'<div class="d3note">앞 표의 서류로 함께 신청합니다. 더 낼 서류가 없습니다.</div>')+'</div></div></div>';
+  });
+  return h;
 }
 function calcCorpChange(fromEdit){
   const def=CORP_CHG[document.getElementById('cv_type').value];
@@ -13670,7 +13785,7 @@ function tyRender(){
    if(fx&&fx.lic==='acqM')h+='<div class="line"><span class="lbl"></span><label class="checks"><input type="checkbox" id="ty_mNp" onchange="calcTy()"> 취득하는 사람이 비영리사업자 — 1,000분의 28 <span class="hint">(지방세법 §11①2호 단서·시행령 §22)</span></label></div>'
      +'<div class="line"><span class="lbl"></span><label class="checks"><input type="checkbox" id="ty_mMid" onchange="calcTy()"> 조정대상지역 주택으로 시가표준액 3억원 이상 — 중과 1,000분의 120 <span class="hint">(지방세법 §13의2②·시행령 §28의6① — 무상취득 중과)</span></label></div>';
    if(fx&&(fx.lic==='acqB'||fx.lic==='acqM'))h+='<div class="line"><span class="lbl"></span><label class="checks"><input type="checkbox" id="ty_nongEx" onchange="calcTy()"> 국민주택규모 이하 주거용 건물(서민주택)·농가주택 — 농어촌특별세 비과세 <span class="hint">(농어촌특별세법 §4 11호·시행령 §4⑤⑥)</span></label></div>';
-   if(fx&&fx.bond&&!fx.bondAuto)h+='<div class="line"><span class="lbl"></span><label class="checks"><input type="checkbox" id="ty_bondEx" onchange="calcTy()"> 국민주택채권 매입 면제 대상 <span class="hint">(금융기관 상호간 합병·자산이전, 회사합병으로 승계한 권리 — 시행규칙 별표 1 / 농업인 등의 농지 저당권 이전 — 시행령 별표 3호 마목)</span></label></div>';}
+   if(fx&&fx.bond&&!fx.bondAuto)h+='<div class="line"><span class="lbl"></span><label class="checks"><input type="checkbox" id="ty_bondEx" onchange="calcTy()"> 국민주택채권 매입 면제 대상 <span class="hint">(금융기관 상호간 합병·자산이전, 회사합병으로 승계한 권리 — 시행규칙 별표 1 / 농업인 등의 농지 저당권 이전 — 시행령 별표 3호 마목)</span></label></div>'+bondExHtml();}
   document.getElementById('ty_inputs').innerHTML=h;
   /* 공과금 입력칸 표시 */
   const _fx0=tyFix();
@@ -14306,7 +14421,408 @@ function verifyData(){
   try{ if(localStorage.getItem('sanlaw_calc_admin')==='1') bar.style.display=''; }catch(e){}
 }
 
+/* ═══════════ 2026-12-17 부동산마다 따로 입력 (종류·가액·이전 지분·채권·준비서류) — 마스터님 지시 ═══════════
+   「부동산 개수에 따라 종류도 복수선택 / 채권도 부동산 개수만큼 입력칸 / 보수에는 총계, 공과금은 부동산별 /
+     이전 지분도 부동산별 / 이용자가 헷갈리지 않게」
+   ① 부동산 개수가 2 이상이면 「종류·가액 — 모두 같음 / 서로 다름」을 고르게 한다. 「서로 다름」이면 부동산마다 한 줄.
+   ② 보수 — 줄마다 넣은 가액의 합계를 원래 과세표준란에 넣는다.
+      [A] 법무사 보수기준 §9⑥ — 1건의 신청서로 수개의 부동산에 관한 소유권 보존·이전 등기를 하는 경우 각 부동산의 과세표준액을 합산
+   ③ 공과금 — 취득세·지방교육세·농어촌특별세는 부동산마다 따로 계산해 더한다. 계산은 각 화면의 기존 계산식을
+      부동산마다 한 번씩 돌려(종류·가액·이전 지분만 바꿔) 그대로 쓴다 → 같은 값을 한 건으로 넣은 결과와 같다.
+      화면(③ 공과금 표)과 견적서·영수증에 부동산별 줄을 따로 낸다.
+   ④ 채권 — 부동산마다 구간을 판정해 더한다. 이전 지분·나누어 받는 사람도 부동산마다.
+      [A] 주택도시기금법 시행령 [별표] 부표 15호 세부범위 — 「공유물인 때에는 공유지분율에 따라 산정한 시가표준액을,
+          공동주택인 경우에는 세대당 시가표준액을 각각 기준으로 하며 … 둘 이상의 필지가 모여서 하나의 대지를 형성하고
+          있는 때에는 그 필지들을 합하여 하나의 필지로 본다」 (국가법령정보센터 원문, 시행 2026.12.3.)
+   ⑤ 준비서류 — 고른 종류별 서류(대장 등)를 부동산마다 먼저 보이고, 그 아래 공통 서류. */
+var PL_OV=null, PL_BUSY=false, PL_LED=null;
+var PL={}, PL_ORIG={};
+var PL_KIND={
+  apt:   {nm:'아파트·빌라 (공동주택)',pt:'house',bf:'apt',bond:'house',reg:1},
+  house: {nm:'단독·다가구 주택 (토지·건물 함께)',pt:'house',bf:'house',bond:'house',reg:2},
+  jun:   {nm:'오피스텔 등 준주택',pt:'etc',jun:1,bf:'apt',bond:'lb',reg:1},
+  shop:  {nm:'상가·사무실 (구분건물)',pt:'etc',bf:'apt',bond:'lb',reg:1},
+  bldg:  {nm:'일반건물 — 상가·공장 등 (토지·건물 함께)',pt:'etc',bf:'house',bond:'lb',reg:2},
+  land:  {nm:'토지 (대지·잡종지 등)',pt:'etc',bf:'land',bond:'land',reg:1},
+  forest:{nm:'임야',pt:'etc',bf:'forest',bond:'land',reg:1},
+  farm:  {nm:'농지 (논·밭·과수원)',pt:'farm',bf:'farm',bond:'land',reg:1}
+};
+var PL_ORDER=['apt','house','jun','shop','bldg','land','forest','farm'];
+var PL_NO='①②③④⑤⑥⑦⑧⑨⑩';
+var PL_TX=[['acqTax','취득세'],['eduTax','지방교육세'],['ruralTax','농어촌특별세']];
+function plTx(p){ return PL_TX.map(function(t){return [p+t[0],t[1]];}); }
+var PL_CFG={
+ '':   {calc:'calcSale',     bond:'calcBondSale',     bui:'renderBondUI',          docs:'renderDocsSale',     f:[['price','매매금액']],                     key:'paid', share:1, fam:1,
+        bstd:{sh:'bondStdHouse',sl:'bondStdLand',sb:'bondStdBldg'}, hide:['bondBody','bondShare']},
+ 's_': {calc:'calcInherit',  bond:'calcBondInherit',  bui:'renderBondUIInherit',   docs:'renderDocsInherit',  f:[['s_price','과세표준']],                   key:'free', share:1,
+        bstd:{sh:'s_bondStdHouse',sl:'s_bondStdLand',sb:'s_bondStdBldg'}, hide:['s_bondBody','s_bondShare']},
+ 'bq_':{calc:'calcBequest',  bond:'calcBondBequest',  bui:'renderBondUIBequest',   docs:'renderDocsBequest',  f:[['bq_price','과세표준']],                  key:'free', share:1,
+        bstd:{sh:'bq_bondStdHouse',sl:'bq_bondStdLand',sb:'bq_bondStdBldg'}, hide:['bq_bondBody','bq_bondShare']},
+ 'gv_':{calc:'calcGift',     bond:'calcBondGift',     bui:'renderBondUIGift',      docs:'renderDocsGift',     f:[['gv_price','시가인정액']],                key:'free', share:1,
+        bstd:{sh:'gv_bondStdHouse',sl:'gv_bondStdLand',sb:'gv_bondStdBldg'}, hide:['gv_bondBody','gv_bondShare']},
+ 'bv_':{calc:'calcBurden',   bond:'calcBondBurden',   bui:null,                    docs:'renderDocsBurden',   f:[['bv_total','신고금액(전체)'],['bv_debt','넘겨받는 채무']], key:'burden',
+        tax:[['bv_acqY','취득세(부담부분)'],['bv_eduY','지방교육세(부담부분)'],['bv_ruralY','농특세(부담부분)'],['bv_acqN','취득세(증여부분)'],['bv_eduN','지방교육세(증여부분)'],['bv_ruralN','농특세(증여부분)']],
+        rate:['bv_acqRateY','bv_acqRateN'],
+        bstd:{sh:'bv_bondStd',sl:'bv_bondStdLand',sb:'bv_bondStdBldg'}, hide:['bv_bsHouse','bv_bsLand','bv_bsBldg','bv_bondDebtPart','bv_bondGiftPart','bv_bondCalc']},
+ 'pt_':{calc:'calcPartition',bond:'calcBondPartition',bui:null,                    docs:'renderDocsPartition',f:[['pt_price','전체 시가표준액'],['pt_ownShare','종전 지분 상당액']], key:'paid', none:'pt_bondKind',
+        bstd:{sh:'pt_bondStd',sl:'pt_bondStd',sb:'pt_bondStdBldg'}, hide:['pt_bondStd','pt_bldgLine']},
+ 'nk_':{calc:'calcNakchal',  bond:'calcBondNakchal',  bui:null,                    docs:'renderDocsNakchal',  f:[['nk_price','낙찰가']],                    key:'paid',
+        bstd:{sh:'nk_bondStd',sl:'nk_bondStd',sb:'nk_bondStdBldg'}, hide:['nk_bondStd','nk_bldgLine']},
+ 'dv_':{calc:'calcDivision', bond:'calcBondDivision', bui:'renderBondUIDivision',  docs:'renderDocsDivision', f:[['dv_price','과세표준']],                  key:'dv',
+        bstd:{sh:'dv_bondStdHouse',sl:'dv_bondStdLand',sb:'dv_bondStdBldg'}, hide:['dv_bondBody']},
+ 'ea_':{calc:'calcEtcAcq',   bond:null,               bui:null,                    docs:'renderDocsEtcAcq',   f:[['ea_price','과세표준']],                  key:null, hide:[]},
+ 'pr_':{calc:'calcPreserve', bond:'calcBondPreserve', bui:'renderBondUIPreserve',  docs:'renderDocsPreserve', f:[['pr_price','과세표준']],                  key:'pres', share:1, noFarm:1,
+        bstd:{sh:'pr_bondStdHouse',sl:'pr_bondStdLand',sb:'pr_bondStdBldg'}, hide:['pr_bondBody','pr_bondShare']}
+};
+function plCfg(p){ var c=PL_CFG[p]; if(!c.tax)c.tax=plTx(p); if(!c.rate)c.rate=[p+'acqRate']; return c; }
+function plOn(p){ return !!(PL[p]&&PL[p].on); }
+function plEl(id){ return document.getElementById(id); }
+function plNum(v){ var n=numOf(v); return isFinite(n)?n:0; }
+function plSetVal(id,v){ var e=plEl(id); if(e) e.value=(v===''||v==null)?'':String(Math.round(v)); }
+function plEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function plKindOfNow(p){
+  var c=plCfg(p), pt=radio(p+'ptype'), bf=radio(p+'bform'), j=plEl(p+'ptype_jun');
+  if(pt==='house') return bf==='house'?'house':'apt';
+  if(pt==='farm') return 'farm';
+  if(j&&j.checked) return 'jun';
+  return bf==='apt'?'shop':bf==='house'?'bldg':bf==='forest'?'forest':bf==='farm'?'farm':'land';
+}
+function plRow(k){ return {k:k,f:{},sh:'',sl:'',sb:'',trN:1,trD:1,sp:'1',spx:'',metro:true,reg:PL_KIND[k].reg,tax:{},user:{},rate:''}; }
+function plTr(r){ var a=plNum(r.trN), b=plNum(r.trD); return (a>0&&b>0&&a<=b)?a/b:1; }
+/* 나누어 받는 사람 — 이전되는 몫을 나누는 비율(합계 1) */
+function plSplit(r){
+  if(r.sp==='x'){
+    var out=[]; String(r.spx||'').split(/[,，\s]+/).forEach(function(t){ if(!t)return; var m=t.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if(m){ var a=+m[1],b=+m[2]; if(a>0&&b>0) out.push(a/b); } });
+    return out.length?out:[1];
+  }
+  var n=Math.max(1,parseInt(r.sp,10)||1), a=[]; for(var i=0;i<n;i++)a.push(1/n); return a;
+}
+
+/* ── 기존 화면 요소 숨기기/보이기 ── */
+function plLine(el){ return el?(el.closest('.line')||el):null; }
+function plVis(p,on){
+  var c=plCfg(p), sc=plEl(p+'plBox'); if(!sc) return;
+  var hideList=[];
+  var pt=document.querySelector('input[name="'+p+'ptype"]'); if(pt) hideList.push(plLine(pt));
+  var jb=plEl(p+'junBox'); if(jb&&on) jb.style.display='none';
+  var bf=document.querySelector('input[name="'+p+'bform"]'); if(bf) hideList.push(plLine(bf));
+  var rg=document.querySelector('input[name="'+p+'region"]'); if(rg&&c.key) hideList.push(plLine(rg));
+  (c.hide||[]).forEach(function(id){ var e=plEl(id); if(!e) return; hideList.push(/^(INPUT|SPAN|SELECT)$/.test(e.tagName)?plLine(e):e); });
+  var bb=plEl(p+'bondBody'); if(bb){ var pv=bb.previousElementSibling; if(pv&&pv.classList.contains('note')&&!pv.classList.contains('alert')&&/입력칸/.test(pv.textContent)) hideList.push(pv); }
+  hideList.forEach(function(e){ if(!e) return; if(on){ if(e.dataset.plHid!=='1'){ e.dataset.plDisp=e.style.display||''; e.dataset.plHid='1'; } e.style.display='none'; }
+    else if(e.dataset.plHid==='1'){ e.style.display=e.dataset.plDisp||''; e.dataset.plHid=''; } });
+  /* 합계가 들어가는 칸·부동산 개수는 잠근다 */
+  c.f.forEach(function(x){ var e=plEl(x[0]); if(e){ e.readOnly=on; e.classList.toggle('plLocked',on); } });
+  var ce=plEl(p+'cntEstate'); if(ce){ ce.readOnly=on; ce.classList.toggle('plLocked',on); var st=ce.closest('.stepper'); if(st) st.querySelectorAll('button').forEach(function(b){b.disabled=on;}); }
+  c.tax.forEach(function(x){ var e=plEl(x[0]); if(!e) return; e.readOnly=on; e.classList.toggle('plLocked',on); var tr=e.closest('tr'); if(tr) tr.classList.toggle('pl-agg',on); });
+  var lc=plEl(p+'bondLossCell'), ltr=lc&&lc.closest('tr'); if(ltr&&!on) ltr.classList.remove('pl-agg');
+  var bb=plEl(p+'bondBuy'); if(bb&&c.key){ bb.readOnly=on; bb.classList.toggle('plLocked',on); }
+}
+
+/* ── ① 입력표 ── */
+function plOpts(p,k){ var c=plCfg(p); return PL_ORDER.map(function(x){ return '<option value="'+x+'"'+(x===k?' selected':'')+'>'+PL_KIND[x].nm+'</option>'; }).join(''); }
+function plRender(p){
+  var c=plCfg(p), box=plEl(p+'plBox'); if(!box) return;
+  var st=PL[p]||(PL[p]={on:false,rows:[]});
+  var cnt=Math.max(1,val(p+'cntEstate')), ps=(p===''&&chk('ps_on'));
+  var showMode=st.on||(cnt>=2&&!ps);
+  var h='';
+  if(showMode){
+    h+='<div class="line plModeLine"><span class="lbl">종류·가액</span><div class="radios">'
+      +'<label><input type="radio" name="'+p+'plMode" value="same"'+(st.on?'':' checked')+' onchange="plMode(\''+p+'\',false)"> 모두 같음 — 지금처럼 합계로 입력</label>'
+      +'<label><input type="radio" name="'+p+'plMode" value="each"'+(st.on?' checked':'')+' onchange="plMode(\''+p+'\',true)"> 서로 다름 — 부동산마다 따로 입력</label></div>'
+      +'<span class="hint">아파트와 농지처럼 <b>종류가 다르거나</b>, 이전 지분이 부동산마다 다르면 「서로 다름」을 고르십시오. 세금·채권을 부동산마다 계산합니다.</span></div>';
+  }
+  if(st.on){
+    h+='<div class="plBox"><div class="plGuide">부동산 <b>한 채(한 필지)를 한 줄</b>에 넣으십시오. 단독주택·상가건물처럼 <b>토지와 건물이 함께</b> 있으면 한 줄에 함께 넣습니다 — 세율과 채권은 그 한 채 전체 값으로 정합니다.<br>▸ 아래 감면·중과 칸(생애최초·조정대상지역 등)은 같은 종류의 부동산마다 <b>똑같이</b> 적용됩니다. 한 곳에만 해당하면 <b>③ 공과금</b> 표에서 그 부동산의 세액을 직접 고치십시오.</div>';
+    st.rows.forEach(function(r,i){
+      h+='<div class="plRow"><span class="plNo">'+PL_NO.charAt(i)+'</span>'
+        +'<select class="plSel" aria-label="부동산 종류" onchange="plKind(\''+p+'\','+i+',this.value)">'+plOpts(p,r.k)+'</select>';
+      c.f.forEach(function(x){ h+='<span class="plF"><span class="plL">'+x[1]+'</span><input type="number" class="amt plAmt" min="0" value="'+plEsc(r.f[x[0]]||'')+'" placeholder="0" oninput="plSet(\''+p+'\','+i+',\'f:'+x[0]+'\',this.value)"><span class="plW" id="'+p+'plW_'+i+'_'+x[0]+'">'+(plNum(r.f[x[0]])>0?eokTxt(plNum(r.f[x[0]])):'')+'</span></span>'; });
+      if(c.share) h+='<span class="plF"><span class="plL">이전 지분</span><input type="number" class="plS" min="0" step="any" value="'+plEsc(r.trN)+'" oninput="plSet(\''+p+'\','+i+',\'trN\',this.value)"> / <input type="number" class="plS" min="1" step="any" value="'+plEsc(r.trD)+'" oninput="plSet(\''+p+'\','+i+',\'trD\',this.value)"><span class="hint">전부면 1/1</span></span>';
+      h+='<span class="plF"><span class="plL">등기부</span><input type="number" class="plS" min="1" value="'+plEsc(r.reg)+'" oninput="plSet(\''+p+'\','+i+',\'reg\',this.value)">개</span>'
+        +(st.rows.length>1?'<button type="button" class="plDel" onclick="plDel(\''+p+'\','+i+')">삭제</button>':'')
+        +'</div>';
+    });
+    h+=(st.rows.length<10?'<button type="button" class="plAdd" onclick="plAdd(\''+p+'\')">＋ 부동산 추가</button>':'')
+      +'<div class="plSum" id="'+p+'plSum"></div></div>';
+  }
+  box.innerHTML=h;
+  plSumPaint(p);
+  plRenderBond(p);
+}
+function plSumPaint(p){
+  var c=plCfg(p), st=PL[p], el=plEl(p+'plSum'); if(!el||!st||!st.on) return;
+  var parts=c.f.map(function(x){ var s=0, terms=[]; st.rows.forEach(function(r){ var v=plNum(r.f[x[0]]); s+=v; terms.push(won(v)); });
+      return '<b>'+x[1]+' 합계</b> '+terms.join(' + ')+' = <b>'+won(s)+'</b>'; });
+  var reg=0, rt=[]; st.rows.forEach(function(r){ var n=Math.max(1,parseInt(r.reg,10)||1); reg+=n; rt.push(n); });
+  el.innerHTML=parts.join('<br>')+' <span class="hint">→ 위 칸에 들어가 <b>보수</b>를 계산합니다(보수기준 §9⑥ — 한 신청서의 여러 부동산은 과세표준 합산)</span><br>'
+    +'<b>등기부 합계</b> '+rt.join(' + ')+' = <b>'+reg+'개</b> <span class="hint">→ 「부동산 개수」에 들어가 등기신청수수료·우편료를 계산합니다</span>';
+}
+
+/* ── ② 채권 입력·계산 ── */
+function plBondKey(p,part){
+  var c=plCfg(p);
+  if(c.key==='free') return '무상';
+  if(c.key==='dv') return radio('dv_bondKind')!=='paid'?'무상':part;
+  if(c.key==='pres') return '토지';
+  return part;
+}
+function plRenderBond(p){
+  var c=plCfg(p), st=PL[p], box=plEl(p+'plBond'); if(!box) return;
+  if(!st||!st.on||!c.key){ box.innerHTML=''; return; }
+  var h='<div class="note" style="border-left:3px solid var(--gold);margin-top:0;">▸ 채권은 <b>부동산마다 따로</b> 구간을 정해 계산한 뒤 더합니다. 공동주택은 세대마다, 지분이면 그 지분 몫으로 정합니다'
+    +'<span class="law" title="주택도시기금법 시행령 [별표] 부표 15호 세부범위 — 공유물인 때에는 공유지분율에 따라 산정한 「지방세법」 제4조에 따른 시가표준액을, 공동주택인 경우에는 세대당 시가표준액을 각각 기준으로 하며, 이 경우 공유지분율에 따라 시가표준액을 산정함에 있어서 둘 이상의 필지가 모여서 하나의 대지를 형성하고 있는 때에는 그 필지들을 합하여 하나의 필지로 본다.">별표 부표 15호</span>'
+    +'<span class="tag A">A</span>. 공시가격은 <b>부동산 전체</b> 금액을 넣으십시오 — 이전 지분 몫은 계산기가 나눕니다.</div>';
+  st.rows.forEach(function(r,i){
+    var K=PL_KIND[r.k];
+    h+='<div class="plRow plBondRow"><div class="plBt"><span class="plNo">'+PL_NO.charAt(i)+'</span> <b>'+K.nm+'</b>'
+      +(c.f[0]?' <span class="hint">('+c.f[0][1]+' '+won(plNum(r.f[c.f[0][0]]))+(c.share&&plTr(r)<1?' · 이전 지분 '+plEsc(r.trN)+'/'+plEsc(r.trD):'')+')</span>':'')+'</div>';
+    var skip=(c.key==='pres'&&K.bond!=='land');
+    if(!skip){
+      var inp=function(key,lbl){ return '<span class="plF"><span class="plL">'+lbl+'</span><input type="number" class="amt plAmt" min="0" value="'+plEsc(r[key])+'" placeholder="0" oninput="plSet(\''+p+'\','+i+',\''+key+'\',this.value)"></span>'; };
+      if(K.bond==='house'&&c.key!=='pres') h+=inp('sh','주택공시가격');
+      else if(K.bond==='lb'&&c.key!=='pres') h+=inp('sl','토지 시가표준액')+inp('sb','건물 시가표준액');
+      else h+=inp('sl',r.k==='forest'?'임야 시가표준액':r.k==='farm'?'농지 시가표준액':'토지 시가표준액');
+      h+='<span class="plF"><span class="plL">지역</span><select onchange="plSet(\''+p+'\','+i+',\'metro\',this.value===\'m\')"><option value="m"'+(r.metro?' selected':'')+'>특별시·광역시</option><option value="o"'+(r.metro?'':' selected')+'>그 밖의 지역</option></select></span>';
+      if(c.share){
+        h+='<span class="plF"><span class="plL">나누어 받는 사람</span><select onchange="plSet(\''+p+'\','+i+',\'sp\',this.value,1)">'
+          +[['1','1명'],['2','2명이 똑같이'],['3','3명이 똑같이'],['4','4명이 똑같이'],['x','몫이 서로 다름']].map(function(o){return '<option value="'+o[0]+'"'+(r.sp===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>'
+          +(r.sp==='x'?' <input type="text" class="plSx" value="'+plEsc(r.spx)+'" placeholder="예: 3/5, 2/5" oninput="plSet(\''+p+'\','+i+',\'spx\',this.value)">':'')+'</span>';
+      }
+    }
+    h+='<div class="plCalc" id="'+p+'plBc'+i+'"></div></div>';
+  });
+  box.innerHTML=h;
+}
+function plBondCalc(p){
+  var c=plCfg(p), st=PL[p]; if(!c.key) return 0;
+  var total=0, none=(c.none&&radio(c.none)==='none');
+  st.rows.forEach(function(r,i){
+    var K=PL_KIND[r.k], el=plEl(p+'plBc'+i), lines=[], amt=0;
+    if(none){ lines.push('지분율대로 분할 — 매입 제외(별표 부표 15호 가목)'); }
+    else if(c.key==='pres'&&K.bond!=='land'){ lines.push('건축물의 소유권보존등기는 채권을 사지 않습니다 — 건축허가 때 이미 삽니다(별표 부표 15호 가목)'); }
+    else{
+      var parts=(K.bond==='house'&&c.key!=='pres')?[['주택',plNum(r.sh)]]:(K.bond==='lb'&&c.key!=='pres')?[['토지',plNum(r.sl)],['건물',plNum(r.sb)]]:[['토지',plNum(r.sl)]];
+      if(c.key==='burden'){
+        var T=parts.reduce(function(a,x){return a+x[1];},0), D=Math.min(plNum(r.f.bv_debt),T>0?T:0), G=Math.max(0,T-D), bD=0, bG=0;
+        parts.forEach(function(x){ if(!(x[1]>0)) return; var w=x[1]/T, ry=bondRate(x[0],x[1],r.metro), rn=bondRate('무상',x[1],r.metro);
+          bD+=D*w*ry/1000; bG+=G*w*rn/1000;
+          lines.push(x[0]+' '+won(x[1])+' — 부담부분 '+won(Math.round(D*w))+' × '+ry+'/1,000 · 증여부분 '+won(Math.round(G*w))+' × '+rn+'/1,000'); });
+        var aD=bvRound10k(bD), aG=bvRound10k(bG); amt=aD+aG;
+        if(T>0) lines.push('→ 부담부분 '+won(aD)+' + 증여부분 '+won(aG)+' = <b>'+won(amt)+'</b>');
+      } else {
+        var tr=c.share?plTr(r):1, fr=c.share?plSplit(r):[1], fs=fr.reduce(function(a,b){return a+b;},0);
+        parts.forEach(function(x){ if(!(x[1]>0)) return;
+          var trS=Math.floor(x[1]*tr), key=plBondKey(p,x[0]), sub=0, rates=[];
+          fr.forEach(function(f){ var s=Math.floor(trS*f), rr=bondRate(key,s,r.metro), a=bondAmount(s,rr); sub+=a; rates.push(won(s)+' × '+(rr>0?rr+'/1,000':'면제')+' = '+won(a)); });
+          amt+=sub;
+          lines.push(x[0]+' '+won(x[1])+(tr<1?' × 이전 지분 '+plEsc(r.trN)+'/'+plEsc(r.trD)+' = '+won(trS):'')
+            +(fr.length>1?' → '+fr.length+'명: '+rates.join(' / '):' → '+rates[0]));
+        });
+        if(c.share&&r.sp==='x'&&Math.abs(fs-1)>0.001) lines.push('<span style="color:var(--seal);font-weight:700;">나누는 몫의 합계가 1이 아닙니다 — 이전되는 몫을 다 나누도록 고쳐 주십시오(지금 합계 '+bsPct(fs)+')</span>');
+        if(lines.length) lines.push('→ 이 부동산 채권 <b>'+won(amt)+'</b> <span class="hint">('+(r.metro?'특별시·광역시':'그 밖의 지역')+' 요율 · 1만원 미만 5천원 이상 올림)</span>');
+        else lines.push('<span class="hint">공시가격을 넣으면 계산합니다</span>');
+      }
+    }
+    if(el) el.innerHTML=lines.join('<br>');
+    r.bond=amt; total+=amt;
+  });
+  return total;
+}
+
+/* ── ③ 공과금 — 부동산마다 기존 계산식을 그대로 돌린다 ── */
+function plReplay(p){
+  var c=plCfg(p), st=PL[p], orig=PL_ORIG[p].calc;
+  var base0=c.f[0][0], tot=st.rows.reduce(function(a,r){return a+plNum(r.f[base0]);},0), fm=c.fam?val('famMv'):0;
+  PL_BUSY='replay';
+  try{
+    st.rows.forEach(function(r){
+      var K=PL_KIND[r.k], pt=(c.noFarm&&K.pt==='farm')?'etc':K.pt, v={};
+      c.f.forEach(function(x){ v[x[0]]=plNum(r.f[x[0]]); });
+      if(c.fam&&fm>0&&tot>0) v.famMv=Math.round(fm*v[base0]/tot);   /* 가족 간 매매 — 시가인정액은 부동산별 가액 비율로 나눈다 */
+      var rr={}; rr[p+'ptype']=pt; rr[p+'bform']=K.bf;
+      PL_OV={p:p,r:rr,v:v,jun:!!K.jun,tr:c.share?plTr(r):null};
+      orig(false);
+      c.tax.forEach(function(x){ if(!r.user[x[0]]) r.tax[x[0]]=val(x[0]); });
+      r.rate=c.rate.map(function(id){ var e=plEl(id); return e?e.textContent.replace(/\s+/g,' ').trim():''; }).filter(Boolean).join(' · ');
+    });
+  } finally { PL_OV=null; PL_BUSY=false; }
+}
+function plFinal(p,keepRows){
+  var c=plCfg(p), st=PL[p], orig=PL_ORIG[p].calc;
+  c.f.forEach(function(x){ plSetVal(x[0], st.rows.reduce(function(a,r){return a+plNum(r.f[x[0]]);},0)); });
+  plSetVal(p+'cntEstate', st.rows.reduce(function(a,r){return a+Math.max(1,parseInt(r.reg,10)||1);},0));
+  /* 화면 안내(주택 수·감면 칸 등)가 맞게 보이도록 대표 종류를 고른다 — 주택이 있으면 주택 */
+  var ks=st.rows.map(function(r){return PL_KIND[r.k];});
+  var dom=ks.some(function(k){return k.pt==='house';})?'house':ks.every(function(k){return k.pt==='farm';})&&!c.noFarm?'farm':'etc';
+  var ri=document.querySelector('input[name="'+p+'ptype"][value="'+dom+'"]'); if(ri) ri.checked=true;
+  c.tax.forEach(function(x){ plSetVal(x[0], st.rows.reduce(function(a,r){return a+(r.tax[x[0]]||0);},0)); });
+  if(c.key){ var b=plBondCalc(p); plSetVal(p+'bondBuy', b); }
+  PL_BUSY='final';
+  try{ orig(true); } finally { PL_BUSY=false; }
+  c.rate.forEach(function(id){ var e=plEl(id); if(e) e.textContent='(부동산별 합계 — 아래 내역)'; });
+  if(!keepRows) plTaxRows(p);
+  plSumPaint(p);
+  if(c.docs&&typeof window[c.docs]==='function') window[c.docs]();
+}
+function plRun(p,fromEdit){ if(!fromEdit) plReplay(p); plFinal(p); }
+function plTaxRows(p){
+  var c=plCfg(p), st=PL[p];
+  document.querySelectorAll('tr.pl-row[data-p="'+p+'"],tr.pl-tog[data-p="'+p+'"]').forEach(function(t){t.remove();});
+  if(!st||!st.on) return;
+  var last=plEl(c.tax[c.tax.length-1][0]), anchor=last&&last.closest('tr'); if(!anchor) return;
+  var base0=c.f[0][0], html='';
+  st.rows.forEach(function(r,i){
+    var K=PL_KIND[r.k], nm=PL_NO.charAt(i)+' '+K.nm.replace(/\s*\(.*$/,'').replace(/\s*—.*$/,''), sum=0, lines=[], cells='';
+    c.tax.forEach(function(x){ var v=r.tax[x[0]]||0; sum+=v; lines.push([x[1].replace(/\(.*\)$/,'')+' '+nm+(x[1].indexOf('(')>=0?x[1].replace(/^[^(]*/,''):''),v]);
+      cells+='<div class="plTx"><span class="hint">'+x[1]+'</span><input type="number" class="cell" value="'+Math.round(v)+'" oninput="plTaxEdit(\''+p+'\','+i+',\''+x[0]+'\',this.value)"'+(r.user[x[0]]?' style="background:#fff3d6;" title="직접 고친 값"':'')+'></div>'; });
+    html+='<tr class="pl-row'+(st.open?'':' pl-hide')+'" data-p="'+p+'" data-lines="'+plEsc(JSON.stringify(lines))+'"><td><b>└ '+nm+'</b><br><span class="hint">'+c.f[0][1]+' '+won(plNum(r.f[base0]))+(c.share&&plTr(r)<1?' · 이전 지분 '+plEsc(r.trN)+'/'+plEsc(r.trD):'')+(r.rate?' · '+plEsc(r.rate):'')+'</span></td>'
+      +'<td>'+cells+'<div class="plTxSum">계 '+won(sum)+'</div></td></tr>';
+  });
+  anchor.insertAdjacentHTML('afterend',plFoldRow(p,'세금',st.rows.length)+html);
+  /* 2026-12-17 마스터님 지시 「채권 계산도 별도로 출력」 — 할인손실을 부동산별 줄로(견적서·영수증에도) */
+  var lc=plEl(p+'bondLossCell'), ltr=lc&&lc.closest('tr');
+  if(c.key&&ltr){
+    var rate=val('bondRate'), totLoss=plNum(lc.textContent.replace(/\([^)]*\)/g,'')), acc=0, idx=[], bh='';
+    st.rows.forEach(function(r,i){ if((r.bond||0)>0) idx.push(i); });
+    st.rows.forEach(function(r,i){
+      if(!((r.bond||0)>0)) return;
+      var loss=Math.round(r.bond*rate/100);
+      if(i===idx[idx.length-1]) loss=Math.max(0,totLoss-acc);   /* 끝수 차이는 마지막 줄에서 맞춘다 — 합계는 위 할인손실과 같다 */
+      acc+=loss;
+      var K=PL_KIND[r.k], nm=PL_NO.charAt(i)+' '+K.nm.replace(/\s*\(.*$/,'').replace(/\s*—.*$/,'');
+      bh+='<tr class="pl-row'+(st.open?'':' pl-hide')+'" data-p="'+p+'" data-lines="'+plEsc(JSON.stringify([['채권 할인손실 '+nm+' (매입 '+won(r.bond)+' × '+rate+'%)',loss]]))+'"><td><b>└ '+nm+'</b><br><span class="hint">채권 매입 '+won(r.bond)+' × 할인율 '+rate+'%</span></td><td class="auto">'+won(loss)+'</td></tr>';
+    });
+    if(bh) ltr.insertAdjacentHTML('afterend',plFoldRow(p,'채권',idx.length)+bh);
+    ltr.classList.toggle('pl-agg',!!bh);
+  }
+}
+/* 2026-12-17 마스터님 지시 「개별 금액은 펼치기로」 — 부동산별 줄은 접어 두고 단추로 펼친다.
+   접힌 줄도 견적서·영수증에는 그대로 실린다(collectRows는 줄에 직접 숨김 표시가 있는 것만 뺀다) */
+function plFoldRow(p,kind,n){
+  var st=PL[p];
+  return '<tr class="pl-tog" data-p="'+p+'"><td colspan="2"><button type="button" class="plFold" data-kind="'+kind+'" data-n="'+n+'" onclick="plFold(\''+p+'\')" aria-expanded="'+(st.open?'true':'false')+'">'
+    +plFoldTxt(kind,n,st.open)+'</button></td></tr>';
+}
+function plFoldTxt(kind,n,open){ return open?'▴ 부동산별 '+kind+' 접기':'▾ 부동산별 '+kind+' 펼쳐 보기 ('+PL_NO.charAt(0)+(n>1?'~'+PL_NO.charAt(n-1):'')+')'; }
+function plFold(p){
+  var st=PL[p]; st.open=!st.open;
+  document.querySelectorAll('tr.pl-row[data-p="'+p+'"]').forEach(function(t){ t.classList.toggle('pl-hide',!st.open); });
+  document.querySelectorAll('tr.pl-tog[data-p="'+p+'"] .plFold').forEach(function(b){
+    b.setAttribute('aria-expanded',st.open?'true':'false');
+    b.textContent=plFoldTxt(b.getAttribute('data-kind'),+b.getAttribute('data-n')||1,st.open);
+  });
+}
+function plTaxEdit(p,i,id,v){
+  var c=plCfg(p), r=PL[p].rows[i]; r.tax[id]=plNum(v); r.user[id]=1;
+  plFinal(p,true);
+  var tr=document.querySelectorAll('tr.pl-row[data-p="'+p+'"]')[i]; if(!tr) return;
+  var lines=JSON.parse(tr.getAttribute('data-lines')||'[]'), sum=0;
+  c.tax.forEach(function(x,k){ var v2=r.tax[x[0]]||0; sum+=v2; if(lines[k]) lines[k][1]=v2; });
+  tr.setAttribute('data-lines',JSON.stringify(lines));
+  var s=tr.querySelector('.plTxSum'); if(s) s.textContent='계 '+won(sum);
+  var inp=tr.querySelectorAll('.plTx input')[c.tax.findIndex(function(x){return x[0]===id;})]; if(inp){ inp.style.background='#fff3d6'; inp.title='직접 고친 값'; }
+}
+
+/* ── 조작 ── */
+function plMode(p,on){
+  var c=plCfg(p), st=PL[p]||(PL[p]={on:false,rows:[]});
+  if(on&&!st.on){
+    var k=plKindOfNow(p), n=Math.min(10,Math.max(2,val(p+'cntEstate')||2)), rows=[];
+    for(var i=0;i<n;i++){ var r=plRow(k); r.reg=1; r.metro=(radio(p+'region')||'metro')==='metro'; rows.push(r); }
+    c.f.forEach(function(x){ rows[0].f[x[0]]=val(x[0])||''; });
+    if(c.bstd){ var K=PL_KIND[k]; if(K.bond==='house') rows[0].sh=val(c.bstd.sh)||''; else { rows[0].sl=val(c.bstd.sl)||''; rows[0].sb=val(c.bstd.sb)||''; } }
+    if(c.share&&typeof BSHARE!=='undefined'&&BSHARE[p]&&BSHARE[p].on){ var d=BSHARE[p];
+      rows[0].trN=d.trNum; rows[0].trD=d.trDen;
+      var fs=d.list.map(function(x){return bsRatio(x);}).filter(function(x){return x>0;});
+      if(fs.length>1){ var eq=fs.every(function(x){return Math.abs(x-fs[0])<1e-9;}); if(eq&&fs.length<=4) rows[0].sp=String(fs.length); else { rows[0].sp='x'; rows[0].spx=d.list.map(function(x){return x.num+'/'+x.den;}).join(', '); } }
+      d.on=false; if(typeof bsDirty==='function') bsDirty(p); }
+    st.rows=rows; st.on=true;
+  } else if(!on&&st.on){
+    st.on=false;
+    var r0=st.rows[0], K0=PL_KIND[r0.k];
+    var pi=K0.jun?plEl(p+'ptype_jun'):document.querySelector('input[name="'+p+'ptype"][value="'+((c.noFarm&&K0.pt==='farm')?'etc':K0.pt)+'"]'+(K0.pt==='etc'?':not([id$="ptype_jun"])':'')); if(pi) pi.checked=true;
+    var bi=document.querySelector('input[name="'+p+'bform"][value="'+K0.bf+'"]'); if(bi) bi.checked=true;
+    if(typeof junjuToggle==='function') try{junjuToggle();}catch(e){}
+    document.querySelectorAll('tr.pl-row[data-p="'+p+'"],tr.pl-tog[data-p="'+p+'"]').forEach(function(t){t.remove();});
+  }
+  plVis(p,st.on);
+  plRender(p);
+  if(st.on) plRun(p,false);
+  else { if(c.bond&&PL_ORIG[p].bond) PL_ORIG[p].bond(); else window[c.calc](); }
+}
+function plKind(p,i,k){ var r=PL[p].rows[i]; r.k=k; r.reg=PL_KIND[k].reg; r.user={}; plRender(p); plRun(p,false); }
+function plAdd(p){ var st=PL[p]; if(st.rows.length>=10) return; var r=plRow(st.rows[st.rows.length-1].k); r.metro=st.rows[st.rows.length-1].metro; st.rows.push(r); plRender(p); plRun(p,false); }
+function plDel(p,i){ var st=PL[p]; if(st.rows.length<=1) return; st.rows.splice(i,1); plRender(p); plRun(p,false); }
+function plSet(p,i,key,v,rerender){
+  var r=PL[p].rows[i];
+  if(key.indexOf('f:')===0){ var id=key.slice(2); r.f[id]=v; var w=plEl(p+'plW_'+i+'_'+id); if(w) w.textContent=plNum(v)>0?eokTxt(plNum(v)):''; }
+  else r[key]=v;
+  if(key!=='metro'&&key!=='sp'&&key!=='spx'&&key!=='sh'&&key!=='sl'&&key!=='sb') r.user={};
+  if(rerender) plRenderBond(p);
+  plRun(p,/^(sh|sl|sb|metro|sp|spx)$/.test(key));
+}
+
+/* ── 준비서류 — 부동산별 서류를 먼저, 그 아래 공통 서류 ── */
+function plDocsHtml(p){
+  var st=PL[p], li='';
+  st.rows.forEach(function(r,i){ var K=PL_KIND[r.k], led=d3ledgerRaw(K.bf), bld=/건축물대장/.test(led);
+    li+=d3i('<b>'+PL_NO.charAt(i)+' '+K.nm+'</b> — '+led+(r.k==='farm'?' · <b style="color:var(--seal);">농지취득자격증명</b>은 아래 목록에 필요 여부를 적었습니다':''),'사무소에서 발급해 확인합니다',(bld?LK.bldg+' · ':'')+LK.land); });
+  return '<div class="d3"><div class="d3sec d3p"><div class="d3h">부동산마다 따로 필요한 서류 <span class="d3hs">— ① 표에서 고르신 종류에 따라</span></div><div class="d3b"><ul class="d3l">'+li+'</ul>'
+    +'<div class="d3note">대장은 <b>부동산마다 1통씩</b> 필요합니다. 아래부터는 모든 부동산에 <b>공통</b>으로 필요한 서류입니다.</div></div></div></div>';
+}
+function plDocsWrap(p,orig){
+  return function(){
+    if(PL_BUSY) return;
+    if(!plOn(p)) return orig.apply(this,arguments);
+    var st=PL[p], bfs=[]; st.rows.forEach(function(r){ var b=PL_KIND[r.k].bf; if(bfs.indexOf(b)<0) bfs.push(b); });
+    var pri=['farm','forest','land','house','apt'], dom=pri.filter(function(b){return bfs.indexOf(b)>=0;})[0]||'apt';
+    var items=[]; bfs.forEach(function(b){ d3ledgerRaw(b).split(/,\s*/).forEach(function(s){ if(items.indexOf(s)<0) items.push(s); }); });
+    var rr={}; rr[p+'bform']=dom;
+    PL_OV={p:p,r:rr,v:{}}; PL_LED=items.join(', ');
+    var out;
+    try{ out=orig.apply(this,arguments); } finally { PL_OV=null; PL_LED=null; }
+    var box=plEl(p+'docsBox'); if(box) box.insertAdjacentHTML('afterbegin',plDocsHtml(p));
+    return out;
+  };
+}
+
+/* ── 설치 — 화면마다 계산·채권·서류 함수를 감싼다 ── */
+function plInstall(){
+  Object.keys(PL_CFG).forEach(function(p){
+    var c=plCfg(p);
+    var ce=plEl(p+'cntEstate'); if(!ce) return;
+    var ln=ce.closest('.line'); if(ln&&!plEl(p+'plBox')) ln.insertAdjacentHTML('afterend','<div id="'+p+'plBox"></div>');
+    if(c.key){ var bb=plEl(p+'bondBuy'), bl=bb&&bb.closest('.line'); if(bl&&!plEl(p+'plBond')) bl.insertAdjacentHTML('beforebegin','<div id="'+p+'plBond"></div>'); }
+    PL[p]={on:false,rows:[]};
+    var o={calc:window[c.calc],bond:c.bond?window[c.bond]:null,bui:c.bui?window[c.bui]:null,docs:window[c.docs]};
+    PL_ORIG[p]=o;
+    window[c.calc]=function(fromEdit){
+      if(PL_BUSY) return o.calc.apply(this,arguments);
+      if(!plOn(p)){ var res=o.calc.apply(this,arguments); try{ plModeLine(p); }catch(e){} return res; }
+      plRun(p,fromEdit===true);
+    };
+    if(o.bond) window[c.bond]=function(a){
+      if(!plOn(p)) return o.bond.apply(this,arguments);
+      if(PL_BUSY) return;
+      plRun(p,true);
+    };
+    if(o.bui) window[c.bui]=function(){ if(plOn(p)) return; return o.bui.apply(this,arguments); };
+    if(o.docs) window[c.docs]=plDocsWrap(p,o.docs);
+  });
+}
+/* 부동산 개수를 2 이상으로 바꾸면 「종류·가액」 고르는 줄을 보인다 */
+function plModeLine(p){
+  var box=plEl(p+'plBox'); if(!box) return;
+  var cnt=Math.max(1,val(p+'cntEstate')), ps=(p===''&&chk('ps_on')), want=(cnt>=2&&!ps);
+  var has=!!box.querySelector('.plModeLine');
+  if(want!==has) plRender(p);
+}
+
 document.querySelectorAll('.bondRefMount').forEach(el=>el.innerHTML=bondRefTable()); // 채권 참고표 = BOND_RATE 자동출력
+document.querySelectorAll('.bondExMount').forEach(el=>el.innerHTML=bondExHtml()); // 2026-12-17 채권 면제 대상 펼치기
+try{ plInstall(); }catch(e){ console.error(e); }   // 2026-12-17 부동산마다 따로 입력
 buildMenu();verifyData();goMenu();foldInit();
 try{ loadOffice(); paintUserType(); }catch(e){}
 
@@ -14474,6 +14990,8 @@ function collectRows(card,stripParen){
        체크를 해제했다가 되돌린 경우 등 셀에 이전 금액이 남아 있을 수 있으므로
        영수증에도 담지 않는다. (28회차 — §24② 반영 중 발견) */
     if(tr.style.display==='none')return;
+    if(tr.classList.contains('pl-agg'))return;   /* 2026-12-17 부동산마다 따로 입력 — 합계줄 대신 부동산별 줄 */
+    if(tr.classList.contains('pl-row')){ try{ JSON.parse(tr.getAttribute('data-lines')||'[]').forEach(function(l){ if(l[1]>0) rows.push([l[0],Math.round(l[1])]); }); }catch(e){} return; }
     if(tr.querySelector('td[colspan]'))return;
     if(tr.classList.contains('custom-row')){
       const nm=tr.querySelector('.custom-name'),amt=tr.querySelector('.custom-amt');
@@ -14496,6 +15014,11 @@ function collectRows(card,stripParen){
       name=mapName(lc.textContent.replace(/\s+/g,' ').trim(),stripParen);
     } else {
       amt=numFrom(tds[tds.length-1]);
+      /* 2026-12-17 정정 — 「대장·등본 우편 등 (개수 곱)」 칸에는 1개 단가를 넣고 화면 합계는 부동산 개수를 곱해 더한다.
+         견적서·영수증은 단가만 실어 개수가 2 이상이면 화면 공과금계와 달랐다 → 같은 곱셈을 한다 */
+      const _pf=tr.querySelector('input[id$="postFee"]');
+      if(_pf){ const _pp=_pf.id.replace(/postFee$/,''), _ce=document.getElementById(_pp+'cntEstate');
+        if(_ce&&/^(|bq_|bv_|dv_|ea_|ga_|gv_|ma_|mt_|nk_|pr_|pt_|rt_|s_|st_)$/.test(_pp)){ const _n=Math.max(1,val(_pp+'cntEstate')); if(_n>1){ amt=amt*_n; name=name+' ('+won(numFrom(tds[tds.length-1]))+' × '+_n+'개)'; } } }
     }
     if(amt>0&&name)rows.push([name,amt]);
   });
@@ -14543,7 +15066,12 @@ function exportRows(scene){
    (예: 「취득세 지방세법 §11①1호」, 「등기원인증서 작성 문안 일반복잡·특수 +100% 보수기준 §25②」).
    → 영수증에는 「취득세」「교육세」「등기원인증서」「등기신청수수료」처럼 짧게 적는다.
      채권할인율·감액 근거처럼 알아야 할 것만 비고 칸으로 옮긴다. 화면 표시는 그대로 둔다. */
-function rcptShort(n){
+function rcptShort(n){   /* 2026-12-17 부동산마다 따로 입력 — 「취득세 ① 아파트」→「취득세 ①」 */
+  const _pn=(String(n==null?'':n).match(/[①②③④⑤⑥⑦⑧⑨⑩]/)||[''])[0];
+  if(_pn) return rcptShort0(String(n).replace(/\s*[①②③④⑤⑥⑦⑧⑨⑩][^(]*/,''))+' '+_pn;
+  return rcptShort0(n);
+}
+function rcptShort0(n){
   let s=String(n==null?'':n).replace(/\n/g,' ');
   s=s.replace(/\[[^\]]*\]/g,' ').replace(/\([^)]*\)/g,' ');
   s=s.replace(/(지방세법|수수료규칙|인지법|보수기준|보수표|주택도시기금법|재일\s*\d|예규|근거 미확보).*/,'');
@@ -14562,7 +15090,7 @@ function rcptRows(rows,br){
   return rows.map(function(r){
     const raw=String(r[0]), short=rcptShort(raw);
     let note='';
-    if(short==='채권할인'&&br) note=br+'%';
+    if(/^채권할인/.test(short)&&br) note=br+'%';
     if(short==='감액'){ const m=raw.match(/\(([^)]*)\)/); if(m) note=m[1]; }
     return [short,r[1],note];
   });
