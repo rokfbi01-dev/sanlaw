@@ -260,6 +260,10 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
 .plAdd{border:1px solid var(--gold);background:#fff;color:var(--gold-d);border-radius:6px;padding:5px 14px;cursor:pointer;font-weight:700;margin:8px 0 4px;}
 .plSum{font-size:12.5px;line-height:1.7;color:#4a4335;background:#f6f1e3;border-radius:5px;padding:6px 9px;margin-top:4px;}
 .plBondRow .plBt{flex-basis:100%;}
+.plCalcS{flex-basis:100%;font-size:13px;font-weight:600;color:#3b352a;padding:2px 2px 0;}
+.plCalc.pl-hide{display:none;}
+.plFoldWrap{text-align:right;padding:6px 0 2px;}
+@media print{ .plCalc.pl-hide{display:block;} .plFoldWrap{display:none;} }
 .plCalc{flex-basis:100%;font-size:12.5px;color:#4a4335;line-height:1.65;background:#f6f1e3;border-radius:5px;padding:5px 9px;}
 .plLocked{background:#efe7d6 !important;}
 tr.pl-row td{background:#fbf8f0;font-size:13px;vertical-align:top;}
@@ -4779,6 +4783,10 @@ function moneyHint(el,on){
   if(!el||!el.dataset||el.dataset.money!=='1')return;
   if(!el.__mh && document.activeElement===el)return;   /* 입력 중인 칸은 옮기지 않는다 */
   const b=el.__mh||(el.__mh=mhBox(el));
+  /* 2026-12-17 정정 — 칸을 벗어날 때 금액 풍선을 지우면 그 자리(16px)가 줄어 아래 단추가 위로 밀리고,
+     입력 직후 아래 단추(＋ 부동산 추가·펼쳐 보기 등)를 누르면 클릭이 빠졌다 → 벗어날 때는 글자만 감추고 자리는 둔다 */
+  if(!on){ b.style.visibility='hidden'; return; }
+  b.style.visibility='';
   const v=numOf(el.value);
   const txt=(on&&isFinite(v)&&Math.abs(v)>=10000)?koMoney(v):'';
   if(b.__t===txt)return;
@@ -14516,7 +14524,8 @@ function plVis(p,on){
   var ce=plEl(p+'cntEstate'); if(ce){ ce.readOnly=on; ce.classList.toggle('plLocked',on); var st=ce.closest('.stepper'); if(st) st.querySelectorAll('button').forEach(function(b){b.disabled=on;}); }
   c.tax.forEach(function(x){ var e=plEl(x[0]); if(!e) return; e.readOnly=on; e.classList.toggle('plLocked',on); var tr=e.closest('tr'); if(tr) tr.classList.toggle('pl-agg',on); });
   var lc=plEl(p+'bondLossCell'), ltr=lc&&lc.closest('tr'); if(ltr&&!on) ltr.classList.remove('pl-agg');
-  var bb=plEl(p+'bondBuy'); if(bb&&c.key){ bb.readOnly=on; bb.classList.toggle('plLocked',on); }
+  var bb=plEl(p+'bondBuy'); if(bb&&c.key){ bb.readOnly=on; bb.classList.toggle('plLocked',on);
+    var bl=bb.closest('.line'), bh=bl&&bl.querySelector('.hint'); if(bh){ if(on){ if(bh.dataset.plTxt==null) bh.dataset.plTxt=bh.innerHTML; bh.innerHTML='위 부동산별 채권의 합계'; } else if(bh.dataset.plTxt!=null){ bh.innerHTML=bh.dataset.plTxt; delete bh.dataset.plTxt; } } }
 }
 
 /* ── ① 입력표 ── */
@@ -14577,7 +14586,7 @@ function plRenderBond(p){
   st.rows.forEach(function(r,i){
     var K=PL_KIND[r.k];
     h+='<div class="plRow plBondRow"><div class="plBt"><span class="plNo">'+PL_NO.charAt(i)+'</span> <b>'+K.nm+'</b>'
-      +(c.f[0]?' <span class="hint">('+c.f[0][1]+' '+won(plNum(r.f[c.f[0][0]]))+(c.share&&plTr(r)<1?' · 이전 지분 '+plEsc(r.trN)+'/'+plEsc(r.trD):'')+')</span>':'')+'</div>';
+      +(c.f[0]?' <span class="hint" id="'+p+'plBh'+i+'">'+plBondHead(p,r)+'</span>':'')+'</div>';
     var skip=(c.key==='pres'&&K.bond!=='land');
     if(!skip){
       var inp=function(key,lbl){ return '<span class="plF"><span class="plL">'+lbl+'</span><input type="number" class="amt plAmt" min="0" value="'+plEsc(r[key])+'" placeholder="0" oninput="plSet(\''+p+'\','+i+',\''+key+'\',this.value)"></span>'; };
@@ -14591,17 +14600,26 @@ function plRenderBond(p){
           +(r.sp==='x'?' <input type="text" class="plSx" value="'+plEsc(r.spx)+'" placeholder="예: 3/5, 2/5" oninput="plSet(\''+p+'\','+i+',\'spx\',this.value)">':'')+'</span>';
       }
     }
-    h+='<div class="plCalc" id="'+p+'plBc'+i+'"></div></div>';
+    h+='<div class="plCalcS" id="'+p+'plBs'+i+'"></div><div class="plCalc'+(st.bopen?'':' pl-hide')+'" id="'+p+'plBc'+i+'"></div></div>';
   });
+  /* 2026-12-17 마스터님 지시 — 채권 계산 과정도 접어 두고 펼치기로(결과 금액은 줄마다 늘 보임) */
+  h+='<div class="plFoldWrap"><button type="button" class="plFold" id="'+p+'plBFold" onclick="plBFold(\''+p+'\')" aria-expanded="'+(st.bopen?'true':'false')+'">'+plBFoldTxt(st)+'</button></div>';
   box.innerHTML=h;
 }
+function plBFoldTxt(st){ var n=st.rows.length; return st.bopen?'▴ 채권 계산 과정 접기':'▾ 부동산별 채권 계산 과정 펼쳐 보기 ('+PL_NO.charAt(0)+(n>1?'~'+PL_NO.charAt(n-1):'')+')'; }
+function plBFold(p){
+  var st=PL[p]; st.bopen=!st.bopen;
+  st.rows.forEach(function(r,i){ var e=plEl(p+'plBc'+i); if(e) e.classList.toggle('pl-hide',!st.bopen); });
+  var b=plEl(p+'plBFold'); if(b){ b.textContent=plBFoldTxt(st); b.setAttribute('aria-expanded',st.bopen?'true':'false'); }
+}
+function plBondHead(p,r){ var c=plCfg(p); return '('+c.f[0][1]+' '+won(plNum(r.f[c.f[0][0]]))+(c.share&&plTr(r)<1?' · 이전 지분 '+plEsc(r.trN)+'/'+plEsc(r.trD):'')+')'; }
 function plBondCalc(p){
   var c=plCfg(p), st=PL[p]; if(!c.key) return 0;
   var total=0, none=(c.none&&radio(c.none)==='none');
   st.rows.forEach(function(r,i){
-    var K=PL_KIND[r.k], el=plEl(p+'plBc'+i), lines=[], amt=0;
-    if(none){ lines.push('지분율대로 분할 — 매입 제외(별표 부표 15호 가목)'); }
-    else if(c.key==='pres'&&K.bond!=='land'){ lines.push('건축물의 소유권보존등기는 채권을 사지 않습니다 — 건축허가 때 이미 삽니다(별표 부표 15호 가목)'); }
+    var K=PL_KIND[r.k], el=plEl(p+'plBc'+i), es=plEl(p+'plBs'+i), lines=[], sums=[], amt=0;
+    if(none){ sums.push('지분율대로 분할 — 매입 제외(별표 부표 15호 가목)'); }
+    else if(c.key==='pres'&&K.bond!=='land'){ sums.push('건축물의 소유권보존등기는 채권을 사지 않습니다 — 건축허가 때 이미 삽니다(별표 부표 15호 가목)'); }
     else{
       var parts=(K.bond==='house'&&c.key!=='pres')?[['주택',plNum(r.sh)]]:(K.bond==='lb'&&c.key!=='pres')?[['토지',plNum(r.sl)],['건물',plNum(r.sb)]]:[['토지',plNum(r.sl)]];
       if(c.key==='burden'){
@@ -14610,7 +14628,7 @@ function plBondCalc(p){
           bD+=D*w*ry/1000; bG+=G*w*rn/1000;
           lines.push(x[0]+' '+won(x[1])+' — 부담부분 '+won(Math.round(D*w))+' × '+ry+'/1,000 · 증여부분 '+won(Math.round(G*w))+' × '+rn+'/1,000'); });
         var aD=bvRound10k(bD), aG=bvRound10k(bG); amt=aD+aG;
-        if(T>0) lines.push('→ 부담부분 '+won(aD)+' + 증여부분 '+won(aG)+' = <b>'+won(amt)+'</b>');
+        if(T>0) sums.push('→ 이 부동산 채권: 부담부분 '+won(aD)+' + 증여부분 '+won(aG)+' = <b>'+won(amt)+'</b>'); else sums.push('<span class="hint">공시가격을 넣으면 계산합니다</span>');
       } else {
         var tr=c.share?plTr(r):1, fr=c.share?plSplit(r):[1], fs=fr.reduce(function(a,b){return a+b;},0);
         parts.forEach(function(x){ if(!(x[1]>0)) return;
@@ -14620,12 +14638,13 @@ function plBondCalc(p){
           lines.push(x[0]+' '+won(x[1])+(tr<1?' × 이전 지분 '+plEsc(r.trN)+'/'+plEsc(r.trD)+' = '+won(trS):'')
             +(fr.length>1?' → '+fr.length+'명: '+rates.join(' / '):' → '+rates[0]));
         });
-        if(c.share&&r.sp==='x'&&Math.abs(fs-1)>0.001) lines.push('<span style="color:var(--seal);font-weight:700;">나누는 몫의 합계가 1이 아닙니다 — 이전되는 몫을 다 나누도록 고쳐 주십시오(지금 합계 '+bsPct(fs)+')</span>');
-        if(lines.length) lines.push('→ 이 부동산 채권 <b>'+won(amt)+'</b> <span class="hint">('+(r.metro?'특별시·광역시':'그 밖의 지역')+' 요율 · 1만원 미만 5천원 이상 올림)</span>');
-        else lines.push('<span class="hint">공시가격을 넣으면 계산합니다</span>');
+        if(c.share&&r.sp==='x'&&Math.abs(fs-1)>0.001) sums.push('<span style="color:var(--seal);font-weight:700;">나누는 몫의 합계가 1이 아닙니다 — 이전되는 몫을 다 나누도록 고쳐 주십시오(지금 합계 '+bsPct(fs)+')</span>');
+        if(lines.length){ lines.push('<span class="hint">('+(r.metro?'특별시·광역시':'그 밖의 지역')+' 요율 · 1만원 미만 5천원 이상 올림 — 시행령 별표 4호)</span>'); sums.push('→ 이 부동산 채권 <b>'+won(amt)+'</b>'); }
+        else sums.push('<span class="hint">공시가격을 넣으면 계산합니다</span>');
       }
     }
-    if(el) el.innerHTML=lines.join('<br>');
+    if(el){ el.innerHTML=lines.join('<br>'); el.style.display=lines.length?'':'none'; }
+    if(es) es.innerHTML=sums.join('<br>');
     r.bond=amt; total+=amt;
   });
   return total;
@@ -14761,6 +14780,7 @@ function plSet(p,i,key,v,rerender){
   else r[key]=v;
   if(key!=='metro'&&key!=='sp'&&key!=='spx'&&key!=='sh'&&key!=='sl'&&key!=='sb') r.user={};
   if(rerender) plRenderBond(p);
+  else { var bh=plEl(p+'plBh'+i); if(bh&&PL_CFG[p].f[0]) bh.innerHTML=plBondHead(p,r); }   /* ① 표에서 고친 가액·지분을 ② 채권 줄 제목에 바로 보인다 */
   plRun(p,/^(sh|sl|sb|metro|sp|spx)$/.test(key));
 }
 
