@@ -260,10 +260,7 @@ body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
 .plAdd{border:1px solid var(--gold);background:#fff;color:var(--gold-d);border-radius:6px;padding:5px 14px;cursor:pointer;font-weight:700;margin:8px 0 4px;}
 .plSum{font-size:12.5px;line-height:1.7;color:#4a4335;background:#f6f1e3;border-radius:5px;padding:6px 9px;margin-top:4px;}
 .plBondRow .plBt{flex-basis:100%;}
-.plCalcS{flex-basis:100%;font-size:13px;font-weight:600;color:#3b352a;padding:2px 2px 0;}
-.plCalc.pl-hide{display:none;}
-.plFoldWrap{text-align:right;padding:6px 0 2px;}
-@media print{ .plCalc.pl-hide{display:block;} .plFoldWrap{display:none;} }
+.plShare{flex-basis:100%;min-width:0;max-width:100%;}
 .plCalc{flex-basis:100%;font-size:12.5px;color:#4a4335;line-height:1.65;background:#f6f1e3;border-radius:5px;padding:5px 9px;}
 .plLocked{background:#efe7d6 !important;}
 tr.pl-row td{background:#fbf8f0;font-size:13px;vertical-align:top;}
@@ -277,6 +274,12 @@ tr.pl-row td:last-child{min-width:220px;}
 .plTx input.cell{width:110px;}
 .plTxSum{text-align:right;font-weight:700;margin-top:3px;}
 @media (max-width:560px){ table.t td[id$="bondLossCell"]{white-space:normal;} .plF input.plAmt{width:130px;flex-basis:130px;} .plTx{grid-template-columns:1fr;justify-items:end;row-gap:1px;margin:3px 0;} .plTx .hint{font-size:11px;line-height:1.3;} .plTx input.cell{width:96px;} tr.pl-row td:last-child{min-width:0;} .plSel{width:100%;} }
+/* 2026-12-17 지분표 — 휴대폰에서 옆으로 밀어 보기 */
+.bsScroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
+.bsScroll table.ref{min-width:560px;}
+.bsSwipe{display:none;margin-top:3px;}
+@media (max-width:560px){ .bsSwipe{display:block;} }
+@media print{ .bsScroll{overflow:visible;} .bsScroll table.ref{min-width:0;} .bsSwipe{display:none !important;} }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <style id="qpill-20261116">
@@ -4130,9 +4133,12 @@ function bsRender(p,items){
     h+='<div class="note"><span class="head">지분 이전 — 이렇게 넣으십시오</span>'
       +'<b>①</b> 위 칸에 <b>부동산 전체</b> 공시가격 &nbsp;→&nbsp; <b>②</b> 이번에 넘어가는 지분 &nbsp;→&nbsp; '
       +'<b>③</b> 이전분 시가표준액(자동) &nbsp;→&nbsp; <b>④</b> 취득자별로 다시 나눔<br>'
-      +'<b>넣는 금액이 서로 다릅니다 — 이것만 주의하십시오.</b><br>'
-      +'▸ <b>공시가격(시가표준액)</b> 칸 → <b>부동산 전체</b> 금액. 지분 몫은 계산기가 나눕니다.<br>'
-      +'▸ <b>매매금액·증여가액</b> 칸 → <b>이번에 이전되는 지분의 금액</b>만. 부동산 전체 가격이 아닙니다.</div>';
+      /* 2026-12-17 정정 — 종전 안내는 「매매금액·증여가액 칸에는 이전되는 지분의 금액만」이라고 했으나,
+         계산은 그 칸 금액 × 이전 지분으로 과세표준을 낸다(taxBaseOf · 매매 칸 아래 안내도 「전체 금액」).
+         지분 금액을 넣으면 지분이 두 번 곱해져 세금이 적게 나오므로 계산에 맞춰 바로잡는다 [A] 지방세법 §11①8호 후단·§11② */
+      +'<b>두 칸 모두 부동산 전체 금액을 넣으십시오 — 지분 몫은 계산기가 나눕니다.</b><br>'
+      +'▸ <b>공시가격(시가표준액)</b> 칸 → <b>부동산 전체</b> 금액.<br>'
+      +'▸ <b>매매금액·증여가액(과세표준)</b> 칸 → 이것도 <b>부동산 전체</b> 금액. 취득세 세율은 전체 금액으로 정하고, 그 세율을 이전 지분 몫에만 곱합니다.</div>';
 
     /* ② 이전 지분 */
     h+='<div class="line" style="background:#f6f1e3;border-radius:5px;"><span class="lbl"><b>② 이전 지분</b></span>'
@@ -4207,13 +4213,14 @@ function bsApply(p,items,metro){
 
   /* 공과금(취득세 등) 각자 분담 — 이전분 전체에 대해 산출된 세액을 몫대로 나눈다 */
   const tk=BS_TAX[p]||[];
-  const taxAll=tk.reduce(function(a,id){return a+val(id);},0);
+  const taxAll=d.plTax?d.plTax.reduce(function(a,b){return a+b;},0):tk.reduce(function(a,id){return a+val(id);},0);   /* 2026-12-17 부동산마다 따로 입력 — 그 부동산의 세액 */
 
   let total=0;
   let h='<div class="note" style="background:#f6f1e3;">'
     +'<b>① 부동산 전체</b> '+won(stdAll)+' &nbsp;→&nbsp; <b>② 이전 지분</b> '+bsEsc(d.trNum)+'/'+bsEsc(d.trDen)
     +' &nbsp;→&nbsp; <b>③ 이전분</b> '+won(trStdAll)+' &nbsp;→&nbsp; <b>④ 취득자별로 나눔</b>'+(d.manual?' <span class="hint">(③ 직접 입력)</span>':'')+'</div>';
-  h+='<table class="ref" style="margin-top:8px;">'
+  /* 2026-12-17 정정 — 휴대폰에서 이 표(8칸)가 화면 밖으로 잘려 채권 매입금·할인손실·취득세 칸이 안 보였다 → 옆으로 밀어 보게 한다 */
+  h+='<div class="bsScroll"><table class="ref" style="margin-top:8px;">'
     +'<tr><th>취득자</th><th>이전분 중 몫</th><th>전체 대비 지분</th><th class="r">지분 시가표준액</th>'
     +'<th class="r">채권 매입률</th><th class="r">채권 매입금</th><th class="r">할인손실</th>'
     +'<th class="r">취득세 등<br><span class="hint">(지방교육세·농특세 포함)</span></th></tr>';
@@ -4243,7 +4250,7 @@ function bsApply(p,items,metro){
     +'<td class="r" style="background:#f6f1e3;font-weight:800;">'+won(Math.round(total*dr/100))+'</td>'
     +'<td class="r" style="background:#f6f1e3;font-weight:800;">'
       +(taxAll>0?won(Math.round(taxAll*Math.min(fSum,1))):'<span style="color:#6e6060;">—</span>')+'</td>'
-    +'</tr></table>';
+    +'</tr></table></div><div class="hint bsSwipe">◀ ▶ 표를 옆으로 밀면 채권 매입금·할인손실·취득세 칸이 보입니다</div>';
 
   if(Math.abs(fSum-1)>0.0001)
     h+='<div class="note alert" style="margin-top:6px;"><b>취득자 몫의 합이 1이 되지 않습니다.</b> 현재 합계 '
@@ -14495,16 +14502,14 @@ function plKindOfNow(p){
   if(j&&j.checked) return 'jun';
   return bf==='apt'?'shop':bf==='house'?'bldg':bf==='forest'?'forest':bf==='farm'?'farm':'land';
 }
-function plRow(k){ return {k:k,f:{},sh:'',sl:'',sb:'',trN:1,trD:1,sp:'1',spx:'',metro:true,reg:PL_KIND[k].reg,tax:{},user:{},rate:''}; }
-function plTr(r){ var a=plNum(r.trN), b=plNum(r.trD); return (a>0&&b>0&&a<=b)?a/b:1; }
-/* 나누어 받는 사람 — 이전되는 몫을 나누는 비율(합계 1) */
-function plSplit(r){
-  if(r.sp==='x'){
-    var out=[]; String(r.spx||'').split(/[,，\s]+/).forEach(function(t){ if(!t)return; var m=t.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if(m){ var a=+m[1],b=+m[2]; if(a>0&&b>0) out.push(a/b); } });
-    return out.length?out:[1];
-  }
-  var n=Math.max(1,parseInt(r.sp,10)||1), a=[]; for(var i=0;i<n;i++)a.push(1/n); return a;
-}
+var PL_SEQ=0;
+function plRow(k){ return {id:++PL_SEQ,k:k,f:{},sh:'',sl:'',sb:'',metro:true,reg:PL_KIND[k].reg,tax:{},user:{},rate:''}; }
+/* 2026-12-17 마스터님 지시 — 지분·취득자별 채권은 「이전 계산기의 지분별 채권 기능」을 부동산마다 그대로 쓴다.
+   기존 지분 기능(bsRender·bsApply)을 부동산 줄마다 따로 돌리려고 줄마다 고유 접두어를 준다(줄을 지워도 다른 줄 값이 밀리지 않게) */
+function plPP(p,r){ return p+'R'+r.id+'_'; }
+function plTr(p,r){ return PL_CFG[p].share?bsTrRatio(plPP(p,r)):1; }
+function plTrTxt(p,r){ var d=BSHARE[plPP(p,r)]; return (d&&d.on&&plTr(p,r)<1)?plEsc(d.trNum)+'/'+plEsc(d.trDen):''; }
+function plShareFn(p,r){ var pp=plPP(p,r), nm='plSR_'+(p||'x')+r.id; if(!window[nm]) window[nm]=function(){ plRun(p,false); }; BS_FN[pp]=nm; return pp; }
 
 /* ── 기존 화면 요소 숨기기/보이기 ── */
 function plLine(el){ return el?(el.closest('.line')||el):null; }
@@ -14548,7 +14553,6 @@ function plRender(p){
       h+='<div class="plRow"><span class="plNo">'+PL_NO.charAt(i)+'</span>'
         +'<select class="plSel" aria-label="부동산 종류" onchange="plKind(\''+p+'\','+i+',this.value)">'+plOpts(p,r.k)+'</select>';
       c.f.forEach(function(x){ h+='<span class="plF"><span class="plL">'+x[1]+'</span><input type="number" class="amt plAmt" min="0" value="'+plEsc(r.f[x[0]]||'')+'" placeholder="0" oninput="plSet(\''+p+'\','+i+',\'f:'+x[0]+'\',this.value)"><span class="plW" id="'+p+'plW_'+i+'_'+x[0]+'">'+(plNum(r.f[x[0]])>0?eokTxt(plNum(r.f[x[0]])):'')+'</span></span>'; });
-      if(c.share) h+='<span class="plF"><span class="plL">이전 지분</span><input type="number" class="plS" min="0" step="any" value="'+plEsc(r.trN)+'" oninput="plSet(\''+p+'\','+i+',\'trN\',this.value)"> / <input type="number" class="plS" min="1" step="any" value="'+plEsc(r.trD)+'" oninput="plSet(\''+p+'\','+i+',\'trD\',this.value)"><span class="hint">전부면 1/1</span></span>';
       h+='<span class="plF"><span class="plL">등기부</span><input type="number" class="plS" min="1" value="'+plEsc(r.reg)+'" oninput="plSet(\''+p+'\','+i+',\'reg\',this.value)">개</span>'
         +(st.rows.length>1?'<button type="button" class="plDel" onclick="plDel(\''+p+'\','+i+')">삭제</button>':'')
         +'</div>';
@@ -14594,30 +14598,18 @@ function plRenderBond(p){
       else if(K.bond==='lb'&&c.key!=='pres') h+=inp('sl','토지 시가표준액')+inp('sb','건물 시가표준액');
       else h+=inp('sl',r.k==='forest'?'임야 시가표준액':r.k==='farm'?'농지 시가표준액':'토지 시가표준액');
       h+='<span class="plF"><span class="plL">지역</span><select onchange="plSet(\''+p+'\','+i+',\'metro\',this.value===\'m\')"><option value="m"'+(r.metro?' selected':'')+'>특별시·광역시</option><option value="o"'+(r.metro?'':' selected')+'>그 밖의 지역</option></select></span>';
-      if(c.share){
-        h+='<span class="plF"><span class="plL">나누어 받는 사람</span><select onchange="plSet(\''+p+'\','+i+',\'sp\',this.value,1)">'
-          +[['1','1명'],['2','2명이 똑같이'],['3','3명이 똑같이'],['4','4명이 똑같이'],['x','몫이 서로 다름']].map(function(o){return '<option value="'+o[0]+'"'+(r.sp===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>'
-          +(r.sp==='x'?' <input type="text" class="plSx" value="'+plEsc(r.spx)+'" placeholder="예: 3/5, 2/5" oninput="plSet(\''+p+'\','+i+',\'spx\',this.value)">':'')+'</span>';
-      }
+      if(c.share) h+='<div class="plShare" id="'+plShareFn(p,r)+'bondShare"></div>';
     }
-    h+='<div class="plCalcS" id="'+p+'plBs'+i+'"></div><div class="plCalc'+(st.bopen?'':' pl-hide')+'" id="'+p+'plBc'+i+'"></div></div>';
+    h+='<div class="plCalc" id="'+p+'plBc'+i+'"></div></div>';
   });
-  /* 2026-12-17 마스터님 지시 — 채권 계산 과정도 접어 두고 펼치기로(결과 금액은 줄마다 늘 보임) */
-  h+='<div class="plFoldWrap"><button type="button" class="plFold" id="'+p+'plBFold" onclick="plBFold(\''+p+'\')" aria-expanded="'+(st.bopen?'true':'false')+'">'+plBFoldTxt(st)+'</button></div>';
   box.innerHTML=h;
 }
-function plBFoldTxt(st){ var n=st.rows.length; return st.bopen?'▴ 채권 계산 과정 접기':'▾ 부동산별 채권 계산 과정 펼쳐 보기 ('+PL_NO.charAt(0)+(n>1?'~'+PL_NO.charAt(n-1):'')+')'; }
-function plBFold(p){
-  var st=PL[p]; st.bopen=!st.bopen;
-  st.rows.forEach(function(r,i){ var e=plEl(p+'plBc'+i); if(e) e.classList.toggle('pl-hide',!st.bopen); });
-  var b=plEl(p+'plBFold'); if(b){ b.textContent=plBFoldTxt(st); b.setAttribute('aria-expanded',st.bopen?'true':'false'); }
-}
-function plBondHead(p,r){ var c=plCfg(p); return '('+c.f[0][1]+' '+won(plNum(r.f[c.f[0][0]]))+(c.share&&plTr(r)<1?' · 이전 지분 '+plEsc(r.trN)+'/'+plEsc(r.trD):'')+')'; }
+function plBondHead(p,r){ var c=plCfg(p), t=plTrTxt(p,r); return '('+c.f[0][1]+' '+won(plNum(r.f[c.f[0][0]]))+(t?' · 이전 지분 '+t:'')+')'; }
 function plBondCalc(p){
   var c=plCfg(p), st=PL[p]; if(!c.key) return 0;
   var total=0, none=(c.none&&radio(c.none)==='none');
   st.rows.forEach(function(r,i){
-    var K=PL_KIND[r.k], el=plEl(p+'plBc'+i), es=plEl(p+'plBs'+i), lines=[], sums=[], amt=0;
+    var K=PL_KIND[r.k], el=plEl(p+'plBc'+i), lines=[], sums=[], amt=0;
     if(none){ sums.push('지분율대로 분할 — 매입 제외(별표 부표 15호 가목)'); }
     else if(c.key==='pres'&&K.bond!=='land'){ sums.push('건축물의 소유권보존등기는 채권을 사지 않습니다 — 건축허가 때 이미 삽니다(별표 부표 15호 가목)'); }
     else{
@@ -14630,21 +14622,28 @@ function plBondCalc(p){
         var aD=bvRound10k(bD), aG=bvRound10k(bG); amt=aD+aG;
         if(T>0) sums.push('→ 이 부동산 채권: 부담부분 '+won(aD)+' + 증여부분 '+won(aG)+' = <b>'+won(amt)+'</b>'); else sums.push('<span class="hint">공시가격을 넣으면 계산합니다</span>');
       } else {
-        var tr=c.share?plTr(r):1, fr=c.share?plSplit(r):[1], fs=fr.reduce(function(a,b){return a+b;},0);
-        parts.forEach(function(x){ if(!(x[1]>0)) return;
-          var trS=Math.floor(x[1]*tr), key=plBondKey(p,x[0]), sub=0, rates=[];
-          fr.forEach(function(f){ var s=Math.floor(trS*f), rr=bondRate(key,s,r.metro), a=bondAmount(s,rr); sub+=a; rates.push(won(s)+' × '+(rr>0?rr+'/1,000':'면제')+' = '+won(a)); });
-          amt+=sub;
-          lines.push(x[0]+' '+won(x[1])+(tr<1?' × 이전 지분 '+plEsc(r.trN)+'/'+plEsc(r.trD)+' = '+won(trS):'')
-            +(fr.length>1?' → '+fr.length+'명: '+rates.join(' / '):' → '+rates[0]));
-        });
-        if(c.share&&r.sp==='x'&&Math.abs(fs-1)>0.001) sums.push('<span style="color:var(--seal);font-weight:700;">나누는 몫의 합계가 1이 아닙니다 — 이전되는 몫을 다 나누도록 고쳐 주십시오(지금 합계 '+bsPct(fs)+')</span>');
+        var _sp=null;
+        if(c.share){
+          var pp=plShareFn(p,r), items=parts.map(function(x){ return {label:x[0],key:plBondKey(p,x[0]),std:x[1]}; });
+          bsData(pp).plTax=c.tax.map(function(x){ return r.tax[x[0]]||0; });   /* 이 부동산의 취득세 등 — 지분표 「취득세 등」 열에 나눠 보인다 */
+          bsRender(pp,items);
+          _sp=bsApply(pp,items,r.metro);
+        }
+        if(_sp!==null){
+          amt=_sp;
+          lines.push('이전 지분 '+plTrTxt(p,r)+(BSHARE[pp].list.length>1?' · 취득자 '+BSHARE[pp].list.length+'명':'')+' — 지분 시가표준액·매입률·채권은 위 표에서 취득자마다 계산했습니다');
+        } else {
+          parts.forEach(function(x){ if(!(x[1]>0)) return;
+            var key=plBondKey(p,x[0]), rr=bondRate(key,x[1],r.metro), a=bondAmount(x[1],rr);
+            amt+=a;
+            lines.push(x[0]+' '+won(x[1])+' × '+(rr>0?rr+'/1,000':'면제')+' = '+won(a));
+          });
+        }
         if(lines.length){ lines.push('<span class="hint">('+(r.metro?'특별시·광역시':'그 밖의 지역')+' 요율 · 1만원 미만 5천원 이상 올림 — 시행령 별표 4호)</span>'); sums.push('→ 이 부동산 채권 <b>'+won(amt)+'</b>'); }
         else sums.push('<span class="hint">공시가격을 넣으면 계산합니다</span>');
       }
     }
-    if(el){ el.innerHTML=lines.join('<br>'); el.style.display=lines.length?'':'none'; }
-    if(es) es.innerHTML=sums.join('<br>');
+    if(el) el.innerHTML=lines.concat(sums).join('<br>');
     r.bond=amt; total+=amt;
   });
   return total;
@@ -14661,7 +14660,7 @@ function plReplay(p){
       c.f.forEach(function(x){ v[x[0]]=plNum(r.f[x[0]]); });
       if(c.fam&&fm>0&&tot>0) v.famMv=Math.round(fm*v[base0]/tot);   /* 가족 간 매매 — 시가인정액은 부동산별 가액 비율로 나눈다 */
       var rr={}; rr[p+'ptype']=pt; rr[p+'bform']=K.bf;
-      PL_OV={p:p,r:rr,v:v,jun:!!K.jun,tr:c.share?plTr(r):null};
+      var _tr=c.share?plTr(p,r):null; PL_OV={p:p,r:rr,v:v,jun:!!K.jun,tr:_tr};
       orig(false);
       c.tax.forEach(function(x){ if(!r.user[x[0]]) r.tax[x[0]]=val(x[0]); });
       r.rate=c.rate.map(function(id){ var e=plEl(id); return e?e.textContent.replace(/\s+/g,' ').trim():''; }).filter(Boolean).join(' · ');
@@ -14696,7 +14695,7 @@ function plTaxRows(p){
     var K=PL_KIND[r.k], nm=PL_NO.charAt(i)+' '+K.nm.replace(/\s*\(.*$/,'').replace(/\s*—.*$/,''), sum=0, lines=[], cells='';
     c.tax.forEach(function(x){ var v=r.tax[x[0]]||0; sum+=v; lines.push([x[1].replace(/\(.*\)$/,'')+' '+nm+(x[1].indexOf('(')>=0?x[1].replace(/^[^(]*/,''):''),v]);
       cells+='<div class="plTx"><span class="hint">'+x[1]+'</span><input type="number" class="cell" value="'+Math.round(v)+'" oninput="plTaxEdit(\''+p+'\','+i+',\''+x[0]+'\',this.value)"'+(r.user[x[0]]?' style="background:#fff3d6;" title="직접 고친 값"':'')+'></div>'; });
-    html+='<tr class="pl-row'+(st.open?'':' pl-hide')+'" data-p="'+p+'" data-lines="'+plEsc(JSON.stringify(lines))+'"><td><b>└ '+nm+'</b><br><span class="hint">'+c.f[0][1]+' '+won(plNum(r.f[base0]))+(c.share&&plTr(r)<1?' · 이전 지분 '+plEsc(r.trN)+'/'+plEsc(r.trD):'')+(r.rate?' · '+plEsc(r.rate):'')+'</span></td>'
+    html+='<tr class="pl-row'+(st.openTax?'':' pl-hide')+'" data-p="'+p+'" data-g="세금" data-lines="'+plEsc(JSON.stringify(lines))+'"><td><b>└ '+nm+'</b><br><span class="hint">'+c.f[0][1]+' '+won(plNum(r.f[base0]))+(plTrTxt(p,r)?' · 이전 지분 '+plTrTxt(p,r):'')+(r.rate?' · '+plEsc(r.rate):'')+'</span></td>'
       +'<td>'+cells+'<div class="plTxSum">계 '+won(sum)+'</div></td></tr>';
   });
   anchor.insertAdjacentHTML('afterend',plFoldRow(p,'세금',st.rows.length)+html);
@@ -14706,31 +14705,43 @@ function plTaxRows(p){
     var rate=val('bondRate'), totLoss=plNum(lc.textContent.replace(/\([^)]*\)/g,'')), acc=0, idx=[], bh='';
     st.rows.forEach(function(r,i){ if((r.bond||0)>0) idx.push(i); });
     st.rows.forEach(function(r,i){
-      if(!((r.bond||0)>0)) return;
-      var loss=Math.round(r.bond*rate/100);
-      if(i===idx[idx.length-1]) loss=Math.max(0,totLoss-acc);   /* 끝수 차이는 마지막 줄에서 맞춘다 — 합계는 위 할인손실과 같다 */
+      var loss=Math.round((r.bond||0)*rate/100);
+      if(idx.length&&i===idx[idx.length-1]) loss=Math.max(0,totLoss-acc);   /* 끝수 차이는 마지막 줄에서 맞춘다 — 합계는 위 할인손실과 같다 */
       acc+=loss;
       var K=PL_KIND[r.k], nm=PL_NO.charAt(i)+' '+K.nm.replace(/\s*\(.*$/,'').replace(/\s*—.*$/,'');
-      bh+='<tr class="pl-row'+(st.open?'':' pl-hide')+'" data-p="'+p+'" data-lines="'+plEsc(JSON.stringify([['채권 할인손실 '+nm+' (매입 '+won(r.bond)+' × '+rate+'%)',loss]]))+'"><td><b>└ '+nm+'</b><br><span class="hint">채권 매입 '+won(r.bond)+' × 할인율 '+rate+'%</span></td><td class="auto">'+won(loss)+'</td></tr>';
+      bh+='<tr class="pl-row'+(st.openBond?'':' pl-hide')+'" data-p="'+p+'" data-g="채권" data-lines="'+plEsc(JSON.stringify([['채권 할인손실 '+nm+' (매입 '+won(r.bond)+' × '+rate+'%)',loss]]))+'"><td><b>└ '+nm+'</b><br><span class="hint">'+plLossNote(p,r,rate)+'</span></td><td class="auto">'+won(loss)+'</td></tr>';
     });
-    if(bh) ltr.insertAdjacentHTML('afterend',plFoldRow(p,'채권',idx.length)+bh);
+    if(bh) ltr.insertAdjacentHTML('afterend',plFoldRow(p,'채권',st.rows.length)+bh);
     ltr.classList.toggle('pl-agg',!!bh);
   }
 }
 /* 2026-12-17 마스터님 지시 「개별 금액은 펼치기로」 — 부동산별 줄은 접어 두고 단추로 펼친다.
    접힌 줄도 견적서·영수증에는 그대로 실린다(collectRows는 줄에 직접 숨김 표시가 있는 것만 뺀다) */
+/* 부동산별 할인손실 줄의 설명 — 채권이 0원이면 왜 0원인지 */
+function plLossNote(p,r,rate){
+  var c=plCfg(p), K=PL_KIND[r.k];
+  if((r.bond||0)>0) return '채권 매입 '+won(r.bond)+' × 할인율 '+rate+'%';
+  if(c.none&&radio(c.none)==='none') return '지분율대로 분할 — 채권 매입 제외';
+  if(c.key==='pres'&&K.bond!=='land') return '건축물 보존 — 채권을 사지 않음';
+  if(plNum(r.sh)+plNum(r.sl)+plNum(r.sb)>0) return '매입 면제 구간 — 채권 0원';
+  return '② 국민주택채권 칸에 공시가격을 넣으면 계산합니다';
+}
+function plFoldOpen(st,kind){ return kind==='채권'?!!st.openBond:!!st.openTax; }
 function plFoldRow(p,kind,n){
-  var st=PL[p];
-  return '<tr class="pl-tog" data-p="'+p+'"><td colspan="2"><button type="button" class="plFold" data-kind="'+kind+'" data-n="'+n+'" onclick="plFold(\''+p+'\')" aria-expanded="'+(st.open?'true':'false')+'">'
-    +plFoldTxt(kind,n,st.open)+'</button></td></tr>';
+  var st=PL[p], o=plFoldOpen(st,kind);
+  return '<tr class="pl-tog" data-p="'+p+'" data-g="'+kind+'"><td colspan="2"><button type="button" class="plFold" data-kind="'+kind+'" data-n="'+n+'" onclick="plFold(\''+p+'\',\''+kind+'\')" aria-expanded="'+(o?'true':'false')+'">'
+    +plFoldTxt(kind,n,o)+'</button></td></tr>';
 }
 function plFoldTxt(kind,n,open){ return open?'▴ 부동산별 '+kind+' 접기':'▾ 부동산별 '+kind+' 펼쳐 보기 ('+PL_NO.charAt(0)+(n>1?'~'+PL_NO.charAt(n-1):'')+')'; }
-function plFold(p){
-  var st=PL[p]; st.open=!st.open;
-  document.querySelectorAll('tr.pl-row[data-p="'+p+'"]').forEach(function(t){ t.classList.toggle('pl-hide',!st.open); });
-  document.querySelectorAll('tr.pl-tog[data-p="'+p+'"] .plFold').forEach(function(b){
-    b.setAttribute('aria-expanded',st.open?'true':'false');
-    b.textContent=plFoldTxt(b.getAttribute('data-kind'),+b.getAttribute('data-n')||1,st.open);
+/* 2026-12-17 마스터님 지시 — 세금·채권 단추는 각각 눌러야 그 줄만 펼쳐진다(한 번에 둘 다 펼쳐지지 않게) */
+function plFold(p,kind){
+  var st=PL[p]; kind=kind||'세금';
+  if(kind==='채권') st.openBond=!st.openBond; else st.openTax=!st.openTax;
+  var o=plFoldOpen(st,kind);
+  document.querySelectorAll('tr.pl-row[data-p="'+p+'"][data-g="'+kind+'"]').forEach(function(t){ t.classList.toggle('pl-hide',!o); });
+  document.querySelectorAll('tr.pl-tog[data-p="'+p+'"][data-g="'+kind+'"] .plFold').forEach(function(b){
+    b.setAttribute('aria-expanded',o?'true':'false');
+    b.textContent=plFoldTxt(kind,+b.getAttribute('data-n')||1,o);
   });
 }
 function plTaxEdit(p,i,id,v){
@@ -14752,15 +14763,13 @@ function plMode(p,on){
     for(var i=0;i<n;i++){ var r=plRow(k); r.reg=1; r.metro=(radio(p+'region')||'metro')==='metro'; rows.push(r); }
     c.f.forEach(function(x){ rows[0].f[x[0]]=val(x[0])||''; });
     if(c.bstd){ var K=PL_KIND[k]; if(K.bond==='house') rows[0].sh=val(c.bstd.sh)||''; else { rows[0].sl=val(c.bstd.sl)||''; rows[0].sb=val(c.bstd.sb)||''; } }
-    if(c.share&&typeof BSHARE!=='undefined'&&BSHARE[p]&&BSHARE[p].on){ var d=BSHARE[p];
-      rows[0].trN=d.trNum; rows[0].trD=d.trDen;
-      var fs=d.list.map(function(x){return bsRatio(x);}).filter(function(x){return x>0;});
-      if(fs.length>1){ var eq=fs.every(function(x){return Math.abs(x-fs[0])<1e-9;}); if(eq&&fs.length<=4) rows[0].sp=String(fs.length); else { rows[0].sp='x'; rows[0].spx=d.list.map(function(x){return x.num+'/'+x.den;}).join(', '); } }
-      d.on=false; if(typeof bsDirty==='function') bsDirty(p); }
+    if(c.share&&typeof BSHARE!=='undefined'&&BSHARE[p]&&BSHARE[p].on){   /* 지분 기능을 켜 두셨으면 ①줄로 그대로 옮긴다 */
+      BSHARE[plPP(p,rows[0])]=JSON.parse(JSON.stringify(BSHARE[p])); BSHARE[p].on=false; if(typeof bsDirty==='function') bsDirty(p); }
     st.rows=rows; st.on=true;
   } else if(!on&&st.on){
     st.on=false;
     var r0=st.rows[0], K0=PL_KIND[r0.k];
+    if(c.share&&BSHARE[plPP(p,r0)]&&BSHARE[plPP(p,r0)].on){ BSHARE[p]=JSON.parse(JSON.stringify(BSHARE[plPP(p,r0)])); delete BSHARE[p].plTax; delete BSHARE[p].lastItems; if(typeof bsDirty==='function') bsDirty(p); }
     var pi=K0.jun?plEl(p+'ptype_jun'):document.querySelector('input[name="'+p+'ptype"][value="'+((c.noFarm&&K0.pt==='farm')?'etc':K0.pt)+'"]'+(K0.pt==='etc'?':not([id$="ptype_jun"])':'')); if(pi) pi.checked=true;
     var bi=document.querySelector('input[name="'+p+'bform"][value="'+K0.bf+'"]'); if(bi) bi.checked=true;
     if(typeof junjuToggle==='function') try{junjuToggle();}catch(e){}
@@ -14778,10 +14787,10 @@ function plSet(p,i,key,v,rerender){
   var r=PL[p].rows[i];
   if(key.indexOf('f:')===0){ var id=key.slice(2); r.f[id]=v; var w=plEl(p+'plW_'+i+'_'+id); if(w) w.textContent=plNum(v)>0?eokTxt(plNum(v)):''; }
   else r[key]=v;
-  if(key!=='metro'&&key!=='sp'&&key!=='spx'&&key!=='sh'&&key!=='sl'&&key!=='sb') r.user={};
+  if(key!=='metro'&&key!=='sh'&&key!=='sl'&&key!=='sb') r.user={};
   if(rerender) plRenderBond(p);
   else { var bh=plEl(p+'plBh'+i); if(bh&&PL_CFG[p].f[0]) bh.innerHTML=plBondHead(p,r); }   /* ① 표에서 고친 가액·지분을 ② 채권 줄 제목에 바로 보인다 */
-  plRun(p,/^(sh|sl|sb|metro|sp|spx)$/.test(key));
+  plRun(p,/^(sh|sl|sb|metro)$/.test(key));
 }
 
 /* ── 준비서류 — 부동산별 서류를 먼저, 그 아래 공통 서류 ── */
