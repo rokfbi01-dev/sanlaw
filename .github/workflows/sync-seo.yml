@@ -1,0 +1,67 @@
+name: Sync public search directory
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - 'seo-sitemap.xml'
+      - 'scripts/sync_seo.py'
+      - '.github/workflows/sync-seo.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - 'seo-sitemap.xml'
+      - 'scripts/sync_seo.py'
+      - '.github/workflows/sync-seo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate search generation
+        run: |
+          python3 scripts/sync_seo.py
+          python3 scripts/sync_seo.py --check
+          git diff --exit-code -- . ':!seo-directory.html' ':!seo-sitemap.xml' ':!sitemap.xml'
+  synchronize:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: sanlaw-seo-main
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Generate and validate search files
+        run: |
+          python3 scripts/sync_seo.py
+          python3 scripts/sync_seo.py --check
+          git diff --exit-code -- . ':!seo-directory.html' ':!seo-sitemap.xml' ':!sitemap.xml'
+      - name: Commit only generated search files
+        run: |
+          git add -- seo-directory.html seo-sitemap.xml sitemap.xml
+          if git diff --cached --quiet; then
+            echo 'Search information is already up to date.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update public search directory and sitemaps'
+          git push origin HEAD:main
