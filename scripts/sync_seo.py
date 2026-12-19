@@ -43,6 +43,12 @@ def clean(value):
     return " ".join(html.unescape(value).split())
 
 
+def search_heading(value):
+    # Drop internal guide numbers, not substantive legal terminology.
+    value = re.sub(r'^\s*\[[^\]\n]{0,35}(?:\d|색인)[^\]\n]{0,15}\]\s*', '', clean(value))
+    return value.strip()
+
+
 def page_url(filename):
     return ORIGIN + "/" + quote(filename.removesuffix(".html"), safe="")
 
@@ -70,6 +76,8 @@ class PageInfo(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if self.capture and tag in {"br", "small", "div", "p"}:
+            setattr(self, self.capture, getattr(self, self.capture) + " ")
         if tag == "meta":
             name = (attrs.get("name") or "").lower()
             content = attrs.get("content") or ""
@@ -87,6 +95,8 @@ class PageInfo(HTMLParser):
         if tag == self.capture:
             setattr(self, tag, clean(getattr(self, tag)))
             self.capture = None
+        elif self.capture and tag in {"small", "div", "p"}:
+            setattr(self, self.capture, getattr(self, self.capture) + " ")
 
     def handle_data(self, data):
         if self.capture:
@@ -212,7 +222,7 @@ def regenerate():
         labels = options[key]
         label = former[1] if former and former[1] in labels else labels[0]
         aliases = " ".join(dict.fromkeys(name for names in options.values() for name in names))
-        description = info.h1 or info.title.split(" | ")[0] or info.description
+        description = search_heading(info.h1 or info.title.split(" | ")[0] or info.description)
         if not description:
             description = label
         rows[key].append(make_row(label, page_url(filename), description, f"{aliases} {description} {groups[key]}"))
