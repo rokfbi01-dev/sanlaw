@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Synchronize ONLY generated search files from the published home/catalogue.
+2026-12-20: also lists the calculator landing pages (<meta name="sanlaw-calc">) in the directory and both sitemaps.
 
 No browser, external service, source-page modification or AI is required.
 Run from the repository root; --check validates that outputs are current.
@@ -163,6 +164,28 @@ def calculator_items(calculator):
     return parsed
 
 
+CALC_META = re.compile(r'<meta\s+name="sanlaw-calc"\s+content="([^"]*)"')
+
+
+def calc_pages():
+    # 2026-12-20 계산 항목별 검색용 안내 페이지(…-비용-계산기.html 등): <meta name="sanlaw-calc" content="계산기 화면 이름">
+    found = {}
+    for path in sorted(Path(".").glob("*.html")):
+        raw = read(path)
+        meta = CALC_META.search(raw.split("</head>", 1)[0])
+        if not meta:
+            continue
+        info = PageInfo(raw)
+        if info.noindex or (info.canonical and local_filename(info.canonical) != path.name):
+            print("Skipped calculator page:", path.name)
+            continue
+        key = html.unescape(meta.group(1))
+        if key in found:
+            raise ValueError("Duplicate calculator page for: " + key)
+        found[key] = path.name
+    return found
+
+
 def old_catalogue(directory):
     card_rows, calc_rows = {}, {}
     group_ids = {}
@@ -229,13 +252,18 @@ def regenerate():
         managed[filename] = lastmod(filename)
     if len(managed) < len(old_cards) * .85:
         raise ValueError("Unexpected search exclusions; refusing to overwrite")
+    landing = calc_pages()
+    unknown = [k for k in landing if k not in scenarios and not k.startswith("hub:")]
+    if unknown:
+        raise ValueError("Calculator page names an unknown scenario: " + ", ".join(unknown))
     calc_rows = {key: [] for key in CALC_GROUPS}
     for name, category in scenarios.items():
         if category not in CALC_GROUPS:
             raise ValueError("Unknown calculator category: " + category)
         old = old_calc.get(name)
         label = old[1] if old else (name if "준비서류" in name else name + " 비용 계산")
-        calc_rows[category].append(make_row(label, ORIGIN + "/tools-calculator#s=" + quote(name, safe="()"), "", name))
+        target = page_url(landing[name]) if name in landing else ORIGIN + "/tools-calculator#s=" + quote(name, safe="()")
+        calc_rows[category].append(make_row(label, target, "", name))
     calc_html = "\n".join(group_html(f"calc-{i}", CALC_GROUPS[k], rs) for i, (k, rs) in enumerate(calc_rows.items(), 1) if rs)
     used_ids = set(old_ids.values())
     next_id = 1
@@ -260,6 +288,8 @@ def regenerate():
     # All generated URLs are canonical, public homepage cards; include the calculator landing page once.
     dates = {page_url(name): date for name, date in managed.items()}
     dates[ORIGIN + "/tools-calculator"] = lastmod("tools-calculator.html")
+    for name in sorted(set(landing.values())):
+        dates[page_url(name)] = lastmod(name)
     source_dates = [v for v in dates.values() if v] + [lastmod("index.html")]
     dates[ORIGIN + "/seo-directory"] = max(source_dates, default="")
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -289,6 +319,17 @@ def regenerate():
                 item = item.replace("</loc>", f"</loc><lastmod>{date}</lastmod>", 1)
         return item
     new_original = re.sub(r"<url>.*?</url>", update_original, original, flags=re.S)
+    # 계산 항목 안내 페이지가 sitemap.xml에 없으면 끝에 붙인다(기존 줄은 그대로).
+    have = {html.unescape(x) for x in re.findall(r"<loc>(.*?)</loc>", new_original, re.S)}
+    extra = ""
+    for name in sorted(set(landing.values())):
+        url = page_url(name)
+        if url in have:
+            continue
+        stamp = f"<lastmod>{dates[url]}</lastmod>" if dates.get(url) else ""
+        extra += f"  <url><loc>{escape(url)}</loc>{stamp}<priority>0.8</priority></url>\n"
+    if extra:
+        new_original = new_original.replace("</urlset>", extra + "</urlset>", 1)
     ET.fromstring(new_original)
     if new_directory.count('data-item data-key=') != len(managed) + len(scenarios):
         raise ValueError("Generated directory count mismatch")
