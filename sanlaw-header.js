@@ -8,6 +8,8 @@
   /* 화면 쪽 설정: 예전 상단 막대 숨김, 머리글 높이만큼 자리 비움, 뒤로 막대는 머리글 바로 밑에 붙음, 글씨 크게 */
   var ps=document.createElement('style');
   ps.textContent='header.subbar{display:none!important}'
+    +'@media screen and (max-width:768px){body{overflow-wrap:break-word}.fe .fe-tb .fi{min-width:0!important;max-width:100%}}'
+    +'@media screen{.lawbox .ll a,.ll a.cl{color:#fff!important;text-decoration-color:rgba(255,255,255,.6);border-bottom:0!important}}'   /* 2026-12-22 관련 법령 이름표: 글자와 바탕이 같은 갈색이라 안 보이던 것 */
     +'#sanlaw-top-sp{height:var(--sl-top,96px)}'
     +'html{--slz:1;--slzi:1;--slzl:1.15;--slzli:.8696}'   /* 2026-12-09 넓은 화면: 화면 폭에 맞춰 본문을 최대 1.45배까지 키움(머리글은 그대로) */
     +'@media screen and (min-width:1100px){html{--slz:1.05;--slzi:0.9524;--slzl:1.2075;--slzli:0.8282}}'
@@ -86,7 +88,49 @@
       el.addEventListener('click',go); el.addEventListener('keydown',go);
     });
   })();
-  function all(){ alignHead(); setTop(); }
+  /* 2026-12-22 서류 작성례 표: 칸 너비가 서식(data-cols)과 달리 똑같이 나뉘던 것을 서식 비율대로 맞춤.
+     휴대폰에서는 두 칸짜리 표만, 제목 칸이 너무 좁아지지 않게 맞춘다. */
+  function feCols(){
+    var narrow=window.innerWidth<=520;
+    [].forEach.call(document.querySelectorAll('table.fe-tb[data-cols]'),function(t){
+      var v=(t.getAttribute('data-cols')||'').split(',').map(Number), old=t.querySelector('colgroup[data-sl]');
+      if(old) old.parentNode.removeChild(old);
+      if(t.querySelector('colgroup')||v.length<2||v.some(function(x){return !(x>0);})) return;
+      if(narrow){ if(v.length!==2) return; if(v[0]<32) v=[32,68]; }
+      var sum=v.reduce(function(a,x){return a+x;},0), g=document.createElement('colgroup'); g.setAttribute('data-sl','1');
+      v.forEach(function(x){ var c=document.createElement('col'); c.style.width=(100*x/sum).toFixed(2)+'%'; g.appendChild(c); });
+      t.insertBefore(g,t.firstChild);
+    });
+  }
+  /* 2026-12-22 휴대폰에서 넓은 표가 화면 밖으로 밀려나던 것을 표 안에서만 옆으로 밀리게 함 */
+  function wideTables(){
+    if(window.innerWidth>768) return;
+    [].forEach.call(document.querySelectorAll('table:not(.fe-tb)'),function(t){
+      var p=t.parentElement, q=p; if(!p||!t.offsetWidth) return;
+      while(q&&q!==document.body){ if(/auto|scroll|hidden|clip/.test(getComputedStyle(q).overflowX)) return; q=q.parentElement; }
+      var cs=getComputedStyle(p);
+      if(t.offsetWidth<=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+1) return;
+      var d=document.createElement('div'); d.style.cssText='overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%';
+      p.insertBefore(d,t); d.appendChild(t);
+    });
+    /* 줄바꿈을 막아 둔 긴 단추·링크가 화면 밖으로 나가면 줄을 바꾼다 */
+    var W=document.documentElement.clientWidth;
+    [].forEach.call(document.querySelectorAll('a,span,button'),function(e){
+      var r=e.getBoundingClientRect(); if(r.width<W*0.6||r.right<=W+1||getComputedStyle(e).whiteSpace!=='nowrap') return;
+      e.style.whiteSpace='normal';
+    });
+  }
+  /* 작성례의 긴 글 칸은 글이 잘리지 않게 높이를 늘린다 */
+  function tallText(){
+    [].forEach.call(document.querySelectorAll('.fe textarea'),function(t){
+      if(t.clientHeight&&t.scrollHeight>t.clientHeight+4) t.style.height=(t.scrollHeight+6)+'px';
+    });
+  }
+  function fit(){ feCols(); wideTables(); tallText(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fit); else fit();
+  document.addEventListener('toggle',function(){ setTimeout(function(){ wideTables(); tallText(); },0); },true);
+  document.addEventListener('click',function(e){ if(e.target&&e.target.closest&&e.target.closest('.fold-btn,#allBtn')) setTimeout(function(){ wideTables(); tallText(); },30); });
+  function all(){ alignHead(); setTop(); fit(); }
   all();
   if(window.ResizeObserver) new ResizeObserver(setTop).observe(hd);
   var t; window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(all,60); });
