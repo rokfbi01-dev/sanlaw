@@ -340,6 +340,9 @@ tr.pl-row td:last-child{min-width:220px;}
 @media (max-width:560px){.ty-from{font-size:13.5px;}.ty-fromback{width:100%;}}
 @media print{.ty-from{display:none !important;}}
 .chk-blue{color:#1565c0;font-weight:700;}
+/* 2026-12-22 휴대폰에서 고르는 칸·금액 칸이 상자 밖으로 나가던 것 */
+@media (max-width:600px){.scene .line select{max-width:100%;}#so_adBox .mhw{display:block;width:100%;}#so_adBox .mhw input.amt{width:100%;max-width:100%;box-sizing:border-box;}}
+@media screen{.sxd-w{white-space:normal !important;}}
 .chk-box{display:inline-block;max-width:100%;margin:0 0 0 6px;vertical-align:middle;background:#eef5fb;border:1px solid #c9dcef;border-left:4px solid #4f86bd;border-radius:7px;padding:2px 9px;font-size:12.5px;line-height:1.6;color:#1565c0;font-weight:700;}
 @media print{.chk-box{background:#fff;}}
 .ty-from .ty-fromhint{flex-basis:100%;font-size:13px;line-height:1.6;color:#33507a;}
@@ -3371,9 +3374,21 @@ tr.pl-row td:last-child{min-width:220px;}
   <!-- ===== 민사 소장·신청서 (풀기능) ===== -->
   <div class="scene" id="scene-소장">
     <button class="back" onclick="goMenu()">‹ 메인메뉴</button>
-    <h2 class="stitle">민사 소장·신청서 <small>인지대·송달료 자동 · 보수 Ⅶ-1①</small></h2>
+    <h2 class="stitle" id="so_title">민사 소장·신청서 <small>인지대·송달료 자동 · 보수 Ⅶ-1①</small></h2>
 
     <div class="card blue"><h2>① 소장 정보</h2><div class="body">
+      <div id="so_adBox" style="display:none;margin:0 0 10px;padding:10px 12px;background:#eaf5fc;border:1px solid #9cc9e6;border-radius:8px;">
+        <div style="font-weight:700;color:#1565c0;margin-bottom:4px;">행정소송은 「무엇을 다투는지」에 따라 소가가 정해집니다 <span class="law" title="민사소송 등 인지규칙 제17조 — 행정소송의 소가는 1. 조세 기타 공법상의 금전 등의 납부를 명한 처분의 무효확인·취소는 면하거나 환급받을 가액의 3분의 1(가액 30억원 한도), 2. 체납처분취소는 세액을 한도로 한 목적물건 가액의 3분의 1(30억원 한도), 3. 금전지급청구는 청구금액, 4. 그 밖의 소송은 비재산권을 목적으로 하는 소송으로 본다">인지규칙 §17</span><span class="tag A">A</span></div>
+        <div class="line"><span class="lbl">① 무엇을 다투십니까?</span><select id="so_adKind" onchange="soAdCalc()" style="max-width:100%;">
+          <option value="np">영업정지·면허취소·징계·허가 거부 등 (돈이 아닌 결정)</option>
+          <option value="tax">과징금·세금·부담금·환수금 등 (돈을 내라는 결정)</option>
+          <option value="seize">압류 등 체납처분</option>
+          <option value="pay">보상금·급여 등 돈을 달라는 소송</option></select></div>
+        <div class="line" id="so_adL1" style="display:none;"><span class="lbl" id="so_adN1">② 금액(원)</span><input type="number" class="amt" id="so_adAmt" placeholder="0" oninput="soAdCalc()"></div>
+        <div class="line" id="so_adL2" style="display:none;"><span class="lbl">③ 압류된 재산의 값(원)</span><input type="number" class="amt" id="so_adAmt2" placeholder="0" oninput="soAdCalc()"></div>
+        <div id="so_adCalc" style="padding:8px 0 2px;font-size:13px;line-height:1.7;"></div>
+        <div id="so_adStay" class="hint" style="display:block;line-height:1.7;"></div>
+      </div>
       <div class="line"><span class="lbl">소가(소송물가액, 원)</span><input type="number" class="amt" id="so_sga" placeholder="0" oninput="calcLawsuit()"><span class="hint">비워 두시면 <b>5천만원</b>으로 보아 계산합니다<span class="law" title="법무사 보수기준 제23조제1항 후단 — 이 경우 소송물가액이 없거나 소송물가액을 산정할 수 없는 경우에는 5천만원으로 한다.">§23① 후단</span><span class="tag A">A</span> — 이때 기본보수는 첫째 표 <b>580,000원</b>·둘째 표 <b>262,000원</b>입니다. <span style="color:#575041;">(인지·송달료는 실제 소가로 따로 계산됩니다)</span></span></div>
       <div class="line" style="border:none;padding-bottom:0;"><span class="lbl"></span><details style="width:100%;background:#fdf6e8;border:1px solid #e8dcc0;border-radius:6px;padding:8px 10px;"><summary style="cursor:pointer;font-weight:800;color:var(--gold-d);">📋 이 화면으로 계산되는 서류 — 보수기준 §23① 전체 보기</summary><div style="margin-top:8px;line-height:1.85;font-size:13px;"><b>■ 첫째 표 (보수표 Ⅶ-1① · 3천만원까지 560,000원~)</b><br>소장(상소장) · 항고장 · 답변서 · 준비서면 · 증거신청서 · 화해신청서 · 고소·고발장 · 항고·상소이유서 · 보전처분·집행·비송사건의 신청서 · 회생절차 개시신청서 · 회생채권신고서 · 채권조사확정재판 신청서 · 간이회생절차 개시신청서 · 파산신청서 · 지급명령 · 조정신청서<br><span class="hint">▸ 위 서류는 <b>모두 이 화면</b>에서 계산하십시오. 소가만 넣으시면 같은 표로 산정됩니다.<br>▸ <b>보전처분</b>(가압류·가처분)은 인지·송달료가 달라 <b>전용 화면</b>이 따로 있습니다.<br>▸ <b>개인</b>회생·개인파산은 §24의1 <b>별도 표(Ⅷ)</b>입니다 — 「개인회생」·「개인파산·면책」 화면을 쓰십시오.</span><br><br><b>■ 둘째 표 (보수표 Ⅶ-1② · 3천만원까지 260,000원~)</b><br>공시최고 · 소송비용확정신청서 · 민사신청 · 가사신청 · 형사신청 · 소년신청(보전신청 제외) · 그 밖에 문안을 요하는 서류<br><span class="hint">▸ <b>민사신청 48종</b>은 「민사 신청사건(기타)」 화면에 목록으로 들어 있습니다.<br>▸ <b>가사비송 심판청구</b>(상속포기·양육비·친권자 지정 등)와 <b>가족관계등록비송</b>(개명·등록부 정정)은 「비송사건의 신청서」로서 <b>첫째 표</b>입니다. 협의이혼 의사확인 신청처럼 비송사건이 아닌 가사신청만 둘째 표입니다. 모두 전용 화면을 쓰십시오.<br>▸ <b>형사·소년신청</b>은 아래 표를 「둘째 표」로 바꿔 계산하십시오.</span><br><br><b>■ 문안을 요하지 않는 서류 (보수표 Ⅶ-2 · 1건당 40,000원)</b><br>기일변경·지정신청서 · 판결확정·송달증명신청서 · 집행문부여신청서 · 정식재판청구서 · 기록열람신청서 · 도면<br><span class="hint">▸ 「문안 不요 서류」 화면에서 건수만 넣으시면 됩니다.</span><br><br><span class="hint">※ 소송물가액이 <b>없거나 산정할 수 없으면 5천만원</b>으로 봅니다(§23① 후단). 위 소가 칸을 비워 두시면 그대로 적용됩니다.</span><br><br><b>■ 사건이 유난히 무거운 경우 — 특례 가산보수 (§24② · 2026.8.20. 신설)</b><br><span class="hint">건설·의료·지식재산권·환경 손해배상, 채권자대위·사해행위취소, 주주권확인·이사해임·총회결의무효확인, <b>법인</b>파산·<b>법인</b>회생, 교회·사찰·종중 분쟁, 상속인 5인 이상 상속재산분할·유류분, 유치권·법정지상권 다툼 집행, 당사자 5인 이상·승계집행문 건물철거·토지인도 집행, 법인 관련 임시지위 가처분, 미등기건물 보전처분·강제집행<br>▸ 위 <b>10가지 사건</b>에 해당하고 통상보다 품이 훨씬 많이 들면, 의뢰인과 <b>미리 협의</b>하여 기본보수의 <b>250%까지</b> 더 받을 수 있습니다. 아래 「특례 가산보수」에서 고르십시오.<br>▸ 이때 법무사는 <b>어느 호에 해당하는지·어떻게 계산했는지·왜 더 받아야 하는지</b>를 반드시 설명해야 합니다(§24② 후단).<br>▸ <b>개인</b>파산·<b>개인</b>회생은 제4호의 「법인」에 해당하지 않아 이 가산을 쓸 수 없습니다.</span></div></details></div><div class="line"><span class="lbl">보수 산정표</span><select id="so_tbl" onchange="calcLawsuit()"><option value="1" selected>첫째 표 Ⅶ-1① — 소장·답변서·준비서면·항고장·이유서·고소장·회생/파산 신청서 등</option><option value="2">둘째 표 Ⅶ-1② — 공시최고·소송비용확정·민사/가사/형사/소년 신청 등</option></select><span class="hint">서류 종류에 맞는 표를 고르십시오 <span class="law" title="법무사보수기준 §23① — 문안을 요하는 서류의 작성에 관한 기본보수는 두 개의 표로 나뉜다">§23①</span></span></div><div class="line"><span class="lbl">작성 서류</span><select id="so_doc" onchange="calcLawsuit()"><option value="inji" selected>인지 붙이는 서류 — 소장·상소장·지급명령·조정신청·제소전화해</option><option value="none">인지 없는 서류 — 답변서·준비서면·증거신청서·상소이유서·고소·고발장</option></select><span class="hint">답변서·준비서면에는 <b>인지를 붙이지 않습니다</b> <span class="law" title="민사소송 등 인지법은 소장(§2)·항소장·상고장(§3)·반소장(§4)·청구변경(§5)·재심소장(§6)·지급명령(§7의2)·신청서(§9)·소송비용액확정 등(§10)에 인지를 붙이도록 정하고 있을 뿐, 답변서·준비서면·증거신청서에는 인지 규정이 없습니다.">민사소송 등 인지법</span></span></div><div class="line"><span class="lbl">사건유형</span><select id="so_type" onchange="calcLawsuit()">
         <option value="sm">1심 소액사건</option>
@@ -3383,7 +3398,10 @@ tr.pl-row td:last-child{min-width:220px;}
         <option value="hg">민사 항고·재항고</option>
         <option value="hw">제소전화해사건</option>
         <option value="jo">민사 조정사건</option>
-        <option value="jd">지급명령(독촉)</option></select></div>
+        <option value="jd">지급명령(독촉)</option>
+        <option value="ad1">행정소송 1심</option>
+        <option value="ad2">행정소송 항소심</option>
+        <option value="ad3">행정소송 상고심</option></select></div>
       <div id="so_smWarn" style="display:none;margin:6px 0;padding:8px 10px;background:#fdeaea;border:1px solid var(--seal-soft);border-radius:6px;font-size:12.5px;color:var(--seal);">
         ⚠ <b>소액사건 소가 초과</b> — 소액사건은 소가 <b>3,000만원 이하</b>에 한합니다(소액사건심판법). 현재 소가가 이를 초과하므로 <b>「1심 단독·합의사건」</b> 선택을 권합니다(송달료 15회분 적용). 인지대는 사건유형과 무관하게 동일합니다.</div>
       <div id="so_noInjiWarn" style="display:none;margin:6px 0;padding:8px 10px;background:#f0f7f0;border:1px solid #9fd6a8;border-radius:6px;font-size:12.5px;line-height:1.6;">✓ <b>인지를 붙이지 않는 서류</b>입니다. 인지대·송달료를 <b>0원으로 두었습니다</b>. <span class="tag A">A</span><br>· 「민사소송 등 인지법」은 <b>소장(§2)·항소장·상고장(§3)·반소장(§4)·청구변경(§5)·재심소장(§6)·지급명령(§7의2)·신청서(§9)·소송비용액확정 등(§10)</b>에만 인지를 정하고 있습니다.<br>· <b>답변서·준비서면·증거신청서·상소이유서·고소·고발장</b>에는 인지 규정이 없습니다.<br>· <b>보수는 그대로 §23① 첫째 표</b>가 적용됩니다(같은 표의 서류 목록에 들어 있습니다).<br>· <span class="chk-blue">송달료가 따로 드는 사정이 있으면 아래 칸에 직접 넣으십시오.</span></div><div id="so_hgWarn" style="display:none;margin:6px 0;padding:8px 10px;background:#fdeaea;border:1px solid var(--seal-soft);border-radius:6px;font-size:12.5px;color:var(--seal);line-height:1.6;">
@@ -3449,7 +3467,7 @@ tr.pl-row td:last-child{min-width:220px;}
     <div class="card green"><h2>④ 안내</h2><div class="body">
       <div class="docs">
         <b>인지대</b> — 소가별 누진(1심), 항소 ×1.5, 상고 ×2, 제소전화해 ×1/5, 조정·지급명령 ×1/10, 전자소송 10% 할인, 100원 미만 절사<br>
-        <b>송달료</b> — 당사자수 × 회차 × <b>상단 단가</b> (소액10·단독합의15·항소12·상고8·항고5·화해4·조정5·독촉6회)<br>
+        <b>송달료</b> — 당사자수 × 회차 × <b>상단 단가</b> (소액10·단독합의15·항소12·상고8·항고5·화해4·조정5·독촉6회 / <b>행정소송</b> 1심10·항소10·상고8회)<br>
         <b>주의</b> — 답변서·준비서면은 인지대가 없으므로 인지대 0으로 수정하세요. 송달료 회차는 법원별 조견표로 재확인 권장 [B].
       </div>
     </div></div>
@@ -4597,6 +4615,7 @@ const SCENARIO={
  "해산·청산종결·계속":{cat:'corp',full:'corpChange',ref:'Ⅱ-4(4) 120,000'},
  // 민사·비송·기타
  "소장·답변서·준비서면":{cat:'civil',full:'lawsuit',ref:'Ⅶ-1① 첫째 표'},
+ "행정소송(소장·항소장·상고장)":{cat:'civil',full:'adminSuit',ref:'Ⅶ-1① 첫째 표'},   /* 2026-12-22 추가 */
  "부동산가압류":{cat:'civil',full:'attach',ref:'Ⅶ-1①'},
  "채권가압류":{cat:'civil',full:'attachClaim',ref:'Ⅶ-1①'},
  "유체동산가압류":{cat:'civil',full:'attachGoods',ref:'Ⅶ-1①'},
@@ -5297,6 +5316,7 @@ function _doOpenScenario(name){
   else if(SCENARIO[name].full==='mortgageCancel'){document.getElementById('scene-근저당말소').classList.add('active');calcMortCancel();}
   else if(SCENARIO[name].full==='mortgageAdd'){document.getElementById('scene-담보권추가설정').classList.add('active');calcMortgageAdd();}
   else if(SCENARIO[name].full==='lawsuit'){document.getElementById('scene-소장').classList.add('active');document.getElementById('so_type').value='sm';calcLawsuit();}
+  else if(SCENARIO[name].full==='adminSuit'){document.getElementById('scene-소장').classList.add('active');document.getElementById('so_type').value='ad1';calcLawsuit();}
   else if(SCENARIO[name].full==='payorder'){document.getElementById('scene-소장').classList.add('active');document.getElementById('so_type').value='jd';calcLawsuit();}
   else if(SCENARIO[name].full==='attach'){document.getElementById('scene-부동산가압류').classList.add('active');calcAttach();}
   else if(SCENARIO[name].full==='injunction'){document.getElementById('scene-가처분').classList.add('active');calcInjunction();}
@@ -6932,6 +6952,48 @@ const SU_APPEAL=function(t){
     tail:SU_TAIL
   };
 };
+/* 행정소송 — 행정소송법 §8②·§9·§13·§18·§20, 민사소송 등 인지규칙 §17·§18의2 [A] 2026-12-22 */
+CDOC3.suit_ad1={
+  lead:'<div class="note" style="margin:6px 0 10px;"><b>이런 절차입니다</b> — 구청·시청 같은 관공서의 결정(처분)을 취소해 달라고 법원에 내는 소송입니다.'
+    +'<br><b>⏰ 기한</b> — 결정을 안 날(보통 통지서를 받은 날)부터 <b>90일</b>, 결정이 있은 날부터 <b>1년</b> 안에 내야 합니다. 행정심판을 거쳤으면 <b>재결서를 받은 날부터 90일</b>입니다<span class="law" title="행정소송법 제20조제1항·제2항 — 취소소송은 처분등이 있음을 안 날부터 90일 이내에 제기하여야 한다. 행정심판청구가 있은 때의 기간은 재결서의 정본을 송달받은 날부터 기산한다. 처분등이 있은 날부터 1년을 경과하면 이를 제기하지 못한다">행정소송법 §20</span>.'
+    +'<br><b>먼저 거쳐야 하는 절차</b> — 운전면허 처분, 세금, 공무원 징계는 <b>행정심판·심판청구·소청심사를 먼저</b> 거쳐야 소송을 낼 수 있습니다<span class="law" title="행정소송법 제18조제1항 단서 — 다른 법률에 행정심판의 재결을 거치지 아니하면 취소소송을 제기할 수 없다는 규정이 있는 때 / 도로교통법 제142조 · 국세기본법 제56조 · 지방세기본법 제98조 · 국가공무원법 제16조">행정소송법 §18①</span>.'
+    +'<br><b>상대방과 내는 곳</b> — 피고는 「○○구」가 아니라 통지서에 이름이 찍힌 <b>기관장(○○구청장)</b>이고<span class="law" title="행정소송법 제13조제1항 — 취소소송은 다른 법률에 특별한 규정이 없는 한 그 처분등을 행한 행정청을 피고로 한다">행정소송법 §13①</span>, 서울은 서울행정법원, 그 밖의 지역은 그 관공서가 있는 곳의 지방법원 본원에 냅니다<span class="law" title="행정소송법 제9조제1항 — 취소소송의 제1심관할법원은 피고의 소재지를 관할하는 행정법원으로 한다">행정소송법 §9①</span>.</div>',
+  client:[
+    {who:'다투려는 결정에 관한 서류', items:[
+      d3i('<b>처분서(통지서)</b>','영업정지 통지서, 과징금 부과서, 면허취소 결정통지서 등 — 처분 이유가 적힌 쪽까지',''),
+      d3i('<b>통지서를 받은 날</b>을 알 수 있는 것','우편봉투, 배달 기록 — 90일을 세는 기준입니다',''),
+      d3i('<b>사전통지서</b>와 냈던 <b>의견제출서</b> <span class="hint">(있으면)</span>','절차를 지켰는지 살피는 자료입니다',''),
+      d3i('<b>행정심판 재결서</b>(소청 결정서, 조세심판 결정서) <span class="hint">(거쳤으면)</span>','받은 날도 함께 알려 주십시오','<a href="https://www.simpan.go.kr" target="_blank" rel="noopener">온라인행정심판</a>')
+    ]},
+    {who:'결정이 잘못되었다는 자료 — 있는 대로 전부', items:[
+      d3i('<b>사실이 다르다는 자료</b>','사진·영상, 거래 기록, 함께 있던 사람의 사실확인서',''),
+      d3i('<b>처분이 지나치다는 자료</b>','매출·고정비 자료, 가족관계증명서, 위반 뒤 고친 내용, 표창·교육 이수증',LKC.famRel),
+      d3i('<b>관공서가 가진 조사 자료</b>','정보공개청구로 받아 둡니다','<a href="https://www.open.go.kr" target="_blank" rel="noopener">정보공개포털</a>')
+    ]}
+  ].concat(SU_PARTY.slice(0,2)).concat(SU_PARTY.slice(3,4)),
+  office:[
+    d3i('<b>소장</b>','청구취지(어느 날의 어떤 처분을 취소한다)와 청구원인을 정리하고 증거에 번호(갑 제1호증…)를 붙입니다',''),
+    d3i('<b>집행정지 신청서</b> <span class="hint">(필요하면)</span>','소장을 냈다고 처분이 저절로 멈추지 않습니다. 급하면 함께 냅니다<span class="law" title="행정소송법 제23조제1항 — 취소소송의 제기는 처분등의 효력이나 그 집행 또는 절차의 속행에 영향을 주지 아니한다">행정소송법 §23①</span>',''),
+    d3i('<b>준비서면</b> · <b>증거신청서</b>','인지는 붙이지 않습니다',''),
+    d3i('<b>인지·송달료 납부</b> · <b>법원 제출 대행</b>(보수표 Ⅸ-8)','','')
+  ],
+  where:'처분을 한 관공서 소재지의 행정법원(서울행정법원) 또는 지방법원 본원 — '+LKC.ecfs+'으로도 낼 수 있습니다',
+  attach:[
+    ['소장 1부 + 부본(종이로 낼 때 피고 수만큼)','사무소 작성','행정소송법 §8② · 민사소송법 §248·§249'],
+    ['처분서 사본, 재결서 사본(행정심판을 거쳤으면)','의뢰인','행정소송법 §18·§20'],
+    ['중요한 증거의 사본(갑호증)','의뢰인','민사소송규칙 §63②'],
+    SU_FEE('인지(소가 기준, 전자 10% 감액) · 송달료 10회분 × 당사자 수','민사소송 등 인지법 §1·§2·§16 · 인지규칙 §17·§18의2 · 재일 87-4 별표1')
+  ],
+  law:'행정소송법 §8·§9·§13·§18·§20·§23, 민사소송법 §248·§249, 민사소송 등 인지규칙 §17·§18의2',
+  book:'행정소송법 조문, 「송달료규칙의 시행에 따른 업무처리요령」(재일 87-4) 별표1',
+  tail:SU_TAIL
+};
+const AD_APPEAL=function(t){ const o=SU_APPEAL(t);
+  o.lead=o.lead.replace(/<\/div>$/,'<br>행정소송의 '+(t==='hs'?'항소':'상고')+'도 민사소송법의 규정을 그대로 따릅니다<span class="law" title="행정소송법 제8조제2항 — 행정소송에 관하여 이 법에 특별한 규정이 없는 사항에 대하여는 법원조직법과 민사소송법 및 민사집행법의 규정을 준용한다">행정소송법 §8②</span>.</div>');
+  o.attach=o.attach.map(function(r){return r.map(function(c){return String(c).replace('송달료 12회분','송달료 10회분');});});
+  o.law='행정소송법 §8②, '+o.law; return o; };
+CDOC3.suit_ad2=AD_APPEAL('hs');
+CDOC3.suit_ad3=AD_APPEAL('sg');
 CDOC3.suit_hs=SU_APPEAL('hs'); CDOC3.suit_sg=SU_APPEAL('sg'); CDOC3.suit_hg=SU_APPEAL('hg');
 
 /* 제소전화해 */
@@ -12712,11 +12774,11 @@ function genericInjiX(def,sga,e,party){
   if(why.length) r.note='(정액 '+v.toLocaleString()+'원 × '+why.join(' × ')+(e?' · 전자10%':'')+')';
   return r;
 }
-function injiBase(sga){let v;if(sga<1e7)v=sga*0.005;else if(sga<1e8)v=sga*0.0045+5000;else if(sga<1e9)v=sga*0.004+55000;else v=sga*0.0035+555000;return v;}
+function injiBase(sga){let v;if(sga<1e7)v=sga*50/10000;else if(sga<1e8)v=sga*45/10000+5000;else if(sga<1e9)v=sga*40/10000+55000;else v=sga*35/10000+555000;return v;} /* 2026-12-22 정정 — 소수 곱셈(×0.0045)의 끝수 오차로 소가 5천만원 등에서 100원 적게 나오던 것을 정수 계산으로 */
 /* 송달료 예납 회차 — 「송달료규칙의 시행에 따른 업무처리요령」(재일 87-4) 별표1 [A]
    단가는 상단 입력값(songUnit) 단일 출처 — 2026.7.1.~ 5,640원
    소액10 · 단독/합의15 · 항소12 · 상고8 · 항고/재항고5 · 조정5 · 지급명령6 / 제소전화해4 [확인필요] */
-const SONG_CNT={sm:10,dan:15,hs:12,sg:8,hg:5,hw:4,jo:5,jd:6};
+const SONG_CNT={sm:10,dan:15,hs:12,sg:8,hg:5,hw:4,jo:5,jd:6,ad1:10,ad2:10,ad3:8};   /* ad — 행정소송 1심(구단·구합)·항소(누)·상고(두): 재판예규 제1950호 별표1 [A] 2026-12-22 */
 // 전자소송 포털 민사 신청사건 종류 [라벨, 인지(종이기준), 송달회차기본] — 인지 전자 시 ×0.9 자동
 /* 민사 신청사건 [라벨, 인지(종이기준), 송달회차] — 「민사접수서류에 붙일 인지액 및 그 편철방법 등에 관한 예규」 별표
    ★ 「민사소송 등 인지법」 §9② — 법률 제10860호(2011.7.18. 공포, 2011.10.19. 시행) 신설 [A]
@@ -12754,10 +12816,39 @@ const MISC_APPS=[
                     → calcLawsuit에서 자동계산 정지·직접입력
    전자문서 제출 10분의 9: §16 (법률 제10860호, 2011.7.18. 신설·공포일 시행)
      ★ §16②는 「제3조부터 제10조까지」만 준용 → §11 항고장은 전자 감액 대상 아님 */
-const INJI_MULT={sm:1,dan:1,hs:1.5,sg:2,hg:1,hw:0.2,jo:0.1,jd:0.1};
+const INJI_MULT={sm:1,dan:1,hs:1.5,sg:2,hg:1,hw:0.2,jo:0.1,jd:0.1,ad1:1,ad2:1.5,ad3:2};   /* 행정소송도 인지법 §1에 따라 같은 인지 — 항소 1.5배·상고 2배(§3) */
+/* ── 행정소송 (2026-12-22 마스터님 지시) ── 소가: 민사소송 등 인지규칙 §17·§18의2 [A] */
+let _soAuto=null;
+const soIsAd=function(t){return /^ad[123]$/.test(t);};
+function soAdCalc(noCalc){
+  const k=document.getElementById('so_adKind').value, a=val('so_adAmt'), b=val('so_adAmt2'), W=function(n){return Math.floor(n).toLocaleString()+'원';}, CAP=3e9;
+  const L1=document.getElementById('so_adL1'), L2=document.getElementById('so_adL2');
+  L1.style.display=(k==='np')?'none':''; L2.style.display=(k==='seize')?'':'none';
+  document.getElementById('so_adN1').textContent=(k==='pay')?'② 청구하는 금액(원)':(k==='seize')?'② 밀린 세금(원)':'② 취소받을 금액(원)';
+  let v=0, t='';
+  if(k==='np'){ v=5e7; t='소가 = <b>50,000,000원</b> — 돈으로 따질 수 없는 소송은 이 금액으로 봅니다 <span class="law" title="민사소송 등 인지규칙 제18조의2 — 비재산권을 목적으로 하는 소송의 소가는 5천만 원으로 한다">인지규칙 §18의2</span>'; }
+  else if(k==='pay'){ v=a; t=a>0?'소가 = 청구금액 <b>'+W(a)+'</b>':''; }
+  else { const base=(k==='seize')?((a>0&&b>0)?Math.min(a,b):0):a, c=Math.min(base,CAP); v=Math.floor(c/3);
+    if(base>0) t=(k==='seize'?'밀린 세금과 압류된 재산의 값 중 적은 금액 ':'취소받을 금액 ')+W(base)+(base>CAP?' → 한도 3,000,000,000원':'')+' × 1/3 = 소가 <b>'+W(v)+'</b>'; }
+  document.getElementById('so_adCalc').innerHTML=t||'<span class="chk-blue">금액을 넣으시면 소가가 아래 칸에 자동으로 들어갑니다.</span>';
+  _soAuto=v; document.getElementById('so_sga').value=v>0?v:'';
+  if(!noCalc) calcLawsuit();
+}
+/* 사건유형이 행정소송이면 도움 칸을 펴고, 다른 유형으로 옮기면 자동으로 넣은 소가를 지운다 */
+function soAdSync(ty){
+  const box=document.getElementById('so_adBox'), on=soIsAd(ty), was=box.style.display!=='none', T=document.getElementById('so_title');
+  if(on){
+    document.getElementById('so_adStay').innerHTML='급한 처분이면 <b>집행정지 신청</b>을 함께 냅니다 — 인지 2,000원(전자 1,800원) + 송달료 '+Math.max(1,val('so_party'))+'인 × 2회 × '+songUnit().toLocaleString()+'원 = '+(Math.max(1,val('so_party'))*2*songUnit()).toLocaleString()+'원이 <b>따로</b> 듭니다(아래 합계에 들어 있지 않습니다) <span class="law" title="민사소송 등 인지법 제9조 — 「행정소송법」에 따른 집행정지의 신청 2,000원 / 「송달료규칙의 시행에 따른 업무처리요령」 별표1 — 행정신청 2회분">인지법 §9 · 재일 87-4 별표1</span>';
+    if(!was){ box.style.display='block'; T.innerHTML='행정소송 소장·항소장·상고장 <small>인지대·송달료 자동 · 보수 Ⅶ-1①</small>'; soAdCalc(true); }
+  } else if(was){
+    box.style.display='none'; T.innerHTML='민사 소장·신청서 <small>인지대·송달료 자동 · 보수 Ⅶ-1①</small>';
+    if(_soAuto!==null&&val('so_sga')===_soAuto) document.getElementById('so_sga').value=''; _soAuto=null;
+  }
+}
 function calcLawsuit(fromEdit){
-  const sga=val('so_sga');
   const ty=document.getElementById('so_type').value;
+  soAdSync(ty);
+  const sga=val('so_sga');
   const party=Math.max(1,val('so_party'));
   document.getElementById('so_smWarn').style.display=(ty==='sm'&&sga>3e7)?'block':'none';
   if(!fromEdit){
