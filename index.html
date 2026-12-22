@@ -1072,9 +1072,14 @@ header,footer{position:fixed;z-index:10001}main{overscroll-behavior-y:auto}.card
 }
 
 /* 2026-11-29 업무 14분야를 첫 화면에 바로 — 누르면 그 자리에서 업무카드 목록 */
-.grid .card:nth-child(13){--wash:#97e0ec;--light:#d7f5f9;--accent:#007889}.grid .card:nth-child(14){--wash:#ffba9e;--light:#ffe6d9;--accent:#b65330}.grid .card:nth-child(15){--wash:#cbdf91;--light:#f0f5d8;--accent:#637e24}
+.grid .card:nth-child(13){--wash:#97e0ec;--light:#d7f5f9;--accent:#007889}.grid .card:nth-child(14){--wash:#d7c5ff;--light:#f1eaff;--accent:#7445bd}.grid .card:nth-child(15){--wash:#a3e7c1;--light:#dff6e8;--accent:#147745}.grid .card:nth-child(16){--wash:#a8d7ff;--light:#e3f1ff;--accent:#226bb0}.grid .card:nth-child(17){--wash:#ffba9e;--light:#ffe6d9;--accent:#b65330}.grid .card:nth-child(18){--wash:#cbdf91;--light:#f0f5d8;--accent:#637e24}
 /* 세로가 낮은 노트북(1366×768 등)은 5칸 3줄로 — 글씨가 덜 줄어듦. 세로가 넉넉하면 4칸(제목 한 줄) */
-@media(min-width:1100px) and (max-height:900px){.cases .grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+/* 2026-12-22 업무 단추 18개(국가유공자·보훈, 집·땅 인허가, 회사 인증·공공입찰 추가) — 낮은 노트북은 6칸 3줄, 세로가 넉넉하면 5칸 4줄(마지막 줄 3개 가운데)로 글씨를 크게 */
+@media(min-width:1100px) and (max-height:900px){.cases .grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}.cases .grid .card.card{padding-left:20px!important;padding-right:20px!important}}
+@media(min-width:1100px) and (min-height:901px),(min-width:900px) and (max-width:1099px){.cases .grid{grid-template-columns:repeat(10,minmax(0,1fr))!important}.cases .grid .card.card{grid-column:span 2;padding-left:20px!important;padding-right:20px!important}.cases .grid .card:nth-child(16).card{grid-column:3/span 2}}
+/* 휴대폰·태블릿은 한 줄(2칸)이 늘어난 만큼 타원 높이를 조금 낮춰 글씨 크기를 그대로 지킴 */
+@media (min-width:601px) and (max-width:899px){.shell:not(.large) .grid .card.card{min-height:54px!important;padding-top:3px!important;padding-bottom:3px!important}}
+@media (max-width:600px){.shell:not(.large) .grid .card.card{min-height:38px!important;padding-top:1px!important;padding-bottom:1px!important}}
 .cases .grid .card strong{word-break:keep-all}
 .cases .card .soon{display:inline-block;white-space:nowrap;margin-left:6px;font-style:normal;font-size:.7em;font-weight:700;line-height:1.5;padding:0 6px;border-radius:999px;background:#2f7d5b;color:#fff;vertical-align:.12em}   /* 준비중: 녹색 */
 .cases .disc{margin:0 0 10px;padding:8px 13px;background:#ffffff1c;border-left:3px solid #e9d8b4;border-radius:0 8px 8px 0;color:#eef2f7;font-size:clamp(12px,min(.95vw,1.5dvh),14px);line-height:1.6;word-break:keep-all}
@@ -1210,7 +1215,7 @@ header .brand .toggle[aria-pressed="true"]{background:#53739a}
 @media print{.bizpanel{display:none!important}}
 </style><div class="shell"><header><div class="inner"><div class="brand"><img src="data:image/png;base64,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" alt=""> <span>산 <b>법무사</b> 김재섭 행정사 사무소</span><button class="toggle" aria-label="업무 글자 크기 변경" >가±</button><span class="topacts"><a class="topphone" aria-label="상담 전화 010-3748-0825" href="tel:01037480825"><span>상담 전화 </span><b>010-3748-0825</b></a><a class="toptax" href="#tax-partner">세무 상담 안내</a></span></div><nav><a style="--c:#405e80" href="#top">홈</a><a style="--c:#39775c" href="tools-calculator.html">비용계산</a><a style="--c:#38729b" href="#gov-links">유용사이트</a><a style="--c:#725781" href="column.html">칼럼</a><a style="--c:#9b5441" href="#location">오시는 길</a></nav></div></header>
 <main><article><div class="hero"><div class="kicker">검찰 33년 · 법무사 · 행정사</div><h1>33년 검찰 실무의 눈으로,<br><em>쟁점부터 서류 한 장까지</em><br class="headline-break"> 상세히 살핍니다.</h1><p class="desc">민사·가사·상속·등기·행정심판·법인 설립과 등기까지,<br>두 자격으로 한 사무소에서 준비해 드립니다.</p><div class="scene"><span class="justice art mirror"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 746"><g opacity=".62" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#f2deb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M118 78 L118 52" /><path d="M40 78 L196 78" /><circle cx="118" cy="74" r="6" fill="#f2deb0" /><path d="M44 80 L22 160 M44 80 L66 160" /><path d="M192 80 L170 160 M192 80 L214 160" /><path d="M12 160 Q44 190 76 160 Z" fill="#f2deb0" fill-opacity=".55" /><path d="M160 160 Q192 190 224 160 Z" fill="#f2deb0" fill-opacity=".55" /></g><g fill="#f2deb0"><circle cx="218" cy="150" r="27" /><path d="M200 132 Q218 104 240 128 Q246 112 230 104 Q206 98 198 120 Z" /><rect x="209" y="172" width="18" height="20" rx="6" /><path d="M190 206 Q150 150 128 92 L116 84 L110 96 Q132 158 176 228 Z" /><path d="M186 196 Q218 186 252 198 Q272 230 268 300 Q292 420 300 560 Q306 640 314 690 L130 690 Q140 620 146 540 Q150 420 168 300 Q166 240 186 196 Z" /><path d="M252 214 Q286 250 282 300 L262 316 Q262 276 238 244 Z" /><rect x="236" y="262" width="58" height="76" rx="4" transform="rotate(-12 265 300)" fill-opacity=".9" /><rect x="104" y="690" width="232" height="26" rx="3" /><rect x="84" y="716" width="272" height="30" rx="3" /></g><g fill="none" stroke="#1d2b40" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"><path d="M206 250 Q200 420 182 680" /><path d="M232 256 Q240 430 236 682" /><path d="M254 330 Q274 470 282 684" /><path d="M186 330 Q168 480 160 684" /><path d="M190 236 Q222 252 256 236" /></g></g></svg><span class="seal">長毋相忘</span></span><span class="court art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420"><g opacity=".36" xmlns="http://www.w3.org/2000/svg"><g fill="#f2deb0"><path d="M110 128 L600 26 L1090 128 Z" fill-opacity=".7" /><rect x="96" y="128" width="1008" height="30" /><rect x="120" y="162" width="960" height="10" fill-opacity=".7" /><g fill-opacity=".55"><rect x="150" y="176" width="44" height="190" /><rect x="262" y="176" width="44" height="190" /><rect x="374" y="176" width="44" height="190" /><rect x="486" y="176" width="44" height="190" /><rect x="670" y="176" width="44" height="190" /><rect x="782" y="176" width="44" height="190" /><rect x="894" y="176" width="44" height="190" /><rect x="1006" y="176" width="44" height="190" /></g><rect x="96" y="366" width="1008" height="16" /><rect x="70" y="382" width="1060" height="16" fill-opacity=".8" /><rect x="44" y="398" width="1112" height="22" fill-opacity=".6" /></g></g></svg></span><span class="justice art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 746"><g opacity=".62" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#f2deb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M118 78 L118 52" /><path d="M40 78 L196 78" /><circle cx="118" cy="74" r="6" fill="#f2deb0" /><path d="M44 80 L22 160 M44 80 L66 160" /><path d="M192 80 L170 160 M192 80 L214 160" /><path d="M12 160 Q44 190 76 160 Z" fill="#f2deb0" fill-opacity=".55" /><path d="M160 160 Q192 190 224 160 Z" fill="#f2deb0" fill-opacity=".55" /></g><g fill="#f2deb0"><circle cx="218" cy="150" r="27" /><path d="M200 132 Q218 104 240 128 Q246 112 230 104 Q206 98 198 120 Z" /><rect x="209" y="172" width="18" height="20" rx="6" /><path d="M190 206 Q150 150 128 92 L116 84 L110 96 Q132 158 176 228 Z" /><path d="M186 196 Q218 186 252 198 Q272 230 268 300 Q292 420 300 560 Q306 640 314 690 L130 690 Q140 620 146 540 Q150 420 168 300 Q166 240 186 196 Z" /><path d="M252 214 Q286 250 282 300 L262 316 Q262 276 238 244 Z" /><rect x="236" y="262" width="58" height="76" rx="4" transform="rotate(-12 265 300)" fill-opacity=".9" /><rect x="104" y="690" width="232" height="26" rx="3" /><rect x="84" y="716" width="272" height="30" rx="3" /></g><g fill="none" stroke="#1d2b40" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"><path d="M206 250 Q200 420 182 680" /><path d="M232 256 Q240 430 236 682" /><path d="M254 330 Q274 470 282 684" /><path d="M186 330 Q168 480 160 684" /><path d="M190 236 Q222 252 256 236" /></g></g></svg><span class="seal">和而不同</span></span></div></div>
-<div id="sanSearch" data-gate="chk"></div><section class="cases"><h2>어떤 일로 오셨나요?</h2><p class="disc"><b>[면책 안내]</b> 본 자료는 일반적인 법률정보를 쉽게 전달하기 위한 것으로, 개별 사건에 대한 법률자문이 아닙니다. 구체적 사정에 따라 결과가 달라질 수 있으며, 본 사무실은 이용자가 이 자료만을 토대로 직접 진행한 결과에 대하여 책임을 지지 않습니다. 정확한 판단과 진행은 반드시 전문가 상담을 거치시기 바랍니다.</p><div class="grid"><a class="card cat" href="#biz-deunggi" data-key="deunggi" aria-haspopup="dialog"><strong>등기를 하고 싶어요</strong><small>부동산·법인(상업) 등기</small></a><a class="card cat" href="#biz-bupin" data-key="bupin" aria-haspopup="dialog"><strong>사단·재단법인을 세우려 해요</strong><small>민법·특수법인 허가 및 등기(사단·재단법인)</small></a><a class="card docs" href="sanlaw_등기원인별_준비서류_검색.html"><strong>등기신청 준비서류</strong><small>등기 종류별 서류 찾기</small></a><a class="card cat" href="#biz-suit" data-key="suit" aria-haspopup="dialog"><strong>소송을 내거나, 소장을 받았어요<em class="soon">준비중</em></strong><small>민사본안 · 대여금·손해배상·명도·소유권이전</small></a><a class="card cat" href="#biz-motion" data-key="motion" aria-haspopup="dialog"><strong>상대가 재산을 빼돌릴까 걱정돼요</strong><small>민사신청 · 가압류·가처분·지급명령</small></a><a class="card cat" href="#biz-exec" data-key="exec" aria-haspopup="dialog"><strong>판결을 받았는데 돈을 안 줘요</strong><small>민사집행 · 경매·채권압류·재산명시</small></a><a class="card cat" href="#biz-gongtak" data-key="gongtak" aria-haspopup="dialog"><strong>돈을 법원에 맡기거나 찾아야 해요</strong><small>공탁 · 변제·보증·해방·집행공탁</small></a><a class="card cat" href="#biz-dosan" data-key="dosan" aria-haspopup="dialog"><strong>빚 때문에 힘들어요</strong><small>개인회생·파산면책</small></a><a class="card cat" href="#biz-sangsok" data-key="sangsok" aria-haspopup="dialog"><strong>가족이 돌아가셨어요</strong><small>상속 · 분할·유류분·상속포기·한정승인·상속등기</small></a><a class="card cat" href="#biz-hugyeon" data-key="hugyeon" aria-haspopup="dialog"><strong>부모님 재산 관리가 걱정돼요</strong><small>성년·한정·특정·임의후견</small></a><a class="card cat" href="#biz-gasa" data-key="gasa" aria-haspopup="dialog"><strong>이혼·양육 문제로 힘들어요</strong><small>가사 · 파혼·이혼·재산분할·친권·양육비</small></a><a class="card cat" href="#biz-jok" data-key="jok" aria-haspopup="dialog"><strong>이름·성·본을 고치고 싶어요</strong><small>가족관계등록 · 개명·성본변경·등록부 정정</small></a><a class="card cat" href="#biz-haeng" data-key="haeng" aria-haspopup="dialog"><strong>행정처분을 다투고 싶어요</strong><small>행정심판·소송 · 영업정지·과징금·면허취소</small></a><a class="card cat" href="#biz-chul" data-key="chul" aria-haspopup="dialog"><strong>비자·체류 문제로 고민이에요</strong><small>출입국 · 체류자격 변경·기간연장</small></a><a class="card cat" href="#biz-hyeongsa" data-key="hyeongsa" aria-haspopup="dialog"><strong>고소장·진정서가 필요해요<em class="soon">준비중</em></strong><small>형사 · 고소·고발·진정·탄원</small></a></div></section></article></main>
+<div id="sanSearch" data-gate="chk"></div><section class="cases"><h2>어떤 일로 오셨나요?</h2><p class="disc"><b>[면책 안내]</b> 본 자료는 일반적인 법률정보를 쉽게 전달하기 위한 것으로, 개별 사건에 대한 법률자문이 아닙니다. 구체적 사정에 따라 결과가 달라질 수 있으며, 본 사무실은 이용자가 이 자료만을 토대로 직접 진행한 결과에 대하여 책임을 지지 않습니다. 정확한 판단과 진행은 반드시 전문가 상담을 거치시기 바랍니다.</p><div class="grid"><a class="card cat" href="#biz-deunggi" data-key="deunggi" aria-haspopup="dialog"><strong>등기를 하고 싶어요</strong><small>부동산·법인(상업) 등기</small></a><a class="card cat" href="#biz-bupin" data-key="bupin" aria-haspopup="dialog"><strong>사단·재단법인을 세우려 해요</strong><small>민법·특수법인 허가 및 등기(사단·재단법인)</small></a><a class="card docs" href="sanlaw_등기원인별_준비서류_검색.html"><strong>등기신청 준비서류</strong><small>등기 종류별 서류 찾기</small></a><a class="card cat" href="#biz-suit" data-key="suit" aria-haspopup="dialog"><strong>소송을 내거나, 소장을 받았어요<em class="soon">준비중</em></strong><small>민사본안 · 대여금·손해배상·명도·소유권이전</small></a><a class="card cat" href="#biz-motion" data-key="motion" aria-haspopup="dialog"><strong>상대가 재산을 빼돌릴까 걱정돼요</strong><small>민사신청 · 가압류·가처분·지급명령</small></a><a class="card cat" href="#biz-exec" data-key="exec" aria-haspopup="dialog"><strong>판결을 받았는데 돈을 안 줘요</strong><small>민사집행 · 경매·채권압류·재산명시</small></a><a class="card cat" href="#biz-gongtak" data-key="gongtak" aria-haspopup="dialog"><strong>돈을 법원에 맡기거나 찾아야 해요</strong><small>공탁 · 변제·보증·해방·집행공탁</small></a><a class="card cat" href="#biz-dosan" data-key="dosan" aria-haspopup="dialog"><strong>빚 때문에 힘들어요</strong><small>개인회생·파산면책</small></a><a class="card cat" href="#biz-sangsok" data-key="sangsok" aria-haspopup="dialog"><strong>가족이 돌아가셨어요</strong><small>상속 · 분할·유류분·상속포기·한정승인·상속등기</small></a><a class="card cat" href="#biz-hugyeon" data-key="hugyeon" aria-haspopup="dialog"><strong>부모님 재산 관리가 걱정돼요</strong><small>성년·한정·특정·임의후견</small></a><a class="card cat" href="#biz-gasa" data-key="gasa" aria-haspopup="dialog"><strong>이혼·양육 문제로 힘들어요</strong><small>가사 · 파혼·이혼·재산분할·친권·양육비</small></a><a class="card cat" href="#biz-jok" data-key="jok" aria-haspopup="dialog"><strong>이름·성·본을 고치고 싶어요</strong><small>가족관계등록 · 개명·성본변경·등록부 정정</small></a><a class="card cat" href="#biz-haeng" data-key="haeng" aria-haspopup="dialog"><strong>행정처분을 다투고 싶어요</strong><small>행정심판·소송 · 영업정지·과징금·면허취소</small></a><a class="card cat" href="#biz-bohun" data-key="bohun" aria-haspopup="dialog"><strong>국가유공자로 인정받고 싶어요<em class="soon">준비중</em></strong><small>보훈 · 등록·이의신청·행정심판·상이등급</small></a><a class="card cat" href="#biz-inheoga" data-key="inheoga" aria-haspopup="dialog"><strong>집·땅 인허가가 필요해요<em class="soon">준비중</em></strong><small>건축 · 위반건축물 합법화·용도변경·농지·수용</small></a><a class="card cat" href="#biz-injeung" data-key="injeung" aria-haspopup="dialog"><strong>회사 인증·공공입찰이 필요해요<em class="soon">준비중</em></strong><small>기업 · ISO·벤처·여성기업 인증·나라장터</small></a><a class="card cat" href="#biz-chul" data-key="chul" aria-haspopup="dialog"><strong>비자·체류 문제로 고민이에요</strong><small>출입국 · 체류자격 변경·기간연장</small></a><a class="card cat" href="#biz-hyeongsa" data-key="hyeongsa" aria-haspopup="dialog"><strong>고소장·진정서가 필요해요<em class="soon">준비중</em></strong><small>형사 · 고소·고발·진정·탄원</small></a></div></section></article></main>
 <div class="bizpanel" id="bizPanel" hidden role="dialog" aria-modal="true" aria-labelledby="bpTitle"><div class="bp-head"><div class="bp-hin"><button type="button" class="bp-back">‹ 전체 업무</button><div class="bp-tt"><span class="bp-han" id="bpHan"></span><div><h2 id="bpTitle" tabindex="-1"></h2><p id="bpDesc"></p></div></div><button type="button" class="bp-x" aria-label="닫기">✕</button></div></div><div class="bp-in"><div class="bp-guide"><div class="bp-gbox"><span class="bp-gt">⚓ 혼자가 아닙니다 — 든든한 법률적 조타수가 함께합니다</span><span class="bp-gx">이 매뉴얼은 혼자 작성하여 법원에 신청할 수 있을 정도로 구체적으로 안내해 드리고 있습니다. 다만 '언제까지, 어디까지 관리해야 하는지'와 '어떻게 손을 떼는지'는 사안마다 달라 막히기 쉽습니다. 혼자 진행하시다 막히는 부분이 생기거나 든든한 방어막이 필요할 때, 언제든지 저희 사무실로 상담신청을 해 주세요. 혼자 짊어진 무거운 짐, 저희 사무실에서 든든한 법률적 조타수가 되어 함께 헤쳐 나가겠습니다.</span><button type="button" class="bp-gmore" aria-expanded="false">전체 보기 ▾</button></div><div class="bp-gbox"><span class="bp-gt">📚 이 자료는 이렇게 만들었습니다</span><span class="bp-gx">모든 가이드는 대한법률구조공단·법제처 생활법령정보·국가법령정보센터(민법)·대법원 판례를 토대로, 법을 전혀 모르는 분도 혼자 신청을 끝까지 진행하실 수 있도록 서류 양식·비용·요건을 구체적으로 담았습니다. 양식은 대법원 전자민원센터 등 공식 표준양식을 따릅니다. 어려운 법률용어에는 쉬운 설명 풍선을 달아, 읽기만 해도 절차 전체가 그려지도록 구성했습니다.</span><button type="button" class="bp-gmore" aria-expanded="false">전체 보기 ▾</button></div></div><div id="bpBody"></div></div></div><footer><div class="inner actions"><a class="phone" href="tel:01037480825">전화 상담<b>010-3748-0825</b></a><a class="talk" href="https://pf.kakao.com/_znJqX/chat">카카오톡 상담</a><!--email_off--><a class="email" href="mailto:rokfbi01@gmail.com">이메일 상담</a><!--/email_off--></div></footer></div></template></div><script>
 (function(){
   const host=document.querySelector('[data-sanlaw-home]');
@@ -1268,6 +1273,9 @@ var BIZ=[
  {han:"免",t:"개인회생·파산면책",d:"빚 분석·압류 해방·면책",open:false,key:"dosan"},
  {han:"行",t:"행정(심판)소송",d:"영업정지·과징금·면허취소 등 처분 불복",open:false,key:"haeng"},
  {han:"法",t:"민법·특수법인 허가 및 등기(사단·재단법인)",d:"사단·재단법인 설립 허가",open:false,key:"bupin"},
+ {han:"勳",t:"국가유공자·보훈",d:"보훈 등록·이의신청·행정심판·상이등급·재해보상",open:false,key:"bohun"},
+ {han:"建",t:"집·땅 인허가",d:"위반건축물 합법화·건축·용도변경·농지·수용보상",open:false,key:"inheoga"},
+ {han:"認",t:"회사 인증·공공입찰",d:"ISO·벤처·여성기업 등 인증·나라장터 등록·입찰",open:false,key:"injeung"},
  {han:"出",t:"출입국업무",d:"비자·체류자격 변경·기간연장 신청",open:false,key:"chul"},
  {han:"刑",t:"형사관련",d:"고소장·고발장·진정서·탄원서 작성 지원",open:false,key:"hyeongsa"},
  {han:"族",t:"가족관계등록 신청",d:"개명·창성창본·등록부(본관 등) 정정 허가",open:true,key:"jok"},
@@ -1528,8 +1536,8 @@ var HYEONGSA=[
    {t:"고소장, 이렇게 씁니다",r:false},
    {t:"고발장과 고소장은 어떻게 다른가요",r:false},
    {t:"진정서·탄원서 작성 요령",r:false}]},
- {n:2,t:"불기소에 대한 불복",d:"검찰항고·재정신청",items:[
-   {t:"불기소 처분을 받았어요 — 검찰항고이유서",r:false},
+ {n:2,t:"불기소에 대한 불복",d:"항고·재정신청",items:[
+   {t:"불기소 처분을 받았어요 — 항고이유서",r:false},
    {t:"항고도 기각됐어요 — 재정신청 안내",r:false}]},
  {n:3,t:"피해자 구제",d:"배상명령·형사보상",items:[
    {t:"형사재판에서 바로 피해배상 받기 (배상명령신청)",r:false},
@@ -1665,14 +1673,181 @@ var HAENG=[
     {t:"학교폭력 조치 결과를 받았어요 — 가해·피해 학생 모두",u:"행3-5_학교폭력.html"},
     {t:"구청이 서류를 보여 주지 않아요 — 정보공개 거부·무응답",u:"행3-6_정보공개.html"},
     {t:"산 집의 옥탑방이 불법이라며 이행강제금이 나왔어요",u:"행3-7_이행강제금.html"},
-    {t:"이미 받은 급여·보조금을 돌려내라고 해요 — 환수·징수 결정",u:"행3-8_급여환수.html"}]},
+    {t:"이미 받은 급여·보조금을 돌려내라고 해요 — 환수·징수 결정",u:"행3-8_급여환수.html"},
+    {t:"편의점·마트에서 미성년자에게 술·담배를 팔았대요 (과징금·담배소매 영업정지)",r:false},
+    {t:"자동차매매업·정비업 사업정지 통지를 받았어요",r:false},
+    {t:"학교폭력 심의가 열린대요 — 심의 전에 낼 의견서와 증거",r:false}]},
  {n:4,t:"공무원 징계",d:"소청심사·직위해제·감경·교원",items:[
     {t:"공무원인데 징계를 받았어요 — 30일 안에 소청심사",u:"행4-1_징계_소청심사.html"},
     {t:"징계도 나오기 전에 직위해제를 당했어요",u:"행4-2_직위해제.html"},
     {t:"잘못은 인정하지만 징계가 너무 무거워요 — 감경받을 수 있는 경우",u:"행4-3_징계양정_감경.html"},
     {t:"소청이 기각됐어요 — 법원에서 징계를 다투는 법",u:"행4-4_소청기각_행정소송.html"},
     {t:"교사·교수인데 징계를 받았어요 — 국공립과 사립의 차이",u:"행4-5_교원징계.html"},
-    {t:"징계와 함께 돈을 내라고 해요 — 징계부가금·변상",u:"행4-6_징계부가금_변상.html"}]}
+    {t:"징계와 함께 돈을 내라고 해요 — 징계부가금·변상",u:"행4-6_징계부가금_변상.html"}]},
+ {n:5,t:"자동차 명의·말소",d:"이전등록 · 차령초과 말소 · 대포차 · 세금 감면",items:[
+    {t:"차를 팔았는데 산 사람이 명의를 안 옮겨 가요 (판 사람의 이전등록 신청)",r:false},
+    {t:"개인끼리 중고차를 사고팔았어요 — 15일 안에 명의이전",r:false},
+    {t:"돌아가신 부모님 차를 어떻게 하나요 (상속 이전등록·말소)",r:false},
+    {t:"압류가 많아 폐차를 못 하고 있어요 (차령초과 말소등록)",r:false},
+    {t:"제 이름으로 된 대포차가 돌아다녀요 (운행정지명령 요청)",r:false},
+    {t:"차를 도난당했거나 차가 없어졌는데 세금이 나와요 (말소등록)",r:false},
+    {t:"장애인·국가유공자·다자녀 자동차 세금을 줄이고 싶어요 (취득세 감면)",r:false}]},
+ {n:6,t:"관공서 민원·고충",d:"접수 거부 · 거부처분 이의신청 · 사전심사 · 고충민원",items:[
+    {t:"구청이 서류를 안 받아 주거나 보완만 자꾸 요구해요",r:false},
+    {t:"신청이 거절됐어요 — 60일 안에 그 관청에 이의신청",r:false},
+    {t:"땅을 사기 전에 허가가 날지 미리 알고 싶어요 (사전심사청구)",r:false},
+    {t:"관공서끼리 서로 떠넘겨요 (국민권익위원회 고충민원)",r:false},
+    {t:"동네 사람들이 함께 민원을 내고 싶어요 (다수인 민원)",r:false},
+    {t:"처분이 나오기 전에 「사전통지서」가 왔어요 (의견제출·청문)",r:false}]},
+ {n:7,t:"계약서·위임장 쓰기",d:"차용증 · 권리금 · 공사도급 · 채권양도 · 공증",items:[
+    {t:"돈을 빌려줄 때 차용증을 제대로 쓰고 싶어요",r:false},
+    {t:"부모·자녀끼리 돈이나 집을 주고받아요 (증여계약서·차용증)",r:false},
+    {t:"가게를 넘기면서 권리금을 받기로 했어요 (권리금 계약서)",r:false},
+    {t:"집수리·공사를 맡기려고 해요 (공사도급계약서)",r:false},
+    {t:"다른 사람에게 일을 맡기려고 해요 (위임계약서·위임장)",r:false},
+    {t:"받을 돈을 다른 사람에게 넘기고 싶어요 (채권양도 계약서·통지)",r:false},
+    {t:"계약서를 공증받으면 무엇이 달라지나요 (공정증서·사서증서 인증)",r:false}]}
+];
+/* 2026-12-22 보훈 */
+var BOHUN=[
+ {n:1,t:"국가유공자·보훈 신청",d:"다친 원인·신분별 등록 — 군인·경찰·소방·공무원·참전·고엽제·유족",items:[
+    {t:"국가유공자와 보훈보상대상자, 저는 어느 쪽인가요",r:false},
+    {t:"전투·작전 중에 다쳤어요 (전상군경)",r:false},
+    {t:"군에서 훈련·근무하다 다쳤어요 (공상군경·재해부상군경)",r:false},
+    {t:"군 복무 중에 병을 얻었어요 (질병으로 인한 등록)",r:false},
+    {t:"경찰·소방관으로 일하다 다쳤어요 (공상군경)",r:false},
+    {t:"공무원으로 일하다 크게 다쳤어요 (공상공무원·재해부상공무원)",r:false},
+    {t:"군 복무 중 가족이 세상을 떠났어요 (전몰·순직군경, 재해사망군경)",r:false},
+    {t:"군에서 스스로 세상을 떠난 가족도 인정받을 수 있나요 (복무 중 자해사망)",r:false},
+    {t:"전역한 뒤 군에서 얻은 병으로 세상을 떠났어요 (전역 후 사망)",r:false},
+    {t:"경찰·소방관·공무원 가족이 근무하다 세상을 떠났어요 (순직)",r:false},
+    {t:"월남전·휴전선 부근에서 복무한 뒤 병을 앓고 있어요 (고엽제후유증·후유의증)",r:false},
+    {t:"고엽제 피해자의 자녀인데 저도 아파요 (고엽제후유증 2세환자)",r:false},
+    {t:"6·25전쟁·월남전에 참전했어요 (참전유공자)",r:false},
+    {t:"무공훈장·보국훈장을 받았어요 (무공·보국수훈자)",r:false},
+    {t:"독립운동을 한 조상이 계세요 (독립유공자 포상 신청·유족 등록)",r:false},
+    {t:"4·19혁명·5·18민주화운동 때 다치거나 가족을 잃었어요 (유공자 등록)",r:false},
+    {t:"특수임무를 수행했어요 (특수임무유공자)",r:false},
+    {t:"유공자이신 부모님·배우자가 돌아가셨어요 (유족 등록)",r:false},
+    {t:"군 병원 기록·사고 기록을 찾고 싶어요 (입증자료 모으기)",r:false},
+    {t:"등록신청서와 사실확인서 발급 요청서, 칸마다 이렇게 씁니다",r:false}]},
+ {n:2,t:"보훈 등록이 거절됐을 때",d:"거절 이유별 — 이의신청 30일 · 행정심판 90일 · 행정소송",items:[
+    {t:"비해당 통지서를 받았어요 — 30일 안에 이의신청, 90일 안에 행정심판",r:false},
+    {t:"국가유공자는 안 되고 보훈보상대상자만 된대요",r:false},
+    {t:"「직무와 관련 없이 다쳤다」고 거절됐어요",r:false},
+    {t:"「군 복무 때문에 생긴 병이 아니다」라고 거절됐어요",r:false},
+    {t:"「입대 전부터 있던 병」이라고 거절됐어요",r:false},
+    {t:"「다쳤다는 기록이 없다」고 거절됐어요",r:false},
+    {t:"「본인 잘못·규정 위반」이라고 거절됐어요",r:false},
+    {t:"「장난·싸움 같은 사적인 일」이라고 거절됐어요",r:false},
+    {t:"휴가·외출·출퇴근길 사고라고 거절됐어요",r:false},
+    {t:"체력단련·부대 행사 중에 다쳤는데 거절됐어요",r:false},
+    {t:"허리·무릎·어깨 부상이 인정되지 않았어요 (디스크·인대·연골)",r:false},
+    {t:"난청·이명이 인정되지 않았어요",r:false},
+    {t:"우울증·외상후 스트레스 장애가 인정되지 않았어요",r:false},
+    {t:"과로로 쓰러졌는데 인정되지 않았어요 (뇌출혈·심근경색 등)",r:false},
+    {t:"가족의 순직·재해사망이 인정되지 않았어요 (유족의 불복)",r:false},
+    {t:"고엽제 피해나 참전 사실이 인정되지 않았어요",r:false},
+    {t:"이의신청도 기각됐어요 — 보훈 행정심판 청구서 쓰는 법",r:false},
+    {t:"행정심판도 기각됐어요 — 법원에 내는 보훈 소송 소장",r:false}]},
+ {n:3,t:"상이등급·보상금을 다툴 때",d:"재심·재확인·재판정 신체검사 · 유족 순위 · 환수",items:[
+    {t:"신체검사에서 등급을 못 받았어요 — 60일 안에 재심신체검사",r:false},
+    {t:"상이등급이 너무 낮게 나왔어요 (재심신체검사·행정심판)",r:false},
+    {t:"재심에서도 떨어졌어요 — 다시 신청할 수 있는 때 (재확인신체검사)",r:false},
+    {t:"예전보다 더 나빠졌어요 — 등급을 다시 받기 (재판정신체검사)",r:false},
+    {t:"다른 부위도 다쳤는데 빠졌어요 (상이 추가인정)",r:false},
+    {t:"재판정 뒤에 등급이 내려갔어요",r:false},
+    {t:"보상금을 유족 가운데 누가 받나요 (선순위 유족·부양·양육 다툼)",r:false},
+    {t:"이미 받은 보훈급여금을 돌려내라고 해요 (환수·반환 면제)",r:false},
+    {t:"전과 때문에 유공자에서 제외됐어요 (적용 배제·다시 등록)",r:false}]},
+ {n:4,t:"공무원·군인 재해보상",d:"요양·장해·순직 — 행정심판이 아니라 심사청구로 다툽니다",items:[
+    {t:"일하다 다쳤는데 공무상 요양이 승인되지 않았어요 (심사청구)",r:false},
+    {t:"출퇴근길 사고도 공무상 부상인가요",r:false},
+    {t:"공무원 장해급여 등급이 낮게 나왔어요 (심사청구)",r:false},
+    {t:"공무원 가족의 순직이 인정되지 않았어요 (순직유족급여 심사청구)",r:false},
+    {t:"군인 장애보상금·상이연금이 거절됐어요 (심사청구)",r:false}]}
+];
+/* 2026-12-22 집·땅 인허가 */
+var INHEOGA=[
+ {n:1,t:"위반건축물을 합법으로 바꾸기",d:"특정건축물정리법 — 신고기간 2026. 12. 17.~2028. 6. 16.",items:[
+    {t:"허가 없이 늘려 지은 집을 합법으로 바꾸고 싶어요 — 2028년 6월 16일까지 신고",r:false},
+    {t:"우리 집이 양성화 대상인지 확인하고 싶어요 (면적·완공 시기·제외 구역)",r:false},
+    {t:"근린생활시설로 허가받은 빌라에 살고 있어요 (근생빌라 양성화)",r:false},
+    {t:"방을 쪼갠 다가구·원룸도 합법이 될 수 있나요",r:false},
+    {t:"전세사기로 떠안은 집이 위반건축물이에요 (과태료·주차장 특례)",r:false},
+    {t:"양성화 신고를 했는데 사용승인을 안 해 줘요 (이의신청·행정심판)",r:false}]},
+ {n:2,t:"집·건물을 짓거나 고칠 때",d:"건축허가·신고 · 용도변경 · 가설건축물 · 해체 · 분쟁",items:[
+    {t:"집을 짓거나 늘리려면 허가인가요, 신고인가요 (건축허가·건축신고)",r:false},
+    {t:"이웃이 반대한다고 건축허가를 안 내줘요 (이의신청·행정심판)",r:false},
+    {t:"땅이 도로에 닿지 않아 건축허가가 안 된대요 (맹지)",r:false},
+    {t:"건물 용도를 바꿔 가게·학원·원룸으로 쓰고 싶어요 (용도변경)",r:false},
+    {t:"용도변경 신청이 거절됐어요 (이의신청·행정심판)",r:false},
+    {t:"마당·옥상에 컨테이너·천막창고를 놓고 싶어요 (가설건축물 축조신고)",r:false},
+    {t:"가설건축물 기한이 곧 끝나요 (존치기간 연장)",r:false},
+    {t:"다 지었는데 사용승인(준공)이 안 나요",r:false},
+    {t:"건축물대장이 실제와 달라요 (건축물대장 정정·변경)",r:false},
+    {t:"낡은 집을 헐고 싶어요 (해체허가·해체신고와 멸실신고)",r:false},
+    {t:"옆집 공사로 우리 집에 금이 갔어요 (건축분쟁 조정·재정)",r:false},
+    {t:"구청 담당자마다 말이 달라요 (건축민원전문위원회 질의민원)",r:false}]},
+ {n:3,t:"농지·산지·땅을 개발할 때",d:"농지전용 · 산지전용 · 개발행위허가 · 지목변경 · 처분명령",items:[
+    {t:"농사짓는 땅에 집·창고를 짓고 싶어요 (농지전용 허가·신고)",r:false},
+    {t:"밭에 농막·체류형 쉼터를 놓고 싶어요",r:false},
+    {t:"농지를 몇 년만 다른 용도로 쓰고 싶어요 (농지 일시사용허가)",r:false},
+    {t:"농지보전부담금이 부담돼요 (감면·분할납부·환급)",r:false},
+    {t:"산에 집·길을 내고 싶어요 (산지전용 허가·신고·일시사용)",r:false},
+    {t:"땅을 깎거나 메우고 싶어요 (개발행위허가)",r:false},
+    {t:"큰 땅을 나누려는데 허가가 필요하대요 (토지분할 허가)",r:false},
+    {t:"건물은 다 지었는데 지목이 아직 논밭·임야예요 (지목변경)",r:false},
+    {t:"농지·산지전용이나 개발행위가 불허가됐어요 (이의신청·행정심판)",r:false},
+    {t:"농지를 원래대로 돌려놓으라고 해요 (원상회복명령·이행강제금)",r:false},
+    {t:"농사를 안 짓는다고 농지를 처분하라고 해요 (처분의무·처분명령)",r:false}]},
+ {n:4,t:"공장을 세우거나 등록할 때",d:"공장설립 승인 · 공장등록 · 창업사업계획 승인",items:[
+    {t:"공장을 새로 세우고 싶어요 (공장설립 승인)",r:false},
+    {t:"작은 제조업소인데 공장등록증이 필요해요 (공장등록)",r:false},
+    {t:"창업기업인데 공장 허가를 한꺼번에 받고 싶어요 (창업사업계획 승인)",r:false}]},
+ {n:5,t:"땅·집·가게가 수용될 때",d:"손실보상 — 협의·수용재결·이의신청·소송",items:[
+    {t:"땅이 수용된대요 — 보상계획 공고를 보고 먼저 할 일 (물건조서 이의)",r:false},
+    {t:"보상금이 너무 적어요 — 협의부터 수용재결·이의신청까지",r:false},
+    {t:"협의가 안 됐는데 사업시행자가 재결을 미뤄요 (재결신청 청구)",r:false},
+    {t:"수용되고 남은 자투리땅을 쓸 수 없어요 (잔여지 매수·수용 청구)",r:false},
+    {t:"세 들어 살던 집이 헐려요 (세입자 주거이전비)",r:false},
+    {t:"수용 때문에 가게를 비워야 해요 (영업손실 보상)",r:false},
+    {t:"농사짓던 땅이 수용돼요 (농업손실·농작물 보상)",r:false},
+    {t:"무허가 건물도 보상받을 수 있나요",r:false},
+    {t:"예전에 도로로 들어간 제 땅, 보상을 못 받았어요 (미지급용지)",r:false},
+    {t:"살던 집이 수용돼 갈 곳이 없어요 (이주대책·이주정착금)",r:false},
+    {t:"조상 묘를 옮기라고 해요 (분묘 이장 보상)",r:false}]}
+];
+/* 2026-12-22 회사 인증·공공입찰 */
+var INJEUNG=[
+ {n:1,t:"ISO 인증",d:"품질·환경·안전보건·식품·정보보안 — 처음 받기·유지·2026년판 전환",items:[
+    {t:"거래처·입찰에서 ISO 인증서를 내라고 해요 — 어떤 것이 필요한가요",r:false},
+    {t:"ISO 인증기관, 어떻게 고르나요 (인정받은 기관인지 확인)",r:false},
+    {t:"ISO 9001 품질 인증을 처음 받아요 — 준비서류와 심사 순서",r:false},
+    {t:"ISO 14001 환경 인증을 받으려고 해요",r:false},
+    {t:"ISO 45001 안전보건 인증을 받으려고 해요",r:false},
+    {t:"ISO 22000 식품안전 인증 — 해썹(HACCP)과 무엇이 다른가요",r:false},
+    {t:"ISO 27001 정보보안 인증 — ISMS와 무엇이 다른가요",r:false},
+    {t:"2015년판 인증서를 갖고 있어요 — ISO 9001·14001 2026년판으로 바꾸기",r:false},
+    {t:"품질매뉴얼·절차서, 무엇을 어떻게 써야 하나요",r:false},
+    {t:"심사에서 부적합을 받았어요 (시정조치·이의제기)",r:false},
+    {t:"사후심사·갱신심사를 앞두고 있어요 (인증 정지·취소 막기)",r:false}]},
+ {n:2,t:"벤처·여성기업 등 기업 인증",d:"벤처 · 연구소 · 이노비즈 · 여성·장애인·사회적기업 · KC",items:[
+    {t:"벤처기업 확인을 받고 싶어요",r:false},
+    {t:"벤처기업 확인에서 떨어졌어요 — 30일 안에 이의신청",r:false},
+    {t:"회사에 연구소를 두고 싶어요 (기업부설연구소·연구개발전담부서)",r:false},
+    {t:"이노비즈·메인비즈 인증을 받고 싶어요",r:false},
+    {t:"여성기업·장애인기업 확인서가 필요해요",r:false},
+    {t:"사회적기업 인증을 받고 싶어요",r:false},
+    {t:"제품을 팔려면 KC 인증이 필요하대요",r:false}]},
+ {n:3,t:"공공기관 납품·입찰",d:"나라장터 · 적격심사 · 직접생산확인 · 입찰참가 제한",items:[
+    {t:"나라장터에 처음 등록해요 (조달업체 등록)",r:false},
+    {t:"대표자·상호가 바뀌었어요 — 입찰 전에 나라장터 변경등록",r:false},
+    {t:"공공입찰에 처음 참가해요 (적격심사 서류)",r:false},
+    {t:"직접생산확인증명서가 필요해요",r:false},
+    {t:"우리 제품을 나라장터 쇼핑몰에 올리고 싶어요 (다수공급자계약·벤처나라)",r:false},
+    {t:"입찰참가자격 제한 통지를 받았어요 (의견제출·집행정지·행정심판)",r:false},
+    {t:"납품·공사를 마쳤는데 대금이 늦거나 물가가 올랐어요 (대금·계약금액 조정)",r:false}]}
 ];
 var BUPIN=[
  {n:1,t:"사단·재단법인 세우기",d:"설립허가·설립등기 — 공익법인 포함",items:[
@@ -1907,6 +2082,9 @@ var CATMAP={
  gasa:['가사(이혼, 재산분할 등)',GASA],
  dosan:['개인회생·파산면책',DOSAN],
  haeng:['행정(심판)소송',HAENG],
+ bohun:['국가유공자·보훈',BOHUN],
+ inheoga:['집·땅 인허가',INHEOGA],
+ injeung:['회사 인증·공공입찰',INJEUNG],
  bupin:['민법·특수법인 허가 및 등기(사단·재단법인)',BUPIN],
  chul:['출입국업무',CHUL],
  hyeongsa:['형사관련',HYEONGSA],
@@ -1917,7 +2095,7 @@ var CATMAP={
 window.SANLAW_BIZ=BIZ;window.SANLAW_CATMAP=CATMAP;
 })();
 </script>
-<script>window.SANLAW_BIZ_TITLES={"suit": ["소송을 내거나, 소장을 받았어요", "민사본안 · 대여금·손해배상·명도·소유권이전"], "motion": ["상대가 재산을 빼돌릴까 걱정돼요", "민사신청 · 가압류·가처분·지급명령"], "exec": ["판결을 받았는데 돈을 안 줘요", "민사집행 · 경매·채권압류·재산명시"], "sangsok": ["가족이 돌아가셨어요", "상속 · 분할·유류분·상속포기·한정승인·상속등기"], "deunggi": ["등기를 하고 싶어요", "부동산·법인(상업) 등기"], "hugyeon": ["부모님 재산 관리가 걱정돼요", "성년·한정·특정·임의후견"], "gasa": ["이혼·양육 문제로 힘들어요", "가사 · 파혼·이혼·재산분할·친권·양육비"], "dosan": ["빚 때문에 힘들어요", "개인회생·파산면책"], "haeng": ["행정처분을 다투고 싶어요", "행정심판·소송 · 영업정지·과징금·면허취소"], "bupin": ["사단·재단법인을 세우려 해요", "민법·특수법인 허가 및 등기(사단·재단법인)"], "chul": ["비자·체류 문제로 고민이에요", "출입국 · 체류자격 변경·기간연장"], "hyeongsa": ["고소장·진정서가 필요해요", "형사 · 고소·고발·진정·탄원"], "jok": ["이름·성·본을 고치고 싶어요", "가족관계등록 · 개명·성본변경·등록부 정정"], "gongtak": ["돈을 법원에 맡기거나 찾아야 해요", "공탁 · 변제·보증·해방·집행공탁"]};</script>
+<script>window.SANLAW_BIZ_TITLES={"suit": ["소송을 내거나, 소장을 받았어요", "민사본안 · 대여금·손해배상·명도·소유권이전"], "motion": ["상대가 재산을 빼돌릴까 걱정돼요", "민사신청 · 가압류·가처분·지급명령"], "exec": ["판결을 받았는데 돈을 안 줘요", "민사집행 · 경매·채권압류·재산명시"], "sangsok": ["가족이 돌아가셨어요", "상속 · 분할·유류분·상속포기·한정승인·상속등기"], "deunggi": ["등기를 하고 싶어요", "부동산·법인(상업) 등기"], "hugyeon": ["부모님 재산 관리가 걱정돼요", "성년·한정·특정·임의후견"], "gasa": ["이혼·양육 문제로 힘들어요", "가사 · 파혼·이혼·재산분할·친권·양육비"], "dosan": ["빚 때문에 힘들어요", "개인회생·파산면책"], "haeng": ["행정처분을 다투고 싶어요", "행정심판·소송 · 영업정지·과징금·면허취소"], "bupin": ["사단·재단법인을 세우려 해요", "민법·특수법인 허가 및 등기(사단·재단법인)"], "bohun": ["국가유공자로 인정받고 싶어요", "보훈 · 등록·이의신청·행정심판·상이등급"], "inheoga": ["집·땅 인허가가 필요해요", "건축 · 위반건축물 합법화·용도변경·농지·수용"], "injeung": ["회사 인증·공공입찰이 필요해요", "기업 · ISO·벤처·여성기업 인증·나라장터"], "chul": ["비자·체류 문제로 고민이에요", "출입국 · 체류자격 변경·기간연장"], "hyeongsa": ["고소장·진정서가 필요해요", "형사 · 고소·고발·진정·탄원"], "jok": ["이름·성·본을 고치고 싶어요", "가족관계등록 · 개명·성본변경·등록부 정정"], "gongtak": ["돈을 법원에 맡기거나 찾아야 해요", "공탁 · 변제·보증·해방·집행공탁"]};</script>
 <script id="biz-panel-20261129">
 /* 2026-11-29 첫 화면 업무 14분야 → 누르면 그 자리에서 업무카드 목록. 카드에서 '뒤로' 오면 보던 목록 복원 */
 (function(){
@@ -2089,7 +2267,7 @@ window.SANLAW_BIZ=BIZ;window.SANLAW_CATMAP=CATMAP;
   var mount = ui.getElementById('sanSearch');
   if (!mount || mount.getAttribute('data-ready')) return;
   mount.setAttribute('data-ready', '1');
-  var VER = '2026122201';
+  var VER = '2026122205';
   var GATE = mount.getAttribute('data-gate');
 
   /* ── 모양 (페이지에 한 번만) ── */
