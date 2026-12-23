@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 집이 양성화 대상인지 확인하고 싶어요 — 면적·완공 시기·제외 구역을 집에서 확인하는 순서 | 산 법무사 김재섭</title>
+<meta name="description" content="위반건축물 양성화(특정건축물정리법) 대상인지 확인하는 법 — 불법으로 늘린 부분까지 더하는 면적 계산, 다세대 85㎡·단독 165㎡·다가구 660㎡, 2023년 12월 31일 완공 증거 모으기, 제외 구역 8가지와 예외, 대상이 아닐 때의 길, 재결례와 점검표·완공 시기 설명서·구청 질의서 작성례.">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#2b2b2b; --muted:#6b6b6b; --line:#e7e0d4;
+  --gold:#a47148; --gold-d:#7a5230; --paper:#fffdf9; --box:#f8f5ee;
+  --warn-bg:#fdf2ee; --warn-line:#d9694a; --warn-ink:#9c3a22;
+  --tip-bg:#eef4f8; --tip-line:#5a8db0; --tip-ink:#2f5b78;
+  --ok-bg:#eef6f0; --ok-line:#5a9a72; --ok-ink:#2f6a47;
+}
+*{box-sizing:border-box}
+body{font-family:'Pretendard',sans-serif; color:var(--ink); line-height:1.85; max-width:820px; margin:0 auto; padding:28px 18px 80px; background:var(--paper); font-size:16px; word-break:keep-all;}
+h1{font-family:'Nanum Myeongjo',serif; font-size:25px; font-weight:800; line-height:1.65; color:#241a10; margin:6px 0 20px; padding-bottom:14px; border-bottom:2px solid var(--gold);}
+h2{font-family:'Nanum Myeongjo',serif; font-size:20px; font-weight:700; color:var(--gold-d); margin:34px 0 12px; padding-left:11px; border-left:4px solid var(--gold);}
+h3{font-size:16.5px; font-weight:700; color:#241a10; margin:20px 0 8px;}
+p{margin:9px 0;}
+b,strong{font-weight:700;}
+.term{position:relative; color:var(--gold-d); font-weight:600; border-bottom:1px dotted var(--gold-d); cursor:help; outline:none;}
+.term>.bub{display:none; position:absolute; left:0; bottom:155%; z-index:30; width:min(280px,82vw); background:#241a10; color:#fff; font-weight:400; font-size:13px; line-height:1.6; text-align:left; padding:10px 13px; border-radius:9px; box-shadow:0 8px 22px rgba(0,0,0,.28); white-space:normal;}
+.term>.bub::after{content:""; position:absolute; left:18px; top:100%; border:7px solid transparent; border-top-color:#241a10;}
+.term:hover>.bub, .term:focus>.bub, .term.on>.bub{display:block;}
+.tnote{font-size:12.5px; color:var(--tip-ink); background:#eef4f8; border-radius:7px; padding:8px 12px; margin:10px 0 16px;}
+.tnote::before{content:"👆 안내  "; font-weight:700;}
+.tldr{background:linear-gradient(180deg,#fcf6ea,#faf0dc); border:1.5px solid var(--gold); border-radius:14px; padding:18px 20px; margin:8px 0 26px;}
+.tldr .tt{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:17px; margin-bottom:8px;}
+.tldr ul{margin:8px 0 0; padding-left:4px; list-style:none;}
+.tldr li{margin:7px 0; padding-left:22px; position:relative;}
+.tldr li::before{content:"\25B8"; color:var(--gold); position:absolute; left:4px; font-weight:700;}
+.case{background:var(--box); border-radius:10px; padding:14px 16px; margin:14px 0; border-left:4px solid #b9a98c;}
+.case .ct{font-weight:700; color:var(--gold-d); display:block; margin-bottom:5px;}
+.warn{background:var(--warn-bg); border:1px solid #f0c9bd; border-left:4px solid var(--warn-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.warn .wt{font-weight:700; color:var(--warn-ink); display:block; margin-bottom:4px;}
+.tip{background:var(--tip-bg); border:1px solid #cfe0ea; border-left:4px solid var(--tip-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.tip .pt{font-weight:700; color:var(--tip-ink); display:block; margin-bottom:4px;}
+.cost{background:var(--ok-bg); border:1px solid #cfe6d6; border-left:4px solid var(--ok-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.cost .ct{font-weight:700; color:var(--ok-ink); display:block; margin-bottom:4px;}
+.steps{counter-reset:st; margin:14px 0; padding:0; list-style:none;}
+.steps li{position:relative; padding:10px 12px 10px 46px; margin:8px 0; background:#faf7f0; border:1px solid var(--line); border-radius:9px;}
+.steps li::before{counter-increment:st; content:counter(st); position:absolute; left:12px; top:12px; width:24px; height:24px; line-height:24px; text-align:center; background:var(--gold); color:#fff; border-radius:50%; font-weight:700; font-size:13px;}
+.sit-wrap{display:flex; gap:12px; margin:14px 0;}
+.sit{flex:1; background:#f8f5ee; border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:10px; padding:13px 15px; font-size:14.5px; line-height:1.75;}
+.sit .sl{display:block; font-weight:700; color:var(--gold-d); margin-bottom:6px; font-size:14px;}
+@media (max-width:680px){ .sit-wrap{flex-direction:column;} }
+/* 전체 길 흐름도 (A-1 추가 — 기존 톤 재활용) */
+.flow{background:linear-gradient(180deg,#faf7f0,#f6f1e6); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin:16px 0;}
+.flow .fl-t{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:18px; text-align:center; letter-spacing:.3px;}
+.flow .node{position:relative; background:#fff; border:1px solid #e3d8c4; border-radius:11px; padding:15px 18px 15px 56px; font-size:14.5px; line-height:1.72; box-shadow:0 2px 6px rgba(122,82,48,.07);}
+.flow .node .num{position:absolute; left:15px; top:14px; width:30px; height:30px; line-height:30px; text-align:center; background:linear-gradient(145deg,#a47148,#7a5230); color:#fff; border-radius:50%; font-weight:800; font-size:15px; font-family:'Nanum Myeongjo',serif; box-shadow:0 2px 5px rgba(122,82,48,.3);}
+.flow .node b{color:#241a10;}
+.flow .down{display:flex; justify-content:center; align-items:center; padding:7px 0;}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px;}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top;}
+th{background:#f0ebe1; font-weight:700; color:#241a10;}
+td a{color:var(--gold-d); word-break:break-all;}
+.src{font-size:12.5px; color:#9a8f7d; margin-top:30px; border-top:1px solid var(--line); padding-top:12px;}
+/* 작성례 박스 */
+.formbox{border:1px solid var(--line);border-radius:11px;margin:14px 0;overflow:hidden;background:#fff;}
+details.sec{border:1px solid var(--line); border-radius:11px; margin:18px 0; background:#fff; overflow:hidden;}
+details.sec>summary{cursor:pointer; list-style:none; padding:14px 17px 14px 15px; background:var(--box); border-left:4px solid var(--gold); font-family:'Nanum Myeongjo',serif; font-size:18px; font-weight:700; color:var(--gold-d); line-height:1.55;}
+details.sec>summary::-webkit-details-marker{display:none;}
+details.sec>summary .sub{display:block; font-family:'Pretendard',sans-serif; font-size:13.5px; font-weight:400; color:var(--muted); margin-top:3px;}
+details.sec>summary::after{content:"펼치기 ▾"; float:right; font-family:'Pretendard',sans-serif; font-size:12.5px; font-weight:700; color:#1d5aa6; background:#fff; border:1px solid var(--line); border-radius:20px; padding:2px 10px; margin-left:8px;}
+details.sec[open]>summary::after{content:"접기 ▴";}
+details.sec>summary:hover{background:#f2ede3;}
+.secbody{padding:4px 17px 16px;}
+.secbody>h3:first-of-type{margin-top:14px;}
+.toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 17px; margin:8px 0 22px;}
+.toc .tct{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:9px;}
+.toc ol{margin:0; padding-left:20px;}
+.toc li{margin:5px 0; font-size:14.5px;}
+.toc a{text-decoration:none; border-bottom:1px dotted var(--gold);}
+.allbtn{display:inline-block; margin-top:11px; font-size:13.5px; font-weight:700; color:#1d5aa6; background:var(--box); border:1px solid var(--line); border-radius:8px; padding:7px 14px; cursor:pointer;}
+.allbtn:hover{background:#f2ede3;}
+.fold-btn{width:100%;text-align:left;background:#f0ebe1;border:none;border-bottom:1px solid var(--line);padding:13px 15px;font-family:'Pretendard',sans-serif;font-size:15px;font-weight:700;color:#241a10;cursor:pointer;display:flex;align-items:center;gap:9px;}
+.fold-btn:hover{background:#ebe4d6;}
+.fold-btn .tag{margin-bottom:0;}
+.fold-btn .chev{margin-left:auto;color:var(--gold-d);transition:.2s;}
+.formbox.open .fold-btn .chev{transform:rotate(180deg);}
+.fold-body{display:none;padding:13px 15px;}
+.formbox.open .fold-body{display:block;}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold);border-radius:5px;padding:2px 9px;}
+.tag.cred{background:#5a9a72;}
+.tag.debt{background:#d9694a;}
+.form{background:#fff;border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:12px 0;font-family:'D2Coding','Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;color:#1a1a1a;overflow-x:auto;}
+.ft{display:block;text-align:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:16px;letter-spacing:2px;margin-bottom:12px;color:#241a10;}
+.howto{font-size:14px;color:#4a5b66;background:#f3f6f8;border-radius:7px;padding:9px 13px;margin:6px 0 4px;}
+.form-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px;}
+.form-tools button{font-family:'Pretendard',sans-serif;font-size:13px;font-weight:700;color:var(--gold-d);background:#fff;border:1px solid var(--gold);border-radius:8px;padding:7px 13px;cursor:pointer;transition:.15s;}
+.form-tools button:hover{background:var(--gold);color:#fff;}
+.lawbox{background:#f0ebe1;border-radius:9px;padding:13px 16px;margin:14px 0;font-size:14.5px;line-height:1.75;}
+.ll a.cl,.lawbox .ll a{color:#fff;text-decoration-color:rgba(255,255,255,.6);border-bottom:0;}.lawbox .ll{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold-d);border-radius:5px;padding:2px 9px;margin-right:7px;}
+.hire{background:linear-gradient(180deg,#fcf6ea,#f6ecd8); border:1.5px solid var(--gold); border-radius:13px; padding:17px 20px; margin:22px 0;}
+.hire .ht{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:7px;}
+.hire p{margin:7px 0; font-size:15px; line-height:1.8;}
+.cta{display:block;text-align:center;background:var(--gold-d);color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:15px;border-radius:11px;margin:18px 0;font-family:'Nanum Myeongjo',serif;letter-spacing:1px;}
+.cta:hover{background:#5e3f24;}
+@media print{
+  .backbar{display:none !important;}
+  body{background:#fff; max-width:100%;}
+  .tldr,.case,.warn,.tip,.cost,.steps li,.tnote,.sit,.flow,.flow li,.lawbox,.hire{background:#fff !important; border-color:#ccc !important;}
+  .tnote{display:none;}
+  .term{border:none; color:inherit; font-weight:inherit;}
+  .term>.bub{display:inline !important; position:static; width:auto; background:none; color:inherit; box-shadow:none; padding:0; font-size:inherit; line-height:inherit;}
+  .term>.bub::before{content:" ("; }
+  .term>.bub::after{content:")"; border:none; position:static;}
+  .fold-body{display:block !important;}.fold-btn .chev{display:none;}.form-tools{display:none;}
+  details.sec:not([open])>*{display:block !important;}
+  details.sec>summary::after{display:none;} .allbtn,.toc{display:none !important;}
+  .cta{background:#fff !important; color:#241a10 !important; border:1px solid #ccc;}
+}
+.cl{color:var(--gold-d);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold-d);}
+.cl:hover{background:#fbf5e8;}
+.tip .cl,.tip .cl b{color:var(--tip-ink);}
+.tip .cl{border-bottom-color:var(--tip-ink);}
+.warn .cl,.warn .cl b{color:var(--warn-ink);}
+.warn .cl{border-bottom-color:var(--warn-ink);}
+@media screen and (max-width:600px){table.mst,.mst tbody,.mst tr,.mst td,.mst th{display:block;width:auto;}.mst tr:first-child{display:none;}.mst tr{border:1px solid #e2d8c6;border-radius:10px;margin:0 0 12px;background:#fff;}table.mst{border:0;}.mst td,.mst th{border:0;padding:7px 14px 9px;text-align:left;}.mst tr>:first-child{border-radius:9px 9px 0 0;background:#f1ebe0;font-weight:700;padding:10px 14px;}.mst tr>:not(:first-child)::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:#8a5a2b;margin-bottom:1px;}}@media screen{.term>.bub.fx{position:fixed;left:var(--bl);top:var(--bt);bottom:auto;z-index:9999;}.term>.bub.fx::after{left:var(--ba);}.term>.bub.fx.dn::after{display:none;}}</style>
+<link rel="canonical" href="https://sanlaw.co.kr/%ED%97%881-2_%EC%96%91%EC%84%B1%ED%99%94_%EB%8C%80%EC%83%81%ED%99%95%EC%9D%B8">
+</head>
+<body>
+<script src="sanlaw-header.js"></script>
+<nav class="backbar" aria-label="페이지 이동" style="position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--paper,#fffdf9);border-bottom:1px solid var(--line,#e7e0d4);margin:-28px -18px 22px;padding:11px 18px">
+  <a href="index.html#practice" onclick="if(history.length>1){history.back();return false;}" style="display:inline-flex;align-items:center;gap:5px;background:var(--gold-d,#7a5230);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px">← 뒤로</a>
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">🏠 홈</a>
+  <a href="index.html#practice" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">📋 업무 분야</a>
+</nav>
+
+
+<h1>[집·땅 인허가 1-2] 우리 집이 양성화 대상인지 확인하고 싶어요 — 면적·완공 시기·제외 구역을 집에서 확인하는 순서</h1>
+<p class="wdate" style="margin:-4px 0 18px;text-align:right;font-size:13.5px;color:var(--muted)">작성일 <time datetime="2026-12-23">2026. 12. 23.</time> (법령·판례 원문 대조)</p>
+
+<div class="tnote">어려운 법률용어에는 <b>점선 밑줄</b>이 그어져 있습니다. <b>PC는 마우스를 올리면</b>, <b>휴대폰은 손가락으로 톡 터치하면</b> 쉬운 설명이 뜹니다. (인쇄하면 괄호로 함께 나옵니다.)</div>
+
+<div class="hire">
+<div class="ht">이 매뉴얼을 끝까지 읽으시는 분께</div>
+<p>이 매뉴얼은 <b>의뢰인이 직접 구청에 신청할 수 있도록 모든 서류 양식, 비용, 요건을 구체적으로 담았습니다.</b> 하지만 신고는 살아있는 생물과 같아 건축위원회 심의에서 예상하지 못한 보완 요구와 거절이 뒤따르기도 합니다. 혼자 진행하시다가 막히는 부분이 생기거나 방어막이 필요할 때, 언제든 이 매뉴얼을 들고 사무실을 찾아주십시오. 혼자 짊어지신 무거운 짐, 제가 든든한 법률적 조타수가 되어 함께 헤쳐 나가겠습니다.</p>
+</div>
+
+<div class="tldr">
+<div class="tt">⭐ 30초 결론부터</div>
+<ul>
+<li>대상인지는 <b>① 위반의 종류 → ② 절반 이상이 집 → ③ 넓이 → ④ 2023. 12. 31. 이전 완공 → ⑤ 구역</b> 순서로 확인합니다. 하나라도 걸리면 거기서 멈추고 예외가 있는지 물어보십시오.</li>
+<li>넓이는 <b>불법으로 늘린 부분까지 더해서</b> 셉니다(법 §3①). <span class="term">다세대주택<span class="bub">한 건물 안의 집마다 등기가 따로 있고 주인도 따로인 빌라. 주택으로 쓰는 층이 4개 층 이하입니다.</span></span>은 우리 집 <span class="term">전용면적<span class="bub">현관문 안쪽, 그 집만 쓰는 넓이. 복도·계단은 빠집니다.</span></span> 85㎡, <span class="term">단독주택<span class="bub">한 건물 전체가 하나의 등기로 된 집. 여기서는 다가구주택을 뺀 보통의 단독주택을 말합니다.</span></span>은 <span class="term">연면적<span class="bub">모든 층의 바닥 면적을 더한 넓이.</span></span> 165㎡, <span class="term">다가구주택<span class="bub">여러 가구가 살지만 건물 전체의 주인이 한 사람(또는 공동)이고 등기도 하나인 집. 법에서는 단독주택의 한 종류이고, 19가구까지입니다(건축법 시행령 별표 1).</span></span>은 연면적 660㎡까지입니다.</li>
+<li>몇 뼘 차이로 갈립니다. 2014년 같은 이름의 법에서, 도면에 늘린 넓이를 10.71㎡로 적었지만 실제로 재니 12.825㎡여서 전용면적이 <b>87.1㎡</b>가 된 집은 심의를 통과하고도 거절됐습니다.</li>
+<li>「언제 지었나」는 말이 아니라 <b>자료</b>로 보여야 합니다. <a href="https://map.ngii.go.kr/ms/map/NlipMap.do?tabGb=air" target="_blank" rel="noopener">국토정보맵 — 연도별 항공사진</a>에서 2023년까지의 사진을 먼저 찾아 두십시오.</li>
+<li>대상이 맞아도 승인이 보장되는 것은 아닙니다. 도로·소방·위생·이웃의 햇빛을 심의에서 다시 봅니다. 반대로 대상이 아니면 <b>신고서를 내지 마십시오.</b> 위반 사실만 알리는 결과가 됩니다.</li>
+<li>신고 기간은 <b>2026. 12. 17.부터 2028. 6. 16.까지</b>입니다. 신고 순서와 <span class="term">과태료<span class="bub">법을 지키지 않은 데 대해 행정기관이 물리는 돈. 이 법에서는 이행강제금 5회분을 기준으로 계산합니다.</span></span> 계산은 <a class="cl" href="허1-1_위반건축물_양성화.html">위반건축물 양성화 기본 카드</a>에 있습니다.</li>
+</ul>
+</div>
+
+<div class="toc">
+<div class="tct">이 카드에 담긴 것 — 필요한 곳만 펼쳐 보십시오</div>
+<ol>
+<li><a href="#s1">지금 어떤 상황인가요?</a></li>
+<li><a href="#s2">집에서 확인하는 순서 — 일곱 단계</a></li>
+<li><a href="#s10" style="color:#1d5aa6">준비할 서류와 발급처</a></li>
+<li><a href="#s3">핵심 세 가지</a></li>
+<li><a href="#s4">자세히 — 넓이 계산표 · 완공 시기 증거 · 제외 구역과 예외 · 대상이 아닐 때</a></li>
+<li><a href="#s5">관련 법령 — 쉬운 풀이</a></li>
+<li><a href="#s6">판례와 재결례로 보기 — 넓이 1㎡, 사진 한 장이 가른 사건들</a></li>
+<li><a href="#s7">절차 상세 · 비용 · 기한</a></li>
+<li><a href="#s8">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</a></li>
+<li><a href="#s9">고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</a></li>
+</ol>
+<span class="allbtn" id="allBtn" role="button" tabindex="0">전체 펼치기</span>
+</div>
+
+<h2 id="s1">지금 어떤 상황인가요?</h2>
+
+<div class="sit-wrap">
+<div class="sit"><span class="sl">상황 ① · 빌라 꼭대기 층인데 베란다를 방으로 막아 쓰고 있습니다</span>→ 다세대주택이므로 <b>우리 집 전용면적</b>만 봅니다. 대장의 전용면적에 막은 베란다를 더해 85㎡ 이하인지 계산하십시오. 옆집이 얼마나 늘렸는지는 우리 집 넓이 계산과 상관이 없습니다.</div>
+<div class="sit"><span class="sl">상황 ② · 부모님이 지은 단독주택이 180㎡입니다</span>→ 165㎡를 넘으므로 원칙은 대상이 아닙니다. 다만 330㎡까지 넓힌 <span class="term">조례<span class="bub">시·군·구 의회가 만드는 그 지역만의 규칙. 국가법령정보센터의 「자치법규」에서 이름으로 찾을 수 있습니다.</span></span>가 있는 시·군·구라면 됩니다. <a href="https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2199205" target="_blank" rel="noopener">부천시 조례</a>, <a href="https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2196551" target="_blank" rel="noopener">세종시 조례</a>, <a href="https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2182861" target="_blank" rel="noopener">이천시 조례</a>가 그렇게 정했습니다(2026. 12. 23. 확인).</div>
+<div class="sit"><span class="sl">상황 ③ · 재개발 구역 안에 있는 집입니다</span>→ <span class="term">정비구역<span class="bub">재개발·재건축을 하기로 정해진 구역.</span></span>은 원칙적으로 제외이지만 「해당 정비사업에 지장이 없는 건축물」은 됩니다(법 §3②6 단서). 사업이 어디까지 왔는지와 함께 구청에 문서로 물으십시오(작성례 ③).</div>
+<div class="sit"><span class="sl">상황 ④ · 건축물대장에 「위반건축물」 표시가 없습니다</span>→ 표시가 없다고 위반이 없는 것은 아닙니다. 허가 도면과 지금 모습이 다르면 위반입니다. 표시가 없어도 신고할 수 있고, <span class="term">이행강제금<span class="bub">위반을 고치라는 명령을 따르지 않을 때, 고칠 때까지 되풀이해서 물리는 돈. 벌금과 달리 전과가 남지 않습니다.</span></span>을 낸 적이 없으면 과태료는 5회분 전부입니다(법 §9①1).</div>
+<div class="sit"><span class="sl">상황 ⑤ · 2006년이나 2014년에 이미 양성화를 받은 집입니다</span>→ 그 뒤로 <b>주인이 바뀌지 않았다면</b> 이번 법을 쓸 수 없습니다(법 §3③). 매매·상속·증여로 주인이 바뀌었다면 다시 신고할 수 있습니다.</div>
+</div>
+
+<h3>먼저 이 말부터 알고 가세요</h3><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table>
+<tr><th>이런 말이 나옵니다</th><th>쉽게 말하면</th></tr>
+<tr><td><b><span class="term">특정건축물<span class="bub">허가·신고 없이 짓거나 고친 건물, 사용승인을 못 받은 건물, 허락 없이 용도를 바꾼 건물(특정건축물정리법 §2).</span></span></b></td><td>이 법으로 신고할 수 있는 <span class="term">위반건축물<span class="bub">허가나 신고 없이 짓거나 늘리거나 용도를 바꾼 건물. 적발되면 건축물대장 첫 장에 「위반건축물」이라고 표시됩니다.</span></span>의 법률 이름입니다.</td></tr>
+<tr><td><b><span class="term">주거전용면적<span class="bub">그 집 식구만 쓰는 넓이. 빌라는 바깥벽의 안쪽 선을 기준으로 재고, 여럿이 함께 쓰는 복도·계단·공동현관은 뺍니다(주택법 시행규칙 §2).</span></span> · 연면적</b></td><td>빌라는 우리 집 안쪽 넓이로, 단독·다가구는 건물 전체 층을 더한 넓이로 봅니다. 셈법이 다르니 우리 집이 무엇인지부터 정해야 합니다.</td></tr>
+<tr><td><b><span class="term">토지이용계획<span class="bub">내 땅이 어떤 지역·구역에 들어 있고 무엇을 지을 수 있는지 적은 정보. 토지이음에서 주소로 바로 봅니다.</span></span></b></td><td>우리 땅이 어떤 구역에 들어 있는지 보여 주는 화면입니다. 주소만 넣으면 나옵니다.</td></tr>
+<tr><td><b><span class="term">추인<span class="bub">먼저 지어 놓고 나중에 허가·신고를 받는 일. 지금 건축법 기준에 모두 맞아야 가능합니다.</span></span></b></td><td>이번 법과 별개로, 지금 건축법 기준에 맞으면 나중에 허가·신고를 받는 길입니다.</td></tr>
+<tr><td><b><span class="term">건축물대장<span class="bub">건물의 주소·면적·구조·용도와 위반 여부를 적어 둔 공적 장부. 정부24에서 뗄 수 있습니다.</span></span></b></td><td>위반 표시, 넓이, 쓰임, 사용승인 날짜, 예전 <span class="term">양성화<span class="bub">위반 상태를 정식으로 인정받아 합법 건물로 바꾸는 일. 법에는 없는 말이고, 법은 「특정건축물 정리」라고 부릅니다.</span></span> 기록까지 모두 여기에 있습니다.</td></tr>
+</table></div>
+
+<h3>나는 해당될까요 — 1분 점검</h3><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="mst">
+<tr><th>물어볼 것</th><th>「예」라면</th><th>「아니요」라면</th></tr>
+<tr><td data-l="물어볼 것"><b>건물 전체 넓이의 절반 이상을 집으로 쓰나요?</b></td><td data-l="「예」라면">다음으로 가십시오.</td><td data-l="「아니요」라면">대상이 아닙니다. 1층 가게 100㎡, 2층 집 80㎡인 건물은 80 ÷ 180 = 44%라서 안 됩니다.</td></tr>
+<tr><td data-l="물어볼 것"><b>2023. 12. 31.에 이미 지금 모습이었나요?</b></td><td data-l="「예」라면">그것을 보여 줄 자료를 두 가지 이상 찾으십시오.</td><td data-l="「아니요」라면">대상이 아닙니다. 그 뒤에 더 늘린 부분이 있으면 그 부분을 원래대로 돌린 다음 신고할 수 있는지 건축사와 상의하십시오.</td></tr>
+<tr><td data-l="물어볼 것"><b>늘린 부분까지 더한 넓이가 기준 안인가요?</b></td><td data-l="「예」라면">넓이 기준을 갖췄습니다. 기준에서 3㎡ 안쪽으로 아슬아슬하면 건축사 실측을 먼저 받으십시오.</td><td data-l="「아니요」라면">일부를 헐어 기준 안으로 줄일 수 있는지 따져 보십시오.</td></tr>
+<tr><td data-l="물어볼 것"><b>도로·공원 예정지, 개발제한구역, 정비구역 등에 걸리나요?</b></td><td data-l="「예」라면">아래 표에서 예외가 있는 구역인지 보십시오.</td><td data-l="「아니요」라면">구역 문제는 없습니다.</td></tr>
+<tr><td data-l="물어볼 것"><b>밀린 이행강제금이 있나요?</b></td><td data-l="「예」라면">금액을 확인하고 낼 계획을 세우십시오. 1년 안에 모두 내는 조건으로 승인받는 길이 있습니다(법 §6①4 단서).</td><td data-l="「아니요」라면"><span class="term">체납<span class="bub">내야 할 돈을 기한까지 내지 않고 밀린 것.</span></span> 문제는 없습니다.</td></tr>
+</table></div><p style="font-size:13.5px">작성례 ①의 점검표에 숫자를 옮겨 적으면 그대로 상담 자료가 됩니다.</p>
+
+<h2 id="s2">집에서 확인하는 순서 — 일곱 단계</h2>
+
+<div class="flow">
+<div class="fl-t">구청에 이름을 밝히기 전에 여기까지는 혼자 할 수 있습니다</div>
+<div class="node"><span class="num">1</span><b>건축물대장 떼기</b> — <a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=15000000098" target="_blank" rel="noopener">정부24 — 건축물대장</a>에서 「건축물대장」을 뗍니다. 빌라는 <b>집합건축물대장 전유부</b>, 단독·다가구는 <b>일반건축물대장</b>입니다. 주용도, 넓이, 사용승인일, 「위반건축물」 표시, 변동사항 칸을 봅니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">2</span><b>집의 종류 정하기</b> — 한 집씩 등기가 따로면 다세대, 건물 전체가 등기 하나면 단독이나 다가구입니다. <span class="term">근린생활시설<span class="bub">동네 가게·사무실·학원처럼 쓰도록 허가된 건물. 이렇게 허가받고 집으로 쓰는 빌라를 흔히 「근생빌라」라고 부릅니다.</span></span>로 적혀 있는데 집으로 쓰면 <a class="cl" href="허1-3_근생빌라_양성화.html">근생빌라 카드</a>로 가십시오.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">3</span><b>넓이 더하기</b> — 대장의 넓이에 불법으로 늘린 넓이를 더합니다. 셈법은 아래 「자세히 ①」에 있습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">4</span><b>완공 시기 자료 찾기</b> — <a href="https://map.ngii.go.kr/ms/map/NlipMap.do?tabGb=air" target="_blank" rel="noopener">국토정보맵 — 연도별 항공사진</a>에서 해마다의 사진을 봅니다. 지도 서비스의 거리 사진도 연도를 바꿔 가며 볼 수 있습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">5</span><b>구역 확인</b> — <a href="https://www.eum.go.kr/web/ar/lu/luLandDet.jsp" target="_blank" rel="noopener">토지이음 — 토지이용계획 열람</a>에 주소를 넣고 「지역·지구 등 지정 여부」를 읽습니다. 「다른 법령 등에 따른 지역·지구」 칸까지 보십시오.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">6</span><b>땅 주인 확인</b> — <a href="https://www.iros.go.kr/index.jsp?w2xPath=/ui/pm10/p0/dgcvapctr/Pm10P0RgsApplFrmt.xml" target="_blank" rel="noopener">인터넷등기소</a>에서 토지 등기사항증명서를 뗍니다. 땅과 건물의 주인이 다르거나 땅이 여러 필지면 필지마다 떼십시오.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">7</span><b>구청에 문서로 묻기</b> — 조례와 구역은 집에서 확인하기 어렵습니다. 작성례 ③으로 묻고 답을 문서로 받아 두십시오.</div>
+</div>
+
+<div class="warn"><span class="wt">⚠ 확인하면서 가장 많이 틀리는 곳</span>① <b>빌라인데 건물 전체 넓이로 계산</b> — 다세대는 우리 집만 봅니다. ② <b>대장 넓이만 보고 안심</b> — 불법으로 늘린 넓이를 더해야 합니다. ③ <b>구청의 전화 답변을 결정으로 믿는 것</b> — 전화나 질의 답변은 승인이 아니고, 답변만으로는 행정심판도 낼 수 없습니다(아래 재결례). ④ <b>넓이를 줄여 적는 것</b> — 심의가 끝난 뒤에도 현장 확인으로 뒤집힙니다.</div>
+
+<details class="sec" id="s10"><summary><span style="color:#1d5aa6">준비할 서류와 발급처</span><span class="sub">가. 대상 확인 자료 모으기 · 나. 구청 질의·정보공개 · 다. 양성화 신고 · 증명서류 발급처</span></summary>
+<div class="secbody">
+<p style="font-size:13.5px;color:var(--muted)">특정건축물 정리에 관한 특별조치법 시행령 §6(2026. 12. 17. 시행)과 신고서 서식의 첨부서류란을 기준으로 정리했습니다. 먼저 종류별로 모으고, 그 아래 절차별 표에서 어디에 무엇을 내는지 확인하십시오.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="mst">
+<tr><th>구분</th><th>서류</th><th>바로가기 · 찾아가기 경로</th></tr>
+<tr><td data-l="구분"><b>건물</b></td><td data-l="서류">건축물대장(빌라는 전유부와 표제부 모두), 건물 등기사항증명서</td><td data-l="바로가기 · 찾아가기 경로"><a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=15000000098" target="_blank" rel="noopener">정부24 — 건축물대장</a> · <a href="https://www.eais.go.kr/moct/awp/abb01/AWPABB01F13" target="_blank" rel="noopener">세움터 — 건축물대장 발급(로그인 화면이 먼저 열림)</a> · <a href="https://www.iros.go.kr/index.jsp?w2xPath=/ui/pm10/p0/dgcvapctr/Pm10P0RgsApplFrmt.xml" target="_blank" rel="noopener">인터넷등기소</a></td></tr>
+<tr><td data-l="구분"><b>땅</b></td><td data-l="서류">토지이용계획, 토지 등기사항증명서</td><td data-l="바로가기 · 찾아가기 경로"><a href="https://www.eum.go.kr/web/ar/lu/luLandDet.jsp" target="_blank" rel="noopener">토지이음 — 토지이용계획 열람</a> · <a href="https://www.iros.go.kr/index.jsp?w2xPath=/ui/pm10/p0/dgcvapctr/Pm10P0RgsApplFrmt.xml" target="_blank" rel="noopener">인터넷등기소</a></td></tr>
+<tr><td data-l="구분"><b>완공 시기</b></td><td data-l="서류">연도별 항공사진, 지도 서비스의 거리 사진(촬영 연월이 보이게 저장), 공사 계약서·영수증, 매매·임대차계약서, 재산세 고지서, 예전에 받은 <span class="term">시정명령<span class="bub">위반한 부분을 헐거나 원래대로 돌려놓으라는 구청의 명령. 이행강제금은 이 명령을 먼저 해야 매길 수 있습니다.</span></span>·이행강제금 통지서</td><td data-l="바로가기 · 찾아가기 경로"><a href="https://map.ngii.go.kr/ms/map/NlipMap.do?tabGb=air" target="_blank" rel="noopener">국토정보맵 — 연도별 항공사진</a> · 나머지는 집에 보관 중인 것부터</td></tr>
+<tr><td data-l="구분"><b>돈</b></td><td data-l="서류">이행강제금 부과·납부 내역, 1㎡ <span class="term">시가표준액<span class="bub">세금을 매기려고 정해 둔 건물 값. 실제 매매가격이 아니며, 위택스에서 찾아볼 수 있습니다.</span></span></td><td data-l="바로가기 · 찾아가기 경로">구청 건축과·세무과 · <a href="https://www.wetax.go.kr/tcp/loi/J030401M01.do" target="_blank" rel="noopener">위택스 — 시가표준액 조회</a>(서울은 구청 세무과에 물어보는 편이 빠릅니다)</td></tr>
+<tr><td data-l="구분"><b>외국인·재외국민 집주인</b></td><td data-l="서류">외국인등록사실증명 또는 국내거소신고 사실증명, 여권 사본. 해외에 있으면 위임장에 본국 공증과 아포스티유(또는 영사 확인)를 받고, 외국어 서류에는 한글 번역문을 붙입니다. 재외국민은 재외공관에서 위임장을 확인받습니다.</td><td data-l="바로가기 · 찾아가기 경로"><a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000027" target="_blank" rel="noopener">정부24 — 외국인등록사실증명</a></td></tr>
+<tr><td data-l="구분"><b>집주인이 세상을 떠난 집</b></td><td data-l="서류">상속등기를 먼저 마치거나 상속인 모두의 이름으로 신고합니다. 돌아가신 분의 기본증명서(상세)·가족관계증명서(상세)·제적등본, 상속인 가족관계증명서</td><td data-l="바로가기 · 찾아가기 경로"><a href="https://efamily.scourt.go.kr/pt/PtFrrpApplrInfoInqW.do?menuFg=03" target="_blank" rel="noopener">기본증명서</a> · <a href="https://efamily.scourt.go.kr/pt/PtFrrpApplrInfoInqW.do?menuFg=02" target="_blank" rel="noopener">가족관계증명서</a> · <a href="https://efamily.scourt.go.kr/pt/PtJjkpApplrInfoInqW.do?menuFg=10" target="_blank" rel="noopener">제적등본</a></td></tr>
+</table></div><h3>절차별로 낼 서류</h3>
+<div class="jr">
+<p style="font-size:15px;line-height:1.75;margin:6px 0 4px"><b>지금 하려는 절차부터 찾으십시오.</b> 절차마다 낼 서류, 부수, 내는 곳이 다릅니다. 먼저 그 표에 적힌 것부터 갖추고, 기관이 더 내라고 하면 그때 보태십시오.</p>
+<p style="line-height:2.1;margin:2px 0 6px"><a class="cl" href="#jr1"><b>가. 대상 확인 자료</b></a> &nbsp;·&nbsp; <a class="cl" href="#jr2"><b>나. 구청 질의·정보공개</b></a> &nbsp;·&nbsp; <a class="cl" href="#jr3"><b>다. 양성화 신고</b></a></p>
+<h3 id="jr1" style="color:#1d5aa6;scroll-margin-top:150px">가. 대상 확인 — 내지 않고 내가 가지고 있을 자료</h3><p style="font-size:14px;line-height:1.75;margin:4px 0 8px"><b>내는 곳</b> 내는 곳 없음(건축사·구청 상담 때 들고 갑니다)<br><b>내는 방법</b> —<br><b>기한</b> 신고 기간이 끝나기 여섯 달 전까지는 마치십시오. 마지막에는 건축사와 심의가 몰릴 수 있습니다<br><b>수수료</b> 건축물대장·토지이용계획 화면 열람은 0원</p><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="mst">
+<tr><th>구분</th><th>낼 서류</th><th>몇 부</th><th>어디서 구하나 · 어떻게 쓰나</th></tr>
+<tr><td data-l="구분"><b>신청서류</b></td><td data-l="낼 서류"><b>대상 확인 점검표</b></td><td data-l="몇 부">1부</td><td data-l="어디서 구하나 · 어떻게 쓰나">이 카드 작성례 ①</td></tr>
+<tr><td data-l="구분"><b>신청서류</b></td><td data-l="낼 서류"><b>완공 시기 설명서</b>와 연도별 자료</td><td data-l="몇 부">1부</td><td data-l="어디서 구하나 · 어떻게 쓰나">이 카드 작성례 ②</td></tr>
+<tr><td data-l="구분"><b>내 말을 뒷받침하는 서류</b></td><td data-l="낼 서류">건축물대장, 토지이용계획, 항공사진, 등기사항증명서</td><td data-l="몇 부">각 1부</td><td data-l="어디서 구하나 · 어떻게 쓰나"><a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=15000000098" target="_blank" rel="noopener">정부24 — 건축물대장</a> · <a href="https://www.eum.go.kr/web/ar/lu/luLandDet.jsp" target="_blank" rel="noopener">토지이음 — 토지이용계획 열람</a> · <a href="https://map.ngii.go.kr/ms/map/NlipMap.do?tabGb=air" target="_blank" rel="noopener">국토정보맵 — 연도별 항공사진</a></td></tr>
+<tr><td data-l="구분"><b>해당하는 분만</b></td><td data-l="낼 서류">자료가 부족하면 이웃·전 주인·공사한 사람의 확인서</td><td data-l="몇 부">1부</td><td data-l="어디서 구하나 · 어떻게 쓰나">이 카드 작성례 ⑤</td></tr>
+</table></div>
+<h3 id="jr2" style="color:#1d5aa6;scroll-margin-top:150px">나. 구청에 묻기 — 조례·구역·이행강제금 내역</h3><p style="font-size:14px;line-height:1.75;margin:4px 0 8px"><b>내는 곳</b> 구청 건축과(민원실)<br><b>내는 방법</b> 방문 / 우편 / <a class="cl" href="https://www.open.go.kr/rqestMlrd/rqestReg/rqestRegWritingForm.do" target="_blank" rel="noopener">정보공개포털 — 청구서 쓰기</a><br><b>기한</b> 정해진 기한 없음. 정보공개는 10일 안에 공개할지 정하고 10일 늘릴 수 있습니다<br><b>수수료</b> 질의 0원. 사본은 장당 수수료가 붙을 수 있습니다</p><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="mst">
+<tr><th>구분</th><th>낼 서류</th><th>몇 부</th><th>어디서 구하나 · 어떻게 쓰나</th></tr>
+<tr><td data-l="구분"><b>신청서류</b></td><td data-l="낼 서류"><b>질의서</b></td><td data-l="몇 부">1부</td><td data-l="어디서 구하나 · 어떻게 쓰나">이 카드 작성례 ③</td></tr>
+<tr><td data-l="구분"><b>신청서류</b></td><td data-l="낼 서류"><b>정보공개 청구 내용</b> — 허가 도면, 단속 자료, 이행강제금 내역</td><td data-l="몇 부">1부</td><td data-l="어디서 구하나 · 어떻게 쓰나">이 카드 작성례 ④를 정보공개포털 화면에 붙여 넣습니다</td></tr>
+<tr><td data-l="구분"><b>어떤 결정인지 보여 주는 서류</b></td><td data-l="낼 서류">신분증</td><td data-l="몇 부">—</td><td data-l="어디서 구하나 · 어떻게 쓰나">집주인 본인임을 확인합니다. 가족이 가면 위임장과 가족관계증명서</td></tr>
+</table></div>
+<h3 id="jr3" style="color:#1d5aa6;scroll-margin-top:150px">다. 특정건축물 신고 — 대상이 맞을 때</h3><p style="font-size:14px;line-height:1.75;margin:4px 0 8px"><b>내는 곳</b> 집이 있는 구청·시청·군청 건축과<br><b>내는 방법</b> 방문 / 세움터(건축사가 대신 올리는 경우가 많습니다)<br><b>기한</b> 2026. 12. 17.부터 2028. 6. 16.까지. 그날까지 접수되어야 합니다<br><b>수수료</b> 신고 수수료 규정 없음</p><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="mst">
+<tr><th>구분</th><th>낼 서류</th><th>몇 부</th><th>어디서 구하나 · 어떻게 쓰나</th></tr>
+<tr><td data-l="구분"><b>신청서류</b></td><td data-l="낼 서류"><b>특정건축물 신고서</b>(시행령 별지 제1호서식)</td><td data-l="몇 부">1부</td><td data-l="어디서 구하나 · 어떻게 쓰나"><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=172133669" target="_blank" rel="noopener">신고서 원본 서식</a> · <a class="cl" href="허1-1_위반건축물_양성화.html">위반건축물 양성화 기본 카드</a> 작성례 ②</td></tr>
+<tr><td data-l="구분"><b>신청서류</b></td><td data-l="낼 서류"><b>설계도서</b> — 배치도·평면도·입면도·단면도. 무허가 건물은 건물 전체, 허가받고 승인만 못 받은 건물은 다르게 지은 부분만(시행령 §6②)</td><td data-l="몇 부">1부</td><td data-l="어디서 구하나 · 어떻게 쓰나">건축사가 만듭니다 · <a href="https://www.kira.or.kr/memfind/main.do" target="_blank" rel="noopener">대한건축사협회 — 건축사 검색</a></td></tr>
+<tr><td data-l="구분"><b>신청서류</b></td><td data-l="낼 서류"><b>현장조사서</b>(시행령 별지 제2호서식, 현장 사진 포함)</td><td data-l="몇 부">1부</td><td data-l="어디서 구하나 · 어떻게 쓰나">건축사가 만듭니다 · <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=172133679" target="_blank" rel="noopener">현장조사서 원본 서식</a></td></tr>
+<tr><td data-l="구분"><b>어떤 결정인지 보여 주는 서류</b></td><td data-l="낼 서류">건축물대장, 토지·건물 등기사항증명서, 토지이용계획</td><td data-l="몇 부">각 1부</td><td data-l="어디서 구하나 · 어떻게 쓰나"><a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=15000000098" target="_blank" rel="noopener">정부24 — 건축물대장</a> · <a href="https://www.iros.go.kr/index.jsp?w2xPath=/ui/pm10/p0/dgcvapctr/Pm10P0RgsApplFrmt.xml" target="_blank" rel="noopener">인터넷등기소</a> · <a href="https://www.eum.go.kr/web/ar/lu/luLandDet.jsp" target="_blank" rel="noopener">토지이음 — 토지이용계획 열람</a></td></tr>
+<tr><td data-l="구분"><b>신청서류</b></td><td data-l="낼 서류"><b>땅을 쓸 권리</b> 서류 — 내 땅은 토지 등기, 남의 땅은 사용승낙서와 인감증명서, 빌라 공용부분은 관리단집회 결의서</td><td data-l="몇 부">1부</td><td data-l="어디서 구하나 · 어떻게 쓰나">사용승낙서 양식은 <a class="cl" href="허1-1_위반건축물_양성화.html">위반건축물 양성화 기본 카드</a> 작성례 ③</td></tr>
+<tr><td data-l="구분"><b>내 말을 뒷받침하는 서류</b></td><td data-l="낼 서류">완공 시기 자료, 항공사진</td><td data-l="몇 부">사본 1부</td><td data-l="어디서 구하나 · 어떻게 쓰나">이 카드 작성례 ②와 붙임 자료</td></tr>
+</table></div>
+<div class="tip"><span class="pt">💡 묶는 순서 — 이대로 겹쳐서 내십시오</span>신청서(청구서) → 별지(이유) → 증거 목록 → 갑 제1호증(통지서) → 갑 제2호증부터 증거. 증거마다 오른쪽 위에 번호를 쓰고, 별지의 해당 문장 끝에 「(갑 제2호증)」처럼 같은 번호를 적습니다. 원본은 내지 말고 사본을 내며, 낸 서류 한 벌은 반드시 복사해 보관하십시오.</div>
+</div>
+
+</div></details>
+
+<h2 id="s3">핵심 세 가지</h2>
+
+<ol class="steps">
+<li><b>더해서 재십시오</b><br>대장 넓이 + 불법으로 늘린 넓이. 이 숫자 하나로 신고할지 말지가 정해집니다.</li>
+<li><b>사진으로 말하십시오</b><br>2023년과 그 전의 항공사진 두 장이면 완공 시기를 가장 쉽게 보여 줄 수 있습니다.</li>
+<li><b>애매하면 문서로 물으십시오</b><br>정비구역의 「사업에 지장이 없는 건축물」, 330㎡ 조례처럼 구청마다 다른 것은 전화로 듣지 말고 답변서를 받으십시오.</li>
+</ol>
+
+<details class="sec" id="s4"><summary>자세히 — 넓이 계산표 · 완공 시기 증거 · 제외 구역과 예외 · 대상이 아닐 때<span class="sub">더하는 계산 다섯 가지 · 베란다·다락·지하 세는 법 · 증거 여섯 가지 · 구역 표 · 대상이 아닐 때</span></summary>
+<div class="secbody">
+<h3>① 넓이 — 이렇게 더합니다</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="mst">
+<tr><th>집</th><th>대장 넓이</th><th>불법으로 늘린 넓이</th><th>더하면</th><th>결과</th></tr>
+<tr><td data-l="집">다세대(전용 85㎡까지)</td><td data-l="대장 넓이">74.50㎡</td><td data-l="불법으로 늘린 넓이">베란다 9.80㎡</td><td data-l="더하면">74.50 + 9.80 = <b>84.30㎡</b></td><td data-l="결과">85㎡ 이하 → 넓이는 통과</td></tr>
+<tr><td data-l="집">다세대</td><td data-l="대장 넓이">79.90㎡</td><td data-l="불법으로 늘린 넓이">베란다 7.20㎡</td><td data-l="더하면">79.90 + 7.20 = <b>87.10㎡</b></td><td data-l="결과">2.10㎡ 넘음 → 대상 아님</td></tr>
+<tr><td data-l="집">단독(연면적 165㎡까지)</td><td data-l="대장 넓이">138.00㎡</td><td data-l="불법으로 늘린 넓이">옥탑방 22.00㎡</td><td data-l="더하면">138.00 + 22.00 = <b>160.00㎡</b></td><td data-l="결과">165㎡ 이하 → 넓이는 통과</td></tr>
+<tr><td data-l="집">단독</td><td data-l="대장 넓이">150.00㎡</td><td data-l="불법으로 늘린 넓이">증축 30.00㎡</td><td data-l="더하면">150.00 + 30.00 = <b>180.00㎡</b></td><td data-l="결과">조례로 330㎡까지 넓힌 곳만 가능</td></tr>
+<tr><td data-l="집">다가구(연면적 660㎡까지)</td><td data-l="대장 넓이">598.40㎡</td><td data-l="불법으로 늘린 넓이">옥탑 45.00㎡</td><td data-l="더하면">598.40 + 45.00 = <b>643.40㎡</b></td><td data-l="결과">660㎡ 이하 → 넓이는 통과</td></tr>
+</table></div>
+<p style="font-size:13.5px">계산 방법을 보여 드리려고 정한 숫자입니다. 실제 넓이는 건축사가 재서 정합니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="mst">
+<tr><th>헷갈리는 곳</th><th>세는 법</th><th>근거</th></tr>
+<tr><td data-l="헷갈리는 곳"><b>베란다·발코니</b></td><td data-l="세는 법">바깥으로 내민 발코니는 전체 넓이에서 「가장 긴 바깥벽 길이 × 1.5m」를 뺀 나머지만 <span class="term">바닥면적<span class="bub">벽이나 기둥의 중심선으로 둘러싸인 넓이. 자로 잰 방 안쪽 넓이보다 조금 큽니다(건축법 시행령 §119①3).</span></span>에 넣습니다. 예를 들어 길이 6m, 폭 1.8m 발코니는 10.8 − (6 × 1.5 = 9.0) = 1.8㎡입니다. 아래층 지붕 위에 지은 베란다 방은 이 계산이 적용되지 않아 전부 들어가는 경우가 많습니다.</td><td data-l="근거">건축법 시행령 §119①3나</td></tr>
+<tr><td data-l="헷갈리는 곳"><b>다락</b></td><td data-l="세는 법">층 높이가 1.5m(비스듬한 지붕은 1.8m) 이하이면 넣지 않습니다. 이보다 높으면 한 층으로 셉니다.</td><td data-l="근거">같은 항 3라</td></tr>
+<tr><td data-l="헷갈리는 곳"><b>1층 기둥 주차장</b>(<span class="term">필로티<span class="bub">1층에 벽 없이 기둥만 세워 띄운 구조. 차만 세우는 자리로 쓰면 바닥면적에 넣지 않습니다.</span></span>)</td><td data-l="세는 법">차 대는 자리로만 쓰면 넣지 않습니다. 벽을 막아 방이나 창고로 쓰면 들어갑니다.</td><td data-l="근거">같은 항 3다</td></tr>
+<tr><td data-l="헷갈리는 곳"><b>지하층</b></td><td data-l="세는 법">연면적에 들어갑니다. <span class="term">용적률<span class="bub">땅 넓이에 대한 모든 층 넓이의 비율.</span></span>을 셀 때만 빼므로, 대장의 「용적률 산정용 연면적」이 아니라 「연면적」 칸을 보십시오.</td><td data-l="근거">같은 항 4</td></tr>
+<tr><td data-l="헷갈리는 곳"><b>빌라의 전용면적</b></td><td data-l="세는 법">바깥벽 안쪽 선을 기준으로 재고 계단·복도는 뺍니다. 공사용 도면의 숫자와 조금 다를 수 있습니다.</td><td data-l="근거">법 시행령 §2, 주택법 시행규칙 §2</td></tr>
+</table></div>
+<h3>② 2023. 12. 31. 이전에 완공됐다는 증거 — 힘이 센 순서</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="mst">
+<tr><th>자료</th><th>무엇을 보여 주나</th><th>이렇게 준비하십시오</th></tr>
+<tr><td data-l="자료"><b>항공사진</b></td><td data-l="무엇을 보여 주나">지붕과 옥탑의 모습이 해마다 남습니다.</td><td data-l="이렇게 준비하십시오">지은 해의 앞뒤 사진을 나란히 놓고, 2023년 사진을 꼭 넣으십시오. 구청도 항공사진으로 확인합니다.</td></tr>
+<tr><td data-l="자료"><b>구청이 보낸 옛 통지서</b></td><td data-l="무엇을 보여 주나">시정명령·이행강제금 통지서에는 위반 부분과 넓이, 적발한 날이 적혀 있습니다.</td><td data-l="이렇게 준비하십시오">잃어버렸다면 작성례 ④로 청구하십시오. 구청이 스스로 만든 기록이라 다투기 어렵습니다.</td></tr>
+<tr><td data-l="자료"><b>거리 사진</b></td><td data-l="무엇을 보여 주나">지도 서비스의 거리 사진은 촬영 연월이 남습니다. 창·벽처럼 항공사진에 안 보이는 부분에 좋습니다.</td><td data-l="이렇게 준비하십시오">연월이 보이게 화면을 저장하십시오.</td></tr>
+<tr><td data-l="자료"><b>계약서·영수증</b></td><td data-l="무엇을 보여 주나">공사 계약서, 자재 영수증, 매매·임대차계약서의 특약</td><td data-l="이렇게 준비하십시오">「옥탑방 포함」, 「확장 상태」 같은 문구에 표시를 하십시오.</td></tr>
+<tr><td data-l="자료"><b>세금·공과금</b></td><td data-l="무엇을 보여 주나">재산세 고지서의 넓이, 전기·수도 계량기를 단 날</td><td data-l="이렇게 준비하십시오">시기만 알 수 있고 모양은 알 수 없으므로 다른 자료와 함께 내십시오.</td></tr>
+<tr><td data-l="자료"><b>이웃의 확인서</b></td><td data-l="무엇을 보여 주나">사진이 없는 부분을 메웁니다.</td><td data-l="이렇게 준비하십시오">혼자서는 약합니다. 본 것과 들은 것을 나누어 적게 하십시오(작성례 ⑤).</td></tr>
+</table></div>
+<h3>③ 제외 구역 여덟 가지와 예외</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="mst">
+<tr><th>구역</th><th>예외가 있나</th><th>어떻게 확인하나</th></tr>
+<tr><td data-l="구역"><b><span class="term">도시·군계획시설<span class="bub">도로·공원·학교처럼 시·군이 만들기로 정해 둔 시설. 그 예정지 안의 집은 이 법으로 신고할 수 없습니다.</span></span> 부지</b>(도로·공원 예정지)</td><td data-l="예외가 있나">없음</td><td data-l="어떻게 확인하나">토지이음의 「도시·군계획시설」 칸. 집의 일부만 걸리는지 구청에 물으십시오.</td></tr>
+<tr><td data-l="구역"><b><span class="term">개발제한구역<span class="bub">도시가 마구 퍼지지 않게 건축을 막아 둔 땅. 흔히 그린벨트라고 합니다.</span></span></b></td><td data-l="예외가 있나">구역으로 <b>지정되기 전에</b> 지었거나 고친 건물</td><td data-l="어떻게 확인하나">지정 날짜와 지은 날짜를 비교</td></tr>
+<tr><td data-l="구역"><b>군사기지·군사시설 보호구역</b></td><td data-l="예외가 있나">지정 전에 지은 건물, 관할 부대장의 건의로 국방부 장관이 적용하기로 한 건물</td><td data-l="어떻게 확인하나">토지이음 · 구청</td></tr>
+<tr><td data-l="구역"><b><span class="term">접도구역<span class="bub">큰 도로 옆에서 도로를 보호하려고 건축을 막아 둔 띠 모양의 땅.</span></span></b></td><td data-l="예외가 있나">없음</td><td data-l="어떻게 확인하나">토지이음</td></tr>
+<tr><td data-l="구역"><b>도시개발구역</b></td><td data-l="예외가 있나">그 사업에 지장이 없는 건물</td><td data-l="어떻게 확인하나">구청에 문서로 질의</td></tr>
+<tr><td data-l="구역"><b>정비구역</b>(재개발·재건축)</td><td data-l="예외가 있나">그 사업에 지장이 없는 건물</td><td data-l="어떻게 확인하나">구청에 문서로 질의</td></tr>
+<tr><td data-l="구역"><b><span class="term">보전산지<span class="bub">나무와 숲을 지키려고 개발을 막아 둔 산.</span></span></b></td><td data-l="예외가 있나">없음</td><td data-l="어떻게 확인하나">토지이음의 「산지관리법」 칸</td></tr>
+<tr><td data-l="구역"><b>상습재해구역·환경정비구역</b></td><td data-l="예외가 있나">없음. 다만 구청장이 의회 동의를 받아 지정하고 공고한 곳만 해당</td><td data-l="어떻게 확인하나">구청 누리집 공고(시행령 §3)</td></tr>
+</table></div>
+<h3>④ 대상이 아니라면 — 남은 네 가지 길</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="mst">
+<tr><th>길</th><th>어떤 집에 맞나</th><th>알아 둘 것</th></tr>
+<tr><td data-l="길"><b>일부를 헐고 신고</b></td><td data-l="어떤 집에 맞나">넓이가 조금 넘는 집</td><td data-l="알아 둘 것">기준 안으로 줄인 뒤 신고할 수 있는지 건축사·구청과 먼저 상의하십시오. 헐기 전 사진을 남기십시오.</td></tr>
+<tr><td data-l="길"><b>일반 허가·신고</b>(추인)</td><td data-l="어떤 집에 맞나">지금 건축법의 <span class="term">건폐율<span class="bub">땅 넓이에 대한 건물 1층 넓이의 비율.</span></span>·용적률·도로·주차 기준에 여유가 있는 집</td><td data-l="알아 둘 것">이 법의 신고가 아니므로 과태료 5회분의 대상이 아니라고 볼 수 있지만, 새 법이라 구청의 처리 방침을 먼저 물으십시오. 이미 나온 이행강제금은 내야 합니다(건축법 §80⑥).</td></tr>
+<tr><td data-l="길"><b>원래대로 돌리기</b></td><td data-l="어떤 집에 맞나">넓이가 작거나 고치는 비용이 적은 집</td><td data-l="알아 둘 것">부과되기 전에 고치면 이행강제금이 나오지 않습니다. 고친 날과 사진을 구청에 내십시오.</td></tr>
+<tr><td data-l="길"><b>이행강제금 줄이기</b></td><td data-l="어떤 집에 맞나">전 주인이 한 위반, 세입자가 있는 집, 30㎡ 이하(빌라는 5㎡ 이하)</td><td data-l="알아 둘 것">최대 75%까지 줄일 수 있지만 조례로 정한 기간 안에 고쳐야 합니다. <a class="cl" href="행3-7_이행강제금.html">이행강제금이 나왔어요 카드</a>를 보십시오.</td></tr>
+</table></div>
+</div></details>
+
+<details class="sec" id="s5"><summary>관련 법령 — 쉬운 풀이<span class="sub">특정건축물정리법 §2·§3·§8 · 시행령 §2·§3 · 건축법 시행령 §119</span></summary>
+<div class="secbody">
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/특정건축물정리에관한특별조치법/제2조" target="_blank" rel="noopener">특정건축물정리법 §2 (무엇이 특정건축물인가)</a></span>허가·신고 없이 짓거나 고친 건물, 허가는 받았지만 <span class="term">사용승인<span class="bub">건물이 다 지어진 뒤 「이제 써도 된다」고 구청이 확인해 주는 절차. 예전에 준공검사라고 부르던 것입니다.</span></span>을 못 받은 건물, 허락 없이 쓰임을 바꾼 건물. 그 가운데 연면적의 절반 이상이 집인 것만 이번 법의 대상입니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/특정건축물정리에관한특별조치법/제3조" target="_blank" rel="noopener">특정건축물정리법 §3 (되는 집과 안 되는 집)</a></span>2023. 12. 31. 당시 완공, 넓이 기준, 제외 구역 여덟 가지, 예전에 양성화를 받은 집의 제외까지 모두 이 한 조문에 있습니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/특정건축물정리에관한특별조치법시행령/제2조" target="_blank" rel="noopener">시행령 §2·§3 (전용면적과 제외 구역)</a></span>다세대주택의 넓이는 주택법의 주거전용면적으로 재고, 상습재해구역과 환경정비구역은 의회 동의와 공고를 거쳐 지정한 곳만 해당한다고 정합니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/건축법시행령/제119조" target="_blank" rel="noopener">건축법 시행령 §119 (넓이를 재는 법)</a></span>발코니·다락·필로티·지하층을 넓이에 넣는지 빼는지를 정한 조문입니다. 우리 집 숫자가 기준에 가까우면 이 조문이 결과를 가릅니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/특정건축물정리에관한특별조치법/제8조" target="_blank" rel="noopener">특정건축물정리법 §8 (구청의 조치)</a></span>구청은 대상 건물의 주인에게 원래대로 고치라고 명하거나 신고하게 해야 합니다. 신고했다가 거절되면 시정명령으로 이어질 수 있다는 뜻입니다.</div>
+</div></details>
+
+<details class="sec" id="s6"><summary>판례와 재결례로 보기 — 넓이 1㎡, 사진 한 장이 가른 사건들<span class="sub">재결례 인용 1건 · 기각 4건 · 각하 1건 · 대법원 94누13350 · 2007마637</span></summary>
+<div class="secbody">
+<p style="font-size:13.5px">이번 특정건축물정리법은 2026. 12. 17.에 시행되어 이 법을 직접 다룬 판례·재결은 아직 공개된 것이 없습니다. 「2014년 법 사건」이라고 적은 것은 2014년에 한시적으로 시행된 같은 이름의 법으로 다툰 사건입니다. 기준이 이번 법과 거의 같아 참고가 되지만 똑같이 판단된다는 보장은 없습니다. 재결은 국가법령정보센터에 공개된 것을 한 건씩 읽고 골랐으며, 공개된 것은 전체의 일부입니다(2026. 12. 23. 확인).</p>
+<h3>넓이와 쓰임 — 숫자와 사진이 가른 사건</h3>
+<div class="case">
+<span class="ct">○ <b>〈2014년 법 사건〉</b> 심의까지 통과했는데 2.115㎡ 때문에 거절 — <a class="cl" href="https://www.law.go.kr/LSW/deccInfoP.do?deccSeq=264263" target="_blank" rel="noopener">경기도행정심판위원회 2015. 6. 17. 재결 2015경기행심534</a></span>
+<p><b>[사실관계]</b> 다세대주택 주인이 늘린 넓이를 10.71㎡로 적어 신고했고 <span class="term">건축위원회 심의<span class="bub">건축사·교수·공무원 등이 모여 도면과 현장조사서를 보고 기준에 맞는지 정하는 회의.</span></span>도 통과했습니다. 그런데 이웃의 민원으로 구청이 현장을 재 보니 실제로는 12.825㎡였고, 전용면적이 87.1㎡로 기준 85㎡를 넘었습니다.</p>
+<p><b>[위원회의 판단]</b> 위원회는 넓이 기준을 넘으므로 거절이 적법하다며 <b>기각</b>했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 거꾸로 계산하면 원래 전용면적은 87.1 − 12.825 = 74.275㎡입니다. 도면대로라면 74.275 + 10.71 = 84.985㎡로 기준 안이었습니다. 0.015㎡ 여유는 여유가 아닙니다. 신고 전에 건축사에게 벽 안쪽을 다시 재 달라고 하십시오.</p>
+</div>
+<div class="case">
+<span class="ct">○ <b>〈2014년 법 사건〉</b> 「집으로 쓰지 않았다」는 것은 구청이 증명해야 한다 — <a class="cl" href="https://www.law.go.kr/LSW/deccInfoP.do?deccSeq=261375" target="_blank" rel="noopener">서울특별시행정심판위원회 2017. 12. 11. 재결 2017-00546</a></span>
+<p><b>[사실관계]</b> 2층을 주택으로 신고해 양성화 승인을 받은 뒤, 구청이 감사에서 지도 거리 사진에 간판이 보인다며 「사실은 전부 상가였다」고 승인을 거두어들였습니다(<span class="term">직권취소<span class="bub">기관이 한 번 해 준 승인을 스스로 거두어들이는 일. 잘못이 있었다는 것은 기관이 증명해야 합니다.</span></span>).</p>
+<p><b>[위원회의 판단]</b> 위원회는 거리 사진의 간판만으로는 주택이 아니었다고 보기에 부족하다며 <b>취소</b>했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 집으로 쓴 자료(전입신고, 전기·가스 요금, 살림살이 사진)를 신고 때부터 함께 모아 두십시오. 승인 뒤 감사에 대비가 됩니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 항공사진으로 정해진 지은 해 — <a class="cl" href="https://www.law.go.kr/LSW/deccInfoP.do?deccSeq=261849" target="_blank" rel="noopener">경기도행정심판위원회 2019. 7. 22. 재결 2019경기행심810</a></span>
+<p><b>[사실관계]</b> 자투리땅에 9.7㎡ 사무실과 8.7㎡ 창고를 지은 사람이 이행강제금 1,971,580원을 다투었습니다. 구청은 각각 2012년과 2018년에 생겼다고 보았습니다.</p>
+<p><b>[위원회의 판단]</b> 위원회는 항공사진 등으로 확인된 시기에 따라 부과가 적법하다며 <b>기각</b>했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 같은 집이라도 부분마다 지은 해가 다를 수 있습니다. 2024년 이후에 늘린 부분이 섞여 있지 않은지 나누어 확인하십시오.</p>
+</div>
+<h3>묻기만 하고 신고하지 않은 사건</h3>
+<div class="case">
+<span class="ct">○ <b>〈2014년 법 사건〉</b> 구청의 답변서는 「처분」이 아니다 — <a class="cl" href="https://www.law.go.kr/LSW/deccInfoP.do?deccSeq=267581" target="_blank" rel="noopener">경기도행정심판위원회 2014. 10. 15. 재결 2014경행심869</a></span>
+<p><b>[사실관계]</b> 양성화가 되는지 물었다가 어렵다는 답을 받은 사람이 신고서를 내지 않은 채 행정심판을 냈습니다.</p>
+<p><b>[위원회의 판단]</b> 위원회는 신청이 없었고 답변은 안내에 지나지 않는다며 내용을 보지 않고 <b>각하</b>했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 질의서는 준비용입니다. 대상이라고 판단되면 반드시 신고서를 접수해야 다툴 기회가 생깁니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ <b>〈2014년 법 사건〉</b> 「대상인데 왜 이행강제금을 매기나」 — <a class="cl" href="https://www.law.go.kr/LSW/deccInfoP.do?deccSeq=267589" target="_blank" rel="noopener">경기도행정심판위원회 2014. 10. 15. 재결 2014경행심875</a></span>
+<p><b>[사실관계]</b> 늘린 넓이 77.61㎡의 단독주택 주인이, 양성화 대상이니 이행강제금은 잘못이라고 주장했습니다. 그러나 부과될 때까지 신고하지 않았습니다.</p>
+<p><b>[위원회의 판단]</b> 위원회는 대상 건물이라도 신고하지 않은 상태에서 매긴 이행강제금은 적법하다며 <b>기각</b>했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 기간이 2028년까지라고 미루는 동안에도 이행강제금은 나옵니다. 시정명령을 이미 받았다면 신고를 서두르십시오.</p>
+</div>
+<h3>오래됐으니 괜찮다는 주장</h3>
+<div class="case">
+<span class="ct">○ 30년 넘은 베란다 — <a class="cl" href="https://www.law.go.kr/LSW/deccInfoP.do?deccSeq=223338" target="_blank" rel="noopener">서울특별시행정심판위원회 2025. 2. 10. 재결 2024-01542</a></span>
+<p><b>[사실관계]</b> 1992년에 늘린 베란다에 이행강제금이 나오자 30년 동안 아무 말이 없었고 배우자가 장애인이라는 사정을 들어 다투었습니다.</p>
+<p><b>[위원회의 판단]</b> 위원회는 구청이 오래 가만히 있었다고 해서 앞으로도 문제 삼지 않겠다고 약속한 것은 아니라며 <b>기각</b>했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 오래된 위반은 숨길 이유가 아니라 이번 신고를 확인할 이유입니다. 1992. 6. 1. 전의 주거용 위반은 이행강제금을 60~80% 줄이는 규정도 따로 있습니다(건축법 §80의2②).</p>
+</div>
+<div class="case">
+<span class="ct">○ 예전에 양성화를 받은 집에 또 늘린 방 — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=199517" target="_blank" rel="noopener">대법원 1995. 2. 17. 선고 94누13350 판결</a></span>
+<p><b>[사실관계]</b> 1985년에 특별조치법으로 준공검사를 받은 건물에, 그 뒤 다시 허가 없이 늘려 지은 사람이 철거 명령을 다투었습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 새로 늘린 부분을 그대로 두면 공익을 해친다며 철거 명령이 적법하다고 보았습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 예전 승인은 그때 신고한 부분까지만 지켜 줍니다. 지금 대장의 넓이와 실제 넓이가 다르면 그 차이가 새로운 위반입니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 2006년에 양성화를 받았는데도 남은 이행강제금 — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=68853" target="_blank" rel="noopener">대법원 2007. 7. 13. 자 2007마637 결정</a></span>
+<p><b>[사실관계]</b> 시정명령을 따르지 않아 이행강제금 200만 원이 나온 뒤, 2006년 특별조치법으로 사용승인을 받은 사람이 이제 낼 이유가 없다고 했습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 나중에 승인을 받았다고 이미 생긴 부과 대상에서 당연히 벗어나는 것은 아니고, 금액을 정할 때 참고할 사정이라고 했습니다(예전 절차에 따른 사건).</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 이미 나온 이행강제금은 양성화와 별개로 내야 합니다. 대신 낸 돈은 이번 과태료에서 빼 줍니다(법 §9②).</p>
+</div>
+</div></details>
+
+<details class="sec" id="s7"><summary>절차 상세 · 비용 · 기한<span class="sub">확인 다섯 단계 · 행정심판 여덟 걸음 · 비용 · 4단 기한표</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>서류 떼기(하루)</b><br>건축물대장, 토지이용계획, 등기사항증명서, 항공사진. 모두 인터넷으로 볼 수 있습니다. 대장의 「변동사항」 칸에 「특정건축물」이라고 적혀 있으면 예전에 양성화를 받은 집입니다.</li>
+<li><b>계산과 점검표</b><br>작성례 ①에 숫자를 적습니다. 기준에서 3㎡ 안쪽이면 건축사에게 넓이만 먼저 재 달라고 하십시오.</li>
+<li><b>구청에 묻기</b><br>작성례 ③으로 구역의 예외와 조례를 묻습니다. 구청에 특정건축물 지원센터나 상담 창구가 있으면(법 §5) 그곳을 먼저 찾으십시오. 온라인 자가진단표를 올려 둔 구청도 있으니 구청 누리집에서 「특정건축물」을 검색해 보십시오.</li>
+<li><b>대상이면</b><br><a class="cl" href="허1-1_위반건축물_양성화.html">위반건축물 양성화 기본 카드</a>의 순서대로 건축사를 정하고 신고합니다. 근생빌라는 <a class="cl" href="허1-3_근생빌라_양성화.html">근생빌라 카드</a>, 방을 쪼갠 집은 <a class="cl" href="허1-4_방쪼개기_다가구_양성화.html">방 쪼갠 다가구·원룸 카드</a>, 전세사기로 산 집은 <a class="cl" href="허1-5_전세사기_위반건축물.html">전세사기 위반건축물 카드</a>를 이어서 보십시오.</li>
+<li><b>대상이 아니면</b><br>위 「자세히 ④」의 네 가지 길 가운데 하나를 고릅니다. 시정명령을 받았다면 기한부터 확인하십시오.</li>
+</ol>
+<div class="cost"><span class="ct">💰 대상 확인에 드는 돈 (계산 과정)</span>
+<b>① 건축물대장·토지이용계획·항공사진 열람</b> 0원(등기사항증명서와 사본은 발급 수수료가 따로 있습니다)<br>
+<b>② 구청 질의·정보공개</b> 0원(사본은 장당 수수료)<br>
+<b>③ 건축사 실측</b> 정해진 요금표 없음 — 「넓이 확인만」과 「신고 전체」 값을 나누어 견적을 받으십시오<br>
+<b>④ 거절됐을 때 행정심판</b> 0원<br>
+<b>합계 최소</b> 혼자 확인하는 단계까지는 <b>0원</b></div>
+<h3>행정심판이 처음이신 분께 — 여덟 걸음</h3><p style="font-size:13.5px">행정심판은 재판이 아니라 행정심판위원회가 기관의 결정이 맞았는지를 서류 중심으로 다시 보는 절차입니다. 수수료가 없고 혼자 낼 수 있으며, 냈다고 해서 지금보다 불리한 결정을 받지 않습니다(행정심판법 §47②).</p><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="mst">
+<tr><th>걸음</th><th>내가 할 일</th><th>걸리는 시간 · 조심할 점</th></tr>
+<tr><td data-l="걸음"><b>1. 받은 날 적기</b></td><td data-l="내가 할 일">문서를 받은 날을 봉투나 문서 귀퉁이에 적고 버리지 않습니다.</td><td data-l="걸리는 시간 · 조심할 점">여기서부터 90일입니다.</td></tr>
+<tr><td data-l="걸음"><b>2. 자료 받기</b></td><td data-l="내가 할 일">결정의 근거 자료가 없으면 구청 건축과에 사본을 달라고 하고, 안 되면 <a href="https://www.open.go.kr/rqestMlrd/rqestReg/rqestRegWritingForm.do" target="_blank" rel="noopener">정보공개포털 — 청구서 쓰기</a>에서 청구합니다.</td><td data-l="걸리는 시간 · 조심할 점">10일 안에 공개 여부를 정하고 10일 더 늘릴 수 있습니다. 기다리다 90일을 넘기지 마십시오.</td></tr>
+<tr><td data-l="걸음"><b>3. 청구서 쓰기</b></td><td data-l="내가 할 일">정해진 양식 한 장에 이름, 상대(거절한 구청장), 결정 내용, 받은 날을 적고, 「무엇을 원하는지」와 「왜 잘못됐는지」는 별지에 씁니다.</td><td data-l="걸리는 시간 · 조심할 점">작성례의 빈칸만 바꾸면 됩니다.</td></tr>
+<tr><td data-l="걸음"><b>4. 내기</b></td><td data-l="내가 할 일"><a href="https://simpan.go.kr/eas/aa/ab/100/login.do" target="_blank" rel="noopener">온라인행정심판 로그인</a> → <a href="https://simpan.go.kr/eas/aa/ag/100/clmAply.do?cmnMenuCd=E04010100&amp;cmtCd=100100000" target="_blank" rel="noopener">청구서 작성 화면</a>에 올리거나, 종이로 결정한 기관이나 위원회에 냅니다(행정심판법 §23). 종이는 상대방에게 줄 한 부를 더 만듭니다.</td><td data-l="걸리는 시간 · 조심할 점">날짜가 급하면 청구서부터 내고 자료는 뒤에 보탭니다.</td></tr>
+<tr><td data-l="걸음"><b>5. 답변서 읽고 반박하기</b></td><td data-l="내가 할 일">상대 기관의 <span class="term">답변서<span class="bub">행정심판을 낸 뒤 보훈청이 「거절이 옳다」고 적어 내는 글. 법원 소송에서도 상대가 처음 내는 글을 답변서라고 합니다.</span></span>가 오면 처음 보는 이유부터 <span class="term">보충서면<span class="bub">청구서를 낸 뒤 주장을 더하거나 보훈청의 답변을 반박하려고 내는 글(행정심판법 §33).</span></span>으로 반박합니다.</td><td data-l="걸리는 시간 · 조심할 점">위원회가 판단하기 전까지 여러 번 낼 수 있습니다.</td></tr>
+<tr><td data-l="걸음"><b>6. 도움 신청</b></td><td data-l="내가 할 일">형편이 어려우면 <span class="term">국선대리인<span class="bub">기초생활수급자·한부모가족 등 형편이 어려운 청구인을 위해 행정심판위원회가 비용 부담 없이 정해 주는 변호사 등(행정심판법 §18의2). 청구서에 「여」를 표시하고 신청서를 함께 냅니다.</span></span>을, 직접 말하고 싶으면 <span class="term">구술심리<span class="bub">서류만 보고 판단하지 않고, 위원들 앞에 나가 직접 말로 주장하는 심리 방식. 신청하면 서면심리만으로 될 경우가 아니면 허가해야 합니다(행정심판법 §40).</span></span>를 신청합니다.</td><td data-l="걸리는 시간 · 조심할 점">국선대리인은 심리기일 전까지 신청합니다.</td></tr>
+<tr><td data-l="걸음"><b>7. 결과 받기</b></td><td data-l="내가 할 일">원칙은 60일 안이고 30일까지 늘릴 수 있습니다(행정심판법 §45).</td><td data-l="걸리는 시간 · 조심할 점">대상인데도 「대상이 아니다」라고 거절됐다면 다툴 수 있습니다. 넓이나 완공 시기를 잘못 본 사건은 자료로 뒤집을 여지가 있습니다.</td></tr>
+<tr><td data-l="걸음"><b>8. 졌을 때</b></td><td data-l="내가 할 일">같은 결정에 대해 행정심판을 다시 낼 수 없습니다(§51). 재결서를 받은 날부터 90일 안에 법원에 갑니다.</td><td data-l="걸리는 시간 · 조심할 점">법원 단계는 <a class="cl" href="행2-2_취소소송.html">법원에서 취소받기 카드</a>를 보십시오.</td></tr>
+</table></div><p style="font-size:13.5px">이 표는 <b>신고서를 냈다가 거절당한 뒤</b>에 씁니다. 거절 이유별 반박과 청구서 작성례는 <a class="cl" href="허1-6_사용승인거부_이의신청_행정심판.html">사용승인을 안 해 줄 때 카드</a>에 있습니다.</p>
+<h3>⏰ 놓치면 되돌리기 어려운 기한 — 4단 확인표</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="mst">
+<tr><th>무엇</th><th>① 기산일</th><th>② 근거</th><th>③ 말일 처리</th><th>④ 만료·효과</th></tr>
+<tr><th data-l="무엇">특정건축물 신고</th><td data-l="① 기산일">법 시행일 2026. 12. 17.</td><td data-l="② 근거">법 §4①, 시행령 §4</td><td data-l="③ 말일 처리">마지막 날이 금요일이라 연장 없음</td><td data-l="④ 만료·효과"><b>2028. 6. 16.까지 접수</b></td></tr>
+<tr><th data-l="무엇">정보공개 결정</th><td data-l="① 기산일">청구한 날</td><td data-l="② 근거">정보공개법 §11</td><td data-l="③ 말일 처리">—</td><td data-l="④ 만료·효과"><b>10일</b>(10일 연장 가능)</td></tr>
+<tr><th data-l="무엇">심의·승인</th><td data-l="① 기산일">신고받은 날</td><td data-l="② 근거">법 §6①</td><td data-l="③ 말일 처리">민법 §161</td><td data-l="④ 만료·효과"><b>30일</b>(보완 기간은 따로)</td></tr>
+<tr><th data-l="무엇">행정심판</th><td data-l="① 기산일">거절 통지를 받은 날(<span class="term">이의신청<span class="bub">결정을 한 그 기관에 「다시 봐 달라」고 문서로 요청하는 일.</span></span>을 했으면 결과를 통지받은 날)</td><td data-l="② 근거">행정심판법 §27①③, 행정기본법 §36④</td><td data-l="③ 말일 처리">첫날은 빼고 셉니다(민법 §157, 행정기본법 §6①). 마지막 날이 토·일·공휴일이면 그다음 날(민법 §161)</td><td data-l="④ 만료·효과"><b>90일</b>(처분일부터 180일)</td></tr>
+</table></div>
+<p style="font-size:13.5px">함께 보실 카드: <a class="cl" href="허1-1_위반건축물_양성화.html">위반건축물 양성화 기본 카드</a> · <a class="cl" href="허1-3_근생빌라_양성화.html">근생빌라 카드</a> · <a class="cl" href="허1-4_방쪼개기_다가구_양성화.html">방 쪼갠 다가구·원룸 카드</a> · <a class="cl" href="허1-5_전세사기_위반건축물.html">전세사기 위반건축물 카드</a> · <a class="cl" href="허1-6_사용승인거부_이의신청_행정심판.html">사용승인을 안 해 줄 때 카드</a> · <a class="cl" href="행3-7_이행강제금.html">이행강제금이 나왔어요 카드</a></p>
+</div></details>
+
+<details class="sec" id="s8"><summary>서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오<span class="sub">대상 확인 점검표 · 완공 시기 설명서 · 구청 질의서 · 정보공개 청구 · 사실확인서</span></summary>
+<div class="secbody">
+<div class="formbox"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cblue">작성례 ① · 제일 먼저</span>대상 확인 점검표 — 숫자를 적으면 답이 나옵니다<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f1" data-file="양성화_대상확인_점검표.docx">
+<div class="fe-title">양성화 대상 확인 점검표</div>
+<div class="fe-h">집 정보</div>
+<div class="fe-tbw"><table class="fe-tb" data-cols="24,76"><tr><th>주소</th><td><input class="fi wl" placeholder="○○시 ○○구 ○○동 ○○-○ ○○○호" aria-label="주소"></td></tr><tr><th>건축물대장 뗀 날</th><td><input class="fi" placeholder="20○○. ○○. ○○." aria-label="대장 뗀 날"></td></tr></table></div>
+<div class="fe-h">점검</div>
+<div class="fe-tbw"><table class="fe-tb" data-cols="30,40,30"><tr><th>확인할 것</th><th>우리 집은</th><th>기준</th></tr><tr><th>① 위반의 종류</th><td><label><input type="checkbox" class="fck" aria-label="허가·신고 없이 늘리거나 고침">허가·신고 없이 늘리거나 고침</label> <label><input type="checkbox" class="fck" aria-label="사용승인을 못 받음">사용승인을 못 받음</label> <label><input type="checkbox" class="fck" aria-label="허락 없이 쓰임을 바꿈">허락 없이 쓰임을 바꿈</label></td><td>셋 가운데 하나</td></tr><tr><th>② 집으로 쓰는 비율</th><td>집 <input class="fi w5" placeholder="120㎡" aria-label="집으로 쓰는 넓이"> ÷ 전체 <input class="fi w5" placeholder="180㎡" aria-label="전체 넓이"> = <input class="fi w3" placeholder="66%" aria-label="비율"></td><td>50% 이상</td></tr><tr><th>③ 집의 종류</th><td><label><input type="checkbox" class="fck" aria-label="다세대(빌라)">다세대(빌라)</label> <label><input type="checkbox" class="fck" aria-label="단독">단독</label> <label><input type="checkbox" class="fck" aria-label="다가구">다가구</label> <label><input type="checkbox" class="fck" aria-label="근생빌라">근생빌라</label></td><td>건축물대장의 「주용도」</td></tr><tr><th>④ 대장에 적힌 넓이</th><td><input class="fi" placeholder="74.50㎡" aria-label="대장 면적"></td><td>다세대는 전용면적, 나머지는 연면적</td></tr><tr><th>⑤ 불법으로 늘린 넓이</th><td><input class="fi w14" placeholder="9.80㎡ (베란다)" aria-label="늘린 면적"></td><td>건축사가 재기 전에는 어림값</td></tr><tr><th>⑥ 더한 넓이(④+⑤)</th><td><input class="fi" placeholder="84.30㎡" aria-label="더한 면적"></td><td>다세대 85㎡ · 단독 165㎡(조례 330㎡까지) · 다가구 660㎡ 이하</td></tr><tr><th>⑦ 완공된 해</th><td><input class="fi w14" placeholder="2014년 5월쯤" aria-label="완공 시기"></td><td>2023. 12. 31. 이전</td></tr><tr><th>⑧ 구역</th><td><input class="fi wl" placeholder="제2종일반주거지역, 정비구역 아님" aria-label="구역"></td><td>제외 구역 8가지</td></tr><tr><th>⑨ 예전에 양성화를 받았나</th><td><label><input type="checkbox" class="fck" aria-label="아니요">아니요</label> <label><input type="checkbox" class="fck" aria-label="예 — 그 뒤 주인이 바뀜">예 — 그 뒤 주인이 바뀜</label> <label><input type="checkbox" class="fck" aria-label="예 — 주인이 그대로">예 — 주인이 그대로</label></td><td>「주인이 그대로」이면 제외</td></tr><tr><th>⑩ 땅 주인</th><td><label><input type="checkbox" class="fck" aria-label="모두 내 땅">모두 내 땅</label> <label><input type="checkbox" class="fck" aria-label="남의 땅이 섞임">남의 땅이 섞임</label> <label><input type="checkbox" class="fck" aria-label="국·공유지가 섞임">국·공유지가 섞임</label></td><td>남의 땅은 사용승낙서</td></tr></table></div>
+<div class="fe-h">메모</div>
+<textarea class="fta" rows="5" style="min-height:8.2em" aria-label="메모">□ 기준까지 남은 넓이: 85 − 84.30 = 0.70㎡ → 건축사 실측 필요
+□ 구청에 물을 것: 330㎡ 조례, 주차장 조례, 정비구역 예외
+□ 아직 못 찾은 자료: 2014년 항공사진</textarea>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">확인한 사람 <input class="fi" placeholder="○○○" aria-label="확인한 사람 서명란"> (서명 또는 인)</p>
+
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f1')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f1')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f1')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f1')">↺ 지우기</button></div><div class="fe-meta">📎 정해진 서식이 없는 메모입니다 · 근거: 특정건축물 정리에 관한 특별조치법 제2조·제3조의 기준을 칸으로 바꾼 것</div>
+<div class="howto"><b>쓰는 요령</b> — 건축물대장을 옆에 두고 채우십시오. ⑥번이 기준을 넘거나 ⑧·⑨번이 걸리면 신고하지 말고 먼저 상담하십시오. 어디에 내는 서류가 아닙니다.</div>
+</div></div>
+<div class="formbox"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cblue">작성례 ② · 신고서에 붙이거나 건축사에게 줄 때</span>완공 시기 설명서 — 2023. 12. 31. 이전에 지었다는 자료 정리<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f2" data-file="양성화_완공시기_설명서.docx">
+<div class="fe-title">완공 시기 설명서</div>
+<div class="fe-h">내용</div>
+<textarea class="fta" rows="18" style="min-height:29.7em" aria-label="내용">1. 건물과 위반 부분
+가. 주소: ○○시 ○○구 ○○동 ○○-○ 다세대주택 ○○○호
+나. 위반 부분: 남쪽 베란다 9.80㎡에 지붕과 창을 달아 방으로 사용
+
+2. 완공된 때
+2014년 5월쯤 완성되어 지금까지 같은 모습으로 쓰고 있습니다. 제가 산 때는 2018. 3. ○○.입니다.
+
+3. 연도별 자료
+가. 2013년 항공사진: 베란다에 지붕이 없음 (자료 1)
+나. 2015년 항공사진: 베란다에 지붕이 있음 (자료 2)
+다. 2016. 7. 거리 사진(지도 서비스): 창이 달린 모습이 보임 (자료 3)
+라. 2018. 3. 매매계약서 특약: 「베란다 확장 상태로 인도」 (자료 4)
+마. 2019. 10. 이행강제금 부과 통지서: 위반 부분 9.8㎡로 적힘 (자료 5)
+
+4. 2024. 1. 1. 이후에 더 늘리거나 고친 부분
+없습니다.</textarea>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">작성인(소유자) <input class="fi" placeholder="○○○" aria-label="작성인(소유자) 서명란"> (서명 또는 인)</p>
+<p class="fe-p"><b>○○구청장</b> 귀하</p>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f2')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f2')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f2')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f2')">↺ 지우기</button></div><div class="fe-meta">📎 정해진 서식이 없는 글입니다 · 근거: 특정건축물 정리에 관한 특별조치법 제3조제1항, 같은 법 시행령 제6조제3항(심의에 필요한 자료)</div>
+<div class="howto"><b>쓰는 요령</b> — 자료가 서로 어긋나면 어긋난 까닭을 적으십시오. 기억만으로 날짜를 적지 말고 「○월쯤」이라고 쓴 뒤 자료 번호를 붙이는 편이 믿음을 줍니다.</div>
+</div></div>
+<div class="formbox"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cblue">작성례 ③ · 구역과 조례가 궁금할 때</span>구청 질의서 — 제외 구역·330㎡ 조례·주차장 조례·지원센터<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f3" data-file="양성화_구청질의서.docx">
+<div class="fe-title">질 의 서</div>
+<div class="fe-h">질의 내용</div>
+<textarea class="fta" rows="13" style="min-height:21.4em" aria-label="질의 내용">1. 대상 건물: ○○시 ○○구 ○○동 ○○-○ (다세대주택 ○○○호)
+2. 「특정건축물 정리에 관한 특별조치법」에 따른 신고를 준비하고 있어 다음을 묻습니다.
+가. 위 땅이 같은 법 제3조제2항의 제외 구역(도시·군계획시설 부지, 정비구역 등)에 들어 있는지, 들어 있다면 「사업에 지장이 없는 건축물」로 인정받는 절차가 있는지
+나. 우리 구에 상습재해구역·환경정비구역으로 지정·공고된 곳이 있는지
+다. 단독주택 연면적 165㎡ 초과 330㎡ 이하를 대상으로 정한 조례가 있는지
+라. 부설주차장 의무를 줄이거나 없애는 조례가 있는지
+마. 특정건축물 지원센터나 상담 창구가 있는지, 건축위원회는 한 달에 몇 번 열리는지
+바. 위 건물에 지금까지 부과된 이행강제금의 횟수와 금액, 밀린 금액</textarea>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">질의인 <input class="fi" placeholder="○○○" aria-label="질의인 서명란"> (서명 또는 인)</p>
+<p class="fe-p"><b>○○구청장</b> 귀하</p>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f3')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f3')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f3')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f3')">↺ 지우기</button></div><div class="fe-meta">📎 정해진 서식이 없는 글입니다 · 근거: 민원 처리에 관한 법률 제2조(법령·제도·절차에 관한 질의)</div>
+<div class="howto"><b>쓰는 요령</b> — 주소를 밝히기 부담스러우면 「가. 나.」의 주소를 동까지만 적고 다. 라. 마.부터 물으십시오. 답변은 문서로 받으십시오.</div>
+</div></div>
+<div class="formbox"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cblue">작성례 ④ · 옛 도면과 단속 기록이 필요할 때</span>정보공개 청구 내용 — 정보공개포털에 붙여 넣는 글<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f4" data-file="양성화_정보공개청구내용.docx">
+<div class="fe-title">정보공개 청구 내용</div>
+<div class="fe-h">청구 내용</div>
+<textarea class="fta" rows="8" style="min-height:13.2em" aria-label="청구 내용">「○○시 ○○구 ○○동 ○○-○ 건축물에 관한 다음 자료의 사본을 청구합니다.
+1. 건축허가서(건축신고서)와 사용승인서, 허가·사용승인 당시의 배치도·평면도·입면도·단면도
+2. 위반건축물 현장조사서와 사진, 항공사진 판독 결과
+3. 시정명령서, 이행강제금 부과 내역과 산출 근거
+4. 예전에 「특정건축물 정리에 관한 특별조치법」으로 사용승인을 받은 사실이 있으면 그 사용승인서」</textarea>
+<div class="fe-h">받는 방법</div>
+<textarea class="fta" rows="2" style="min-height:3.3em" aria-label="받는 방법">전자파일로 받기를 원합니다. 도면은 읽을 수 있는 크기로 스캔하여 주시기 바랍니다.</textarea>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">청구인 <input class="fi" placeholder="○○○" aria-label="청구인 서명란"> (서명 또는 인)</p>
+<p class="fe-p"><b>○○구청장</b> 귀하</p>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f4')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f4')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f4')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f4')">↺ 지우기</button></div><div class="fe-meta">📎 정해진 화면에 적는 내용의 작성례입니다 · 근거: 공공기관의 정보공개에 관한 법률 제10조</div>
+<div class="howto"><b>쓰는 요령</b> — <a href="https://www.open.go.kr/rqestMlrd/rqestReg/rqestRegWritingForm.do" target="_blank" rel="noopener">정보공개포털 — 청구서 쓰기</a> 화면의 「청구내용」 칸에 붙여 넣으십시오. 기관은 집이 있는 구청을 고릅니다. 남의 집 자료는 개인정보가 가려진 채 나올 수 있습니다.</div>
+</div></div>
+<div class="formbox"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cblue">작성례 ⑤ · 사진이 없는 부분을 메울 때</span>사실확인서 — 이웃·전 주인·공사한 사람<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f5" data-file="양성화_사실확인서.docx">
+<div class="fe-title">사 실 확 인 서</div>
+<div class="fe-h">확인하는 사람</div>
+<div class="fe-tbw"><table class="fe-tb" data-cols="24,76"><tr><th>성명</th><td><input class="fi w5" placeholder="○○○" aria-label="확인자 성명"> (생년월일 <input class="fi w14" placeholder="19○○. ○○. ○○." aria-label="확인자 생년월일">)</td></tr><tr><th>주소·연락처</th><td><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○" aria-label="확인자 주소"><br><input class="fi" placeholder="010-○○○○-○○○○" aria-label="확인자 연락처"></td></tr><tr><th>건물과의 관계</th><td><input class="fi wl" placeholder="바로 옆집에 2009년부터 거주" aria-label="관계"></td></tr></table></div>
+<div class="fe-h">확인하는 내용</div>
+<textarea class="fta" rows="9" style="min-height:14.8em" aria-label="확인하는 내용">1. 저는 위 건물의 바로 옆집인 ○○동 ○○-○에 2009년부터 지금까지 살고 있습니다.
+2. 직접 본 것: 2014년 봄, 위 건물 ○○○호의 남쪽 베란다에 지붕과 창을 다는 공사를 며칠 동안 하는 것을 보았습니다. 그해 여름부터는 그곳에 불이 켜져 있어 방으로 쓰는 것을 알았습니다.
+3. 들은 것: 공사 비용이나 공사한 업체는 알지 못합니다.
+4. 그 뒤 베란다의 모습이 달라진 것은 보지 못했습니다.</textarea>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">확인자 <input class="fi" placeholder="○○○" aria-label="확인자 서명란"> (서명 또는 인)</p>
+<p class="fe-p"><b>○○구청장</b> 귀하</p>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f5')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f5')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f5')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f5')">↺ 지우기</button></div><div class="fe-meta">📎 정해진 서식이 없는 글입니다 · 근거: 특정건축물 정리에 관한 특별조치법 시행령 제6조제3항</div>
+<div class="howto"><b>쓰는 요령</b> — 확인하는 사람이 직접 쓰고 서명해야 합니다. <b>본 것과 들은 것을 나누어</b> 적게 하십시오. 사실과 다른 확인서는 승인 취소와 형사 문제로 이어집니다.</div>
+</div></div>
+</div></details>
+
+<h2 id="s9">고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</h2>
+
+<div class="hire">
+<p>「우리 집도 될까요」라는 물음에 제일 먼저 드리는 말씀은 「대장부터 떼어 보십시다」입니다. 건축물대장 한 장과 통지서만 들고 오시면 될 집인지, 안 될 집인지부터 함께 계산해 보겠습니다. 안 될 집이라면 돈을 쓰기 전에 그렇다고 말씀드리겠습니다.</p>
+<p style="margin-top:12px"><b>· 확인 단계</b><br>① 대장·구역·넓이 점검과 점검표 작성, ② 구청 질의서와 정보공개 청구 작성(행정사).</p>
+<p style="margin-top:12px"><b>· 신고 단계</b><br>③ 신고서·완공 시기 설명서·사용승낙서 작성과 제출 대행(행정사. 도면과 현장조사서는 건축사가 맡습니다).</p>
+<p style="margin-top:12px"><b>· 거절·등기</b><br>④ 이의신청서와 <b>행정심판 청구서 작성·제출 대행</b>(행정사), ⑤ 승인 뒤 표시변경등기·보존등기 신청대리(법무사).</p>
+</div>
+
+<div class="warn"><span class="wt">⚠ 넓이와 날짜를 맞추어 적지 마십시오</span>기준에 맞추려고 넓이를 줄이거나 지은 해를 앞당겨 적으면, 심의를 통과한 뒤에도 거절되거나 승인이 취소됩니다. 도면과 현장조사서를 거짓으로 만든 건축사도 처분을 받습니다. 항공사진과 이웃의 눈이 있다는 것을 기억하십시오.</div>
+
+<div class="cost"><span class="ct">💰 한눈에 보는 비용</span>
+<b>① 혼자 확인하기</b>: 0원(등기사항증명서 발급 수수료 별도)<br>
+<b>② 건축사 실측</b>: 견적을 받아 확인<br>
+<b>③ 신고 뒤 과태료</b>: <a class="cl" href="허1-1_위반건축물_양성화.html">위반건축물 양성화 기본 카드</a>의 계산표
+
+</div>
+
+<div class="cb-box" id="cbBox">
+<style>
+.cb-box{margin:20px auto;max-width:660px;background:#fbf6ec;border:1px solid #e3cfa8;border-radius:14px;padding:16px 16px 14px;box-sizing:border-box}
+.cb-box .cb-t{font-weight:800;font-size:16.5px;color:#5a3b1c;text-align:center;margin:0 0 10px}
+.cb-box .cb-l{display:block;font-size:13px;font-weight:700;color:#7a5230;margin:8px 0 4px}
+.cb-box .cb-l small{font-weight:400;color:#8a7a62}
+.cb-box textarea{width:100%;box-sizing:border-box;border:1px solid #d9c7a3;border-radius:10px;padding:9px 12px;font:14px/1.6 'Pretendard',-apple-system,'Malgun Gothic',sans-serif;color:#2a2118;background:#fff;resize:vertical}
+.cb-box #cbAuto{min-height:120px;background:#fffdf8}
+.cb-box #cbMsg{min-height:70px}
+.cb-box textarea:focus{outline:2px solid #c8862d;outline-offset:1px}
+.cb-box .cb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.cb-box .cb-row a{display:flex;align-items:center;justify-content:center;gap:6px;flex:1 1 150px;text-align:center;border-radius:999px;padding:12px 14px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.cb-box .cb-k{background:#FEE500;color:#3c1e1e}.cb-box .cb-p{background:#c8862d;color:#fff}.cb-box .cb-m{background:#3d5a80;color:#fff}
+.cb-box .cb-n{font-size:12px;color:#8a7a62;text-align:center;margin:8px 0 0;line-height:1.5}
+.cb-box .cb-row a{white-space:nowrap}
+@media(max-width:520px){.cb-box .cb-row a{flex-basis:100%;padding:11px 14px}.cb-box textarea{font-size:16px}}
+.cb-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,460px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media print{.cb-box{display:none}}
+</style>
+<div class="cb-t">💬 이 내용으로 상담하기</div>
+<label class="cb-l" for="cbAuto">① 보고 계신 내용 <small>(자동으로 옮겨집니다 · 고쳐 쓰셔도 됩니다)</small></label>
+<textarea id="cbAuto"></textarea>
+<label class="cb-l" for="cbMsg">② 덧붙일 말씀 <small>(내 상황·궁금한 점)</small></label>
+<textarea id="cbMsg" placeholder="예) 제 경우에도 해당하는지, 언제까지 해야 하는지 궁금합니다."></textarea>
+<div class="cb-row">
+<a class="cb-k" id="cbKakao" href="https://pf.kakao.com/_znJqX/chat" target="_blank" rel="noopener">💬 카카오톡으로 보내기</a>
+<a class="cb-m" id="cbMail" href="mailto:rokfbi01@gmail.com">✉️ 이메일로 보내기</a>
+<a class="cb-p" href="tel:01037480825">📞 전화 010-3748-0825</a>
+</div>
+<p class="cb-n">카카오톡은 대화창이 열리면 <b>붙여넣기</b>만 하시면 됩니다 (PC: Ctrl+V · 휴대폰: 입력칸을 길게 눌러 붙여넣기).</p>
+<script>
+(function(){
+  var box=document.getElementById('cbBox'); if(!box) return;
+  var au=document.getElementById('cbAuto'), ta=document.getElementById('cbMsg'), dirty=false, last='';
+  if(box.getAttribute('data-msg') && !ta.value) ta.value=box.getAttribute('data-msg');
+  function clean(el){ if(!el) return ''; var c=el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.bub,script,style,button,.cb-box,.tt'),function(x){x.parentNode.removeChild(x);});
+    [].forEach.call(c.querySelectorAll('br'),function(x){x.parentNode.replaceChild(document.createTextNode(' '),x);});
+    return (c.textContent||'').replace(/\s+/g,' ').trim(); }
+  function title(){ return clean(document.querySelector('h1'))||document.title; }
+  function generic(){
+    var s=clean(document.querySelector('.tldr')||document.querySelector('.lead')||document.querySelector('main p'));
+    s=s.replace(/^⭐?\s*30초 결론부터\s*/,'');
+    var parts=s.split(/(?<=[.?!])\s+/), sum='';
+    for(var i=0;i<parts.length && sum.length<170;i++){ sum+=(sum?' ':'')+parts[i]; }
+    if(sum.length>240) sum=sum.slice(0,238)+'…';
+    return '보신 페이지: '+title()+(sum?'\n요약: '+sum:'');
+  }
+  function build(){
+    var body=''; try{ body=(typeof window.cbSummary==='function')?window.cbSummary():generic(); }catch(e){ body=generic(); }
+    return '[홈페이지 상담 문의]\n'+body;
+  }
+  function refresh(){ if(dirty) return; var v=build(); if(v!==last){ au.value=v; last=v; } }
+  au.addEventListener('input',function(){ dirty=true; });
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(refresh,350); }
+  document.addEventListener('change',function(e){ if(!box.contains(e.target)) later(); });
+  document.addEventListener('click',function(e){ if(!box.contains(e.target)) later(); });
+  window.addEventListener('hashchange',later);
+  refresh(); setTimeout(refresh,1500);
+  function full(){ refresh(); var m=ta.value.trim(); return au.value+(m?'\n\n덧붙일 말씀: '+m:''); }
+  function toast(m){ var t=document.createElement('div'); t.className='cb-toast'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },6500); }
+  function copy(text){
+    var ok=false;
+    try{ var x=document.createElement('textarea'); x.value=text; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); ok=document.execCommand('copy'); document.body.removeChild(x); }catch(e){}
+    if(!ok && navigator.clipboard && window.isSecureContext){ ok=true; navigator.clipboard.writeText(text).catch(function(){}); }
+    return ok;
+  }
+  document.getElementById('cbKakao').addEventListener('click',function(){
+    var ok=copy(full());
+    toast(ok?'상담 내용을 복사했습니다. 카카오톡 대화창에 붙여넣기 하시면 됩니다.':'카카오톡 창이 열리면 위 상담 내용을 복사해 붙여넣어 주세요.');
+  });
+  document.getElementById('cbMail').addEventListener('click',function(){
+    this.href='mailto:rokfbi01@gmail.com?subject='+encodeURIComponent('[홈페이지] '+title()+' 상담 문의')+'&body='+encodeURIComponent(full());
+  });
+})();
+</script>
+</div>
+
+<div class="src">
+근거 — 특정건축물 정리에 관한 특별조치법 제2조~제9조·부칙(법률 제21820호, 2026. 12. 17. 시행) · 같은 법 시행령 제2조~제8조·별지 제1호·제2호서식(대통령령 제36922호, 2026. 12. 17. 시행) · 건축법 제79조·제80조·제80조의2(2026. 11. 12. 시행) · 건축법 시행령 제115조의4·제119조(2026. 11. 12. 시행) · 주택법 시행규칙 제2조 · 공공기관의 정보공개에 관한 법률 제10조·제11조 · 행정심판법 제23조·제27조·제45조·제47조·제49조·제51조 · 행정기본법 제36조 · 부천시·세종특별자치시·이천시 특정건축물 관련 조례 · 대법원 94누13350 판결, 2007마637 결정 · 경기도행정심판위원회 2015경기행심534, 2019경기행심810, 2014경행심869, 2014경행심875 재결 · 서울특별시행정심판위원회 2017-00546, 2024-01542 재결 (2026. 12. 23. 국가법령정보센터 원문 확인, 대법원 판결과 서울고등법원·서울행정법원 판결은 사법정보공개포털에서 사건번호 대조)
+</div>
+<style>
+/* ── 양식 작성기(Form Engine) 2026-12-06 — 공식 양식 모양 그대로 화면에서 빈칸 채우기 → Word(.docx)·인쇄 ── */
+.fe{background:#fff;border:1px solid #cdc3b1;border-radius:4px;padding:30px 30px 24px;margin:12px auto;max-width:660px;font-family:'Batang','바탕','Nanum Myeongjo','Noto Serif KR',serif;font-size:14.5px;line-height:1.95;color:#111;box-shadow:0 1px 5px rgba(60,40,10,.08);word-break:keep-all;overflow-wrap:anywhere;}
+.fe::after{content:"";display:block;clear:both;}
+.fe-stamp{float:right;border:1px solid #333;padding:3px 10px;font-size:12.5px;line-height:1.55;margin:0 0 8px 12px;text-align:center;white-space:nowrap;}
+.fe-title{text-align:center;font-size:21px;font-weight:700;letter-spacing:.1em;margin:2px 0 0;}
+.fe-sub{text-align:center;font-size:14px;margin:0 0 6px;}
+.fe-h{clear:both;text-align:center;font-weight:700;letter-spacing:.45em;margin:18px 0 6px;}
+.fe-p{margin:1px 0;}
+.fe-gap{height:.8em;}
+.fe-ind{padding-left:6.8em;}
+.fe-ind2{padding-left:1.6em;}
+.fe-lb{display:inline-block;min-width:6.8em;font-weight:700;}
+.fe-att{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:1px 0;}
+.fe-att>span:last-child{white-space:nowrap;}
+.fe .fx{width:15px;height:15px;margin:0 6px 0 0;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-off{color:#b3a993;text-decoration:line-through;}
+.fe select.fi{width:auto;padding:0 2px;}
+.fe-date{text-align:center;margin:18px 0 8px;}
+.fe-sign{text-align:right;margin:6px 0;}
+.fe-court{text-align:right;font-weight:700;margin:14px 0 8px;}
+.fe-note{border:1px solid #555;padding:8px 13px;font-size:13px;line-height:1.75;margin-top:14px;}
+.fe-pb{clear:both;border:0;border-top:2px dashed #b9ab92;margin:26px -30px 18px;height:0;position:relative;}
+.fe-pb::after{content:"여기서 다음 장(별지)으로 넘어갑니다";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:#fff;padding:0 8px;font-family:'Pretendard',sans-serif;font-size:11.5px;color:#8a7a5c;white-space:nowrap;}
+.fe .fi{font:inherit;line-height:1.5;border:0;border-bottom:1.5px solid #b08d57;background:#fff6df;color:#0b3d91;padding:0 4px;margin:0 1px;width:7.5em;max-width:100%;border-radius:3px 3px 0 0;box-sizing:border-box;vertical-align:baseline;}
+.fe .fi.w2{width:2.7em;}.fe .fi.w3{width:3.8em;}.fe .fi.w5{width:5.6em;}.fe .fi.w10{width:10.5em;}.fe .fi.w14{width:14.5em;}.fe .fi.wl{width:calc(100% - 7em);min-width:9em;}
+.fe .fi:focus{outline:2px solid #1d5aa6;outline-offset:1px;background:#fff;}
+.fe .fi::placeholder{color:#a8977a;opacity:1;}
+.fe .fta{display:block;width:100%;box-sizing:border-box;font:inherit;line-height:1.85;border:1px dashed #b08d57;border-radius:4px;background:#fffcf3;color:#0b3d91;padding:8px 10px;min-height:10em;resize:vertical;}
+.fe .fta:focus{outline:2px solid #1d5aa6;background:#fff;}
+.fe-meta{font-family:'Pretendard',sans-serif;font-size:12px;color:#7a6c55;line-height:1.6;margin:6px auto 0;max-width:660px;}
+.fe-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px auto 4px;max-width:660px;}
+.fe-tools button,.fe-tools a{font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:700;color:#7a5a1c;background:#fff;border:1px solid #b08d57;border-radius:8px;padding:8px 13px;cursor:pointer;text-decoration:none;line-height:1.4;}
+.fe-tools button:hover,.fe-tools a:hover{background:#b08d57;color:#fff;}
+.fe-tools .fe-main{background:#1d5aa6;border-color:#1d5aa6;color:#fff;}
+.fe-tools .fe-main:hover{background:#164a8c;}
+.fe-tbw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0;}
+.fe-tb{width:100%;min-width:480px;border-collapse:collapse;font-size:13.5px;line-height:1.6;table-layout:fixed;}
+.fe-tb th,.fe-tb td{border:1px solid #333;padding:4px 6px;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere;}
+.fe-tb th{background:#f3efe6;font-weight:700;text-align:center;}
+.fe-tb .fi{width:100%;}
+.fe-tb .fi.w5{width:5.6em;}
+.fe .fck{width:15px;height:15px;margin:0 2px 0 4px;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-sm{font-size:12.5px;line-height:1.7;}
+.fe-help{font-family:'Pretendard',sans-serif;font-size:13px;color:#4a3f2e;background:#f3f7fd;border-left:4px solid #1d5aa6;border-radius:0 8px 8px 0;padding:9px 13px;margin:10px auto;max-width:660px;line-height:1.75;}
+@media (max-width:520px){
+  .fe{padding:20px 13px 16px;font-size:13.5px;line-height:1.9;}
+  .fe-title{font-size:18px;}
+  .fe-ind{padding-left:1.4em;}
+  .fe-lb{min-width:0;margin-right:.3em;}
+  .fe-pb{margin:22px -13px 16px;}
+  .fe-stamp{font-size:11.5px;padding:2px 7px;}
+  .fe .fi.wl{width:100%;}
+  .fe-tb{min-width:0;font-size:12.5px;}
+  .fe-tb th,.fe-tb td{padding:3px 4px;}
+  .fe-tb .fi.w5{width:100%;}
+}
+@media print{
+  .fe .fx,.fe-off{display:none !important;}
+  .fe-tools,.fe-help,.fe-meta{display:none !important;}
+  .fe{box-shadow:none;border:0;padding:0;}
+  .fe .fi,.fe .fta{border:0;background:none;color:#000;}
+}
+</style>
+<script>
+/* 양식 작성기 — 입력한 내용은 저장·전송하지 않고, 이 브라우저 안에서만 파일로 만듭니다. */
+(function(){
+  if(window.FE) return;
+  var W_TXT=9638, LB=1900; /* A4(11906) − 좌우 여백 20mm(1134×2), 단위 twip */
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function blank(el){var n=Math.max(3,Math.round((el.offsetWidth||80)/14));return new Array(n+1).join('　').slice(0,Math.min(n,10));}
+  function val(el){var v=(el.value||'').replace(/\s+$/,'');return v?v:blank(el);}
+  /* 화면의 한 줄(블록)을 [{t:글자,b:굵게,br:줄바꿈}] 조각으로 */
+  function segs(node,bold,out){
+    out=out||[];
+    node.childNodes.forEach(function(c){
+      if(c.nodeType===3){var t=c.nodeValue.replace(/[\t\r\n ]+/g,' ');if(t)out.push({t:t,b:bold});}
+      else if(c.nodeType===1){
+        var tg=c.tagName;
+        if(tg==='INPUT'){if(c.classList.contains('fck')){out.push({t:c.checked?'■':'□',b:bold});return;}if(c.type==='checkbox'||c.type==='radio')return;out.push({t:val(c),b:bold,f:!!c.value});}
+        else if(tg==='SELECT'){var o=c.options[c.selectedIndex];out.push({t:o?o.text:'',b:bold});}
+        else if(c.classList&&c.classList.contains('fe-lb')){out.push({t:c.textContent.replace(/\s+/g,' ').trim(),b:true,tab:1});}
+        else if(c.classList&&c.classList.contains('fe-no')){out.push({t:c.getAttribute('data-n')||c.textContent,b:bold});}
+        else if(tg==='BR'){out.push({br:1});}
+        else if(tg==='B'||tg==='STRONG'){segs(c,true,out);}
+        else if(tg==='TEXTAREA'){(c.value||'').split('\n').forEach(function(l,i){if(i)out.push({br:1});if(l)out.push({t:l,b:bold});});}
+        else segs(c,bold,out);
+      }
+    });
+    return out;
+  }
+  function trimSegs(a){
+    while(a.length&&a[0].t!==undefined&&!a[0].t.trim()){a.shift();}
+    if(a.length&&a[0].t!==undefined)a[0].t=a[0].t.replace(/^ +/,'');
+    var l=a.length-1; if(l>=0&&a[l].t!==undefined)a[l].t=a[l].t.replace(/ +$/,'');
+    return a;
+  }
+  /* ── 블록 목록(데이터) 만들기: 화면 모양과 출력 모양을 같은 자료에서 ── */
+  function blocks(fe){
+    var B=[],no=0;
+    Array.prototype.forEach.call(fe.children,function(el){
+      var c=el.classList;
+      if(c.contains('fe-h'))no=0;
+      var ck=el.querySelector('input.fx');
+      if(ck&&!ck.checked)return;
+      var nn=el.querySelector('.fe-no');
+      if(nn){no++;nn.setAttribute('data-n',no+'.');}
+      if(c.contains('fe-pb')){B.push({k:'pb'});return;}
+      var tb=el.tagName==='TABLE'?el:(c.contains('fe-tbw')?el.querySelector('table'):null);
+      if(tb){var cw=(tb.getAttribute('data-cols')||'').split(',').map(Number).filter(function(n){return n>0;});var R=[];
+        Array.prototype.forEach.call(tb.rows,function(tr){var row=[];Array.prototype.forEach.call(tr.cells,function(td){row.push({s:trimSegs(segs(td,td.tagName==='TH')),h:td.tagName==='TH',cs:td.colSpan||1});});R.push(row);});
+        var n=0;if(R.length)R[0].forEach(function(x){n+=x.cs;});if(cw.length!==n){cw=[];for(var i=0;i<n;i++)cw.push(1);}
+        B.push({k:'tbl',cw:cw,R:R});return;}
+      if(el.tagName==='TEXTAREA'){(el.value||'').split('\n').forEach(function(line){B.push({k:'p',s:[{t:line}],pre:1});});return;}
+      if(c.contains('fe-gap')){B.push({k:'p',s:[]});return;}
+      if(c.contains('fe-att')){var sp=el.children;B.push({k:'att',s:trimSegs(segs(sp[0],false)),r:trimSegs(segs(sp[1],false))});return;}
+      if(c.contains('fe-note')){var lines=[[]];segs(el,false).forEach(function(x){if(x.br)lines.push([]);else lines[lines.length-1].push(x);});B.push({k:'note',L:lines.map(trimSegs).filter(function(l){return l.length;})});return;}
+      var k='p';
+      ['stamp','title','sub','h','date','sign','court'].forEach(function(n){if(c.contains('fe-'+n))k=n;});
+      B.push({k:k,s:trimSegs(segs(el,false)),ind:c.contains('fe-ind')?1:(c.contains('fe-ind2')?2:0)});
+    });
+    return B;
+  }
+  /* ── Word(.docx) 만들기 ── */
+  function run(x,o){
+    if(x.br)return '<w:r><w:br/></w:r>';
+    if(x.tab){return run({t:x.t,b:x.b},o)+'<w:r><w:tab/></w:r>';}
+    var rp='';if(x.b||o.b)rp+='<w:b/>';if(o.sz)rp+='<w:sz w:val="'+o.sz+'"/><w:szCs w:val="'+o.sz+'"/>';if(o.sp)rp+='<w:spacing w:val="'+o.sp+'"/>';
+    return '<w:r>'+(rp?'<w:rPr>'+rp+'</w:rPr>':'')+'<w:t xml:space="preserve">'+esc(x.t)+'</w:t></w:r>';
+  }
+  function para(s,o){
+    o=o||{};var pp='';
+    var lt=s.some(function(x){return x.tab;});
+    if(o.tab)pp+='<w:tabs><w:tab w:val="right" w:pos="'+(o.tabPos||W_TXT)+'"/></w:tabs>';
+    else if(lt)pp+='<w:tabs><w:tab w:val="left" w:pos="'+LB+'"/></w:tabs>';
+    if(o.bdr)pp+='<w:pBdr><w:top w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:left w:val="single" w:sz="6" w:space="4" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:right w:val="single" w:sz="6" w:space="4" w:color="000000"/></w:pBdr>';
+    pp+='<w:spacing w:before="'+(o.before||0)+'" w:after="'+(o.after||0)+'"/>';
+    if(o.indL||o.indR)pp+='<w:ind w:left="'+(o.indL||0)+'" w:right="'+(o.indR||0)+'"/>';
+    if(o.jc)pp+='<w:jc w:val="'+o.jc+'"/>';
+    if(o.keep)pp+='<w:keepNext/>';
+    var r=s.map(function(x){return run(x,o);}).join('');
+    if(o.tail)r+='<w:r><w:tab/></w:r>'+o.tail.map(function(x){return run(x,o);}).join('');
+    return '<w:p><w:pPr>'+pp+'</w:pPr>'+r+'</w:p>';
+  }
+  function docXml(B){
+    var b=[];
+    B.forEach(function(x){
+      switch(x.k){
+        case 'pb':b.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');break;
+        case 'tbl':(function(){var tot=x.cw.reduce(function(a,v){return a+v;},0);var gw=x.cw.map(function(v){return Math.round(W_TXT*v/tot);});
+          var t='<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:color="000000"/></w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+gw.map(function(v){return '<w:gridCol w:w="'+v+'"/>';}).join('')+'</w:tblGrid>';
+          x.R.forEach(function(row){t+='<w:tr>';var ci=0;row.forEach(function(cell){var w=0;for(var k=0;k<cell.cs;k++)w+=gw[ci+k]||0;ci+=cell.cs;
+            t+='<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(cell.cs>1?'<w:gridSpan w:val="'+cell.cs+'"/>':'')+(cell.h?'<w:shd w:val="clear" w:color="auto" w:fill="F3EFE6"/>':'')+'<w:vAlign w:val="center"/></w:tcPr>'+para(cell.s,{sz:19,jc:cell.h?'center':null,b:cell.h?1:0,before:20,after:20})+'</w:tc>';});t+='</w:tr>';});
+          b.push(t+'</w:tbl>');b.push(para([],{after:40}));})();break;
+        case 'stamp':b.push(para(x.s,{jc:'center',indL:W_TXT-2600,bdr:1,sz:20,after:60}));break;
+        case 'title':b.push(para(x.s,{jc:'center',b:1,sz:32,sp:30,before:120,after:40}));break;
+        case 'sub':b.push(para(x.s,{jc:'center',sz:22,after:160}));break;
+        case 'h':b.push(para(x.s,{jc:'center',b:1,sz:24,before:240,after:100,keep:1}));break;
+        case 'date':b.push(para(x.s,{jc:'center',before:280,after:120}));break;
+        case 'sign':b.push(para(x.s,{jc:'right',indR:200,after:40}));break;
+        case 'court':b.push(para(x.s,{jc:'right',b:1,sz:24,before:200,after:160}));break;
+        case 'att':b.push(para(x.s,{tab:1,tail:x.r}));break;
+        case 'note':
+          b.push('<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/></w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="'+W_TXT+'"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="'+W_TXT+'" w:type="dxa"/></w:tcPr>'+x.L.map(function(l){return para(l,{sz:20});}).join('')+'</w:tc></w:tr></w:tbl>');
+          b.push(para([],{}));break;
+        default:b.push(para(x.s,{indL:x.ind===1?LB:(x.ind===2?320:0)}));
+      }
+    });
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+b.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  }
+  var STY='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="바탕" w:eastAsia="바탕" w:hAnsi="바탕" w:cs="바탕"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="312" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="a"><w:name w:val="Normal"/></w:style></w:styles>';
+  var CT='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  var RELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  var DRELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  /* 압축하지 않는(store) zip — 외부 라이브러리 없이 */
+  var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+  function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+  function u8(s){return new TextEncoder().encode(s);}
+  function zip(files){
+    var parts=[],central=[],off=0;
+    function h16(v){return [v&255,(v>>>8)&255];}function h32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+    files.forEach(function(f){
+      var name=u8(f[0]),data=u8(f[1]),crc=crc32(data);
+      var loc=[].concat(h32(0x04034b50),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0));
+      parts.push(new Uint8Array(loc),name,data);
+      central.push([].concat(h32(0x02014b50),h16(20),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0),h16(0),h16(0),h16(0),h32(0),h32(off)),name);
+      off+=loc.length+name.length+data.length;
+    });
+    var cdSize=0,cd=[];central.forEach(function(x){var a=Array.isArray(x)?new Uint8Array(x):x;cd.push(a);cdSize+=a.length;});
+    var end=new Uint8Array([].concat(h32(0x06054b50),h16(0),h16(0),h16(files.length),h16(files.length),h32(cdSize),h32(off),h16(0)));
+    return new Blob(parts.concat(cd,[end]),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  }
+  function fe(id){return document.getElementById(id);}
+  function toast(m){if(window._toast){_toast(m);return;}alert(m);}
+  function save(blob,fn){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+  /* ── 인쇄용 A4 문서 ── */
+  function printHtml(B,title){
+    function s2h(s){return s.map(function(x){return x.br?'<br>':(x.tab?'<b class="lb">'+esc(x.t)+'</b>':(x.b?'<b>'+esc(x.t)+'</b>':esc(x.t)));}).join('');}
+    var h=B.map(function(x){
+      switch(x.k){
+        case 'pb':return '<div class="pb"></div>';
+        case 'tbl':var tot=x.cw.reduce(function(a,v){return a+v;},0);return '<table class="tb"><colgroup>'+x.cw.map(function(v){return '<col style="width:'+(100*v/tot).toFixed(2)+'%">';}).join('')+'</colgroup>'+x.R.map(function(r){return '<tr>'+r.map(function(c){var tg=c.h?'th':'td';return '<'+tg+(c.cs>1?' colspan="'+c.cs+'"':'')+'>'+(s2h(c.s)||'&nbsp;')+'</'+tg+'>';}).join('')+'</tr>';}).join('')+'</table>';
+        case 'att':return '<div class="att"><span>'+s2h(x.s)+'</span><span>'+s2h(x.r)+'</span></div>';
+        case 'note':return '<div class="note">'+x.L.map(s2h).join('<br>')+'</div>';
+        default:return '<div class="'+x.k+(x.ind?' ind'+x.ind:'')+(x.pre?' pre':'')+'">'+(s2h(x.s)||'&nbsp;')+'</div>';
+      }
+    }).join('');
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4;margin:20mm;}body{margin:0;font-family:"Batang","바탕","Nanum Myeongjo",serif;font-size:11pt;line-height:1.6;color:#000;word-break:keep-all;}.stamp{float:right;border:1px solid #000;padding:2pt 8pt;font-size:10pt;}.title{text-align:center;font-size:16pt;font-weight:700;letter-spacing:1.5pt;margin-top:6pt;}.sub{text-align:center;margin-bottom:8pt;}.h{clear:both;text-align:center;font-weight:700;font-size:12pt;margin:12pt 0 5pt;page-break-after:avoid;}.ind1{padding-left:33.5mm;}.lb{display:inline-block;min-width:33.5mm;}.ind2{padding-left:5.6mm;}.pre{white-space:pre-wrap;}.att{display:flex;justify-content:space-between;gap:10pt;}.date{text-align:center;margin:14pt 0 6pt;}.sign{text-align:right;margin-right:4mm;}.court{text-align:right;font-weight:700;font-size:12pt;margin:10pt 0 8pt;}.note{border:1px solid #000;padding:5pt 8pt;font-size:10pt;margin-top:10pt;}.pb{page-break-after:always;height:0;}.tb{width:100%;border-collapse:collapse;table-layout:fixed;margin:4pt 0 6pt;}.tb th,.tb td{border:1px solid #000;padding:2pt 4pt;font-size:9.5pt;line-height:1.45;vertical-align:middle;}.tb th{background:#eee;}</style></head><body>'+h+'</body></html>';
+  }
+  function renum(f){var no=0;Array.prototype.forEach.call(f.children,function(el){if(el.classList.contains('fe-h'))no=0;var ck=el.querySelector('input.fx');var nn=el.querySelector('.fe-no');if(!nn)return;if(ck&&!ck.checked){el.classList.add('fe-off');nn.textContent='–';return;}el.classList.remove('fe-off');no++;nn.textContent=no+'.';});}
+  document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('fx')){var f=t.closest('.fe');if(f)renum(f);}});
+  document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.fe').forEach(renum);});
+  window.FE={
+    docx:function(id){var f=fe(id);if(!f)return;var B=blocks(f);var blob=zip([['[Content_Types].xml',CT],['_rels/.rels',RELS],['word/document.xml',docXml(B)],['word/_rels/document.xml.rels',DRELS],['word/styles.xml',STY]]);save(blob,f.getAttribute('data-file')||'서류.docx');toast('Word 파일을 내려받았습니다 — 한글·워드에서 열어 확인하세요');},
+    print:function(id){var f=fe(id);if(!f)return;var doc=printHtml(blocks(f),f.getAttribute('data-file')||'서류');var w=window.open('','_blank');if(w){w.document.open();w.document.write(doc);w.document.close();w.focus();setTimeout(function(){w.print();},350);return;}var fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);fr.contentDocument.open();fr.contentDocument.write(doc);fr.contentDocument.close();setTimeout(function(){fr.contentWindow.focus();fr.contentWindow.print();setTimeout(function(){fr.remove();},2000);},350);},
+    text:function(id){var f=fe(id);if(!f)return '';return blocks(f).map(function(x){if(x.k==='pb')return '\n──────── (다음 장) ────────\n';if(x.k==='tbl')return x.R.map(function(r){return r.map(function(c){return c.s.map(function(y){return y.br?' ':y.t;}).join('');}).join(' | ');}).join('\n');if(x.k==='att')return x.s.map(function(y){return y.t;}).join('')+'    '+x.r.map(function(y){return y.t;}).join('');if(x.k==='note')return x.L.map(function(l){return l.map(function(y){return y.t;}).join('');}).join('\n');var t=(x.s||[]).map(function(y){return y.br?'\n':(y.tab?y.t+'  ':y.t);}).join('');if(x.k==='title'||x.k==='sub'||x.k==='h'||x.k==='date')t='          '+t;return t;}).join('\n');},
+    copy:function(id){var t=FE.text(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('서류 내용을 복사했습니다');},function(){toast('복사하지 못했습니다');});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('서류 내용을 복사했습니다');}catch(e){}a.remove();}},
+    reset:function(id){var f=fe(id);if(!f)return;if(!confirm('이 서류에 적은 내용을 모두 지울까요?'))return;f.querySelectorAll('input.fi').forEach(function(i){i.value='';});f.querySelectorAll('textarea.fta').forEach(function(t){t.value=t.defaultValue;});}
+  };
+})();
+</script>
+<script>
+(function(){
+  var terms=document.querySelectorAll('.term');
+  terms.forEach(function(t){
+    t.setAttribute('tabindex','0');
+    t.addEventListener('click',function(e){e.stopPropagation();var w=t.classList.contains('on');terms.forEach(function(x){x.classList.remove('on');});if(!w)t.classList.add('on');});
+  });
+  document.addEventListener('click',function(){terms.forEach(function(x){x.classList.remove('on');});});
+})();
+
+(function(){
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var el=document.querySelector(a.getAttribute('href'));
+      if(el&&el.tagName==='DETAILS')el.open=true;
+    });
+  });
+  var btn=document.getElementById('allBtn');
+  if(!btn)return;
+  function toggleAll(){
+    var opening=btn.textContent.indexOf('펼치기')>-1;
+    document.querySelectorAll('details.sec').forEach(function(d){d.open=opening;});
+    document.querySelectorAll('.formbox').forEach(function(fb){
+      fb.classList.toggle('open',opening);
+      var body=fb.querySelector('.fold-body');
+      if(body)body.style.display=opening?'block':'none';
+    });
+    btn.textContent=opening?'전체 접기':'전체 펼치기';
+  }
+  btn.addEventListener('click',toggleAll);
+  btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAll();}});
+})();
+(function(){
+  /* 인쇄할 때 접힌 섹션도 함께 나오도록 — 인쇄 전 모두 펼치고, 인쇄 후 원래대로 */
+  var secs=document.querySelectorAll('details.sec');
+  var btn=document.getElementById('allBtn');
+  var saved=null;
+  function sync(){
+    if(!btn||saved)return;
+    var all=secs.length>0;
+    secs.forEach(function(d){if(!d.open)all=false;});
+    btn.textContent=all?'전체 접기':'전체 펼치기';
+  }
+  secs.forEach(function(d){d.addEventListener('toggle',sync);});
+  window.addEventListener('beforeprint',function(){
+    if(saved)return;
+    saved=[];
+    secs.forEach(function(d){saved.push(d.open);d.open=true;});
+  });
+  window.addEventListener('afterprint',function(){
+    if(!saved)return;
+    var s=saved;
+    secs.forEach(function(d,i){d.open=s[i];});
+    saved=null;
+    setTimeout(sync,0);
+  });
+})();
+function toggleFold(b){var fb=b.parentElement;var body=b.nextElementSibling;var open=fb.classList.toggle('open');if(body){body.style.display=open?'block':'none';}}
+function _ft(id){var e=document.getElementById(id);return e?e.innerText.replace(/\n{3,}/g,'\n\n').trim():'';}
+function _toast(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#241a10;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:200;opacity:0;transition:.2s';document.body.appendChild(d);requestAnimationFrame(function(){d.style.opacity='1';});setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove();},200);},1600);}
+function copyForm(id){var t=_ft(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){_toast('작성례가 복사되었습니다');},function(){_fb(t);});}else{_fb(t);}}
+function _fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');_toast('작성례가 복사되었습니다');}catch(e){_toast('복사 실패 — 직접 선택해 주세요');}document.body.removeChild(a);}
+function printForm(id){var t=_ft(id).replace(/</g,'&lt;');var w=window.open('','_blank');w.document.write('<pre style="font-family:Nanum Myeongjo,serif;font-size:14px;white-space:pre-wrap;padding:24px;line-height:1.6">'+t+'</pre>');w.document.close();w.focus();w.print();}
+function downloadForm(id,fn){var t=_ft(id);var b=new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a);},120);_toast('작성례를 내려받았습니다');}
+</script>
+<script>
+/* 2026-11-16 메일 단추 — PC에 메일 프로그램이 연결되어 있지 않으면 mailto 링크가 크롬 첫 화면만 여는 일이 많다.
+   그래서 PC에서는 Gmail 편지쓰기 화면을 받는 사람·제목·본문을 채워 새 탭으로 바로 열고, 내용은 복사해 둔다(네이버·다음 메일용).
+   휴대폰은 메일 앱이 그대로 열리므로 손대지 않는다. */
+(function(){
+  if(window.__sanMailFix) return; window.__sanMailFix=1;
+  if(/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)) return;
+  function qp(s,k){ var m=s.match(new RegExp('(?:^|&)'+k+'=([^&]*)','i')); if(!m) return ''; try{ return decodeURIComponent(m[1]); }catch(e){ return m[1]; } }
+  function copy(t){ try{ var x=document.createElement('textarea'); x.value=t; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); var ok=document.execCommand('copy'); document.body.removeChild(x); return ok; }catch(e){ return false; } }
+  function toast(m){ var t=document.createElement('div'); t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100001;max-width:min(92vw,480px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },8000); }
+  document.addEventListener('click',function(e){
+    var a=(e.target&&e.target.closest)?e.target.closest('a[href^="mailto:"]'):null; if(!a||e.defaultPrevented) return;
+    var h=a.getAttribute('href').slice(7), i=h.indexOf('?'), to, q=i<0?'':h.slice(i+1);
+    try{ to=decodeURIComponent(i<0?h:h.slice(0,i)); }catch(x){ to=i<0?h:h.slice(0,i); }
+    var su=qp(q,'subject'), body=qp(q,'body'), keep=body.length, b, u, note='\n\n…(내용이 길어 일부만 담았습니다. 전체 내용은 복사되어 있으니 붙여넣어 주세요.)';
+    for(;;){ b=keep<body.length?body.slice(0,keep)+note:body;
+      u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+(su?'&su='+encodeURIComponent(su):'')+(b?'&body='+encodeURIComponent(b):'');
+      if(u.length<7500||keep<300) break; keep=Math.floor(keep*0.75); }
+    e.preventDefault();
+    var copied=body?copy(body):false;
+    var w=window.open(u,'_blank'); if(w){ try{ w.opener=null; }catch(x){} } else { location.href=u; return; }
+    toast('Gmail 편지쓰기 창을 열었습니다. 받는 사람·제목·내용이 채워져 있으니 확인하고 보내기만 누르시면 됩니다.'+(copied?' 네이버·다음 메일을 쓰시면 내용이 복사되어 있으니 그 메일 본문에 붙여넣기(Ctrl+V) 하세요.':' 다른 메일을 쓰시면 받는 사람을 '+to+' 로 적어 보내 주세요.'));
+  });
+})();
+</script>
+<script>
+(function(){
+  function headBottom(){var y=0,W=innerWidth;document.querySelectorAll('body>*,body>*>*').forEach(function(e){var p=getComputedStyle(e).position;if(p!=='sticky'&&p!=='fixed')return;var r=e.getBoundingClientRect();if(r.height&&r.top<=y+2&&r.width>W*.8&&r.bottom<innerHeight*.5)y=Math.max(y,r.bottom);});return y;}
+  function place(t){var b=t.querySelector('.bub');if(!b)return;b.classList.add('fx');b.classList.remove('dn');function v(k,n){b.style.setProperty(k,n+'px');}
+    /* 화면 확대(zoom)가 걸려 있어도 맞도록 실제 놓인 자리를 재서 환산한다 */
+    v('--bl',0);v('--bt',0);var a=b.getBoundingClientRect();if(!a.width)return;v('--bl',100);var z=(b.getBoundingClientRect().left-a.left)/100||1;
+    var c=t.getClientRects()[0]||t.getBoundingClientRect(),w=a.width,h=a.height,W=document.documentElement.getBoundingClientRect().width;W=Math.min(W,innerWidth);
+    var l=Math.max(8,Math.min(c.left,W-w-8)),y=c.top-h-12*z;if(y<headBottom()+4){y=c.bottom+10;b.classList.add('dn');}
+    v('--bl',(l-a.left)/z);v('--bt',(y-a.top)/z);v('--ba',Math.max(10,Math.min((c.left-l)/z+12,w/z-26)));}
+  var T=document.querySelectorAll('.term');
+  T.forEach(function(t){['mouseenter','focus','click'].forEach(function(k){t.addEventListener(k,function(){place(t);requestAnimationFrame(function(){place(t);});});});});
+  addEventListener('scroll',function(){T.forEach(function(t){if(t.matches(':hover,:focus,.on'))place(t);});},{passive:true});
+  addEventListener('keydown',function(e){if(e.key==='Escape'){T.forEach(function(t){t.classList.remove('on');});if(document.activeElement&&document.activeElement.classList.contains('term'))document.activeElement.blur();}});
+})();
+</script>
+</body>
+</html>

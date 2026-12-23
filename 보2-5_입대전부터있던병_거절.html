@@ -721,7 +721,7 @@ details.sec>summary:hover{background:#f2ede3;}
         else if(c.classList&&c.classList.contains('fe-no')){out.push({t:c.getAttribute('data-n')||c.textContent,b:bold});}
         else if(tg==='BR'){out.push({br:1});}
         else if(tg==='B'||tg==='STRONG'){segs(c,true,out);}
-        else if(tg==='TEXTAREA'){}
+        else if(tg==='TEXTAREA'){(c.value||'').split('\n').forEach(function(l,i){if(i)out.push({br:1});if(l)out.push({t:l,b:bold});});}
         else segs(c,bold,out);
       }
     });
