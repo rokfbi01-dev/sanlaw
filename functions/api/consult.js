@@ -68,6 +68,18 @@ export async function onRequestPost({ request, env }) {
 
   if (s(fd.get('_gotcha'), 200)) return reply(request, true, 200, '');          // 자동 등록 프로그램 — 조용히 버린다
 
+  /* ── 자동 등록 프로그램 거르기 (2026-12-24) ──
+     ① 우리 홈페이지가 아닌 곳에서 보낸 신청은 받지 않는다.
+     ② 화면에 보이지 않는 「감지된분야」 칸에는 우리 화면이 한글 분야 이름만 넣는다. 한글이 없는 글자가 들어 있으면 사람이 아니므로 조용히 버린다. */
+  const from = request.headers.get('Origin') || '';
+  if (from && from !== 'null') {
+    let host = '';
+    try { host = new URL(from).hostname; } catch (e) {}
+    if (host !== new URL(request.url).hostname && !/(^|\.)sanlaw\.co\.kr$/.test(host)) return fail('홈페이지의 상담 신청서에서 다시 보내 주십시오.');
+  }
+  const auto = s(fd.get('감지된분야'), 60);
+  if (auto && !/[가-힣]/.test(auto)) return reply(request, true, 200, '');
+
   const name = s(fd.get('성함') || fd.get('이름'), 40);
   const phone = s(fd.get('연락처'), 30);
   const email = s(fd.get('email'), 120);
@@ -91,6 +103,16 @@ export async function onRequestPost({ request, env }) {
   }
   if (total > MAX_TOTAL) return fail('첨부파일 합계가 15MB를 넘습니다. 나누어 보내 주시거나 카카오톡으로 보내 주십시오.');
 
+  /* ③ 의심스럽지만 사람일 수도 있는 글은 버리지 않고 제목 앞에 「[스팸 의심]」을 붙여 보낸다.
+        외국인 의뢰인의 영문 문의는 띄어쓰기가 있고 중국어·일본어는 영문 글자가 아니므로 걸리지 않는다. */
+  let odd = 0;
+  const ms = s(fd.get('_ms'), 12);
+  if (/^\d+$/.test(ms) && Number(ms) < 3000) odd += 2;                          // 화면을 연 지 3초 안에 보냄
+  if (!/[가-힣]/.test(name) && /^[!-~]+$/.test(msg)) odd += 2;                      // 띄어쓰기 없는 영문·숫자 덩어리
+  if ((msg.match(/https?:\/\//gi) || []).length >= 3) odd += 2;                  // 링크를 여러 개 붙인 광고
+  if (!from) odd += 1;                                                           // 브라우저가 붙이는 출처 표시가 없음
+  const flag = odd >= 2 ? '[스팸 의심] ' : '';
+
   const attachments = [];
   for (const f of files) {
     attachments.push({ content: b64(await f.arrayBuffer()), filename: s(f.name, 120) || 'file', type: f.type || 'application/octet-stream', disposition: 'attachment' });
@@ -112,7 +134,7 @@ export async function onRequestPost({ request, env }) {
   ].filter((l, i, a) => l !== '' || a[i - 1] !== '');
   const text = lines.join('\n');
   const html = '<div style="font-family:sans-serif;font-size:14px;line-height:1.7;white-space:pre-wrap">' + esc(text) + '</div>';
-  const subject = subj0 + ' — ' + name;
+  const subject = flag + subj0 + ' — ' + name;
 
   const body = { to: TO, from: FROM, subject, text, html, headers: { 'Reply-To': email } };
   if (attachments.length) body.attachments = attachments;
