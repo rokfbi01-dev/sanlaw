@@ -688,11 +688,19 @@ function tt(str, used){
   }
   return out+esc(str.slice(last));
 }
+/* 2026-12-24 전자등기·서면 구분: 전자등기를 할 수 있는 등기(ef)에서는 인감증명서류에 「(서면·이폼만)」을 붙여 그린다 — 자료의 글은 그대로 두고 꼬리표(pf: 붙일 자리, pc: 다른 서류와 묶인 줄)만 읽는다 */
+function efMark(s, id){
+  var r=D.rows[cur], t=tag(id); if(!r || !r.ef || !t.pf) return s;
+  for(var i=t.pf.length-1;i>=0;i--) s=s.slice(0,t.pf[i])+'\uE000'+s.slice(t.pf[i]);
+  return s;
+}
 function itemHtml(id, ck){
   var s=D.L[id];
   if(s.charAt(0)==='※') return '<div class="note" data-nid="'+id+'">'+tt(s)+'</div>';
+  s=efMark(s,id);
   var m=s.match(/^(.*?)(\s\((?:[^()]|\([^()]*\))*\))?$/), name=m?m[1]:s, cond=m&&m[2]?m[2]:'', used={};
   var body='<b>'+tt(name,used)+'</b>'+(cond?'<span class="cond">'+tt(cond,used)+'</span>':'');
+  body=body.replace(/\uE000/g,'<span class="cond"> '+(tag(id).pc?'(인감증명서는 서면·이폼만)':'(서면·이폼만)')+'</span>');
   if(ck) return '<li><label class="ckl"><input type="checkbox" class="ck" data-id="'+id+'"'+(SEL[id]?' checked':'')+'><span>'+body+'</span></label>'+linkHtml(id)+'</li>';
   return '<li>'+body+linkHtml(id)+'</li>';
 }
@@ -1486,7 +1494,7 @@ window.__REGDOCS_START=start;
 })();
 </script>
 <script>/* 2026-12-23 자료 주소 번호 — 자료를 새로 올릴 때 이 번호와 tools-calculator.html 안 3곳의 번호를 함께 바꾼다 */
-fetch('regdocs-data.json?v=20261224').then(function(r){if(!r.ok)throw r.status;return r.json();}).then(__REGDOCS_START).catch(function(){document.getElementById('detail').innerHTML=(location.protocol==='file:')?'<div class="warn"><span class="wt">이 파일은 홈페이지에 올리는 용도입니다</span>컴퓨터에서 바로 여실 때는 「sanlaw_등기원인별_준비서류_검색_로컬.html」 파일을 열어 주세요.</div>':'<div class="warn"><span class="wt">자료를 불러오지 못했습니다</span>잠시 뒤 다시 열어 주세요. 계속 열리지 않으면 상담 창구로 알려 주시기 바랍니다.</div>';});</script>
+fetch('regdocs-data.json?v=20261224b').then(function(r){if(!r.ok)throw r.status;return r.json();}).then(__REGDOCS_START).catch(function(){document.getElementById('detail').innerHTML=(location.protocol==='file:')?'<div class="warn"><span class="wt">이 파일은 홈페이지에 올리는 용도입니다</span>컴퓨터에서 바로 여실 때는 「sanlaw_등기원인별_준비서류_검색_로컬.html」 파일을 열어 주세요.</div>':'<div class="warn"><span class="wt">자료를 불러오지 못했습니다</span>잠시 뒤 다시 열어 주세요. 계속 열리지 않으면 상담 창구로 알려 주시기 바랍니다.</div>';});</script>
 <script>
 /* 2026-12-23 용어 풍선 — PC: 마우스를 올리면 · 휴대폰: 누르면 · 키보드: Tab 으로 가서 Enter(또는 Space), ESC 로 닫기.
    풍선 하나를 모든 줄이 함께 쓴다(화면이 새로 그려져도 됨). 인쇄할 때는 용어 뒤에 (풀이)로 펼쳐진다(CSS). */
