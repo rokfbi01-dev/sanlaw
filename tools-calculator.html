@@ -956,14 +956,14 @@ tr.pl-row td:last-child{min-width:220px;}
       <div class="line" id="s_regTaxNote" style="display:none;border-top:1px dashed var(--line);padding-top:8px;"><span class="hint" style="color:var(--seal);line-height:1.55;">▸ 2011.1.1. 취득세·등록세 통합 <b>이전</b> 상속개시분은 종전 <b>등록세</b> 적용(2011년 개정 지방세법 부칙 §6). 세율 <b>농지외 0.8%·농지 0.3%</b> + 지방교육세 20%, 농특세 없음. 취득세 부과제척기간(상속 무신고 10년) 도과분 포함(지방세법 §23①1호 단서).</span></div>
       <div class="line"><span class="lbl">감면·가산 등</span><div class="checks" onchange="calcInherit()">
         <label><input type="checkbox" id="s_oneHouse"> 1가구 1주택 특례(0.8%·§15①2호가목)<span class="law" title="지방세법 시행령 제29조 — 상속 후 상속인 가구(같은 세대별 주민등록표의 가족)가 국내에 1주택이 되는 경우입니다. 재외국민인 상속인은 제외합니다(제1항). 1주택을 여러 상속인이 함께 상속받으면 지분이 가장 큰 상속인을 그 주택의 소유자로 보고, 지분이 같으면 그 주택에 사는 사람, 그다음 나이가 가장 많은 사람 순으로 정합니다(제3항).">공동상속은 지분 가장 큰 상속인 기준</span></label>
-        <label><input type="checkbox" id="s_farmSpecial"> 자경농민 농지 특례(0.3%·§15①2호나목)</label>
+        <label><input type="checkbox" id="s_farmSpecial"> 자경농민 농지(특례 0.3% × 지특법 §6① 50% 경감 = 0.15%)</label>
         <label><input type="checkbox" id="s_over85"> 85㎡ 초과(농특세) <small>— 수도권 밖 도시지역이 아닌 읍·면은 100㎡ 초과</small></label>
         </div></div>
       <!-- 2026-11-22 상속 취득세 감면 사유·공동상속 주택 판정·납부의무 (법무사님 지시 — 법무사 전용 화면에만) -->
       <div class="note alert sx-proOnly" id="s_oneShareWarn" style="display:none;"><span class="head">공동상속 — 0.8% 특례는 「그 집의 주인으로 보는 상속인」 몫에만 적용된다고 보는 해설이 있습니다</span>지금 계산하는 지분이 <b>지분이 가장 큰 상속인</b>(지분이 같으면 <b>그 집에 사는 사람</b> → <b>나이가 가장 많은 사람</b>)의 몫이 아니라면 <b>2.8%</b>로 계산될 수 있습니다(지방세법 시행령 §29③). 지금 금액은 이 지분 전체에 0.8%를 적용한 것이며, 2.8%로 보면 약 <b id="s_oneShareGap">0 원</b> 더 나옵니다(취득세 2%포인트<span id="s_oneShareRural"></span>). 신고 전에 관할 시·군·구 세무과에 확인하십시오. <span class="hint">[B] 2차 해설 — 행정안전부 유권해석 번호는 확인하지 못했습니다. 계산기는 세율을 자동으로 바꾸지 않습니다.</span></div>
       <details class="ref sx-proOnly" id="s_reliefRef" style="margin:4px 0 12px;"><summary>상속 취득세 — 줄여 주는 경우 · 공동상속 주택의 주인 · 누가 내나 <span class="reftag" style="background:#e7efe6;color:var(--ok);">A</span></summary><div class="refbody">
         <p style="margin:0 0 6px;font-weight:800;">① 취득세를 줄여 주는 경우 (상속)</p>
-        <div style="border-bottom:1px dashed var(--line);"><div style="padding:8px 2px;border-top:1px dashed var(--line);line-height:1.65;"><div style="font-weight:800;">집 한 채 상속 (1가구 1주택)<span style="display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:#e7efe6;color:var(--ok);font-weight:800;white-space:nowrap;">2.8% → 0.8%</span></div><div>상속받은 뒤 상속인의 가구(같은 세대별 주민등록표의 가족. 배우자 등 일부는 주소가 달라도 같은 가구)가 <b>국내에 주택 1채만</b> 가진 경우. 주택의 지분이나 부속토지(집이 서 있는 땅)만 받아도 1채로 셉니다. <b>고급주택</b>과 <b>재외국민</b>(외국에 사는 한국 국민)인 상속인은 제외됩니다.</div><div style="font-size:11.5px;color:#575041;">근거 지방세법 §15①2호가목 · 시행령 §29①②</div></div><div style="padding:8px 2px;border-top:1px dashed var(--line);line-height:1.65;"><div style="font-weight:800;">농지 상속 (자경농민)<span style="display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:#e7efe6;color:var(--ok);font-weight:800;white-space:nowrap;">2.3% → 0.3%</span></div><div>지방세특례제한법 §6①의 <b>자경농민</b>(농업이 주업이고 2년 이상 농사를 지은 사람 등 — 세부 요건은 같은 법 시행령)이 <b>직접 농사지을</b> 농지</div><div style="font-size:11.5px;color:#575041;">근거 지방세법 §15①2호나목 · 지특법 §6① <span style="color:var(--warn);font-weight:700;">(기한 2026. 12. 31. — 연장 여부 확인필요)</span></div></div><div style="padding:8px 2px;border-top:1px dashed var(--line);line-height:1.65;"><div style="font-weight:800;">위 두 특례와 함께<span style="display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:#e7efe6;color:var(--ok);font-weight:800;white-space:nowrap;">농특세 0</span></div><div>면적과 관계없이 농어촌특별세가 붙지 않습니다</div><div style="font-size:11.5px;color:#575041;">근거 농어촌특별세법 §4 8호</div></div><div style="padding:8px 2px;border-top:1px dashed var(--line);line-height:1.65;"><div style="font-weight:800;">상속주택을 가진 채 다른 집을 살 때<span style="display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:#e7efe6;color:var(--ok);font-weight:800;white-space:nowrap;">주택 수 제외</span></div><div>상속개시일부터 <b>5년</b> 동안은 다주택 중과의 주택 수에 넣지 않습니다</div><div style="font-size:11.5px;color:#575041;">근거 시행령 §28의4⑥3호</div></div></div>
+        <div style="border-bottom:1px dashed var(--line);"><div style="padding:8px 2px;border-top:1px dashed var(--line);line-height:1.65;"><div style="font-weight:800;">집 한 채 상속 (1가구 1주택)<span style="display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:#e7efe6;color:var(--ok);font-weight:800;white-space:nowrap;">2.8% → 0.8%</span></div><div>상속받은 뒤 상속인의 가구(같은 세대별 주민등록표의 가족. 배우자 등 일부는 주소가 달라도 같은 가구)가 <b>국내에 주택 1채만</b> 가진 경우. 주택의 지분이나 부속토지(집이 서 있는 땅)만 받아도 1채로 셉니다. <b>고급주택</b>과 <b>재외국민</b>(외국에 사는 한국 국민)인 상속인은 제외됩니다.</div><div style="font-size:11.5px;color:#575041;">근거 지방세법 §15①2호가목 · 시행령 §29①②</div></div><div style="padding:8px 2px;border-top:1px dashed var(--line);line-height:1.65;"><div style="font-weight:800;">농지 상속 (자경농민)<span style="display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:#e7efe6;color:var(--ok);font-weight:800;white-space:nowrap;">2.3% → 0.15%</span></div><div>지방세특례제한법 §6①의 <b>자경농민</b>(농업이 주업이고 2년 이상 농사를 지은 사람 등 — 세부 요건은 같은 법 시행령)이 <b>직접 농사지을</b> 농지</div><div style="font-size:11.5px;color:#575041;">근거 지방세법 §15①2호나목 · 지특법 §6① <span style="color:var(--warn);font-weight:700;">(기한 2026. 12. 31. — 연장 여부 확인필요)</span></div></div><div style="padding:8px 2px;border-top:1px dashed var(--line);line-height:1.65;"><div style="font-weight:800;">위 두 특례와 함께<span style="display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:#e7efe6;color:var(--ok);font-weight:800;white-space:nowrap;">농특세 0</span></div><div>면적과 관계없이 농어촌특별세가 붙지 않습니다</div><div style="font-size:11.5px;color:#575041;">근거 농어촌특별세법 §4 8호</div></div><div style="padding:8px 2px;border-top:1px dashed var(--line);line-height:1.65;"><div style="font-weight:800;">상속주택을 가진 채 다른 집을 살 때<span style="display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:#e7efe6;color:var(--ok);font-weight:800;white-space:nowrap;">주택 수 제외</span></div><div>상속개시일부터 <b>5년</b> 동안은 다주택 중과의 주택 수에 넣지 않습니다</div><div style="font-size:11.5px;color:#575041;">근거 시행령 §28의4⑥3호</div></div></div>
         <p style="margin:12px 0 6px;font-weight:800;">② 집 한 채를 여럿이 상속받을 때 — 누구의 집으로 보나</p>
         <p style="margin:0 0 4px;line-height:1.7;"><b>1순위</b> 지분이 가장 큰 상속인 → <b>2순위</b>(지분이 같으면) 그 집에 사는 사람 → <b>3순위</b>(그래도 같으면) 나이가 가장 많은 사람</p>
         <p style="margin:0;line-height:1.7;">▸ 쓰이는 곳: 1가구 1주택 특례 판정(시행령 §29③), 다주택 중과의 주택 수 계산(시행령 §28의4⑤ — 같은 순서).<br>▸ 이 순서는 <b>세금을 누가 내느냐</b>가 아니라 <b>그 집을 누구의 집으로 셈하느냐</b>를 정합니다.</p>
@@ -992,7 +992,7 @@ tr.pl-row td:last-child{min-width:220px;}
     </div></div>
 
     <div class="card blue"><h2>③ 공과금 (VAT 비과세) <span class="tag A">A</span></h2><div class="body">
-      <div class="note" id="s_taxNote">상속 세금 자동 계산 — ① 취득세: 농지 외 <b>2.8%</b> / 농지 <b>2.3%</b>(지방세법 §11①1호) · 1가구1주택 특례 <b>0.8%</b> / 자경농민 농지 특례 <b>0.3%</b>(§15①2호 — 표준세율 − 2%)<br>② 지방교육세: 농지 외 <b>0.16%</b> / 농지 <b>0.06%</b> — (표준세율 − 2%) × 20%(§151①1호), 특례를 받아도 같음<br>③ 농어촌특별세: <b>0.2%</b>(2% × 10%, 농특세법 §5①6호) — 국민주택규모(85㎡, 수도권 밖 읍·면 100㎡) 이하 주택과 특례 적용분은 <b>0</b>(§4 11호·8호, 시행령 §4④⑤)<br>④ 국민주택채권: 상속(무상) 구간 — 시가표준액 1천만원 미만 면제, 특별·광역시 <b>18·28·42/1,000</b> · 그 밖 <b>14·25·39/1,000</b>(주택도시기금법 시행령 별표 부표 15호 나목)<br>⑤ 등기신청수수료: 부동산마다 <b>20,000(서면)·17,000(e-Form)</b>, 전자신청 불가(등기사항증명서 등 수수료규칙 §5의2②)<br><b>지분 상속이면</b> 과세표준은 <b>지분 상당액</b>입니다(§11②).</div>
+      <div class="note" id="s_taxNote">상속 세금 자동 계산 — ① 취득세: 농지 외 <b>2.8%</b> / 농지 <b>2.3%</b>(지방세법 §11①1호) · 1가구1주택 특례 <b>0.8%</b> / 자경농민 농지 <b>0.15%</b>(특례 0.3%에 지특법 §6① 50% 경감 — 2026. 12. 31.까지 취득분) (§15①2호 특례 = 표준세율 − 2%)<br>② 지방교육세: 농지 외 <b>0.16%</b> / 농지 <b>0.06%</b> — (표준세율 − 2%) × 20%(§151①1호), 1가구1주택 특례를 받아도 같고 자경농민 농지는 50% 경감되어 <b>0.03%</b><br>③ 농어촌특별세: <b>0.2%</b>(2% × 10%, 농특세법 §5①6호) — 국민주택규모(85㎡, 수도권 밖 읍·면 100㎡) 이하 주택과 특례 적용분은 <b>0</b>(§4 11호·8호, 시행령 §4④⑤)<br>④ 국민주택채권: 상속(무상) 구간 — 시가표준액 1천만원 미만 면제, 특별·광역시 <b>18·28·42/1,000</b> · 그 밖 <b>14·25·39/1,000</b>(주택도시기금법 시행령 별표 부표 15호 나목)<br>⑤ 등기신청수수료: 부동산마다 <b>20,000(서면)·17,000(e-Form)</b>, 전자신청 불가(등기사항증명서 등 수수료규칙 §5의2②)<br><b>지분 상속이면</b> 과세표준은 <b>지분 상당액</b>입니다(§11②).</div>
       <table class="t">
         <tr><td><span id="s_taxLabel">취득세</span> <span id="s_acqRate" class="hint"></span><span class="law" title="상속으로 받은 부동산의 취득세율 조항입니다. 농지와 농지 외를 나누어 정하고 있습니다.">지방세법 §11①1호</span></td><td><input class="cell" id="s_acqTax" type="number" oninput="calcInherit(true)"></td></tr>
         <tr><td>지방교육세<span class="law" title="지방교육세를 정한 조항입니다. 1호는 취득세율에서 1천분의 20(2%)을 뺀 세율로 계산한 금액의 100분의 20(20%)을 세액으로 합니다. 취득세와 함께 신고·납부합니다(§152①).">지방세법 §151①1호</span></td><td><input class="cell" id="s_eduTax" type="number" oninput="calcInherit(true)"></td></tr>
@@ -1078,7 +1078,7 @@ tr.pl-row td:last-child{min-width:220px;}
       <div class="line" id="bq_regTaxNote" style="display:none;border-top:1px dashed var(--line);padding-top:8px;"><span class="hint" style="color:var(--seal);line-height:1.55;">▸ 2011.1.1. 취득세·등록세 통합 <b>이전</b> 상속개시분은 종전 <b>등록세</b> 적용(2011년 개정 지방세법 부칙 §6). 세율 <b>농지외 0.8%·농지 0.3%</b> + 지방교육세 20%, 농특세 없음. 취득세 부과제척기간(상속 무신고 10년) 도과분 포함(지방세법 §23①1호 단서).</span></div>
       <div class="line"><span class="lbl">감면·가산 등</span><div class="checks" onchange="calcBequest()">
         <label><input type="checkbox" id="bq_oneHouse"> 1가구 1주택 특례(0.8%·§15①2호가목)</label>
-        <label><input type="checkbox" id="bq_farmSpecial"> 자경농민 농지 특례(0.3%·§15①2호나목)</label>
+        <label><input type="checkbox" id="bq_farmSpecial"> 자경농민 농지(상속으로 보면 특례 0.3% × 지특법 §6① 50% 경감 = 0.15%)</label>
         <label><input type="checkbox" id="bq_nonprofit" onchange="calcBequest()"> 수증자가 비영리사업자(2.8%·§11①2호 단서)</label><label><input type="checkbox" id="bq_over85"> 85㎡ 초과(농특세) <small>— 수도권 밖 도시지역이 아닌 읍·면은 100㎡ 초과</small></label>
         </div></div>
       <div id="bq_pwBox"></div><div class="line"><span class="lbl">보수 협의조정(감액·가산)</span><select id="bq_adjust" onchange="calcBequest()">
@@ -1102,7 +1102,7 @@ tr.pl-row td:last-child{min-width:220px;}
     </div></div>
 
     <div class="card blue"><h2>③ 공과금 (VAT 비과세) <span class="tag A">A</span></h2><div class="body">
-      <div class="note" id="bq_taxNote">유증 취득세 — <b>수증자가 누구냐</b>에 따라 갈립니다.<br>▸ <b>상속인</b>에게 한 유증(포괄·특정 불문) 또는 <b>포괄유증</b> → <b>「상속」으로 보아 2.8%</b>(농지 2.3%) <span class="law" title="지방세법 제7조제7항 — 상속(피상속인이 상속인에게 한 유증 및 포괄유증과 신탁재산의 상속을 포함한다)으로 인하여 취득하는 경우에는 상속인 각자가 상속받는 취득물건을 취득한 것으로 본다">지방세법 §7⑦</span> <span class="tag chk">확인필요</span><br>▸ <b>상속인 아닌 자</b>에게 한 <b>특정유증</b> → <b>무상취득 3.5%</b>(지방세법 §11①2호). 비영리사업자는 <b>2.8%</b>(같은 호 단서)<br>▸ 1가구1주택 특례(0.8%)·자경농민 특례(0.3%)는 <b>「상속」으로 보는 경우</b>에만 검토 대상입니다(§15①2호).<br>▸ 지방교육세 — 상속 세율이면 <b>0.16%</b>((2.8%−2%)×20%), 무상 3.5%면 <b>0.3%</b>. 농특세 85㎡ 초과 0.2%.<br>▸ 등기수수료 <b>부동산마다 20,000(서면)·17,000(e-Form)·전자불가</b> <span class="hint">(상속·유증 동일)</span><br>▸ 국민주택채권 — 상속·유증(무상) 구간: 시가표준액 1천만원 미만 면제, 특별·광역시 <b>18·28·42/1,000</b> · 그 밖 <b>14·25·39/1,000</b>(주택도시기금법 시행령 별표 부표 15호 나목)<br>▸ <b>신고기한</b> — 「상속」으로 보면 상속개시일이 속하는 달의 말일부터 <b>6개월</b>, 무상취득이면 취득일이 속하는 달의 말일부터 <b>3개월</b> <span class="tag chk">확인필요</span></div>
+      <div class="note" id="bq_taxNote">유증 취득세 — <b>수증자가 누구냐</b>에 따라 갈립니다.<br>▸ <b>상속인</b>에게 한 유증(포괄·특정 불문) 또는 <b>포괄유증</b> → <b>「상속」으로 보아 2.8%</b>(농지 2.3%) <span class="law" title="지방세법 제7조제7항 — 상속(피상속인이 상속인에게 한 유증 및 포괄유증과 신탁재산의 상속을 포함한다)으로 인하여 취득하는 경우에는 상속인 각자가 상속받는 취득물건을 취득한 것으로 본다">지방세법 §7⑦</span> <span class="tag chk">확인필요</span><br>▸ <b>상속인 아닌 자</b>에게 한 <b>특정유증</b> → <b>무상취득 3.5%</b>(지방세법 §11①2호). 비영리사업자는 <b>2.8%</b>(같은 호 단서)<br>▸ 1가구1주택 특례(<b>0.8%</b>)는 <b>「상속」으로 보는 경우</b>에만 검토 대상입니다(§15①2호).<br>▸ 자경농민 농지 — <b>「상속」으로 보면</b> 특례 0.3%(§15①2호)에 50% 경감(지특법 §6①, 2026. 12. 31.까지)이 더해져 <b>0.15%</b>, 「무상취득」이면 3.5%에 50% 경감입니다.<br>▸ 지방교육세 — 상속 세율이면 <b>0.16%</b>((2.8%−2%)×20%), 무상 3.5%면 <b>0.3%</b>. 농특세 85㎡ 초과 0.2%.<br>▸ 등기수수료 <b>부동산마다 20,000(서면)·17,000(e-Form)·전자불가</b> <span class="hint">(상속·유증 동일)</span><br>▸ 국민주택채권 — 상속·유증(무상) 구간: 시가표준액 1천만원 미만 면제, 특별·광역시 <b>18·28·42/1,000</b> · 그 밖 <b>14·25·39/1,000</b>(주택도시기금법 시행령 별표 부표 15호 나목)<br>▸ <b>신고기한</b> — 「상속」으로 보면 상속개시일이 속하는 달의 말일부터 <b>6개월</b>, 무상취득이면 취득일이 속하는 달의 말일부터 <b>3개월</b> <span class="tag chk">확인필요</span></div>
       <table class="t">
         <tr><td><span id="bq_taxLabel">취득세</span> <span id="bq_acqRate" class="hint"></span><span class="law" title="상속으로 받은 부동산의 취득세율 조항입니다. 농지와 농지 외를 나누어 정하고 있습니다.">지방세법 §11①1호</span></td><td><input class="cell" id="bq_acqTax" type="number" oninput="calcBequest(true)"></td></tr>
         <tr><td>지방교육세<span class="law" title="지방교육세를 정한 조항입니다. 1호는 취득세율에서 1천분의 20(2%)을 뺀 세율로 계산한 금액의 100분의 20(20%)을 세액으로 합니다. 취득세와 함께 신고·납부합니다(§152①).">지방세법 §151①1호</span></td><td><input class="cell" id="bq_eduTax" type="number" oninput="calcBequest(true)"></td></tr>
@@ -4317,6 +4317,8 @@ function bsApply(p,items,metro){
    2026-07-15 감사: 전 항목 원문 대조. ③ 신탁 서면 8,000 → 6,000 정정
    ★ 33회차(2026-10-25) 재정정: 신탁 서면은 8,000원이 맞다 — 인터넷등기소 「부동산등기신청수수료액」(양식 25-4) 16번 가목
      「신탁등기 8,000 / 6,000 / 4,000」 원문. 7월 감사의 정정이 거꾸로 되어 서면을 6,000원으로 계산하고 있었다(화면 선택지 글자는 8,000) */
+/* 2026-12-24 준비서류 화면에서 넘어온 등기의 수수료 구분 — 사인증여(증여 화면이지만 20,000원)·유류분반환과 상속인 명의 보존등기(상속 화면이지만 18,000원) */
+function rdFeeKey(k){ return (window.__rdFee&&REG_RE[window.__rdFee])?window.__rdFee:k; }
 const REG_RE={
  일반:[18000,15000,10000], 상속:[20000,17000,null], 신탁:[8000,6000,4000], 기타:[4000,3000,1000], 없음:[0,0,0]
 };
@@ -7790,7 +7792,7 @@ function d3giftParties(pf,st,bt,rel,burden){
     d3i('<b>등기필증(등기권리증)</b> 또는 <b>등기필정보통지서</b>','잃어버리셨으면 사무소가 <b>확인서면</b>으로 대신합니다(신분증 사본 + 확인서면에 <b>우무인</b> 날인)',''),
     d3i('<b>인감증명서</b> <span style="color:var(--seal);font-weight:700;">※ 부동산매도용 아님</span>',D3_SEAL,'주민센터'),
     d3i('<b>인감도장</b>, <b>신분증</b>'+(burden?' — 신분증 지참 <b>본인 참석</b> <span class="hint">(불참 시 사전 협의)</span>':''),'',''),
-    d3i('<b>주민등록표 초본</b>(<b>주소 이력 전부</b> 포함)','등기부 주소와 지금 주소가 다르면 이 초본으로 <b>등기관이 주소를 직권으로 고쳐 줍니다</b> <span class="law" title="부동산등기규칙 제122조 · 부동산등기실무(2026) 230~231쪽 — 소유권이전등기에 한한다.">규칙 §122</span>',LK.juminCho),
+    d3i('<b>주민등록표 초본</b>(<b>주소 이력 전부</b> 포함)','등기부 주소와 지금 주소가 다르면 이 초본으로 주소가 바뀐 사실이 확인되면 <b>따로 주소변경등기를 하지 않으셔도 됩니다</b> <span class="law" title="부동산등기법 제29조제7호 나목 · 부동산등기규칙 제52조의2 · 제122조">규칙 §52의2·§122</span>',LK.juminCho),
     d3i('<b>주민등록표 등본</b>(<b>세대원 전체</b> 포함)','',LK.juminCho)].concat(burden?[
     d3i('<b>전세계약서</b> 또는 <b>부채증명원(은행)</b>','넘겨줄 채무가 있다는 것과 그 금액을 밝힙니다','거래 은행·임대차 계약서'),
     d3i('<b>채무액 증명서</b>(금융기관 발급 <b>채무잔액증명서</b> 등)','','거래 은행'),
@@ -7838,7 +7840,7 @@ function d3giftAttach(st,bt,led,burden,f){
 /* ═══ 2026-10 정적 준비서류 → 3단 구분 (근저당권설정·추가설정·말소, 가등기, 신탁, 부부재산약정) ═══
    근거 [A] 부동산등기규칙 §46①·§60①(1호 소유권 등기명의인이 의무자 / 2호 소유권 가등기 말소 / 3호 소유권 외 권리의
    명의인이 등기필정보 없이 신청) — 『부동산등기실무Ⅰ』(2015) 344~349쪽, 실무교재(2026) 138~139쪽 */
-const D3_ADDR_FIRST='<span style="color:var(--seal);">등기부 주소와 지금 주소가 다르면 <b>주소변경등기를 먼저</b> 해야 합니다</span> — 직권 변경은 소유권이전등기에만 됩니다 <span class="law" title="부동산등기실무(2026) 231쪽 — 직권에 의한 주소변경등기는 소유권이전등기신청의 경우에 한한다. 저당권설정자의 주소가 변경된 경우에는 저당권설정등기를 신청하기 전에 먼저 주소변경등기를 신청해야 한다.">실무교재 231쪽</span>';
+const D3_ADDR_FIRST='등기부 주소와 지금 주소가 달라도, 등기부의 주민등록번호가 같고 <b>초본에 옛 주소에서 지금 주소로 옮긴 내역이 나오면</b> 주소변경등기를 먼저 하지 않아도 됩니다. <span style="color:var(--seal);">이름(상호)이 바뀌었거나 외국인·종중 등 단체이면 <b>변경등기를 먼저</b> 합니다</span> <span class="law" title="부동산등기법 제29조제7호 나목 · 부동산등기규칙 제52조의2 (2025. 1. 31. 시행) — 등기기록의 등록번호와 일치하고 주소를 증명하는 정보로 같은 사람임이 인정되면 각하하지 않는다. 외국인, 국내에 등기하지 않은 외국법인, 법인 아닌 사단·재단과 처음부터 잘못 적힌 표시(경정)에는 적용하지 않는다.">규칙 §52의2</span>';
 function d3mortParties(ownerLbl,addNote){
   return [
     {who:ownerLbl+' (소유자 · 등기의무자)',items:[
@@ -8096,7 +8098,7 @@ function renderDocsSale(){
       d3i('<b>등기필증(등기권리증)</b> 또는 <b>등기필정보통지서</b>','잃어버리셨으면 사무소가 <b>확인서면</b>을 만들어 대신합니다(신분증을 가지고 오셔야 합니다)',''),
       d3i('<b>인감증명서 1통 — 반드시 「부동산매도용」</b>','매수인의 <b>성명·주소·주민등록번호</b>를 적어 발급받습니다. '+D3_SEAL,'주민센터'),
       d3i('<b>인감도장</b>, <b>신분증</b>','',''),
-      d3i('<b>주민등록표 초본</b> — 주소 변동 이력 <b>전부</b> 포함','등기부 주소와 지금 주소가 다르면 이 초본으로 주소가 바뀐 사실이 확인되어 <b>등기관이 주소를 직권으로 고쳐 줍니다</b>(따로 주소변경등기를 하지 않으셔도 됩니다) <span class="law" title="부동산등기규칙 제122조 — 소유권이전등기를 할 때 주소를 증명하는 정보에 등기의무자의 등기기록상 주소가 신청정보상 주소로 변경된 사실이 명백히 나타나면 등기관이 직권으로 등기명의인표시 변경등기를 한다. 소유권이전등기에 한하며, 근저당권설정 등은 먼저 주소변경등기를 신청해야 한다 — 부동산등기실무(2026) 230~231쪽">규칙 §122</span>',LK.juminCho),
+      d3i('<b>주민등록표 초본</b> — 주소 변동 이력 <b>전부</b> 포함','등기부 주소와 지금 주소가 다르면 이 초본으로 주소가 바뀐 사실이 확인되면 <b>따로 주소변경등기를 하지 않으셔도 됩니다</b> <span class="law" title="부동산등기규칙 제122조 — 소유권이전등기를 할 때 주소를 증명하는 정보에 등기의무자의 등기기록상 주소가 신청정보상 주소로 변경된 사실이 명백히 나타나면 등기관이 직권으로 등기명의인표시 변경등기를 한다. 소유권이전등기에 한한다. 2025. 1. 31.부터는 등록번호가 같고 주소를 증명하는 정보로 같은 사람임이 인정되면(규칙 제52조의2) 직권으로 고치지 않고 그대로 등기하며, 근저당권설정 등도 주소변경등기를 먼저 하지 않아도 된다 — 부동산등기실무(2026) 230~231쪽">규칙 §122</span>',LK.juminCho),
       d3i('<b>주민등록표 등본</b>','1세대 1주택 등 양도소득세 판단용 <span class="hint">(등기소 제출용은 아닙니다)</span>',LK.juminCho)]),
       extra:foreignBlock(frS,'매도인','ob')});
   }
@@ -8553,13 +8555,14 @@ function calcInherit(fromEdit){
       document.getElementById('s_ruralTax').value=taxLocal(0);
       document.getElementById('s_acqRate').textContent='('+(rrate*100).toFixed(1)+'% '+(radio('s_ptype')==='farm'?'농지':'농지외')+' · 舊등록세)';
     }else{
-      const rate=inheritAcqRate();const acq=_tb*rate;
+      /* 2026-12-24 자경농민 농지: 지방세법 §15①2호나목 특례세율(0.3%)과 지특법 §6① 50% 경감을 함께 적용 — 조심2020지0918(2020. 10. 30.). 지방교육세도 같은 비율로 경감(§151①1호 다목), 농특세 비과세(농특세법 §4 10호). 지특법 §6① 일몰 2026. 12. 31. */
+      const rate=inheritAcqRate(), farmCut=(radio('s_ptype')==='farm'&&chk('s_farmSpecial'));const acq=_tb*rate*(farmCut?0.5:1);
       const farm=(radio('s_ptype')==='farm');
       const spec=(rate===0.008||rate===0.003);   // §15①2호 세율특례 적용 여부
       /* 지방교육세(§151①1호): §11①1호 "표준세율" 기준 − 2% 후 ×20%
          → 특례세율(0.8%·0.3%)이 아니라 표준세율(농지 2.3% / 농지외 2.8%)로 산출
          농지외 (2.8%−2%)×20% = 0.16% / 농지 (2.3%−2%)×20% = 0.06% */
-      const edu=farm?_tb*0.0006:_tb*0.0016;
+      const edu=(farm?_tb*0.0006:_tb*0.0016)*(farmCut?0.5:1);
       /* 농어촌특별세
          · §15①2호 특례(0.8%·0.3%) → 농특세법 §4 8호·시행령 §4④가 §15① 1~4호를 비과세로 열거
            + 과세분(§5①6호)도 표준세율 2% 의제 시 2%−2%=0 → 면적 무관 0
@@ -8567,13 +8570,13 @@ function calcInherit(fromEdit){
          · 특례 없는 일반 상속 → 과세분 §5①6호 = 2%×10% = 0.2%
            단 85㎡ 이하 주택은 §4 11호 서민주택 비과세 */
       let rural=0;
-      if(spec)rural=0;
+      if(spec||farmCut)rural=0;
       else if(radio('s_ptype')==='house')rural=chk('s_over85')?_tb*0.002:0;
       else rural=_tb*0.002;
       document.getElementById('s_acqTax').value=taxLocal(Math.round(acq));
       document.getElementById('s_eduTax').value=taxLocal(Math.round(edu));
       document.getElementById('s_ruralTax').value=taxLocal(Math.round(rural));
-      document.getElementById('s_acqRate').textContent='('+(rate*100).toFixed(rate*100%1?1:0)+'%'+(rate===0.008?' 1가구1주택특례 §15①2호가':(rate===0.003?' 자경농민농지특례 §15①2호나':''))+')';
+      document.getElementById('s_acqRate').textContent='('+(rate*100).toFixed(rate*100%1?1:0)+'%'+(rate===0.008?' 1가구1주택특례 §15①2호가':(rate===0.003?' 자경농민농지특례 §15①2호나':''))+(farmCut?' × 50% 경감 지특법 §6①':'')+')';
       if(typeof gsxPost==='function') gsxPost('scene-상속',{acq:'s_acqTax',edu:'s_eduTax',rural:'s_ruralTax',lbl:'s_acqRate',house:radio('s_ptype')==='house',over85:chk('s_over85'),base:_tb});
     }
   }
@@ -8594,12 +8597,12 @@ function calcInherit(fromEdit){
   /* 2026-12-16 마스터님 지시 — 세율 상자에 취득세만 있고 지방교육세·농특세·채권이 빠져 있던 것을 화면 계산과 똑같이 채움 */
   const _tn=document.getElementById('s_taxNote');if(_tn)_tn.innerHTML=regMode
     ?'舊 등록세 자동 — ① 등록세: 농지 외 <b>0.8%</b> / 농지 <b>0.3%</b> ② 지방교육세: 등록세의 20% ③ 농특세 없음. 2011년 통합 이전 상속개시분(부칙 §6)<br>④ 국민주택채권: 상속(무상) 구간 — 시가표준액 1천만원 미만 면제, 특별·광역시 <b>18·28·42/1,000</b> · 그 밖 <b>14·25·39/1,000</b>(주택도시기금법 시행령 별표 부표 15호 나목)<br>⑤ 등기신청수수료: 부동산마다 <b>20,000(서면)·17,000(e-Form)</b>, 전자신청 불가(등기사항증명서 등 수수료규칙 §5의2②)'
-    :'상속 세금 자동 계산 — ① 취득세: 농지 외 <b>2.8%</b> / 농지 <b>2.3%</b>(지방세법 §11①1호) · 1가구1주택 특례 <b>0.8%</b> / 자경농민 농지 특례 <b>0.3%</b>(§15①2호 — 표준세율 − 2%)<br>② 지방교육세: 농지 외 <b>0.16%</b> / 농지 <b>0.06%</b> — (표준세율 − 2%) × 20%(§151①1호), 특례를 받아도 같음<br>③ 농어촌특별세: <b>0.2%</b>(2% × 10%, 농특세법 §5①6호) — 국민주택규모(85㎡, 수도권 밖 읍·면 100㎡) 이하 주택과 특례 적용분은 <b>0</b>(§4 11호·8호, 시행령 §4④⑤)<br>④ 국민주택채권: 상속(무상) 구간 — 시가표준액 1천만원 미만 면제, 특별·광역시 <b>18·28·42/1,000</b> · 그 밖 <b>14·25·39/1,000</b>(주택도시기금법 시행령 별표 부표 15호 나목)<br>⑤ 등기신청수수료: 부동산마다 <b>20,000(서면)·17,000(e-Form)</b>, 전자신청 불가(등기사항증명서 등 수수료규칙 §5의2②)<br><b>지분 상속이면</b> 과세표준은 <b>지분 상당액</b>입니다(§11②).';
+    :'상속 세금 자동 계산 — ① 취득세: 농지 외 <b>2.8%</b> / 농지 <b>2.3%</b>(지방세법 §11①1호) · 1가구1주택 특례 <b>0.8%</b> / 자경농민 농지 <b>0.15%</b>(특례 0.3%에 지특법 §6① 50% 경감 — 2026. 12. 31.까지 취득분) (§15①2호 특례 = 표준세율 − 2%)<br>② 지방교육세: 농지 외 <b>0.16%</b> / 농지 <b>0.06%</b> — (표준세율 − 2%) × 20%(§151①1호), 1가구1주택 특례를 받아도 같고 자경농민 농지는 50% 경감되어 <b>0.03%</b><br>③ 농어촌특별세: <b>0.2%</b>(2% × 10%, 농특세법 §5①6호) — 국민주택규모(85㎡, 수도권 밖 읍·면 100㎡) 이하 주택과 특례 적용분은 <b>0</b>(§4 11호·8호, 시행령 §4④⑤)<br>④ 국민주택채권: 상속(무상) 구간 — 시가표준액 1천만원 미만 면제, 특별·광역시 <b>18·28·42/1,000</b> · 그 밖 <b>14·25·39/1,000</b>(주택도시기금법 시행령 별표 부표 15호 나목)<br>⑤ 등기신청수수료: 부동산마다 <b>20,000(서면)·17,000(e-Form)</b>, 전자신청 불가(등기사항증명서 등 수수료규칙 §5의2②)<br><b>지분 상속이면</b> 과세표준은 <b>지분 상당액</b>입니다(§11②).';
   const bondLoss=Math.round(val('s_bondBuy')*val('bondRate')/100);
   document.getElementById('s_bondLossCell').textContent=won(bondLoss)+' ('+val('bondRate')+'%)';
   const cntE=Math.max(1,val('s_cntEstate'));
   const m=document.getElementById('s_regMethod').value;const idx=(m==='p')?0:1; // 전자불가(e/p만)
-  const unit=REG_RE.상속[idx];const regFee=unit*cntE;
+  const unit=REG_RE[rdFeeKey('상속')][idx];const regFee=unit*cntE;
   document.getElementById('s_regFeeCell').textContent=won(regFee);
   document.getElementById('s_regNote').textContent='매 부동산 '+unit.toLocaleString();
   const post=val('s_postFee')*cntE;
@@ -8677,7 +8680,8 @@ function calcBequest(fromEdit){
       document.getElementById('bq_ruralTax').value=taxLocal(0);
       document.getElementById('bq_acqRate').textContent='('+(rrate*100).toFixed(1)+'% '+(radio('bq_ptype')==='farm'?'농지':'농지외')+' · 舊등록세)';
     }else{
-      const rate=bequestAcqRate();const acq=_tb*rate;
+      /* 2026-12-24 자경농민 농지: 지방세법 §15①2호나목 특례세율(0.3%)과 지특법 §6① 50% 경감을 함께 적용 — 조심2020지0918(2020. 10. 30.). 지방교육세도 같은 비율로 경감(§151①1호 다목), 농특세 비과세(농특세법 §4 10호). 지특법 §6① 일몰 2026. 12. 31. */
+      const rate=bequestAcqRate(), farmCut=(radio('bq_ptype')==='farm'&&chk('bq_farmSpecial'));const acq=_tb*rate*(farmCut?0.5:1);
       const farm=(radio('bq_ptype')==='farm');
       const spec=(rate===0.008||rate===0.003);   // §15①2호 세율특례 적용 여부
       /* 지방교육세(§151①1호): §11①1호 "표준세율" 기준 − 2% 후 ×20%
@@ -8685,7 +8689,7 @@ function calcBequest(fromEdit){
          농지외 (2.8%−2%)×20% = 0.16% / 농지 (2.3%−2%)×20% = 0.06% */
       /* [A] §151①1호 본문 — (표준세율 − 2%) × 20%
          상속 2.8%→0.16% / 농지 2.3%→0.06% / 무상 3.5%→0.3% / 비영리 2.8%→0.16% */
-      const edu=bequestIsInherit()?(farm?_tb*0.0006:_tb*0.0016):_tb*(rate-0.02)*0.2;
+      const edu=(bequestIsInherit()?(farm?_tb*0.0006:_tb*0.0016):_tb*(rate-0.02)*0.2)*(farmCut?0.5:1);
       /* 농어촌특별세
          · §15①2호 특례(0.8%·0.3%) → 농특세법 §4 8호·시행령 §4④가 §15① 1~4호를 비과세로 열거
            + 과세분(§5①6호)도 표준세율 2% 의제 시 2%−2%=0 → 면적 무관 0
@@ -8693,13 +8697,13 @@ function calcBequest(fromEdit){
          · 특례 없는 일반 상속 → 과세분 §5①6호 = 2%×10% = 0.2%
            단 85㎡ 이하 주택은 §4 11호 서민주택 비과세 */
       let rural=0;
-      if(spec)rural=0;
+      if(spec||farmCut)rural=0;
       else if(radio('bq_ptype')==='house')rural=chk('bq_over85')?_tb*0.002:0;
       else rural=_tb*0.002;
       document.getElementById('bq_acqTax').value=taxLocal(Math.round(acq));
       document.getElementById('bq_eduTax').value=taxLocal(Math.round(edu));
       document.getElementById('bq_ruralTax').value=taxLocal(Math.round(rural));
-      document.getElementById('bq_acqRate').textContent='('+(rate*100).toFixed(rate*100%1?1:0)+'%'+(rate===0.008?' 1가구1주택특례 §15①2호가':(rate===0.003?' 자경농민농지특례 §15①2호나':''))+')';
+      document.getElementById('bq_acqRate').textContent='('+(rate*100).toFixed(rate*100%1?1:0)+'%'+(rate===0.008?' 1가구1주택특례 §15①2호가':(rate===0.003?' 자경농민농지특례 §15①2호나':''))+(farmCut?' × 50% 경감 지특법 §6①':'')+')';
       if(typeof gsxPost==='function') gsxPost('scene-유증',{acq:'bq_acqTax',edu:'bq_eduTax',rural:'bq_ruralTax',lbl:'bq_acqRate',house:radio('bq_ptype')==='house',over85:chk('bq_over85'),base:_tb});
     }
   }
@@ -8715,7 +8719,7 @@ function calcBequest(fromEdit){
   document.getElementById('bq_bondLossCell').textContent=won(bondLoss)+' ('+val('bondRate')+'%)';
   const cntE=Math.max(1,val('bq_cntEstate'));
   const m=document.getElementById('bq_regMethod').value;const idx=(m==='p')?0:1; // 전자불가(e/p만)
-  const unit=REG_RE.상속[idx];const regFee=unit*cntE;
+  const unit=REG_RE[rdFeeKey('상속')][idx];const regFee=unit*cntE;
   document.getElementById('bq_regFeeCell').textContent=won(regFee);
   document.getElementById('bq_regNote').textContent='매 부동산 '+unit.toLocaleString();
   const post=val('bq_postFee')*cntE;
@@ -9081,7 +9085,7 @@ function calcGift(fromEdit){
   document.getElementById('gv_bondLossCell').textContent=won(bondLoss)+' ('+val('bondRate')+'%)';
   const cntE=Math.max(1,val('gv_cntEstate'));
   const m=document.getElementById('gv_regMethod').value;const idx=m==='p'?0:(m==='o'?2:1);
-  const unit=REG_RE.일반[idx];const regFee=unit*cntE;
+  const unit=REG_RE[rdFeeKey('일반')][idx];const regFee=unit*cntE;
   document.getElementById('gv_regFeeCell').textContent=won(regFee);
   document.getElementById('gv_regNote').textContent='건당 '+unit.toLocaleString();
   const post=val('gv_postFee')*cntE;
@@ -10665,9 +10669,11 @@ function calcSintak(fromEdit){
   {const _ss=document.getElementById('st_regMethod'),_lt=((document.getElementById('st_trustType')||{}).value==='Ⅰ-4(3)');
    if(_ss){_ss.querySelectorAll('option').forEach(function(o){if(o.value!=='p')o.disabled=_lt;});if(_lt)_ss.value='p';}}
   const m=document.getElementById('st_regMethod').value;const idx=m==='p'?0:(m==='o'?2:1);
-  const unit=REG_RE.신탁[idx];const regFee=unit*cntE;
+  /* 2026-12-24 함께 신청하는 소유권이전 등의 등기신청수수료도 더한다 — 보수는 합산하면서(위 2026-11-22) 수수료에는 신탁등기분만 있던 것을 맞춤 */
+  const _tk=(document.getElementById('st_trustType')||{}).value||'Ⅰ-4(1)', _wt=(_tk==='Ⅰ-4(1)'&&chk('st_sum'))?REG_RE.일반[idx]:0;
+  const unit=REG_RE.신탁[idx];const regFee=(unit+_wt)*cntE;
   document.getElementById('st_regFeeCell').textContent=won(regFee);
-  document.getElementById('st_regNote').textContent='건당 '+unit.toLocaleString();
+  document.getElementById('st_regNote').textContent='건당 신탁 '+unit.toLocaleString()+(_wt?' + 함께 하는 등기 '+_wt.toLocaleString():'');
   const post=val('st_postFee')*cntE;
   const publicSum=val('st_regTax')+val('st_eduTax')+regFee+post+pubCustomSum('scene-신탁등기');
   document.getElementById('st_publicSum').textContent=won(publicSum);
@@ -10893,7 +10899,7 @@ const CHG_NOTE={
  right:'<b>전세권자 등 권리자와 소유자</b>가 함께 신청합니다. 이익을 보는 쪽이 등기권리자, 불리해지는 쪽이 등기의무자입니다'+chgLaw(CHG_SRC+' 331쪽 — 전세금 증액·존속기간 연장은 전세권설정자가 등기의무자, 감액·단축은 그 반대','실무교재 331쪽')+'.'
 };
 const CHG_WHY={
- addr:'· 주소가 여러 번 바뀌었어도 <b>지금 주소로 한 번만</b> 바꾸면 됩니다'+chgLaw(CHG_SRC+' 228쪽','실무교재 228쪽')+'.<br>· <b>따로 신청하지 않아도 되는 경우</b> — ① 집을 <b>파실 때</b>: 소유권이전등기 때 등기관이 직권으로 바꿉니다'+chgLaw('부동산등기규칙 제122조 · '+CHG_SRC+' 230~231쪽 — 직권 주소변경은 소유권이전등기 신청에 한한다(도로명주소 변경은 제외).','규칙 §122')+' ② 근저당권 <b>말소</b>·건물 <b>멸실</b>등기: 바뀐 것을 증명하는 서류만 내면 됩니다'+chgLaw(CHG_SRC+' 229쪽 — 등기예규 제593호','실무교재 229쪽')+' ③ <b>상속</b>등기: 돌아가신 분의 등기부 주소가 달라도 같은 사람임을 증명하는 서면으로 바로 상속등기를 합니다'+chgLaw('상속등기 실무(서울중앙지방법원, 2026) — 선례 제2-259호·제3-396호 등','상속등기 실무(2026)')+'.<br>· <b>꼭 먼저 신청해야 하는 경우</b> — 근저당권·전세권 설정 등 소유자가 등기의무자가 되는 등기를 하기 전(주소가 다르면 각하됩니다)'+chgLaw('부동산등기법 제29조제7호 · '+CHG_SRC+' 230~231쪽 — 저당권설정자의 주소가 변경된 경우에는 저당권설정등기를 신청하기 전에 먼저 주소변경등기를 신청해야 한다.','실무교재 231쪽')+', 그리고 주소를 바로잡아 두고 싶을 때입니다. 이렇게 따로 신청하면 등록면허세를 냅니다'+chgLaw(CHG_SRC+' 231쪽','실무교재 231쪽')+'.',
+ addr:'· 주소가 여러 번 바뀌었어도 <b>지금 주소로 한 번만</b> 바꾸면 됩니다'+chgLaw(CHG_SRC+' 228쪽','실무교재 228쪽')+'.<br>· <b>따로 신청하지 않아도 되는 경우</b> — ① 집을 <b>파실 때</b>: 초본에 옛 주소에서 지금 주소로 옮긴 내역이 나오면 됩니다'+chgLaw('부동산등기규칙 제122조 · '+CHG_SRC+' 230~231쪽 — 직권 주소변경은 소유권이전등기 신청에 한한다(도로명주소 변경은 제외).','규칙 §122')+' ② 근저당권 <b>말소</b>·건물 <b>멸실</b>등기: 바뀐 것을 증명하는 서류만 내면 됩니다'+chgLaw(CHG_SRC+' 229쪽 — 등기예규 제593호','실무교재 229쪽')+' ③ <b>상속</b>등기: 돌아가신 분의 등기부 주소가 달라도 같은 사람임을 증명하는 서면으로 바로 상속등기를 합니다'+chgLaw('상속등기 실무(서울중앙지방법원, 2026) — 선례 제2-259호·제3-396호 등','상속등기 실무(2026)')+' ④ 근저당권·전세권 <b>설정</b> 등: 등기부의 주민등록번호가 같고 초본에 옛 주소에서 지금 주소로 옮긴 내역이 나오면 초본만 내면 됩니다'+chgLaw('부동산등기법 제29조제7호 나목 · 부동산등기규칙 제52조의2제1항 (2025. 1. 31. 시행)','규칙 §52의2')+'.<br>· <b>꼭 먼저 신청해야 하는 경우</b> — 외국인, 국내에 등기하지 않은 외국법인, 종중·교회 같은 단체가 근저당권·전세권 설정 등을 하기 전, 그리고 주소가 처음부터 잘못 적혔거나 이름(상호)이 바뀐 때입니다'+chgLaw('부동산등기규칙 제52조의2제2항·제3항','규칙 §52의2')+'. 주소를 바로잡아 두고 싶을 때에도 할 수 있습니다. 이렇게 따로 신청하면 등록면허세를 냅니다'+chgLaw(CHG_SRC+' 231쪽','실무교재 231쪽')+'.',
  rename:'· 가족관계등록부에 개명이 올라간 뒤 신청합니다. 주민등록에도 이름이 바뀌었는지 확인해 주십시오.',
  corp:'· <b>법인등기(상호·본점 변경)를 먼저</b> 마친 뒤 부동산마다 표시변경을 합니다. 회사의 조직이 바뀐 경우(예: 주식회사→유한회사)도 이전등기가 아니라 이 등기로 합니다'+chgLaw(CHG_SRC+' 229쪽 — 등기예규 제612호','실무교재 229쪽')+'.',
  rrnadd:'· 지금 효력 있는 등기에 주민등록번호가 없을 때 넣는 등기입니다. 등기원인은 「주민등록번호 추가」, 원인일자는 신청일입니다'+chgLaw(CHG_SRC+' 230쪽 — 등기예규 제1620호','실무교재 230쪽')+'.',
@@ -10941,7 +10947,7 @@ function calcChange(fromEdit){
   document.getElementById('chg_incHint').textContent=tax==='acq'?'건축물 시가표준액 등 — 보수 Ⅰ-1의 과세표준':'새 금액 − 종전 금액';
   document.getElementById('chg_whyNote').innerHTML=CHG_NOTE[k]+'<br><b>등기원인</b> — 「'+r[2]+'」'+(CHG_WHY[k==='prop'&&id==='admin'?'padmin':id]?'<br>'+CHG_WHY[k==='prop'&&id==='admin'?'padmin':id]:'');
   /* 단독신청(명의인·부동산 표시)은 등기의무자 칸을 숨긴다 */
-  const ch=document.getElementById('chg_cntHint'); if(ch)ch.textContent=id==='split'?'(분할 뒤 필지 수 — 원래 토지 포함)':id==='merge'?'(합병 전 필지 수)':'(한 신청서 · 토지·건물 각각 1개)';
+  const ch=document.getElementById('chg_cntHint'); if(ch)ch.textContent=id==='split'?'(분할 뒤 필지 수 — 원래 토지 포함)':id==='merge'?'(합병 전 필지 수)':k==='name'?'(토지·건물 각각 1개 — 함께 가진 분이 여럿이거나 순위번호가 여러 개면 그 수만큼 더하세요)':'(한 신청서 · 토지·건물 각각 1개)';
   const ol=document.getElementById('chg_frObLine'); if(ol)ol.style.display=(k==='name'||k==='prop')?'none':'';
   if(k==='name'||k==='prop'){const fo=document.getElementById('chg_frOb');if(fo)fo.value='';}
   document.getElementById('chg_frRiLbl').textContent=(k==='name'||k==='prop')?'신청인(등기명의인·소유자) — 외국 당사자':'등기권리자 — 외국 당사자';
@@ -11234,7 +11240,7 @@ function renderDocsRight(){
   client.push({who:'설정자 (소유자 · 등기의무자)'+(st!=='ind'?' — '+PARTY_LABEL[st]:''),items:d3party(st,true,[
     d3i('<b>등기권리증(등기필정보)</b>','잃어버리셨으면 사무소가 확인서면으로 대신합니다',''),
     d3i('<b>인감증명서</b> 1통, <b>인감도장</b>, <b>신분증</b>',D3_SEAL,'주민센터'),
-    d3i('<b>주민등록표 초본</b> 1통(주소 변동 포함)','<span style="color:var(--seal);">등기부 주소와 지금 주소가 다르면 <b>주소변경등기를 먼저</b> 해야 합니다</span> — 직권 변경은 소유권이전등기에만 됩니다 <span class="law" title="부동산등기실무(2026) 231쪽 — 직권에 의한 주소변경등기는 소유권이전등기신청의 경우에 한한다. 저당권설정자의 주소가 변경된 경우에는 저당권설정등기를 신청하기 전에 먼저 주소변경등기를 신청해야 한다.">실무교재 231쪽</span>',LK.juminCho)])});
+    d3i('<b>주민등록표 초본</b> 1통(주소 변동 포함)','등기부 주소와 지금 주소가 달라도, 등기부의 주민등록번호가 같고 <b>초본에 옛 주소에서 지금 주소로 옮긴 내역이 나오면</b> 주소변경등기를 먼저 하지 않아도 됩니다. <span style="color:var(--seal);">이름(상호)이 바뀌었거나 외국인·종중 등 단체이면 <b>변경등기를 먼저</b> 합니다</span> <span class="law" title="부동산등기법 제29조제7호 나목 · 부동산등기규칙 제52조의2 (2025. 1. 31. 시행) — 등기기록의 등록번호와 일치하고 주소를 증명하는 정보로 같은 사람임이 인정되면 각하하지 않는다. 외국인, 국내에 등기하지 않은 외국법인, 법인 아닌 사단·재단과 처음부터 잘못 적힌 표시(경정)에는 적용하지 않는다.">규칙 §52의2</span>',LK.juminCho)])});
   client.push({who:t+'자 (권리자 · 등기권리자)'+(bt!=='ind'?' — '+PARTY_LABEL[bt]:''),items:d3party(bt,false,[
     d3i('<b>주민등록표 초본</b> 1통, 도장, 신분증','',LK.juminCho)])});
   client.push({who:'해당하는 경우에만',items:[d3i(part,'',''),
@@ -13669,6 +13675,7 @@ function tyPickers(){
   return h;
 }
 function tySet(k,v){
+  TYS.rd=null;
   if(k==='cat'){TYS.cat=v;TYS.i=0;TYS.cause='';TYS.opt=0;TYS.cls='';TYS.sub='';}
   else if(k==='cls'){TYS.cls=v;TYS.i=TY.CORP.findIndex(r=>r[0]===v);TYS.cause='';TYS.opt=0;TYS.sub='';}
   else if(k==='i'){TYS.i=parseInt(v,10)||0;TYS.cause='';TYS.opt=0;TYS.sub='';}
@@ -13777,7 +13784,20 @@ const TY_EX26='0원 — 지방세법 §26②2호(행정구역·지번·계량단
 const TY_EX26C=['지번변경','면적단위환산','행정구역및지번변경','행정구역명칭변경','관할전속에 의한 행정구역명칭변경'];
 /* 2026-12-16 [A] 지방세법 §12①1호 가목(등기·등록 대상 선박, 소형선박 제외) — [세율(1,000분의), 목, 고르는 말] */
 const TY_SHACQ={buy:[30,' 6)','매매 등 그 밖의 원인 — 1,000분의 30'],gift:[30,' 2)','증여 등 상속 외의 무상취득 — 1,000분의 30'],inh:[25,' 1)','상속 — 1,000분의 25'],orig:[20.2,' 3)','원시취득(직접 건조) — 1,000분의 20.2'],imp:[20.2,' 4)','수입·주문 건조 — 1,000분의 20.2']};
+/* 2026-12-24 마스터 지시 — 준비서류 화면에서 바로 넘어온 등기의 세금(준비서류 ③ 칸과 같은 금액). 이용자가 유형·원인을 다시 고르면 쓰지 않는다 */
+const TY_RDFIX={
+  r6000:{lic:'r6000',ln:'건당 6,000 × 부동산 수 · 지방세법 §28①1호 마목(그 밖의 등기)'},
+  r02:{lic:'r02',ln:'부동산 가액 또는 채권금액 × 1,000분의 2(6,000원보다 적으면 6,000) · 지방세법 §28①1호 다목·라목'},
+  r02w:{lic:'r02',ln:'월 임대차금액 × 1,000분의 2(6,000원보다 적으면 6,000) · 지방세법 §28①1호 다목5)·라목'},
+  u12:{lic:'u12',ln:'입목 1개마다 12,000 · 지방세법 §28①14호(그 밖의 등기)'},
+  sh15:{lic:'sh15'}, fa9:{lic:'fa9',ln:'건당 9,000 · 지방세법 §28①5호 나목(그 밖의 등기)'}, fa9x2:{lic:'fa9',n:2,ln:'건당 9,000 × 2건(재단목록 변경 + 재단 표시변경) · 지방세법 §28①5호 나목'},
+  ex0:{lic:'ex0',ln:'0원 — 지방세법 §26②2호(행정구역·지번·등록번호 변경, 등기 담당 공무원의 착오 등으로 인한 단순한 표시변경·경정)'},
+  acq0:{lic:'acq0',ln:'0원 — 국가·지방자치단체가 취득: 취득세 비과세(지방세법 §9①)'},
+  acqM:{lic:'acqM',tbLab:'넘겨받는 부동산(지분)의 과세표준',ln:'지방세법 §11①2호(무상취득)'},
+  acqX:{lic:'acq',ln:'지분을 넘겨받거나 지분이 늘어나는 분은 취득세 대상입니다 — 대가를 주고받았으면 매매, 대가 없이 받았으면 증여 화면으로 계산해 직접 넣으십시오'},
+  acqH:{lic:'acq',ln:'지분이 늘어난 상속인은 상속 취득세 대상입니다 — 상속 화면에서 늘어난 지분으로 계산해 직접 넣으십시오'}};
 function tyFix(){
+  if(TYS.rd&&TYS.rd.at===TYS.cat+'|'+TYS.i+'|'+(TYS.cause||'')&&TY_RDFIX[TYS.rd.k])return TY_RDFIX[TYS.rd.k];
   const c=TYS.cat, cs=TYS.cause||'';
   if(c==='re'){
     const t=TY.RE[TYS.i]; if(!t)return null; const n=t.n;
@@ -13993,7 +14013,8 @@ function calcTy(fromEdit){
   else if(lic==='tr0'){lv=6000*cnt;ln=fx.ln;}
   else if(lic==='r6n'){const _n=Math.max(1,val('ty_tc')||1);lv=6000*_n;ln=fx.ln.replace('× 분할 후 필지 수','× '+_n+'필지').replace('× 합병 전 필지 수','× '+_n+'필지');}
   else if(lic==='fa1'){lv=Math.max(9000,taxLocal(amt*0.001));ln=fx.ln;}
-  else if(lic==='fa9'){lv=9000*apps;ln=fx.ln;}
+  else if(lic==='fa9'){lv=9000*apps*((fx&&fx.n)||1);ln=fx.ln;}
+  else if(lic==='u12'){lv=12000*cnt;ln=fx.ln;}
   else if(lic==='cNP'){lv=Math.max(112500,taxLocal(tb*0.002))*mid;ln=fx.ln+(mid>1?' × 300%(대도시 중과 · §28②)':'');}
   else if(lic==='c787'){lv=78700*apps;ln=fx.ln;}
   else if(lic==='c12'){lv=12000*apps;ln=fx.ln;}
@@ -14085,7 +14106,7 @@ function tyDocLink(){
   const want=TYS.i+'|'+TYS.cause;
   const nz=v=>String(v||'').replace(/\s+/g,'').replace(/등기$/,'');
   const nm=v=>String(v||'').replace(/\s+/g,'').toLowerCase();       /* 홈페이지 검색과 같은 정규화 */
-  const P=window.__rdData||(window.__rdData=fetch('regdocs-data.json?v=20261029').then(r=>{if(!r.ok)throw r.status;return r.json();}));
+  const P=window.__rdData||(window.__rdData=fetch('regdocs-data.json?v=20261224').then(r=>{if(!r.ok)throw r.status;return r.json();}));
   const paint=(href,deep,q)=>{
     box.innerHTML='<div style="margin-top:8px;padding:8px 10px;background:#eef6ee;border:1px solid #b9d8b9;border-left:4px solid #2f7d3a;border-radius:6px;">'
       +(deep?'📋 <b>'+tyEsc(t.n)+' — '+tyEsc(TYS.cause)+'</b>의 준비서류를 홈페이지에서 보실 수 있습니다. '
@@ -15838,7 +15859,7 @@ function calcConsult(kind,el){
   };
   var RE_P=['주택','토지','건물','농지','임야'];   /* 부동산 화면에서 보여 줄 감면 — 차량·선박·항공기만 해당하는 감면은 뺀다 */
   /* 계산기에 원래 있던 체크칸과 같은 감면 — 그 칸을 켜고 끈다(계산은 원래 식으로) */
-  var APPLY={'scene-매매':{'제36조의3①':'firstHome','제36조의5①':'birthHome','제33조②':'smallHome','제6조①':'selfFarm'}};
+  var APPLY={'scene-매매':{'제36조의3①':'firstHome','제36조의5①':'birthHome','제33조②':'smallHome','제6조①':'selfFarm'},'scene-상속':{'제6조①':'s_farmSpecial'},'scene-유증':{'제6조①':'bq_farmSpecial'}};
 
   /* ── 조문 목록 [A] 2026. 11. 17. 국가법령정보센터 원문 대조 ─────────
      EX177 : 지특법 §177의2①2호 — 면제여도 85% 최소납부를 하지 않는 감면
@@ -16071,6 +16092,7 @@ function calcConsult(kind,el){
     el.innerHTML=h;
   }
   function pick(sid,e,on){
+    if(on&&isNT(e)) return;   /* 2026-12-23 비과세는 감면 계산에 넣지 않는다 */
     SEL[sid]=SEL[sid]||{};
     if(on){ var opts=relOpts(e.r); SEL[sid][e.a]={e:e,opts:opts,i:opts.length?0:-1,pct:'',hq:0,chk:CHK.test(e.r)||!opts.length}; }
     else delete SEL[sid][e.a];
@@ -16081,7 +16103,7 @@ function calcConsult(kind,el){
   function nz(s){ return String(s||'').toLowerCase().replace(/\s+/g,''); }
   function load(){
     if(G) return Promise.resolve(G);
-    if(!loading) loading=fetch('regdocs-data.json?v=20261029').then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(d){ G=d.G||[]; G.forEach(function(e){ BYA[e.a]=e; }); return G; });
+    if(!loading) loading=fetch('regdocs-data.json?v=20261224').then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(d){ G=d.G||[]; G.forEach(function(e){ BYA[e.a]=e; }); return G; });
     return loading;
   }
   function ckBuiltin(id,cls){ var cb=id&&document.getElementById(id); if(!cb) return ''; return '<label class="gsx-ck'+(cls?' '+cls:'')+'"><input type="checkbox" data-cb="'+id+'"'+(cb.checked?' checked':'')+'> 계산에 넣기</label>'; }
@@ -16090,7 +16112,19 @@ function calcConsult(kind,el){
     return '<div class="gsx-it"><div class="gn"><span class="gk h">중과·가산세</span>'+esc(e.n)+'</div><b>얼마나:</b> '+esc(e.r)+'<br><b>대상:</b> '+esc(e.w)+'<br><small>근거 <a href="'+esc(e.lk)+'" target="_blank" rel="noopener">'+esc(e.a)+'</a></small>'
       +(id&&document.getElementById(id)?'<div>'+ckBuiltin(id,'h')+'</div>':(e.how?'<span class="gsx-na">'+esc(e.how)+'</span>':''))+'</div>';
   }
+  /* 2026-12-23 마스터 결정 7: 지방세법 비과세(제9조①·제26조① 등 — 자료의 a 가 「지방세법 …」으로 시작)는
+     지방세특례제한법 감면이 아니므로 「계산에 넣기」로 감면 계산(최소납부세제 §177의2 85%)에 넣지 않는다.
+     안내만 보여 주고, 근거 표시도 「지방세특례제한법」을 붙이지 않는다. */
+  function isNT(e){ return /^지방세법/.test(String(e&&e.a||'')); }
+  function itemNT(e){
+    var reg=(e.t==='등록면허세');
+    return '<div class="gsx-it gsx-dim"><div class="gn"><span class="gk g">비과세</span>'+esc(e.n)+'</div><b>비과세:</b> '+esc(e.r)+'<br><b>대상:</b> '+esc(e.w)+'<br><small>근거 '+esc(e.a)+'</small>'
+      +'<div><b>준비할 서류</b><ol>'+(e.d||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol></div>'
+      +'<div class="gsx-ckrow"><span class="gsx-na">'+(reg?'등록면허세 비과세입니다 — 이 화면의 취득세 계산에는 넣지 않습니다.'
+        :'취득세 비과세입니다 — 감면(지방세특례제한법)이 아니어서 감면 계산(최소납부세제 85%)에 넣지 않습니다. 해당하시면 취득세가 없으므로, 비과세 여부를 시·군·구청에 확인하시기 바랍니다.')+'</span></div></div>';
+  }
   function itemG(e,sid){
+    if(isNT(e)) return itemNT(e);
     var ap=APPLY[sid]||{}, id=ap[e.a], sc=SC[sid]||{}, on=!!(SEL[sid]&&SEL[sid][e.a]), ok=kindOK(e,sid), box;
     if(id&&document.getElementById(id)) box=ckBuiltin(id)+'<span class="gsx-na">위 「감면·가산 등」의 같은 체크칸과 함께 켜지고 꺼집니다.</span>';
     else if(!ok) box='<label class="gsx-ck off"><input type="checkbox" disabled> 계산에 넣기</label><span class="gsx-na">이 화면(<b>'+esc(sc.nm||'')+'</b>)의 취득 원인에는 해당하지 않는 감면입니다.</span>';
@@ -16112,10 +16146,10 @@ function calcConsult(kind,el){
       if(box.querySelector('.gsx-q').value.trim()!==q) return;
       var gg=G?hit(G.filter(isRE),function(e){ return [e.n,e.w,e.r,e.a,(e.d||[]).join(' '),e.c||''].join(' '); }):[];
       var ap=APPLY[sid]||{};
-      gg.sort(function(a,b){ return ((ap[b.a]?2:0)+(kindOK(b,sid)?1:0))-((ap[a.a]?2:0)+(kindOK(a,sid)?1:0)); });
+      gg.sort(function(a,b){ return ((ap[b.a]?2:0)+(kindOK(b,sid)&&!isNT(b)?1:0))-((ap[a.a]?2:0)+(kindOK(a,sid)&&!isNT(a)?1:0)); });
       var total=hh.length+gg.length;
       if(!total){ out.innerHTML='<div class="gsx-cnt">「'+esc(q)+'」이(가) 들어 있는 감면·중과 사유가 없습니다. 낱말을 줄이거나 바꿔 보세요.</div>'+(G?'':'<div class="gsx-na">감면 자료를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.</div>'); return; }
-      var nOK=gg.filter(function(e){ return kindOK(e,sid); }).length;
+      var nOK=gg.filter(function(e){ return kindOK(e,sid) && !isNT(e); }).length;
       var nShow=hh.length+Math.min(30,gg.length);
       var h='<div class="gsx-cnt"><span>「'+esc(q)+'」 중과·가산세 '+hh.length+'가지 · 감면 '+gg.length+'가지'+(gg.length>nOK?' (이 화면에 해당 '+nOK+'가지)':'')+(gg.length>30?' — 감면은 앞의 30가지만':'')+'</span>'
         +'<button type="button" class="gsx-fold" data-fold="1" aria-expanded="true" data-n="'+nShow+'">▴ 결과 접기</button></div><div class="gsx-list">';
@@ -17070,6 +17104,152 @@ function recBuild(){
   if(typeof _gm==='function') window.goMenu=function(){
     document.querySelectorAll('.dl-note').forEach(function(x){ x.remove(); });
     if(hashName()) try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+    return _gm.apply(this, arguments);
+  };
+})();
+</script>
+<style id="rd-css-20261224">.rd-note .rd-tx{flex:1 1 100%;display:block;line-height:1.7;}.rd-note .rd-tx b{display:inline;margin:0;padding:0;}</style>
+<script id="rd-20261223">
+/* ═══ 2026-12-23 「등기신청 준비서류」 화면의 「내 등기 비용 미리 계산하기」 딥링크 (마스터 결정 4) ═══
+   주소: tools-calculator.html#from=regdocs&t=등기유형&c=등기원인&n=표시이름&g=취득유형&h=1(상속)&p=house|farm|etc&who=corp
+   여는 화면 (이름이 맞는 것만 골라 둔다 — 억지로 비슷한 것을 고르지 않는다)
+   ① 등기유형·등기원인이 「부동산 등기 — 유형·원인 고르기」 목록(인터넷등기소 이름 그대로)과 꼭 맞고,
+      그 원인에 전용 계산 화면이 있으면 그 화면 (예: 매매·상속·유증·근저당권설정·근저당권말소)
+   ② 꼭 맞지만 전용 화면이 없으면 「부동산 등기 — 유형·원인 고르기」에 유형·원인을 골라 둔 채로
+   ③ 유형만 맞으면 같은 화면에 유형만 골라 둔다(원인은 이용자가 고름). 등기 이름에 상속·유증·증여 등이 있으면 그 전용 화면
+   ④ 이름이 달라 맞추지 못하면 등기 이름의 낱말(상속·매각·소유권보존·근저당권 말소 등)로 전용 화면, 그것도 없으면 유형 고르기 첫 화면
+   부동산 종류(p)·받는 분이 법인·단체(who=corp)는 그 화면에 같은 칸이 있을 때만 골라 두고, 안내줄에 무엇을 골라 두었는지 적는다. */
+(function(){
+  var DOCPAGE='sanlaw_등기원인별_준비서류_검색.html', TYNAME='부동산 등기 — 유형·원인 고르기';
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function parse(){
+    var h=location.hash.replace(/^#/,''), o={};
+    h.split('&').forEach(function(kv){ var i=kv.indexOf('='), k=i<0?kv:kv.slice(0,i), v=i<0?'':kv.slice(i+1); try{ v=decodeURIComponent(v); }catch(e){} if(k) o[k]=v; });
+    return o.from==='regdocs'?o:null;
+  }
+  var nz=function(v){ return String(v||'').replace(/\s+/g,'').replace(/등기$/,''); };
+  /* 같은 이름인지 볼 때만 쓰는 느슨한 꼴: 「제3절」·괄호·「등기」·「의」를 뺀다 (예: 신탁등기의 말소 = 신탁등기말소) */
+  var nz2=function(v){ return String(v||'').replace(/^제\d+(편|장|절)\s*/,'').replace(/\([^)]*\)/g,'').replace(/\s+/g,'').replace(/등기/g,'').replace(/의/g,''); };
+  function full(n){ return !!(n && typeof SCENARIO!=='undefined' && SCENARIO[n] && SCENARIO[n].full && SCENARIO[n].full!=='ty'); }
+  /* 등기 이름의 낱말 → 전용 계산 화면 (위에서부터 먼저 맞는 것) */
+  var KW=[
+    [function(o,x){ return o.h==='1' || (/상속/.test(o.c+' '+(o.n||'')) && !/부존재/.test(o.c) && /소유권/.test(o.t)); },'상속'],
+    [function(o,x){ return /유증/.test(x); },'유증(유언에 의한 소유권이전)'],
+    [function(o,x){ return /부담부\s*증여/.test(x); },'부담부증여'],
+    [function(o,x){ return /증여/.test(o.c+' '+(o.n||'')) && /소유권/.test(o.t); },'증여'],
+    [function(o,x){ return /재산\s*분할/.test(o.c+' '+(o.n||'')); },'이혼 재산분할(소유권이전)'],
+    [function(o,x){ return /공유물\s*분할/.test(o.c+' '+(o.n||'')); },'공유물분할(소유권이전)'],
+    [function(o,x){ return /매각|낙찰|공매/.test(o.c+' '+(o.n||'')+' '+o.t) && /소유권|매각/.test(o.t); },'경매·공매 낙찰(촉탁등기)'],
+    [function(o,x){ return /재건축|재개발|이전고시/.test(x); },'재건축·재개발등기(이전고시)'],
+    [function(o,x){ return /소유권\s*보존/.test(o.t) && !/말소|경정|회복/.test(x); },'소유권보존'],
+    [function(o,x){ return /근저당권/.test(x) && /말소/.test(x); },'근저당권말소'],
+    [function(o,x){ return /근저당권/.test(o.t) && /추가/.test(x); },'담보권추가설정'],
+    [function(o,x){ return /근저당권/.test(o.t) && /설정/.test(x) && !/말소|변경|경정|이전/.test(o.t); },'근저당권설정'],
+    [function(o,x){ return /전세권|지상권/.test(o.t) && /설정/.test(o.t); },'전세권·지상권 설정'],
+    [function(o,x){ return /가등기/.test(o.t) && !/말소/.test(x); },'가등기'],
+    [function(o,x){ return /신탁/.test(o.t) && !/말소/.test(x); },'신탁등기'],
+    [function(o,x){ return /부부재산/.test(x); },'부부재산약정등기'],
+    [function(o,x){ return /등기명의인\s*표시/.test(o.t) || /(주소|성명|명칭)\s*(변경|경정)/.test(o.c+' '+(o.n||'')); },'변경·경정 등기(주소·이름·근저당·부동산 표시·전세권)'],
+    [function(o,x){ return /매매/.test(o.c+' '+(o.n||'')) && /소유권이전/.test(o.t); },'매매']
+  ];
+  KW.push([function(o,x){ return /공장재단|광업재단/.test(x); },'공장·광업재단 등기'],[function(o,x){ return /선박/.test(o.t); },'선박 등기'],[function(o,x){ return /입목/.test(o.t); },'입목 등기']);   /* 서면 신청 분류 화면 */
+  function keyword(o){ var x=[o.t,o.c,o.n||''].join(' '); for(var i=0;i<KW.length;i++){ var n=KW[i][1]; if(KW[i][0](o,x) && (full(n) || (typeof SCENARIO!=='undefined' && SCENARIO[n]))) return n; } return null; }
+  function resolve(o){
+    var RE=TY.RE, t=nz(o.t), cs=[nz(o.c),nz(o.n)].filter(Boolean), ix=[];
+    RE.forEach(function(x,i){ if(nz(x.n)===t) ix.push(i); });
+    if(!ix.length){ var t2=nz2(o.t); if(t2.length>=2) RE.forEach(function(x,i){ if(nz2(x.n)===t2) ix.push(i); }); }
+    for(var k=0;k<ix.length;k++){ var x=RE[ix[k]];
+      for(var j=0;j<x.cs.length;j++){ if(cs.indexOf(nz(x.cs[j]))>=0){
+        var ov=x.o&&x.o[x.cs[j]], base=ov?TY.RR[ov[0]]:x.r, l=base&&base.link;
+        return {i:ix[k], cause:x.cs[j], link:full(l)?l:null, how:'exact'}; } } }
+    var kw=keyword(o);
+    if(ix.length){ var b=RE[ix[0]].r, l2=b&&b.link; return {i:ix[0], cause:'', link:kw||((full(l2)&&l2!=='매매')?l2:null), how:'type'}; }   /* 소유권이전의 기본 화면(매매)은 원인이 맞을 때만 */
+    return {i:-1, cause:'', link:kw, how:kw?'kw':'none'};
+  }
+  /* 2026-12-24 마스터 지시 「계산기에 바로 링크되도록」 — 준비서류 화면이 행마다 정해 둔 자리(k)를 그대로 연다. 짐작하지 않는다.
+     k = s:전용 화면 이름 · r:등기유형|등기원인|세부 순번 · fa:/tr:/sh:등기 내용(공장·광업재단 / 입목 / 선박) */
+  function fixed(o){
+    var m=/^(s|r|fa|tr|sh):([\s\S]+)$/.exec(o.k||''); if(!m) return null;
+    var q=m[2].split('|'), f=(q[3]||'').split('+');
+    if(m[1]==='s') return (typeof SCENARIO!=='undefined' && SCENARIO[q[0]])?{i:-1,cause:'',link:q[0],how:'fix',pick:q[1]||'',flags:f}:null;
+    var ix=-1;
+    if(m[1]==='r'){ var a=q; TY.RE.forEach(function(x,i){ if(x.n===a[0]) ix=i; }); if(ix<0) return null;
+      var cs=TY.RE[ix].cs, c=a[1]||''; if(c && cs.indexOf(c)<0) c=''; return {i:ix, cause:c, opt:parseInt(a[2],10)||0, link:null, how:(c||!cs.length)?'exact':'type', fix:f[0], more:f[1]||''}; }
+    TY.ETC[TY_ETCK[m[1]]].forEach(function(x,i){ if(x[0]===q[0]) ix=i; });
+    return ix<0?null:{cat:m[1], i:ix, cause:'', link:null, how:'etc', fix:f[0], more:f[1]||''};
+  }
+  window.__rdResolve=function(o){ return fixed(o)||resolve(o); };   /* 점검용 */
+  function openTY(i,cause,opt,cat,fix){
+    openScenario(TYNAME); TYS.rd=null;
+    if(i>=0){ if(fix) TYS.rd={k:fix,at:(cat||'re')+'|'+i+'|'+(cause||'')}; TYS.cat=cat||'re'; TYS.i=i; TYS.cause=cause||''; TYS.opt=opt||0; TYS.sub=''; tyRender(); }
+  }
+  function prefill(o){
+    var sc=document.querySelector('.scene.active'), done=[]; if(!sc) return done;
+    if(/^(house|farm|etc)$/.test(o.p||'')){
+      var rs=[].filter.call(sc.querySelectorAll('input[type=radio][name$="ptype"]'),function(x){ return x.value===o.p && !/jun/.test(x.id||''); });
+      if(rs.length){ var r=rs[rs.length-1]; if(!r.checked){ r.checked=true; r.dispatchEvent(new Event('change',{bubbles:true})); }
+        done.push('부동산 종류 「'+String(r.parentNode.textContent||'').replace(/\s+/g,' ').trim()+'」'); }
+    }
+    if(o.who==='corp'){ var c=sc.querySelector('#corp,#nk_corp');
+      if(c){ if(!c.checked){ c.checked=true; c.dispatchEvent(new Event('change',{bubbles:true})); } done.push('「법인·단체 취득」'); } }
+    return done;
+  }
+  function backToDocs(){
+    var ref=''; try{ ref=decodeURIComponent(document.referrer||''); }catch(e){ ref=document.referrer||''; }
+    if((ref.indexOf('등기원인별_준비서류_검색')>=0 || location.protocol==='file:') && history.length>1){ history.back(); return; }
+    location.href=DOCPAGE;
+  }
+  function note(o,res,done){
+    document.querySelectorAll('.dl-note').forEach(function(x){ x.remove(); });
+    var sc=document.querySelector('.scene.active'); if(!sc) return;
+    var nm=o.n||((o.c||'')+(o.t&&String(o.c||'').indexOf(o.t)<0?(o.c?' — ':'')+o.t:'')), ty=(res.i<0)?'':res.cat?TY.ETC[TY_ETCK[res.cat]][res.i][0]:TY.RE[res.i].n, h='<span class="rd-tx">📌 등기신청 준비서류 화면에서 고르신 <b>「'+esc(nm)+'」</b>';
+    if(res.link) h+='의 계산 화면입니다.'+(done.length?' '+done.map(esc).join(' · ')+'을(를) 골라 두었습니다 — 다르면 아래에서 바꾸세요.':'')
+      +((res.flags||[]).indexOf('y12')>=0?' <b>상속인이 아닌 분이 특정유증으로 조정대상지역의 시가표준액 3억원 이상 주택을 받으면 취득세 세율이 12%일 수 있습니다</b> — 이 화면의 금액보다 많아지니 시·군·구청 세무과에 확인하세요.':'')
+      +((res.flags||[]).indexOf('lr')>=0?' 법원에 내는 인지·송달료이고, 등록면허세(월세의 1,000분의 2, 6,000원보다 적거나 월세가 없으면 6,000원)·지방교육세 20%와 등기신청수수료는 따로 더합니다.':'')
+      +((res.flags||[]).indexOf('hb')>=0?' 상속(포괄유증)으로 받은 농지는 취득세 세율이 1,000분의 23으로 이 화면보다 낮습니다. 신고기한은 돌아가신 달의 말일부터 6개월입니다.':'')
+      +((res.flags||[]).indexOf('hs')>=0?' 환매특약등기의 등록면허세 6,000원·지방교육세 1,200원과 등기신청수수료는 따로 더합니다.':'')
+      +((res.flags||[]).indexOf('mq')>=0?' 세법이 정한 요건을 갖춘 합병(적격합병)이면 아래 「합병 유형」에서 고르세요 — 세율이 낮아집니다.':'');
+    else if(res.how==='etc') h+=' — 등기 내용 <b>「'+esc(ty)+'」</b>을(를) 골라 두었습니다. 금액·부동산 수만 넣으시면 됩니다.';
+    else if(res.how==='exact') h+=' — 등기유형 <b>「'+esc(ty)+'」</b>'+(res.cause?', 등기원인 <b>「'+esc(res.cause)+'」</b>':'')+'을(를) 골라 두었습니다.'+(res.cause==='기타'?' (고르신 원인은 신청서의 원인 목록에 따로 없어 「기타」로 두었습니다.)':'')+(ty==='소유권이전'&&res.cause==='기타'?' <b>판결·조정·화해나 계약에 적힌 실제 원인(매매·증여 등)이 있으면 아래 「등기원인」에서 고르세요</b> — 취득세까지 계산하는 화면으로 넘어갑니다.':' 금액·부동산 수만 넣으시면 됩니다.')
+      +(res.more==='n'?' <b>지분이 새로 생기거나 늘어나는 분, 또는 값이 오른 부분이 있으면 취득세가 따로 붙습니다</b> — 준비서류 화면의 ③ 칸을 보세요.':res.more==='p'?' 시·군·구청이 지번만 바꾼 경우에는 등록면허세가 없습니다(0으로 고치세요).':'');
+    else if(res.i>=0) h+=' — 등기유형 <b>「'+esc(ty)+'」</b>을(를) 골라 두었습니다. 아래에서 등기원인을 골라 주세요.';
+    else h+='은(는) 계산기의 등기 목록과 이름이 달라 바로 고르지 못했습니다. 아래 목록에서 가장 가까운 등기유형을 골라 주세요.';
+    h+='</span> <button type="button" data-rd="back">◂ 준비서류 화면으로</button>';
+    if(res.link && res.i>=0) h+=' <button type="button" data-rd="ty">등기유형·원인으로 보기 ▸</button>';
+    h+=' <button type="button" data-rd="menu">다른 계산 고르기 ▸</button>';
+    var d=document.createElement('div'); d.className='dl-note rd-note'; d.innerHTML=h;
+    d.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('button[data-rd]'); if(!b) return; var k=b.getAttribute('data-rd');
+      if(k==='back') backToDocs(); else if(k==='menu') goMenu(); else if(k==='ty'){ openTY(res.i,res.cause); note(o,{i:res.i,cause:res.cause,link:null,how:res.how==='exact'?'exact':'type'},[]); } });
+    sc.insertBefore(d, sc.firstChild);
+  }
+  function run(){
+    var o=parse(); if(!o||(!o.t&&!o.c)) return;
+    try{
+      var res=fixed(o)||resolve(o), done=[]; window.__rdFee='';
+      if(res.link){ openScenario(res.link);
+        /* 고른 등기에 맞는 칸(협의분할·합유물분할·담보가등기 등)을 미리 고른다 */
+        try{ if(o.k) tyPreset(res.link,{type:o.t||'',cause:o.c||'',sub:(o.n||'')+' '+(o.c||''),opt:''}); if(res.pick) res.pick.split('&').forEach(function(x){ var t=x.split('~'); if(t.length===2){ var e=document.getElementById(t[0]); [].some.call(e?e.options:[],function(op){ if(op.textContent.indexOf(t[1])===0){ tyPick(t[0],op.value); return true; } }); return; } x=x.split('='); tyPick(x[0],x[1]); }); }catch(e){}
+        if(res.link==='상속' && !/s_taxMode/.test(res.pick||'')) tyPick('s_taxMode','acq');
+        if((res.flags||[]).indexOf('fee18')>=0) window.__rdFee='일반'; if((res.flags||[]).indexOf('fee20')>=0) window.__rdFee='상속';
+        if(window.__rdFee){ try{ if(res.link==='증여') calcGift(); else if(/^유증/.test(res.link)) calcBequest(); else calcInherit(); }catch(e){} }
+        done=prefill(o); }
+      else openTY(res.i,res.cause,res.opt,res.cat,res.fix);
+      note(o,res,done);
+      /* 계산 칸이 바로 보이게 안내줄까지 내려 준다(위에 붙은 머리글 높이만큼 띄움) */
+      var go=function(){ var d=document.querySelector('.scene.active .rd-note'), sc=document.querySelector('.scene.active'), y=0, e; if(!d) return;
+        window.scrollTo(0,Math.max(0,d.getBoundingClientRect().top+window.pageYOffset));
+        while(y<260){ e=document.elementFromPoint(innerWidth/2,y); if(!e || sc.contains(e) || e===document.body || e===document.documentElement || e.contains(sc)) break; y+=4; }   /* 위에 붙은 머리글이 덮는 높이 */
+        window.scrollTo(0,Math.max(0,d.getBoundingClientRect().top+window.pageYOffset-y-10)); };
+      go(); setTimeout(go,350);
+    }catch(e){}
+  }
+  run();
+  window.addEventListener('hashchange',function(){ if(parse()) run(); });
+  /* 메뉴로 돌아가면 주소의 딥링크를 지운다(새로고침 때 다시 열리지 않게) */
+  var _gm=window.goMenu;
+  if(typeof _gm==='function') window.goMenu=function(){
+    window.__rdFee='';
+    if(parse()) try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
     return _gm.apply(this, arguments);
   };
 })();

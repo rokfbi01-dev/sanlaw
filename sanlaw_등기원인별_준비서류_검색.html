@@ -28,19 +28,6 @@ h2{font-family:'Nanum Myeongjo',serif; font-size:19px; font-weight:700; color:va
 .step{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:16px 0; box-shadow:0 1px 0 rgba(0,0,0,.02);}
 .step .sh{font-weight:800; color:#241a10; margin-bottom:8px; font-size:16.5px;}
 .step .sh .no{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--gold); color:#fff; font-size:14px; margin-right:8px; vertical-align:1px;}
-/* 2026-11-16 차례대로 입력 — 앞 단계를 마치고 고른 내용이 표시되어야 다음 단계가 열린다 */
-.step.wz-lock{opacity:.45; pointer-events:none;}
-.step.wz-lock .sh::after{content:" — 앞 단계를 먼저 마쳐 주세요"; font-size:13px; font-weight:500; color:var(--muted);}
-.step.wz-on{border:2px solid var(--gold); box-shadow:0 0 0 4px rgba(200,134,45,.12);}
-.wz-done{display:none; margin:10px 0 0; padding:9px 12px; border-radius:10px; background:#eef6ec; border:1px solid #cfe3c9; color:#24451f; font-size:14.5px; line-height:1.55;}
-.wz-done.on{display:block;}
-.wz-next{display:flex; justify-content:flex-end; margin-top:12px;}
-.wz-next button{border:0; border-radius:999px; background:var(--gold); color:#fff; font-weight:800; font-size:15px; padding:11px 20px; cursor:pointer; box-shadow:0 3px 10px rgba(0,0,0,.12);}
-.wz-next button[hidden]{display:none;}
-#wzWait{display:none; margin:16px 0; padding:14px 16px; border:1px dashed var(--line); border-radius:12px; color:var(--muted); text-align:center; font-size:14.5px;}
-body.wz-pending #detail{display:none;}
-body.wz-pending #wzWait{display:block;}
-@media print{ .wz-next,#wzWait,.wz-done{display:none !important;} }
 .srow{display:flex; gap:8px; flex-wrap:wrap;}
 input[type=search],select{font:inherit; font-size:16px; padding:11px 12px; border:1.5px solid #d8cdb8; border-radius:10px; background:#fff; color:var(--ink); min-width:0;}
 input[type=search]{flex:1 1 320px;}
@@ -65,16 +52,9 @@ input[type=search]:focus,select:focus,button:focus,a:focus{outline:3px solid #e9
 .pick2{display:grid; grid-template-columns:1fr 1.5fr; gap:10px 14px; margin:4px 0 12px;} .pick2 label{display:block; font-size:14px; font-weight:700; color:#3a2c1c; margin-bottom:4px;} .pick2 select{width:100%;}
 @media(max-width:640px){.pick2{grid-template-columns:1fr;}}
 .lab{display:block; font-size:14px; font-weight:700; color:#3a2c1c; margin:6px 0 4px;}
-#cause{width:100%;}
+#cause{width:100%;} #cause.filtered{border-color:var(--gold); background:#fffaf0;}
 .count .go{margin-left:10px; border:1px solid var(--gold); background:#fffaf0; color:var(--gold-d); border-radius:999px; padding:3px 12px; font-weight:700; cursor:pointer; font-size:13.5px;}
 .gw{font-size:14px; color:#4a3b2a; line-height:1.65; margin:2px 0 6px;} .gw small{color:var(--muted);}
-.gsearch{margin:12px 0 8px; padding:12px 14px; background:#f4f8ff; border:1px solid #c9d8f5; border-left:4px solid #1747c7; border-radius:10px;}
-.gsearch label{display:block; font-weight:800; color:#1747c7; margin:0 0 6px; font-size:15px;} .gsearch label small{font-weight:500; color:var(--muted); font-size:13px;}
-.gsearch input{width:100%; box-sizing:border-box; border:1px solid #b9c9ea; border-radius:10px; padding:10px 12px; font-size:16px; background:#fff;}
-.gsearch .gtags{margin:8px 0 0; display:flex; flex-wrap:wrap; gap:6px;} .gsearch .gtags button{border:1px solid #c9d8f5; background:#fff; color:#1747c7; border-radius:999px; padding:4px 11px; font-size:13.5px; cursor:pointer;}
-.gsearch .gcnt{font-size:14px; font-weight:700; color:#24345a; margin:10px 0 4px;} .gsearch .gfit{display:inline-block; font-size:12px; font-weight:700; color:#1d6b2f; background:#e6f4e8; border-radius:6px; padding:1px 7px; margin-left:6px; vertical-align:2px;}
-.gsearch .gitem{border-top:1px dashed #c9d8f5; padding-top:8px; margin-top:8px;}
-@media print{ .gsearch{display:none !important;} }
 .gnote{font-size:13.5px; color:var(--muted); margin:8px 0;} .glab{font-size:13.5px; font-weight:700; color:var(--ink,#2b2b2b); margin:4px 0 0;} .glist{font-size:14px; line-height:1.7; padding-left:20px;} .glist small{color:var(--muted);}
 .picked .pnote{font-size:14px; color:#4a3b2a; margin:8px 0 0; line-height:1.6;}
 .who{display:grid; grid-template-columns:1fr; gap:12px; margin-top:4px;}
@@ -83,6 +63,10 @@ input[type=search]:focus,select:focus,button:focus,a:focus{outline:3px solid #e9
 .ps{position:relative;} .psug{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;} .psug:empty{display:none;}
 .psug button{font:inherit; font-size:14px; padding:5px 10px; border:1px solid #d8cdb8; border-radius:999px; background:#fffaf0; color:var(--ink); cursor:pointer; text-align:left;}
 .psug button:hover,.psug button:focus{border-color:var(--gold); background:#fff3dc;} .psug .pnone{font-size:13.5px; color:var(--muted);}
+.pquick{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px;} .pquick .pql{font-size:13px; color:var(--muted); margin-right:2px;}
+.pquick button{font:inherit; font-size:13.5px; padding:5px 11px; border:1px solid #c9b79c; border-radius:999px; background:#fff; color:#5a3f22; cursor:pointer;}
+.pquick button:hover,.pquick button:focus{border-color:var(--gold); background:#fff3dc;} .pqbox{margin-top:6px;}
+.pdnote{margin:0 0 10px;}
 @media(max-width:640px){.half{grid-template-columns:1fr;}}
 .chosen:not(:empty){margin:10px 0 4px; padding:10px 14px; border:1.5px solid #d9c08a; border-radius:10px; background:#fffaf0;}
 .chosen-h{font-weight:700; color:#7a5a1e; font-size:14.5px;}
@@ -141,7 +125,6 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--gold-d);}
 @media(max-width:640px){
   .subbar{padding:10px 0}.subbar .sb-in{flex-direction:column;align-items:stretch;gap:8px;padding:0 12px}.subbar a.sb-logo{text-align:center;font-size:14px}.subbar .slinks{gap:14px}
   h1{font-size:22px} .who{grid-template-columns:1fr;} .wrap{padding:20px 14px 60px;}
-  .wrap>.backbar{margin:-20px -14px 18px!important}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important; scroll-behavior:auto!important;}}
 @media print{
@@ -151,6 +134,64 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--gold-d);}
   details.more{display:none!important;} .chosen:not(:empty){border-color:#bbb; background:#fff;}
   .chosen{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
 }
+/* ── RB1 보충 (2026-11-29): 11-09 app.js 가 만드는 요소의 모양.
+   11-09 판 app.js 와 짝이던 template 의 CSS 가 유실되어, 지금 template 의 색·모양에 맞춰 최소한으로 다시 적음 (자료·문구와 무관) ── */
+details.sec>summary{cursor:pointer; list-style:none;}
+details.sec>summary::-webkit-details-marker{display:none;}
+details.sec>summary .st::before{content:'\25B6\FE0E  '; font-size:12px; color:var(--gold);}
+details.sec[open]>summary .st::before{content:'\25BC\FE0E  ';}
+details.sec>summary .cnt{font-weight:700; color:var(--gold-d);}
+.sechint{font-size:13.5px; color:var(--muted); margin:6px 0 4px;}
+.gamjump{font:inherit; font-size:13.5px; background:#f6ecd8; color:var(--gold-d); border:1px solid #e3cfa8; border-radius:999px; padding:3px 12px; cursor:pointer; margin-left:6px;}
+.knowbox{background:var(--warn-bg); border:1px solid #f0c9bd; border-left:4px solid var(--warn-line); border-radius:8px; padding:10px 16px; margin:12px 0;}
+.knowbox .kbt{font-weight:700; color:var(--warn-ink);} .knowbox ul{margin:4px 0; padding-left:20px;} .knowbox li{margin:3px 0;}
+.gambox{background:#fffaf0; border:1.5px solid #e3cfa8; border-radius:12px; padding:12px 14px; margin:12px 0;}
+.gamh{font-weight:800; color:var(--gold-d);} .gamp{font-size:14px; color:#4a3b2a; margin:4px 0 8px;} .glab2{font-weight:700; margin:10px 0 4px;}
+.gres{margin-top:8px;}
+.helpbox{background:var(--tip-bg); border:1px solid #cfe0ea; border-left:4px solid var(--tip-line); border-radius:8px; padding:12px 16px; margin:16px 0;}
+.helpbox .hbt{font-weight:800; color:var(--tip-ink);} .helpbox p{margin:4px 0 8px; font-size:14.5px;}
+.hbb{display:flex; gap:8px; flex-wrap:wrap;} .hbmsg{font-size:13.5px; color:var(--muted); margin-top:6px;}
+@media print{ .helpbox,.sechint,.gambox,.gamq{display:none!important;} details.sec>summary .st::before{content:'';} }
+/* ── 2026-12-23 홈페이지 판(11-16·12-10) 기능 옮김 ── */
+/* 차례대로 입력 — 앞 단계를 마치고 고른 내용이 표시되어야 다음 단계가 열린다 (홈페이지 11-16 판 그대로) */
+.step.wz-lock{opacity:.45; pointer-events:none;}
+.step.wz-lock .sh::after{content:" — 앞 단계를 먼저 마쳐 주세요"; font-size:13px; font-weight:500; color:var(--muted);}
+.step.wz-on{border:2px solid var(--gold); box-shadow:0 0 0 4px rgba(200,134,45,.12);}
+.wz-done{display:none; margin:10px 0 0; padding:9px 12px; border-radius:10px; background:#eef6ec; border:1px solid #cfe3c9; color:#24451f; font-size:14.5px; line-height:1.55;}
+.wz-done.on{display:block;}
+.wz-next{display:flex; justify-content:flex-end; margin-top:12px;}
+.wz-next button{border:0; border-radius:999px; background:var(--gold); color:#fff; font-weight:800; font-size:15px; padding:11px 20px; cursor:pointer; box-shadow:0 3px 10px rgba(0,0,0,.12);}
+.wz-next button[hidden]{display:none;}
+#wzWait{display:none; margin:16px 0; padding:14px 16px; border:1px dashed var(--line); border-radius:12px; color:var(--muted); text-align:center; font-size:14.5px;}
+body.wz-pending #detail{display:none;}
+body.wz-pending #wzWait{display:block;}
+/* 위에 붙는 머리글·뒤로 띠에 가려지지 않게 (scroll-padding-top 은 sanlaw-header.js 가 머리글 높이만큼 준다) */
+.step,#wz1,#wz2,#wz3,#detail,#cbBox,.gambox{scroll-margin-top:64px;}
+/* 2026-12-23 신청서 양식 내려받기 (자료에 양식이 연결된 등기에만 보임) */
+.formbox{background:#fffaf0; border:1.5px solid #e3cfa8; border-radius:12px; padding:12px 14px; margin:14px 0;}
+.formbox .fbt{font-weight:800; color:var(--gold-d);}
+.formbox .fbi{margin:8px 0 0;} .formbox .fbi+.fbi{padding-top:8px; border-top:1px dashed #e3cfa8;}
+.formbox .fbn{font-weight:700; color:#3a2c1c; font-size:15px; margin-bottom:4px;}
+.formbox .fbb{display:flex; flex-wrap:wrap; gap:8px;}
+@media(max-width:420px){ .formbox .fbl{min-width:0; flex-basis:100%;} }
+.formbox .fbs{font-size:12.5px; color:var(--muted); margin:8px 0 0;}
+.formbox .fbalt{display:inline-block; font-size:12px; font-weight:700; color:#8a5a22; background:#f6ecd8; border:1px solid #e3cfa8; border-radius:999px; padding:0 8px; margin-left:4px; vertical-align:1px; white-space:nowrap;}
+.formbox .fbnote{font-size:13.5px; color:#5a4325; background:#fff; border-left:3px solid #e3cfa8; border-radius:6px; padding:6px 10px; margin:4px 0 8px; line-height:1.6;}
+.formbox .fbv{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:6px 0;}
+.formbox .fbl{flex:0 0 auto; min-width:6.5em; font-size:14px; font-weight:700; color:#3a2c1c;}
+.formbox .fboff{font-size:13px; color:var(--muted);}
+/* 2026-12-23 「상담 신청」 단추로 내려왔을 때 상담 상자를 잠깐 표시 */
+.cb-box.cb-hl{box-shadow:0 0 0 4px rgba(200,134,45,.35); transition:box-shadow .3s;}
+/* 2026-12-23 용어 풍선 — 사이트 카드(card-bojeon-c1.html)의 .term 모양을 따름. 풍선은 한 개를 화면 위에 띄워 칸(overflow) 밖으로 잘리지 않게 */
+.term{color:inherit; border-bottom:1px dotted var(--gold-d); cursor:help; outline:none; border-radius:2px;}
+.term:hover,.term.on,.term:focus-visible{background:#f6ecd8; color:var(--gold-d);}
+.term:focus-visible{outline:2px solid #e9c98f; outline-offset:1px;}
+#termBub{position:fixed; z-index:4000; max-width:min(300px,calc(100vw - 16px)); background:#241a10; color:#fff; font:400 13.5px/1.6 'Pretendard','Malgun Gothic',sans-serif; padding:10px 13px; border-radius:9px; box-shadow:0 8px 22px rgba(0,0,0,.28); word-break:keep-all; pointer-events:none;}
+#termBub[hidden]{display:none;}
+#termBub b{color:#f3d9a8; font-weight:700;}
+@media print{ .term{border:0; background:none; color:inherit;} .term::after{content:" (" attr(data-g) ")"; font-weight:400; font-size:.92em;} #termBub{display:none!important;} }
+@media(max-width:640px){ .wrap>.backbar{margin:-20px -14px 18px!important} }
+@media print{ .backbar,.wz-next,#wzWait,.wz-done,.formbox{display:none!important;} }
 </style>
 <style id="qpill-20261116">
 /* 상단 메뉴: 메인과 같은 컬러 알약 5개 + '☰ 전체' (2026-11-16) */
@@ -202,7 +243,7 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--gold-d);}
 
 <main class="wrap">
 <nav class="backbar" aria-label="페이지 이동" style="position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--paper,#fffdf9);border-bottom:1px solid var(--line,#e7e0d4);margin:-26px -16px 22px;padding:11px 18px">
-  <a href="index.html#practice" onclick="if(history.length>1){history.back();return false;}" style="display:inline-flex;align-items:center;gap:5px;background:var(--gold-d,#7a5230);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px">← 뒤로</a>
+  <a href="index.html#practice" id="rdBack" onclick="if(window.__rdBack)return window.__rdBack(event);if(history.length>1){history.back();return false;}" style="display:inline-flex;align-items:center;gap:5px;background:var(--gold-d,#7a5230);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px">← 뒤로</a>
   <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">🏠 홈</a>
   <a href="index.html#practice" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">📋 업무 분야</a>
 </nav>
@@ -217,13 +258,14 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--gold-d);}
   <div class="srow">
     <input type="search" id="q" placeholder="예: 매매, 상속, 근저당권 말소, 이혼 재산분할, 농지취득자격증명" aria-label="등기원인·내용 검색" autocomplete="off">
   </div>
-  <label class="lab" for="cause">또는 등기원인 목록(가나다순)에서 고르기</label>
+  <label class="lab" for="cause" id="causeLab">또는 등기원인 목록(가나다순)에서 고르기</label>
   <div class="srow">
     <select id="cause"><option value="">등기원인을 고르세요 (가나다순)</option></select>
   </div>
   <div class="chips" id="chips" aria-label="자주 찾는 등기"></div>
   <div class="count" id="count" aria-live="polite"></div>
   <ul class="results" id="results" role="listbox" aria-label="검색 결과"></ul>
+  <div id="gamq"></div><!-- RB1: 11-09 app.js search() 가 감면 찾기 결과를 넣는 자리 (template 에 없어서 넣음) -->
   <div class="wz-done" id="wz1" aria-live="polite"></div>
 </section>
 
@@ -235,7 +277,7 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--gold-d);}
     <div class="party"><label for="pR">받는 분 · 권리를 얻는 분 (등기권리자)</label>
       <div class="half"><select id="pR"></select><div class="ps"><input type="search" id="qR" placeholder="이름으로 찾기 (예: 교회, 회사)" aria-label="등기권리자 종류를 이름으로 찾기" autocomplete="off"><div class="psug" id="sR"></div></div></div></div>
   </div>
-  <p style="font-size:13.5px;color:var(--muted);margin:8px 0 0;">개인이시면 「성년 내국인 자연인」을 그대로 두시면 됩니다. 회사·조합·종중·외국인 등이면 왼쪽 목록에서 고르시거나, 오른쪽 칸에 이름을 넣어 찾으세요.</p>
+  <p style="font-size:13.5px;color:var(--muted);margin:8px 0 0;">개인이시면 「성년 내국인 자연인」을 그대로 두시면 됩니다. 회사·조합·종중·외국인 등이면 「빠른 선택」 단추를 누르시거나, 목록에서 고르시거나, 이름 칸에 넣어 찾으세요.</p>
   <div class="wz-done" id="wz2" aria-live="polite"></div>
   <div class="wz-next"><button type="button" id="wzN2" hidden>이대로 다음 ▸ 3. 어떤 부동산인가요?</button></div>
 </section>
@@ -254,7 +296,7 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--gold-d);}
 
 <div class="warn" id="botWarn"><span class="wt">⚠ 꼭 확인하세요</span><span class="warntext"></span></div>
 
-<a href="tools-calculator.html" class="cta">🧮 내 등기 비용 미리 계산하기</a>
+<a href="tools-calculator.html" class="cta" id="calcCta">🧮 내 등기 비용 미리 계산하기</a>
 <h2>고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</h2>
 <div class="hire">본 사무소에서는 사실관계와 자료를 꼼꼼히 살펴 필요한 서류를 갖추어 드리고, 등기 절차를 마치실 때까지 성심껏 돕겠습니다.</div>
 <div class="cb-box" id="cbBox">
@@ -338,7 +380,6 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--gold-d);}
 <div class="src" id="src">이 자료는 법원행정처 「부동산등기기록례집」의 등기원인별로, 일반적인 경우에 필요한 서류를 정리한 것입니다. 실무교재, 인터넷등기소 등기신청양식, 부동산등기법·규칙, 등기예규·선례, 지방세법과 대조하였으나 자주 쓰이지 않는 특수한 서류는 모두 담지 못했을 수 있습니다. 인감증명서·주민등록표등본·초본·가족관계등록부 증명서·대장 등본 등은 발행일부터 3개월 이내의 것을 내야 합니다. <span id="ver"></span></div>
 </main>
 
-
 <script>
 (function(){
 'use strict';
@@ -383,6 +424,42 @@ function partyFind(q){
     if(q.indexOf(nk)>=0 || (q.length>=2 && nk.indexOf(q)===0)) PSYN[k].forEach(function(n){ add(D.subjects.findIndex(function(s){return s.n===n;})); }); });
   return out;
 }
+/* 2번 당사자 빠른 선택 단추 (2026-11-06 — 회사·법인이 목록 안에 묻혀 안 보인다는 지적) */
+var QUICK=[{l:'개인',n:['성년 내국인 자연인']},{l:'회사 (주식회사)',n:['주식회사']},{l:'그 밖의 회사·법인·조합',g:['법인·조합']},
+ {l:'미성년자·후견',n:['미성년자','피성년후견인','피한정후견인']},{l:'종중·교회 등 단체',g:['법인 아닌 단체']},
+ {l:'외국인·외국 법인',n:['재외국민','외국인 개인'],g:['외국 법인·정부']},{l:'국가·지방자치단체',g:['국가·지방자치단체']},
+ {l:'상속인·합병법인',g:['포괄승계인']}];
+var ADULT=-1, PICKED={pO:false,pR:false}, AUTO={pO:false,pR:false};
+function quickIdx(x){ var out=[];
+  (x.n||[]).forEach(function(n){ var i=D.subjects.findIndex(function(s){return s.n===n;}); if(i>=0) out.push(i); });
+  (x.g||[]).forEach(function(g){ D.subjects.forEach(function(s,i){ if(s.g===g && out.indexOf(i)<0) out.push(i); }); });
+  return out; }
+function partyQuick(selId){
+  var sel=$(selId), wrap=sel.closest('.party'); if(!wrap) return;
+  var qd=document.createElement('div'); qd.className='pquick'; qd.setAttribute('role','group'); qd.setAttribute('aria-label','빠른 선택');
+  var lab=document.createElement('span'); lab.className='pql'; lab.textContent='빠른 선택'; qd.appendChild(lab);
+  var box=document.createElement('div'); box.className='psug pqbox';
+  function pick(i){ sel.value=String(i); sel.dispatchEvent(new Event('change'));
+    box.innerHTML='<span class="pnone">✔ 「'+esc(D.subjects[i].n)+'」을(를) 골랐습니다.</span>'; }
+  QUICK.forEach(function(x){ var ids=quickIdx(x); if(!ids.length) return;
+    var b=document.createElement('button'); b.type='button'; b.textContent=x.l+(ids.length>1?' ▾':'');
+    b.addEventListener('click',function(){
+      if(ids.length===1){ pick(ids[0]); return; }
+      box.innerHTML=''; ids.forEach(function(i){ var c=document.createElement('button'); c.type='button'; c.textContent=D.subjects[i].n;
+        c.addEventListener('click',function(){ pick(i); }); box.appendChild(c); });
+      var f=box.querySelector('button'); if(f) f.focus(); });
+    qd.appendChild(b); });
+  wrap.appendChild(qd); wrap.appendChild(box);
+}
+/* 신탁 등기처럼 한쪽 당사자가 보통 법인(신탁회사)인 등기는 이용자가 직접 고르기 전까지 그 칸을 「주식회사」로 먼저 보여 준다 */
+function applyPD(r){
+  [['pO','o'],['pR','r']].forEach(function(a){
+    var id=a[0], sd=a[1], sel=$(id); if(PICKED[id]) return;
+    var want=(r.pd && r.pd[sd]!=null)?r.pd[sd]:null;
+    if(want!==null){ sel.value=String(want); AUTO[id]=true; }
+    else if(AUTO[id]){ sel.value=String(ADULT); AUTO[id]=false; }
+  });
+}
 function partySearch(selId, qId, sId){
   var inp=$(qId), box=$(sId), sel=$(selId), last=[];
   function pick(i){ sel.value=String(i); sel.dispatchEvent(new Event('change')); inp.value='';
@@ -400,52 +477,84 @@ function partySearch(selId, qId, sId){
 }
 function isHead(s){ return s.charAt(0)==='['||s.charAt(0)==='■'; }
 function headLabel(s){ return s.charAt(0)==='['?s.slice(1,-1):s.replace(/^■\s*/,''); }
+/* 2026-12-23 기준일: 자료의 v(올린 날)를 「2026. 12. 23.」 꼴로 (2026-12-23 · 20261223 · 2026.12.23 모두 읽음, 읽지 못하면 그대로) */
+function verText(v){
+  v=String(v||'').trim(); if(!v) return '';
+  var m=v.match(/^(\d{4})\D*(\d{1,2})\D*(\d{1,2})\D*$/);
+  return '(기준일 '+(m?m[1]+'. '+(+m[2])+'. '+(+m[3])+'.':v)+')';
+}
 
 function start(data){
   D=data;
   document.querySelectorAll('.warntext').forEach(function(e){e.textContent=D.warn;});
-  $('ver').textContent='(기준일 '+D.v.replace(/-/g,'. ')+'.)';
+  $('ver').textContent=verText(D.v);
   /* 등기원인 목록 (가나다순) — 고르면 바로 준비서류 */
   fillCause();
   $('detail').addEventListener('change', onCheck);
-  $('detail').addEventListener('input', function(e){ if(e.target && e.target.id==='gq'){ GQ=e.target.value; var g=$('gres'); if(g) g.innerHTML=gSearchHtml(cur>=0?D.rows[cur]:null); } });
-  $('detail').addEventListener('click', function(e){ var b=e.target&&e.target.closest?e.target.closest('button[data-gq]'):null; if(!b) return; GQ=b.getAttribute('data-gq'); var q=$('gq'); if(q) q.value=GQ; var g=$('gres'); if(g) g.innerHTML=gSearchHtml(cur>=0?D.rows[cur]:null); });
-  $('cause').addEventListener('change',function(){ var v=$('cause').value; if(v!=='') show(+v,true); });
+  $('cause').addEventListener('change',function(){ var v=$('cause').value;
+    if(v==='*'){ setCauseList(null, $('q').value.trim(), ''); try{ $('cause').focus(); }catch(e){} return; }
+    if(v!=='') show(+v,true); });
   ['pO','pR'].forEach(function(id){
     var sel=$(id), groups={};
     D.subjects.forEach(function(s,i){
       if(!groups[s.g]){groups[s.g]=document.createElement('optgroup'); groups[s.g].label=s.g; sel.appendChild(groups[s.g]);}
       var o=document.createElement('option'); o.value=i; o.textContent=s.n; groups[s.g].appendChild(o);
     });
-    sel.value=String(D.subjects.findIndex(function(s){return s.n==='성년 내국인 자연인';}));
-    sel.addEventListener('change',function(){ if(cur>=0) show(cur,false); else needRow(); saveHash(); });
+    ADULT=D.subjects.findIndex(function(s){return s.n==='성년 내국인 자연인';});
+    sel.value=String(ADULT);
+    sel.addEventListener('change',function(){ PICKED[id]=true; AUTO[id]=false; if(cur>=0) show(cur,false); else needRow(); saveHash(); });
   });
   if($('qO')) partySearch('pO','qO','sO');
   if($('qR')) partySearch('pR','qR','sR');
+  partyQuick('pO'); partyQuick('pR');
   PROPS.forEach(function(x){
     var lb=document.createElement('label'); lb.className='sitk';
     lb.innerHTML='<input type="checkbox" data-p="'+x.k+'"> <span><b>'+esc(x.l)+'</b> <small style="color:var(--muted)">('+esc(x.d)+')</small></span>';
     lb.querySelector('input').addEventListener('change',function(e){ P[x.k]=e.target.checked; if(cur>=0){ var y=window.scrollY; show(cur,false); window.scrollTo(0,y); } else needRow(); saveHash(); });
     $('props').appendChild(lb);
   });
-  rowsIdx=D.rows.map(function(r){ return {c:norm(r.c), n:norm((r.n||'')+'|'+(r.a||'')), t:norm(r.t), d:norm(r.d), k:norm(r.k),
-    q:norm(r.q.map(function(i){return D.L[i];}).join('|'))}; });
+  rowsIdx=D.rows.map(function(r){ var qs=r.q.map(function(i){return D.L[i];}).join('|');
+    return {c:norm(r.c), n:norm((r.n||'')+'|'+(r.a||'')), t:norm(r.t), d:norm(r.d), k:norm(r.k), q:norm(qs),
+      wc:wordsOf(r.c), wn:wordsOf((r.n||'')+' '+(r.a||'')), wt:wordsOf(r.t), wd:wordsOf(r.d), wq:wordsOf(qs)}; });
   CHIPS.forEach(function(c){var b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=c;
     /* 자주 찾는 등기를 누르면 가장 잘 맞는 등기의 서류를 바로 보여 준다 */
     b.addEventListener('click',function(){$('q').value=c; var first=search(); if(first>=0) show(first,true); }); $('chips').appendChild(b);});
   /* 검색어를 치고 Enter를 누르면 가장 잘 맞는 등기를 바로 열고, 찾은 등기가 하나뿐이면 곧바로 서류를 보여 준다 */
   $('q').addEventListener('input',function(){ var f=search(); if(f>=0 && countHits()===1) show(f,false); });
   $('q').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); var f=search(); if(f>=0) show(f,true); } });
+  wireConsult();
+  formsLoad();
+  /* 인쇄: 접힌 ①~⑤ 칸을 모두 펼쳐 인쇄하고, 끝나면 원래대로 */
+  var __pr=null;
+  window.addEventListener('beforeprint',function(){ var ds=$('detail').querySelectorAll('details.sec'), st=[]; ds.forEach(function(d){ st.push(d.open); d.open=true; }); __pr=function(){ ds.forEach(function(d,i){ d.open=st[i]; }); }; });
+  window.addEventListener('afterprint',function(){ if(__pr){ __pr(); __pr=null; } });
   readHash();
 }
+/* 낱말 나누기 — 짧은 검색어(3자 이하)는 한 낱말 안에서만 찾는다.
+   (예: '이혼'이 '명의인이 혼자', '환매권이 혼동'처럼 두 낱말에 걸쳐 잘못 걸리지 않게) */
+function wordsOf(s){ return String(s||'').toLowerCase().split(/[\s()\[\]·—,.\/|「」『』<>:;]+/).filter(Boolean); }
+function inWords(ws,q){ for(var j=0;j<ws.length;j++) if(ws[j].indexOf(q)>=0) return true; return false; }
+/* 이용자가 줄여 쓰는 말 → 등기 이름 (검색어에 더해 함께 찾는다) */
+var QSYN={'신탁변경':['신탁등기변경','신탁원부기록변경','신탁원부기록의변경'],'신탁말소':['신탁등기의말소','신탁등기말소'],
+  '근저당말소':['근저당권말소'],'근저당설정':['근저당권설정'],'근저당이전':['근저당권이전'],'근저당변경':['근저당권변경'],
+  '전세말소':['전세권말소'],'전세설정':['전세권설정'],'지상권말소':['지상권말소'],'가등기말소':['가등기말소','가등기의말소']};
+/* 2026-12-23 마스터 결정 78: 기록례 번호는 의뢰인 화면에서 숨긴다. 이름·종류가 똑같은 등기가 둘 이상일 때만 목록에서 구별용으로 보인다 */
+var SAMEN=null;
+function sameName(i){
+  function k(r){ return [r.n||'',r.c||'',r.t||'',r.d||''].join('|'); }
+  if(!SAMEN){ SAMEN={}; D.rows.forEach(function(r){ var x=k(r); SAMEN[x]=(SAMEN[x]||0)+1; }); }
+  return SAMEN[k(D.rows[i])]>1;
+}
 function search(){
-  var q=norm($('q').value), res=[], res2=[];
+  var raw=$('q').value.trim(), q=norm(raw), res=[], res2=[];
+  var strict=q.length<=3 && !/\s/.test(raw), qs=[q].concat(QSYN[q]||[]);
+  function has(x,f){ for(var j=0;j<qs.length;j++){ if(j===0 && strict ? inWords(x['w'+f],q) : x[f].indexOf(qs[j])>=0) return true; } return false; }
   D.rows.forEach(function(r,i){
     var x=rowsIdx[i], s=0;
     if(!q){ return; }
     else{
-      if(x.n.indexOf(q)>=0) s+=9; if(x.c.indexOf(q)>=0) s+=6; if(x.t.indexOf(q)>=0) s+=4; if(x.d.indexOf(q)>=0) s+=2; if(x.k===q) s+=8;
-      if(!s && x.q.indexOf(q)>=0) { res2.push(i); return; }
+      if(has(x,'n')) s+=9; if(has(x,'c')) s+=6; if(has(x,'t')) s+=4; if(has(x,'d')) s+=2; if(x.k===q) s+=8;
+      if(!s && has(x,'q')) { res2.push(i); return; }
     }
     if(s) res.push([s,i]);
   });
@@ -454,7 +563,7 @@ function search(){
   function add(i){
     var r=D.rows[i], li=document.createElement('li'), b=document.createElement('button');
     b.type='button'; b.setAttribute('role','option');
-    b.innerHTML='<span class="rc">'+esc(r.n||r.c)+'</span><br><span class="rt">'+(r.n?'기록례 원인: '+esc(r.c)+' · ':'')+esc(r.t||'')+(r.d?' · '+esc(r.d):'')+' · 기록례 '+esc(r.k)+'</span>';
+    b.innerHTML='<span class="rc">'+esc(r.n||r.c)+'</span><br><span class="rt">'+(r.n?'기록례 원인: '+esc(r.c)+' · ':'')+esc(r.t||'')+(r.d?' · '+esc(r.d):'')+(sameName(i)?' · 기록례 '+esc(r.k):'')+'</span>';
     if(i===cur) li.className='sel';
     b.addEventListener('click',function(){ CK={}; show(i,true); });
     li.appendChild(b); ul.appendChild(li); shown++;
@@ -467,6 +576,17 @@ function search(){
   $('count').textContent=q?('찾은 등기 '+(res.length+res2.length)+'건'+((res.length>80||res2.length>40)?' — 검색어를 더 구체적으로 적으면 줄어듭니다':'')):'검색어를 넣거나 아래 자주 찾는 등기를 누르세요.';
   ul.style.display=shown?'':'none';
   HITS=res.length+res2.length;
+  /* 감면을 묻는 검색어(예: '신혼부부의 아기 출생이면 감면받는 것이 있는가')는 취득세 감면 찾기 결과를 함께 보여 준다 */
+  var gp=$('gamq');
+  if(gp){ var gq=/감면|비과세|취득세|등록면허세|세금|혜택|면제|깎|줄일|줄여/.test(raw), gh2=raw?gamSearch(raw):[];
+    var showG=!!raw && (gq || (!res.length && !res2.length && gh2.length));
+    gp.innerHTML=showG?'<div class="gambox gamq"><div class="gamh">💰 취득세·등록면허세 감면 찾기</div>'+GONE+GORD+gamResultHtml(raw,null)+'</div>':'';
+    if(showG && !res.length && !res2.length) $('count').textContent='찾은 등기 0건 — 아래 「취득세·등록면허세 감면 찾기」 결과를 확인하세요'; }
+  /* 등기원인 목록도 검색어와 관련된 원인만 남긴다 (2026-11-09 마스터 지시 — '상속'이면 상속, '이혼'이면 이혼 관련 원인만) */
+  if(!q) setCauseList(null,'');
+  else if(res.length) setCauseList(res.map(function(a){return a[1];}), raw, '');
+  else if(res2.length) setCauseList(res2, raw, 'doc');
+  else setCauseList(null, raw, 'none');
   return res.length?res[0][1]:(res2.length?res2[0]:-1);
 }
 var HITS=0; function countHits(){ return HITS; }
@@ -479,28 +599,65 @@ function rowLabel(r){
   return (r.n||r.c)+(r.n||!t||(r.c.indexOf(t)>=0)?'':' — '+t);
 }
 /* 등기원인 목록 채우기: 같은 이름이 여럿이면 등기 종류를 덧붙여 구별, 가나다순 */
+/* 2026-11-09: 원인 갈래 풀이가 길어져 목록을 펼치면 화면보다 넓어지는 문제 — 목록 글자는 52자 안으로 줄이고, 전체 이름은 고른 뒤 화면과 풍선(title)에서 보인다 */
+var CAUSE_MAX=52, CAUSE_EX=20;
+function cutStr(s,n){ return s.length>n ? s.slice(0,n-1)+'…' : s; }
+function splitEx(s){ var m=s.match(/^(.*?)\s+\(((?:[^()]|\([^()]*\))*)\)\s*$/); return (m && m[2].length>12)?[m[1],m[2]]:[s,'']; }
 function fillCause(){
   var cs=$('cause'), cnt={}, items=[];
-  D.rows.forEach(function(r){ var k=r.n||r.c; cnt[k]=(cnt[k]||0)+1; });
+  D.rows.forEach(function(r){ var k=splitEx(r.n||r.c)[0]; cnt[k]=(cnt[k]||0)+1; });
   D.rows.forEach(function(r,i){
-    var k=r.n||r.c, t=(r.t||'').replace(/^제\d+(편|장|절)\s*/,'').replace(/\.$/,''), lab;
-    if(t.length>34) t=t.slice(0,33)+'…';
-    if(r.n) lab=r.n;
+    var sp=splitEx(r.n||r.c), k=sp[0], ex=sp[1], t=(r.t||'').replace(/^제\d+(편|장|절)\s*/,'').replace(/\.$/,''), lab;
+    t=cutStr(t,24);
+    if(r.n) lab=k;
     else if(/^[\(\[]/.test(k)) lab=t+' '+k;                                   /* 원인이 조문 표시뿐이면 등기 종류를 앞에 */
     else if(/^제\d|\]$|^(할 수 없는|말소하는|의하여|등기를 이기)/.test(k)) lab=t; /* 원문이 잘린 조각이면 등기 종류로 */
-    else if(/경우\)?$/.test(k) && t && k.indexOf(t)<0) lab=t+' — '+k;           /* '…한 경우'는 등기 종류 — 경우 */
+    else if(/경우\)?$/.test(k) && t && k.indexOf(t)<0) lab=t+' — '+cutStr(k,30); /* '…한 경우'는 등기 종류 — 경우 */
     else lab=k+(cnt[k]>1 && t && k.indexOf(t)<0 ? ' — '+t : '');
-    items.push([lab,i]);
+    if(ex) lab+=' ('+cutStr(ex,CAUSE_EX)+')';                                  /* 갈래 풀이는 짧게 */
+    items.push([cutStr(lab,CAUSE_MAX),i]);
   });
   /* 기록례 번호·원인·서류가 모두 같은 행(원문에 같은 사례가 두 번 실린 경우)은 목록에 한 번만 */
   var sig={}; items=items.filter(function(x){ var r=D.rows[x[1]], k=JSON.stringify([x[0],r.k,r.o,r.r,r.oc,r.rc,r.q,r.x,r.f]); if(sig[k]) return false; sig[k]=1; return true; });
   var c2={}; items.forEach(function(x){ c2[x[0]]=(c2[x[0]]||0)+1; });
-  items.forEach(function(x){ if(c2[x[0]]>1) x[0]+=' (기록례 '+D.rows[x[1]].k+')'; });
-  /* 기록례 번호까지 같으면 사례 순번을 붙인다 */
+  items.forEach(function(x){ if(c2[x[0]]>1 && /^\d/.test(D.rows[x[1]].k)) x[0]+=' (기록례 '+D.rows[x[1]].k+')'; });
+  /* 그래도 같으면 사례 순번을 붙인다 */
   var c3={}, n3={}; items.forEach(function(x){ c3[x[0]]=(c3[x[0]]||0)+1; });
   items.forEach(function(x){ if(c3[x[0]]>1){ n3[x[0]]=(n3[x[0]]||0)+1; x[0]+=' — 사례 '+n3[x[0]]; } });
   items.sort(function(a,b){ return a[0].localeCompare(b[0],'ko'); });
-  items.forEach(function(x){ var o=document.createElement('option'); o.value=x[1]; o.textContent=x[0]; cs.appendChild(o); });
+  CAUSE_LAB=items;
+  setCauseList(null,'');
+}
+/* 목록 다시 채우기: ids가 있으면 그 원인만, 없으면 전체. 맨 위에 '전체 목록 보기'를 둔다 */
+var CAUSE_LAB=[], CAUSE_ON=false;
+function setCauseList(ids, qraw, kind){
+  var cs=$('cause'), keep=cs.value, set=null;
+  if(ids){ set={}; ids.forEach(function(i){ set[i]=1; }); }
+  var list=set ? CAUSE_LAB.filter(function(x){ return set[x[1]]; }) : CAUSE_LAB;
+  if(set && !list.length){ set=null; list=CAUSE_LAB; kind='none'; }
+  cs.innerHTML='';
+  function opt(v,t,ti){ var o=document.createElement('option'); o.value=v; o.textContent=t; if(ti) o.title=ti; cs.appendChild(o); }
+  var qq='「'+cutStr(qraw,16)+'」';
+  opt('', set ? (kind==='doc' ? '서류 이름에 '+qq+'이(가) 들어 있는 등기원인 '+list.length+'건 — 여기서 고르세요'
+                               : qq+' 관련 등기원인 '+list.length+'건 — 여기서 고르세요 (가나다순)')
+              : (kind==='none' ? qq+'(으)로 찾은 등기원인이 없습니다 — 전체 목록에서 고르세요' : '등기원인을 고르세요 (가나다순)'));
+  if(set) opt('*','↺ 검색어와 상관없이 전체 등기원인 목록 보기 ('+CAUSE_LAB.length+'건)');
+  list.forEach(function(x){ var r=D.rows[x[1]]; opt(x[1], x[0], (r.n||r.c)+((r.t&&(r.n||r.c).indexOf(r.t)<0)?' — '+r.t:'')); });
+  var lb=$('causeLab');
+  if(lb) lb.textContent = set ? '검색어와 관련된 등기원인만 목록에서 고르기 — '+list.length+'건 (가나다순)' : '또는 등기원인 목록(가나다순)에서 고르기';
+  cs.classList.toggle('filtered', !!set);
+  CAUSE_ON=!!set;
+  if(keep && keep!=='*' && cs.querySelector('option[value="'+keep+'"]')) cs.value=keep;
+  else if(cur>=0 && cs.querySelector('option[value="'+cur+'"]')) cs.value=String(cur);
+  else cs.value='';
+}
+function setCauseValue(i){
+  var cs=$('cause');
+  if(!cs.querySelector('option[value="'+i+'"]')){
+    /* 검색 결과 밖의 등기를 연 경우(주소로 열기 등)에는 그 원인이 보이도록 전체 목록으로 돌린다 */
+    var keepQ=$('q').value.trim(); setCauseList(null, keepQ, '');
+  }
+  cs.value=String(i);
 }
 function linkHtml(id){
   var l=D.LL[id]; if(!l) return '';
@@ -510,21 +667,46 @@ function linkHtml(id){
   if(!out.length&&!v) return '';
   return '<span class="issue">발급 ▸ '+out.join(' · ')+(out.length&&v?' / ':'')+v+'</span>';
 }
+/* ===== 2026-12-23 용어 풍선 (운영지침 §6-5 · 마스터 결정 「용어 풍선 넣기」) =====
+   서류 줄에 나오는 법률 용어 88개에 쉬운 풀이 풍선을 단다. 자료 글은 바꾸지 않고 화면에 그릴 때만 감싼다.
+   · 긴 용어부터 맞춘다(말소회복 > 말소). 한 줄에서 같은 용어는 처음 한 번만. 발급처 링크(발급 ▸)·감면 상자는 건드리지 않는다.
+   · nb/na: 앞뒤 글자로 뜻이 달라지는 경우 빼기 (특별수익자·정부기관·대위변제)
+   · 사전 검토본: terms.json (이 목록과 같은 내용) */
+var TERMS=[{"t":"말소","g":"기록을 지우는 것 — 등기에서는 등기를 지우는 것"},{"t":"등록면허세","g":"근저당권 설정처럼 재산을 취득하지 않는 등기를 할 때 내는 지방세"},{"t":"촉탁","g":"법원·관청이 등기소에 등기를 해 달라고 요청하는 것"},{"t":"영수필확인서","g":"세금·수수료를 냈다는 확인서"},{"t":"관공서","g":"국가·지방자치단체 같은 공공기관"},{"t":"아포스티유","g":"외국 공문서를 우리나라에서 쓸 수 있도록 그 나라 정부가 붙이는 확인"},{"t":"가처분","g":"다툼이 끝날 때까지 상대가 부동산 등을 처분하지 못하게 묶어 두는 법원의 결정"},{"t":"등기권리자","g":"등기로 권리를 얻는 쪽 (예: 사는 사람)"},{"t":"기명날인","g":"이름을 적고 도장을 찍는 것"},{"t":"부기","g":"이미 있는 등기에 덧붙여 하는 등기","nb":"정"},{"t":"등기의무자","g":"등기로 권리를 넘겨주거나 잃는 쪽 (예: 파는 사람, 담보를 지우는 은행)"},{"t":"제적등본","g":"2008년 이전의 옛 호적(제적부)을 떼어 낸 서류"},{"t":"수익자","g":"신탁에서 이익을 받는 사람","nb":"특별"},{"t":"수리","g":"관청이나 법원이 신고·신청을 받아들이는 것"},{"t":"판결정본","g":"법원이 원본과 같은 효력으로 내주는 판결문"},{"t":"확정증명서","g":"판결이 더 다툴 수 없게 확정되었다는 법원의 증명서"},{"t":"피상속인","g":"돌아가셔서 재산을 남긴 분"},{"t":"확인서면","g":"등기필정보가 없을 때 법무사·변호사가 본인임을 확인해 써 주는 서면"},{"t":"부존재","g":"없음 — 그런 기록이나 사실이 없다는 뜻"},{"t":"부동산등기용등록번호","g":"주민등록번호가 없는 단체·외국인 등에게 주는 등기용 번호"},{"t":"근저당권","g":"정한 한도(채권최고액) 안에서 앞으로 생길 빚까지 담보하는 권리"},{"t":"등기명의인","g":"등기기록에 이름이 올라 있는 사람"},{"t":"이해관계","g":"이 등기로 손해를 볼 수 있는 관계 (예: 그 부동산에 담보를 가진 은행)"},{"t":"등기필정보","g":"등기를 마치면 받는, 일련번호·비밀번호가 적힌 문서 (지금의 「집문서」)"},{"t":"특별대리인","g":"부모와 자녀의 이익이 엇갈릴 때 법원이 자녀를 위해 정하는 대리인"},{"t":"자격자대리인","g":"등기 신청을 맡은 법무사·변호사"},{"t":"등기필증","g":"예전에 등기를 마치면 주던 종이 「집문서」(등기권리증) — 지금은 등기필정보로 바뀜"},{"t":"멸실","g":"건물·토지가 무너지거나 헐리거나 바다가 되는 등으로 없어진 것"},{"t":"확인조서","g":"등기필정보가 없을 때 등기관이 본인임을 확인해 만드는 서류"},{"t":"직권","g":"신청이 없어도 등기관(관청)이 스스로 하는 것"},{"t":"국민주택채권","g":"소유권 등기·근저당권 설정 등을 할 때 법에 따라 사야 하는 나라 채권 (대개 사자마자 할인해 팝니다)"},{"t":"지상권","g":"남의 땅에 건물·나무 등을 두고 쓸 권리"},{"t":"가압류","g":"돈을 받기 전에 상대 재산을 함부로 팔지 못하게 묶어 두는 법원의 결정"},{"t":"경정","g":"잘못 적힌 부분을 바로잡는 것"},{"t":"유증","g":"유언으로 재산을 주는 것"},{"t":"대지권","g":"아파트 같은 구분건물의 주인이 그 건물이 선 땅에 대해 갖는 권리"},{"t":"소명","g":"어떤 사실이 그럴듯하다고 보여 주는 자료를 내는 것"},{"t":"수용","g":"공익사업을 위해 나라 등이 땅을 강제로 취득하는 것"},{"t":"지목","g":"땅의 용도에 따른 이름 (대·전·답·임야 등)"},{"t":"가등기","g":"나중에 할 등기의 순서를 미리 잡아 두는 임시 등기"},{"t":"원인일자","g":"등기를 하게 된 일이 생긴 날 (예: 계약한 날)"},{"t":"시가표준액","g":"지방자치단체가 정해 둔 세금 계산용 부동산 가격"},{"t":"조정조서","g":"법원 조정으로 합의한 내용을 적은 문서 (판결과 같은 효력)"},{"t":"검인","g":"계약서·판결서는 시·군·구청이, 자필 유언장은 가정법원이 확인하는 절차"},{"t":"집행문","g":"판결대로 강제로 실행할 수 있다는 법원의 확인 문구"},{"t":"인낙","g":"재판에서 피고가 원고의 청구를 그대로 인정하는 것"},{"t":"본등기","g":"가등기를 바탕으로 하는 정식 등기"},{"t":"송달증명서","g":"판결 등이 상대방에게 전달되었다는 법원의 증명서"},{"t":"구분건물","g":"아파트 한 호실처럼 따로 소유하는 건물 부분"},{"t":"수탁자","g":"신탁에서 재산을 맡아 관리하는 사람"},{"t":"변론종결","g":"재판에서 양쪽 말을 듣는 절차가 끝난 때"},{"t":"대위","g":"다른 사람을 대신해 그 사람 앞으로 등기를 신청하는 것","na":"변제"},{"t":"채권최고액","g":"근저당권으로 담보되는 가장 큰 금액"},{"t":"환매","g":"판 부동산을 판 사람이 정한 기간 안에 되사는 것 (또는 그 약정)"},{"t":"위탁자","g":"신탁에서 재산을 맡기는 사람"},{"t":"표제부","g":"등기기록에서 부동산의 위치·면적 등을 적는 칸"},{"t":"제권판결","g":"공시최고를 거쳐 법원이 그 권리·증서가 효력이 없다고 정하는 판결 (예: 행방을 알 수 없는 근저당권자의 등기를 지울 때)"},{"t":"신탁원부","g":"신탁 내용이 적혀 등기소에 보관되는 서류"},{"t":"공시최고","g":"법원이 공고로 권리가 있는 사람에게 나서라고 알리는 절차"},{"t":"환지","g":"도시개발 등 사업 뒤 종전 땅 대신 새로 받는 땅"},{"t":"분필","g":"한 필지 땅을 여러 필지로 나누는 것"},{"t":"지역권","g":"내 땅을 위해 남의 땅을 지나가는 등 이용할 권리"},{"t":"전유부분","g":"구분건물에서 나만 쓰는 부분 (예: 아파트 101호 안)"},{"t":"공탁","g":"돈이나 물건을 법원(공탁소)에 맡기는 것"},{"t":"피담보채권","g":"담보로 지켜지는 빚"},{"t":"과세표준","g":"세금을 계산하는 기준 금액"},{"t":"미등기","g":"아직 등기되지 않은 상태"},{"t":"후순위","g":"등기 순서가 뒤인 것"},{"t":"합유","g":"여럿이 함께 소유하되 마음대로 몫을 팔 수 없는 소유 형태"},{"t":"재결","g":"수용 등에 관한 토지수용위원회의 결정"},{"t":"이전고시","g":"재개발·재건축이 끝나 새 집·땅의 주인을 정해 알리는 것"},{"t":"수증자","g":"증여나 유증으로 재산을 받는 사람"},{"t":"합필","g":"여러 필지 땅을 한 필지로 합치는 것"},{"t":"혼동","g":"권리자와 의무자가 같은 사람이 되어 권리가 없어지는 것"},{"t":"매각허가결정","g":"경매에서 최고가 매수인에게 팔도록 법원이 허가한 결정"},{"t":"말소회복","g":"부당하게 지워진 등기를 되살리는 것"},{"t":"명의신탁","g":"실제 주인이 아닌 사람 이름으로 등기해 두는 것"},{"t":"갑구","g":"등기기록에서 소유권에 관한 사항을 적는 칸"},{"t":"이해상반","g":"대리하는 사람과 대리받는 사람의 이익이 서로 엇갈리는 것"},{"t":"사인증여","g":"주는 사람이 세상을 떠나면 효력이 생기는 증여 약속"},{"t":"총유","g":"종중·교회처럼 단체 구성원 전체가 소유하는 형태"},{"t":"을구","g":"등기기록에서 근저당권 등 소유권 밖의 권리를 적는 칸"},{"t":"첨부정보","g":"등기 신청서에 함께 내는 서류·정보"},{"t":"제소전화해","g":"소송 전에 법원에서 합의한 내용을 조서로 남기는 것"},{"t":"포괄승계인","g":"상속인·합병한 회사처럼 권리와 의무를 통째로 이어받은 사람"},{"t":"승계집행문","g":"판결 뒤에 권리·의무를 이어받은 사람에게도 판결대로 할 수 있다는 법원의 확인"},{"t":"선순위","g":"등기 순서가 앞선 것"},{"t":"한정승인","g":"물려받은 재산 범위 안에서만 돌아가신 분의 빚을 갚겠다고 가정법원에 신고하는 것"}];
+var TMAP={}, TRE=null;
+(function(){ var ks=TERMS.map(function(x){ TMAP[x.t]=x; return x.t; }).sort(function(a,b){ return b.length-a.length; });
+  TRE=new RegExp(ks.map(function(k){ return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }).join('|'),'g'); })();
+/* 글(평문)을 html 로 — 용어는 <span class="term" data-g="풀이"> 로 감싼다. used: 같은 줄에서 이미 감싼 용어 */
+function tt(str, used){
+  str=String(str); used=used||{}; var out='', last=0, m; TRE.lastIndex=0;
+  while((m=TRE.exec(str))){
+    var k=m[0], x=TMAP[k], pre=str.slice(0,m.index), post=str.slice(m.index+k.length);
+    if(used[k] || (x.nb && pre.slice(-x.nb.length)===x.nb) || (x.na && post.indexOf(x.na)===0)) continue;
+    used[k]=1;
+    out+=esc(str.slice(last,m.index))+'<span class="term" tabindex="0" role="button" aria-label="'+esc(k)+' — 풀이 보기" data-g="'+esc(x.g)+'">'+esc(k)+'</span>';
+    last=m.index+k.length;
+  }
+  return out+esc(str.slice(last));
+}
 function itemHtml(id, ck){
   var s=D.L[id];
-  if(s.charAt(0)==='※') return '<div class="note">'+esc(s)+'</div>';
-  var m=s.match(/^(.*?)(\s\((?:[^()]|\([^()]*\))*\))?$/), name=m?m[1]:s, cond=m&&m[2]?m[2]:'';
-  var body='<b>'+esc(name)+'</b>'+(cond?'<span class="cond">'+esc(cond)+'</span>':'');
+  if(s.charAt(0)==='※') return '<div class="note" data-nid="'+id+'">'+tt(s)+'</div>';
+  var m=s.match(/^(.*?)(\s\((?:[^()]|\([^()]*\))*\))?$/), name=m?m[1]:s, cond=m&&m[2]?m[2]:'', used={};
+  var body='<b>'+tt(name,used)+'</b>'+(cond?'<span class="cond">'+tt(cond,used)+'</span>':'');
   if(ck) return '<li><label class="ckl"><input type="checkbox" class="ck" data-id="'+id+'"'+(SEL[id]?' checked':'')+'><span>'+body+'</span></label>'+linkHtml(id)+'</li>';
   return '<li>'+body+linkHtml(id)+'</li>';
 }
+/* 결정 61(긴 줄을 본문 + ※ 줄로 나눔): ※ 줄은 서류로 세지 않고, 바로 위 서류에 딸린 안내로 다룬다 */
+function isDocId(id){ return D.L[id].charAt(0)!=='※'; }
+function notesAfter(li){ var ol=li.parentNode, out=[], e, i; if(!ol || li.nextElementSibling) return out;
+  for(e=ol.nextElementSibling; e && e.classList.contains('note'); e=e.nextElementSibling){ i=e.getAttribute('data-nid'); if(i!==null) out.push(+i); } return out; }
 function listHtml(ids, ck){
-  var h='', open=false;
+  var h='', open=false, n=0;
   ids.forEach(function(id){
     var s=D.L[id];
     if(s.charAt(0)==='※'){ if(open){h+='</ol>';open=false;} h+=itemHtml(id); return; }
-    if(!open){h+='<ol class="docs">';open=true;}
-    h+=itemHtml(id, ck);
+    if(!open){h+='<ol class="docs"'+(n?' start="'+(n+1)+'"':'')+'>';open=true;}
+    n++; h+=itemHtml(id, ck);
   });
   if(open) h+='</ol>'; return h;
 }
@@ -554,14 +736,27 @@ function causeHit(id){
   for(var i=0;i<KW.length;i++){ if(cl.indexOf(KW[i])===0 && rc.indexOf(KW[i])>=0) return true; }
   return false;
 }
+/* 2026-11-09 점검: '[○○인 경우]' 머리줄 뒤에 이어 적힌 기본 서류(취득세 영수필·수수료·의무자 인감·초본 등)까지
+   '해당하는 경우' 묶음에 딸려 들어가던 잘못을 막는다.
+   ① '— 이 항목의 기본 서류' 머리줄은 조건이 아니라 기본 서류 제목으로 본다.
+   ② 조건 묶음은 아래 기본 서류 줄을 만나면 거기서 끝난다. */
+/* '[의뢰인(매수인)이 집행법원에 내는 서류]'·'[법원에 낼 것 — 채권자]'·'[의뢰인이 할 일]'처럼 누가 무엇을 내는지 밝히는 제목도 조건이 아니다 */
+var BASEHEAD=/이 항목의 기본 서류|^\[(의뢰인|[^\]]*(이|가) 할 일|[^\]]*에(게)? 낼 것|[^\]]*내는 서류\]|신청하는 [^\]]*추가로 내는 서류|[^\]]*신청할 때 준비할 서류)/;
+var ENDGRP=/^(취득세 ?영수필확인서 또는 취득세 ?납부확인서|등록면허세 영수필확인서 또는 (등록면허세 납부확인서|취득세 ?영수필확인서)|등기신청수수료 ?영수필확인서|국민주택채권 매입|등기의무자의 (등기필정보|인감증명서|부동산매도용 인감증명서|주민등록표초본)|등기권리자의 주민등록표등본 또는 초본|토지대장등본·임야대장등본 또는 건축물대장등본|※ 인감증명서·주민등록표등본·초본·가족관계등록부|※ 주민등록표등본·초본은 주민등록번호)/;
+function baseLabel(s){ return headLabel(s).replace(/\s*—\s*이 항목의 기본 서류\s*:?\s*/,' — ').replace(/\s*—\s*$/,''); }
 function sift(ids, side){
   /* 반환: {main:[{h:제목|null, ids:[]}], cond:[{h:경우, ids:[]}]} */
   var main=[{h:null,ids:[]}], cl=[], cm={}, grp=null, grpOn=true, grpKey=null, grpLab='', seen={};
   function cpush(key,lab,id){ if(!cm[key]){ cm[key]={k:key,h:lab,ids:[]}; cl.push(cm[key]); } cm[key].ids.push(id); }
+  /* 목록 맨 앞의 머리줄이 그 목록의 유일한 조건 머리줄이면 그 등기 자체의 제목이므로 기본 서류로 본다 (예: '[유한책임신탁인 경우 — 이 항목에서 더 갖출 서류]') */
+  var gh=ids.filter(function(id){ var s=D.L[id], t=tag(id); return isHead(s) && !t.b && !t.s && !t.k && !BASEHEAD.test(s); });
+  var soleFirst=(gh.length===1 && ids.length && gh[0]===ids[0]) ? ids[0] : -1;
   ids.forEach(function(id){
     var s=D.L[id], t=tag(id);
     if(!isHead(s)){ if(seen[id] || !propOK(t)) return; }
+    if(!isHead(s) && grp!==null && ENDGRP.test(s)){ grp=null; grpOn=true; if(main[main.length-1].ids.length||main[main.length-1].h) main.push({h:null,ids:[]}); }
     if(isHead(s)){
+      if(BASEHEAD.test(s) || /공통\]$/.test(s) || id===soleFirst){ grp=null; grpOn=true; main.push({h:baseLabel(s),ids:[]}); return; }
       if(t.b){ grp=null; grpOn=true; if(main[main.length-1].ids.length||main[main.length-1].h) main.push({h:null,ids:[]}); return; }
       grp=id;
       if(t.s){ grpOn=subjOK(t,side); grpKey=null; }
@@ -591,11 +786,11 @@ function sift(ids, side){
 }
 function siftHtml(ids, side, emptyText){
   var r=sift(ids, side), h='', n=0, ch='';
-  r.main.forEach(function(g){ if(g.h) h+='<div class="grp">'+esc(g.h)+'</div>'; h+=listHtml(g.ids); });
+  r.main.forEach(function(g){ if(g.h) h+='<div class="grp">'+tt(g.h)+'</div>'; h+=listHtml(g.ids); });
   if(!h) h='<div class="none">'+esc(emptyText||'따로 준비하실 서류가 없습니다')+'</div>';
-  r.cond.forEach(function(g){ n+=g.ids.length; ch+='<div class="cg" data-k="'+esc(g.k)+'"><div class="grp"><label class="ckl"><input type="checkbox" class="ckg"><span>'+esc(g.h)+'</span></label></div>'+listHtml(g.ids,true)+'</div>'; });
+  r.cond.forEach(function(g){ n+=g.ids.filter(isDocId).length; ch+='<div class="cg" data-k="'+esc(g.k)+'"><div class="grp"><label class="ckl"><input type="checkbox" class="ckg"><span>'+esc(g.h)+'</span></label></div>'+listHtml(g.ids,true)+'</div>'; });
   h+='<div class="chosen"></div>';
-  if(n) h+='<details class="more cond"><summary>해당하는 경우에만 필요한 서류 '+n+'개 보기</summary><p class="cknote">해당하는 경우나 서류에 체크하시면 위 목록 아래 「체크하신 서류」에 더해지고, 인쇄할 때 함께 나옵니다.</p>'+ch+'</details>';
+  if(ch) h+='<details class="more cond"><summary>'+(n?'해당하는 경우에만 필요한 서류 '+n+'개 보기':'해당하는 경우의 안내 보기')+'</summary><p class="cknote">해당하는 경우나 서류에 체크하시면 위 목록 아래 「체크하신 서류」에 더해지고, 인쇄할 때 함께 나옵니다.</p>'+ch+'</details>';
   return h;
 }
 /* 늘 해당하는 것으로 보는 경우: 법무사에게 맡김·거래신고, 판결로 하는 등기의 재판서 */
@@ -617,11 +812,22 @@ function propOK(t){
 }
 /* 토지이용계획확인서: 집합건물이 아닌 부동산이면 늘, 집합건물만 골랐으면 토지거래허가구역 등 해당하는 경우에만 */
 function njMain(){ return noP() || anyP(['house','bldg','land','nongji','imya']); }
-/* ---- 취득세 감면 (지방세특례제한법): 고른 등기원인·받는 분·부동산에 맞는 것만 ---- */
+/* ---- 취득세·등록면허세 감면 (지방세특례제한법): 고른 등기원인·받는 분·부동산에 맞는 것만 ----
+   2026-12-06 RB3-GAMFIX: 감면에 세목 칸 t(취득세/등록면허세). 등록면허세 감면은 취득이 아닌 등기(근저당권 설정·임차권등기·멸실·본점 이전 등)에
+   m(등기유형 t·원인 c 정규식)으로 잇고, 주체는 sd 쪽(r 권리자·신청하는 분 / o 의무자·담보 제공자)에서 본다. 화면에서는 두 세목을 따로 보여 준다. */
 var ACQ={U:'유상',M:'무상',S:'상속',W:'원시'};
 var PMAP={apt:['주택'],house:['주택'],jip:['건물'],bldg:['건물'],land:['토지'],nongji:['농지'],imya:['임야']};
 var REAL=['주택','농지','임야','토지','건물'];   /* 시설·기계 등 '기타'만 대상인 감면은 전체 목록에서만 */
+var TXA='취득세', TXR='등록면허세';
+function isR(e){ return e.t===TXR; }
+function gTax(e){ return e.t||TXA; }
+/* 2026-12-06 RB3-GAMFIX2: 지방세법 비과세(제9조①·제26조① — 국가·지방자치단체·지방자치단체조합·외국정부·주한국제기구)도 같은 감면 상자 모양으로 보여 준다.
+   비과세 항목은 a 가 '지방세법 …'으로 시작한다(지특법 감면은 '제○조○'). 고른 당사자가 그 주체일 때만 보이고, 지특법 감면 목록·개수에는 넣지 않는다. */
+function isNT(e){ return /^지방세법/.test(e.a||''); }
+function gLaw(e){ return isNT(e)?'':'지방세특례제한법 '; }
+function notNT(e){ return !isNT(e); }
 function kwMatch(inst, name){
+  if(inst.charAt(0)==='=') return name===inst.slice(1);   /* inst:=이름 — 61주체 이름과 꼭 같을 때만 (새마을금고 ≠ 새마을금고중앙회) */
   var a=inst.split(/[·,\s및등()]+/).filter(function(x){return x.length>=2;});
   for(var i=0;i<a.length;i++){ if(name.indexOf(a[i])>=0) return true; }
   return false;
@@ -639,13 +845,13 @@ function updateChosen(){
     sec.querySelectorAll('input.ck').forEach(function(cb){
       var id=+cb.getAttribute('data-id'); if(!SEL[id] || seen[id]) return; seen[id]=1;
       var cg=cb.closest('.cg'), lab=cg?cg.querySelector('.grp').textContent.trim():'';
-      if(!gm[lab]){ gm[lab]={h:lab,ids:[]}; groups.push(gm[lab]); } gm[lab].ids.push(id);
+      if(!gm[lab]){ gm[lab]={h:lab,ids:[]}; groups.push(gm[lab]); } gm[lab].ids=gm[lab].ids.concat([id], notesAfter(cb.closest('li')));
     });
     groups.forEach(function(g){ h+=(g.h?'<div class="grp">'+esc(g.h)+'</div>':'')+listHtml(g.ids); });
     var gseen={};
     sec.querySelectorAll('input.ckm').forEach(function(cb){
       var gi=+cb.getAttribute('data-g'), e=D.G[gi]; if(!GSEL[gi] || !e || gseen[gi]) return; gseen[gi]=1;
-      h+='<div class="grp">취득세 감면 신청: '+esc(e.n)+' <small>(지방세특례제한법 '+esc(e.a)+')</small></div><ol class="docs">'+e.d.map(function(x){return '<li><b>'+esc(x)+'</b></li>';}).join('')+'</ol>';
+      h+='<div class="grp">'+gTax(e)+(isNT(e)?' 비과세: ':' 감면 신청: ')+esc(e.n)+' <small>('+gLaw(e)+esc(e.a)+')</small></div><ol class="docs">'+e.d.map(function(x){return '<li><b>'+esc(x)+'</b></li>';}).join('')+'</ol>';
     });
     box.innerHTML=h?'<div class="chosen-h">✔ 해당한다고 체크하신 서류 (인쇄에 함께 나옵니다)</div>'+h:'';
   });
@@ -658,70 +864,188 @@ function onCheck(ev){
     var cg=t.closest('.cg'), k=cg.getAttribute('data-k'), gs=(/^(k:|g:|nj$)/.test(k))?$('detail').querySelectorAll('.cg[data-k="'+k+'"]'):[cg];
     Array.prototype.forEach.call(gs,function(g){ g.querySelectorAll('input.ck').forEach(function(x){ SEL[+x.getAttribute('data-id')]=t.checked; }); });
   }
-  else if(t.classList.contains('ckm')){ var gk=t.getAttribute('data-g'); GSEL[+gk]=t.checked; $('detail').querySelectorAll('input.ckm[data-g="'+gk+'"]').forEach(function(x){ x.checked=t.checked; }); }
+  else if(t.classList.contains('ckm')){ var gi=t.getAttribute('data-g'); GSEL[+gi]=t.checked; $('detail').querySelectorAll('input.ckm[data-g="'+gi+'"]').forEach(function(x){ x.checked=t.checked; }); }
   else return;
   updateChosen();
 }
 var NATC=['adult','minor','sgw','hgw','overseas','foreigner','heir'];
 var GKEY=['제36조의3①','제36조의5①','제33조②','제33조의3④','제75조의5④','제36조의4①','제6조①','제6조②','제6조④','제8조②','제8조③','제9조①','제73조①','제73조③','제92조①','제92조⑤','제29조①','제16조①'];
-function gamFor(r){
-  if(!D.G||!D.G.length||!r.g) return [];
-  var subj=D.subjects[+$('pR').value], sc=subj.c, sn=subj.n, codes=[sc];
+/* 등록면허세 감면이 이 등기에 이어지는가 (m 규칙 하나라도 맞으면) */
+function gamLinked(e, r){
+  return (e.m||[]).some(function(m){
+    if(m.ng && r.g) return false;                                /* ng: 취득유형 g 가 없는 등기(취득이 아닌 등기)에만 */
+    if(m.nt && new RegExp(m.nt).test(r.t||'')) return false;     /* nt: 이 등기유형은 빼기(취득을 원인으로 한 소유권이전·보존등기) */
+    if(m.t && !new RegExp(m.t).test(r.t||'')) return false;
+    if(m.c && !new RegExp(m.c).test(r.c||'')) return false;
+    return true;
+  });
+}
+function gamProp(e, r){
+  var want=[]; PROPS.forEach(function(x){ if(P[x.k]) want=want.concat(PMAP[x.k]); });
+  if(r.pc==='ship') return e.p.indexOf('선박')>=0;
+  var re=e.p.filter(function(x){return REAL.indexOf(x)>=0;});
+  if(!re.length) return false;
+  return !(want.length && !re.some(function(x){return want.indexOf(x)>=0;}));
+}
+function gamSubj(e){
+  var subj=D.subjects[+$(e.sd==='o'?'pO':'pR').value], sc=subj.c, sn=subj.n, codes=[sc];
   if(['heir','sgw','hgw'].indexOf(sc)>=0) codes.push('adult');
   if(sc==='merged') codes.push('company');
-  var want=[]; PROPS.forEach(function(x){ if(P[x.k]) want=want.concat(PMAP[x.k]); });
+  if(e.s.indexOf('전부')>=0) return true;
+  if(e.s.some(function(c){return codes.indexOf(c)>=0;})) return true;
+  return e.s.some(function(c){ return c.indexOf('inst:')===0 && kwMatch(c.slice(5), sn); });
+}
+/* 고른 등기·당사자·부동산에 해당할 수 있는 감면 (취득세: 행의 취득유형 g, 등록면허세: 감면의 연결 규칙 m) */
+function gamFor(r){
+  if(!D.G||!D.G.length) return [];
   return D.G.filter(function(e){
-    if(e.k.indexOf('전부')<0 && r.g!=='A' && e.k.indexOf(ACQ[r.g])<0) return false;
-    if(r.pc==='ship'){ if(e.p.indexOf('선박')<0) return false; }
+    if(isR(e)){ if(!gamLinked(e,r)) return false; }
     else{
-      var re=e.p.filter(function(x){return REAL.indexOf(x)>=0;});
-      if(!re.length) return false;
-      if(want.length && !re.some(function(x){return want.indexOf(x)>=0;})) return false;
+      if(!r.g) return false;
+      if(e.k.indexOf('전부')<0 && r.g!=='A' && e.k.indexOf(ACQ[r.g])<0) return false;
     }
-    if(e.s.indexOf('전부')>=0) return true;
-    if(e.s.some(function(c){return codes.indexOf(c)>=0;})) return true;
-    return e.s.some(function(c){ return c.indexOf('inst:')===0 && kwMatch(c.slice(5), sn); });
+    return gamProp(e,r) && gamSubj(e);
   });
 }
-/* ---- 2026-11-16 감면 사유 검색: 지방세특례제한법 취득세 감면 전체(200여 가지)에서 낱말로 찾기 ---- */
-var GQ='';
-var GTAGS=['생애최초','출산','다자녀','장애인','국가유공자','귀농','농지','임대주택','전세사기','사회복지','종교','학교','산업단지','창업'];
-function gNorm(s){ return String(s||'').toLowerCase().replace(/\s+/g,''); }
-function gSearchHtml(r){
-  var q=GQ.trim(); if(!q) return '<div class="gcnt" style="font-weight:500;color:var(--muted)">낱말을 넣거나 위 단추를 누르면 감면 사유와 신청 서류가 바로 나옵니다.</div>';
-  var terms=q.split(/\s+/).map(gNorm).filter(Boolean), fit=r?gamFor(r):[];
-  var hit=D.G.filter(function(e){
-    var hay=gNorm([e.n,e.w,e.r,e.a,(e.d||[]).join(' '),e.c||''].join(' '));
-    return terms.every(function(x){ return hay.indexOf(x)>=0; });
-  });
-  /* 고르신 등기·받는 분·부동산에 해당할 수 있는 것을 먼저 */
-  hit.sort(function(a,b){ return (fit.indexOf(b)>=0)-(fit.indexOf(a)>=0); });
-  if(!hit.length) return '<div class="gcnt">「'+esc(q)+'」이(가) 들어 있는 감면 사유가 없습니다. 낱말을 줄이거나 바꿔 보세요 (예: "다자녀" → "자녀").</div>';
-  var h='<div class="gcnt">「'+esc(q)+'」 찾은 감면 '+hit.length+'가지'+(hit.length>30?' — 앞의 30가지만 보여 드립니다. 낱말을 더 넣으면 줄어듭니다':'')+'</div>';
-  hit.slice(0,30).forEach(function(e){
-    var g=gOne(e); if(fit.indexOf(e)>=0) g=g.replace('</div>','<span class="gfit">고르신 조건에 해당할 수 있음</span></div>');
-    h+='<div class="gitem">'+g+'</div>';
-  });
-  return h;
+/* 이 등기에 이어진 등록면허세 감면 가운데 고른 당사자가 아닌 다른 당사자(기관 등)일 때의 것 */
+function gamOtherR(r){
+  if(!D.G||!D.G.length) return [];
+  return D.G.filter(function(e){ return isR(e) && notNT(e) && gamLinked(e,r) && gamProp(e,r) && !gamSubj(e); });   /* 비과세는 그 주체를 골랐을 때만 */
 }
-function gSearchBox(r){
-  return '<div class="gsearch"><label for="gq">🔎 감면 사유 검색 <small>(지방세특례제한법 취득세 감면 전체 '+D.G.length+'가지에서 찾기)</small></label>'
-    +'<input type="search" id="gq" value="'+esc(GQ)+'" placeholder="예: 생애최초, 출산, 장애인, 귀농, 임대주택, 제36조" autocomplete="off" aria-controls="gres">'
-    +'<div class="gtags">'+GTAGS.map(function(w){ return '<button type="button" data-gq="'+esc(w)+'">'+esc(w)+'</button>'; }).join('')+'</div>'
-    +'<div id="gres" aria-live="polite">'+gSearchHtml(r)+'</div></div>';
+/* ── 취득세·등록면허세 감면 찾기 (2026-11-09 마스터 지시: "신혼부부의 아기 출생이면 감면받는 것이 있는가"처럼 물어도 찾게,
+      감면은 1가지만 적용된다는 안내, 70개를 한꺼번에 펼치지 말고 일괄 보기는 따로) ── */
+var GSYN=[
+ [['아기','아이','애기','자녀','출생','출산','낳','임신','육아','양육','신생아','태어'],['제36조의5①']],
+ [['신혼','결혼','혼인'],['제36조의3①','제36조의5①']],
+ [['처음','첫집','첫 집','첫주택','첫 주택','생애','최초','무주택','내집','내 집'],['제36조의3①']],
+ [['서민','소형주택','작은 집','1가구 1주택','한 채'],['제33조②']],
+ [['인구감소','시골','세컨드','두 번째 집','두번째 집','농촌 주택','귀촌'],['제75조의5④']],
+ [['전세사기','전세 사기','사기','피해주택'],['제36조의4①','제36조의4④','제36조의4③']],
+ [['임차권등기','임차권 등기','보증금을 못'],['제36조의4③']],
+ [['주택연금','노후연금','역모기지'],['제35조①']],
+ [['융자','대출','담보','근저당','저당권','농어업인'],['제10조①','제35조①']],
+ [['미분양'],['제33조의3④','제33조의3①','제34조⑧','제34조⑨']],
+ [['농사','농부','농민','농업','경작','농지','과수원','영농','자경'],['제6조①','제6조②','제8조②','제11조①']],
+ [['귀농'],['제6조④']],
+ [['임야','산림','임업'],['제8조③']],
+ [['어민','어업','어선','양식','어촌','고깃배','양어장'],['제9조①','제9조②','제9조③']],
+ [['장애'],['제17조①','제17조②','제18조']],
+ [['유공자','보훈','참전','상이군경','독립유공'],['제29조①','제29조②','제29조③','제29조④']],
+ [['다자녀','셋째','세 자녀','두 자녀'],['제22조의2①','제22조의2②']],
+ [['수용','보상금','토지보상','대체취득','공익사업'],['제73조①']],
+ [['환매'],['제73조③']],
+ [['기부채납'],['제73조의2①']],
+ [['천재지변','화재','홍수','지진','재난','태풍','산사태','침수','무너'],['제92조①','제92조②','제92조④','제92조⑤']],
+ [['멸실','침몰'],['제92조②','제92조①']],
+ [['철도','도시철도','지하철'],['제63조④','제63조⑤','제63조①','제63조②','제63조③','제63조⑥']],
+ [['분필','토지 분할','토지분할'],['제63조④']],
+ [['산업기술단지'],['제78조⑧','제78조⑤']],
+ [['종교','교회','사찰','성당','향교','교당'],['제50조①']],
+ [['어린이집','유치원'],['제19조①']],
+ [['노인','요양','경로당'],['제20조①']],
+ [['학교','대학','기숙사'],['제41조①','제42조①']],
+ [['병원','의료'],['제38조①','제38조의2','제37조①']],
+ [['임대사업','임대주택','세 놓','월세 놓','민간임대'],['제31조의3①','제31조의3②','제31조①','제31조②']],
+ [['재개발','재건축','정비사업','주거환경개선'],['제74조④','제74조⑤']],
+ [['도시개발','체비지','보류지','환지'],['제74조③']],
+ [['창업','스타트업'],['제58조의3①','제58조의3②','제75조의5①']],
+ [['벤처'],['제58조①','제58조②','제58조④']],
+ [['공장','산업단지','산단'],['제78조⑤','제80조①']],
+ [['지식산업센터'],['제58조의2②']],
+ [['빈집','폐가'],['제75조의6①']],
+ [['마을회','마을 공동','부락'],['제90조①']],
+ [['친환경','에너지','녹색건축','제로에너지'],['제47조의2①','제47조의2②','제47조의2③']],
+ [['내진'],['제47조의4①']],
+ [['합병','회사분할','현물출자','사업양수'],['제57조의2①','제57조의2②','제57조의2③','제57조의2④']],
+ [['주택개량','주택 개량','집 고치'],['제16조①']],
+ [['사회적기업'],['제22조의4']],
+ [['협동조합'],['제60조①']],
+ [['본점 이전','본점이전','본사 이전','지방 이전','지방으로 이전'],['제79조①','제79조②','제80조①']],
+ [['기회발전특구'],['제80조의2①','제80조의2②','제80조의2③']],
+ [['혁신도시','이전공공기관','세종시 이주'],['제81조①','제81조③']],
+ [['시장정비','전통시장'],['제83조①','제83조③']],
+ [['새마을금고'],['제87조②']],[['신협','신용협동'],['제87조①']],
+ [['박물관','미술관','도서관'],['제44조의2①','제44조의2②']],
+ [['장학'],['제45조②']],
+ [['비과세','외국정부','국제기구','국제기관','지방자치단체조합'],['지방세법 제9조①','지방세법 제26조①']]
+];
+var GSTOP=/^(감면|감면받|취득세|세금|혜택|면제|할인|받|받는|받을|있|있는|있나|있는가|있나요|되나|되나요|되는|어떻게|무엇|뭐|것|경우|때|하면|이면|좀|수|등|및|그리고|나|저|우리|제가)$/;
+function gamTokens(q){
+  return q.replace(/[?!.,·()]/g,' ').split(/\s+/).map(function(w){
+    return w.replace(/(에서는|에서|으로는|으로|이라면|이면|라면|인데|인가요|인가|는가|나요|가요|이요|에는|에게|한테|하고|이랑|랑|까지|부터|만|도|은|는|이|가|을|를|의|에|로|와|과|요)$/,'');
+  }).filter(function(w){ return w.length>=2 && !GSTOP.test(w); });
 }
-function gOne(e){
+function gamSearch(q, pool){
+  q=String(q||'').trim(); if(!q) return [];
+  pool=pool||D.G; var sc={}, qn=q.replace(/\s+/g,'');
+  function add(e,n){ var i=D.G.indexOf(e); sc[i]=(sc[i]||0)+n; }
+  GSYN.forEach(function(c){
+    if(c[0].some(function(w){ return q.indexOf(w)>=0 || qn.indexOf(w.replace(/\s+/g,''))>=0; }))
+      pool.forEach(function(e){ var k=c[1].indexOf(e.a); if(k>=0) add(e, 10-Math.min(k,4)); });
+  });
+  var am=q.match(/제?\s*(\d+)\s*조(의\s*\d+)?/); if(am){ var pre='제'+am[1]+'조'+(am[2]?am[2].replace(/\s+/g,''):''); pool.forEach(function(e){ if(e.a.indexOf(pre)===0) add(e,12); }); }
+  /* 기관 이름(3글자 이상)으로도 찾게 — 61주체에 없는 기관 전용 감면(예: 한국토지주택공사·테크노파크)은 이름 검색으로만 닿는다 (2026-12-06) */
+  gamTokens(q).forEach(function(t){ pool.forEach(function(e){ if(e.n.indexOf(t)>=0) add(e,4); else if(t.length>=3 && e.s.some(function(c){ return c.indexOf('inst:')===0 && c.indexOf(t)>=0; })) add(e,4); else if(e.w.indexOf(t)>=0) add(e,1); }); });
+  return Object.keys(sc).filter(function(i){ return sc[i]>=4; }).sort(function(a,b){
+    return sc[b]-sc[a] || (GKEY.indexOf(D.G[a].a)<0?99:GKEY.indexOf(D.G[a].a))-(GKEY.indexOf(D.G[b].a)<0?99:GKEY.indexOf(D.G[b].a)); }).map(function(i){ return D.G[+i]; });
+}
+var GONE='<div class="note gone">※ 감면은 한 번 취득한 부동산에 <b>1가지만</b> 적용됩니다. 둘 이상의 감면에 해당하면 감면되는 세액이 가장 큰 것 하나만 적용되고(지방세특례제한법 제180조), 수용·천재지변 등으로 인한 대체취득 감면처럼 법에서 따로 정한 몇 가지만 다른 감면과 함께 적용됩니다. 요건은 취득일 현재를 기준으로 시·군·구청이 판단합니다.</div>';
+var GONER='<div class="note gone">※ 등록면허세 감면도 같은 등기에 둘 이상 해당하면 감면되는 세액이 가장 큰 것 <b>1가지만</b> 적용됩니다(지방세특례제한법 제180조 — 천재지변 감면 등 법에서 따로 정한 것은 함께 적용). 감면을 받으려면 등록면허세를 신고할 때 시·군·구청에 지방세 감면 신청서와 아래 서류를 함께 냅니다(같은 법 시행령 제126조). 감면 여부는 시·군·구청이 판단합니다.</div>';
+/* 조례 감면 공통 안내 (2026-12-06 RB3-GAMFIX2 — 지특법 제4조 조례·의결 감면, 지방세법 제14조·제28조⑥ 조례 세율, 제주특별법 제122조·제123조 도조례) */
+var GORD='<div class="note gord">※ 이 밖에 시·군·구 조례로 정한 감면(재난 감면 포함)이 있을 수 있습니다 (필요 여부는 시·군·구청 세무과에 문의). 제주특별자치도에 있는 부동산은 도 조례로 감면과 세율이 크게 달라질 수 있습니다.</div>';
+var GCHIPS=['생애 최초 주택','아기 출생(출산·양육)','서민주택','인구감소지역 주택','전세사기 피해','자경농민·귀농','수용 보상 후 대체취득','천재지변 복구'];
+/* tag: 두 세목이 섞인 목록에서는 이름 앞에 [취득세]·[등록면허세]를 붙여 구분 */
+function gamOne(e, ck, tag){
   var gi=D.G.indexOf(e);
-  var t='<div class="grp">'+esc(e.n)+'</div><label class="ckl gck"><input type="checkbox" class="ckm" data-g="'+gi+'"'+(GSEL[gi]?' checked':'')+'><span>이 감면을 신청하려고 합니다 (아래 서류를 「체크하신 서류」와 인쇄에 넣기)</span></label><div class="gw"><b>감면:</b> '+esc(e.r)+'<br><b>대상:</b> '+esc(e.w)+'<br><small>'+(e.e&&e.e!=='없음'?'적용기한 '+esc(e.e.replace(/-/g,'. '))+'.까지 · ':'')+'근거 지방세특례제한법 '+esc(e.a)+'</small></div>';
-  t+='<div class="glab">감면 신청 때 준비할 서류</div><ol class="docs">'+e.d.map(function(x){return '<li><b>'+esc(x)+'</b></li>';}).join('')+'</ol>';
+  var nt=isNT(e);   /* 지방세법 비과세 — 같은 모양, 이름표만 '비과세' */
+  var t='<div class="grp">'+(nt?'[비과세] ':(tag||isR(e)?'['+gTax(e)+'] ':''))+esc(e.n)+'</div>'+(ck?'<label class="ckl gck"><input type="checkbox" class="ckm" data-g="'+gi+'"'+(GSEL[gi]?' checked':'')+'><span>'+(nt?'이 비과세에 해당합니다 (아래 안내를 「체크하신 서류」와 인쇄에 넣기)':'이 감면을 신청하려고 합니다 (아래 서류를 「체크하신 서류」와 인쇄에 넣기)')+'</span></label>':'')+'<div class="gw"><b>'+(nt?'비과세':'감면')+':</b> '+esc(e.r)+'<br><b>대상:</b> '+esc(e.w)+'<br><small>'+(e.e&&e.e!=='없음'?'적용기한 '+esc(e.e.replace(/-/g,'. '))+'.까지 · ':'')+'근거 '+gLaw(e)+esc(e.a)+'</small></div>';
+  t+='<div class="glab">'+(nt?'비과세일 때 준비할 서류':'감면 신청 때 준비할 서류')+'</div><ol class="docs">'+e.d.map(function(x){return '<li><b>'+esc(x)+'</b></li>';}).join('')+'</ol>';
   if(e.c) t+='<div class="note">※ 추징: '+esc(e.c)+'</div>';
   return t;
 }
+function gamPart(arr, n, ck, tag){
+  var h=''; arr.slice(0,n).forEach(function(e){ h+=gamOne(e,ck,tag); });
+  if(arr.length>n) h+='<details class="more"><summary>더 보기 ('+(arr.length-n)+'가지)</summary>'+arr.slice(n).map(function(e){return gamOne(e,ck,tag);}).join('')+'</details>';
+  return h;
+}
+/* 감면 찾기 결과: 고른 등기에 해당하는 것(체크 가능)과 다른 조건의 감면을 나눠 보여 준다 — 취득세·등록면허세는 제목을 따로 */
+function gamResultHtml(q, list){
+  var hits=gamSearch(q), h='';
+  if(!String(q||'').trim()) return '';
+  if(!hits.length) return '<div class="none">「'+esc(q)+'」(으)로 찾은 감면이 없습니다. 「아기 출생」「처음 집」「귀농」「장애인」처럼 짧게 넣어 보시거나 아래 목록을 펼쳐 보세요.</div>';
+  var hA=hits.filter(function(e){return !isR(e);}), hR=hits.filter(isR);
+  h+='<div class="gres">';
+  /* 찾은 취득세 감면이 모두 자동차·단체·기관용이면, 개인이 집·땅을 살 때 받는 감면은 없다는 것을 먼저 알린다 (예: '장애인') */
+  var indiv=hA.filter(function(e){ return e.p.some(function(x){return REAL.indexOf(x)>=0;}) && (e.s.indexOf('전부')>=0 || e.s.some(function(c){return NATC.indexOf(c)>=0;})); });
+  if(hA.filter(notNT).length && !indiv.length) h+='<div class="note gnone">※ 「'+esc(q)+'」와(과) 관련하여 <b>개인이 집·땅을 취득할 때 받는 취득세 감면은 지방세특례제한법에 없습니다.</b> 아래 감면은 자동차 또는 단체·기관이 취득하는 경우의 것입니다. 다만 다른 요건(생애 최초 주택, 출산·양육, 서민주택, 인구감소지역 주택 등)에 해당하면 그 감면을 받을 수 있으니 위 단추로 확인해 보세요.</div>';
+  if(list){
+    var inA=hA.filter(function(e){return list.indexOf(e)>=0;}), inR=hR.filter(function(e){return list.indexOf(e)>=0;}), other=hits.filter(function(e){return list.indexOf(e)<0;});
+    h+='<div class="glab2">「'+esc(q)+'」 — 이 등기에 해당할 수 있는 취득세 감면 '+inA.length+'가지</div>';
+    if(!inA.length && !inR.length) h+='<div class="none">지금 고르신 등기·받는 분·부동산에는 해당하는 것이 없습니다. 아래 다른 조건의 감면을 확인하세요.</div>';
+    h+=gamPart(inA,6,true);
+    if(inR.length) h+='<div class="glab2">「'+esc(q)+'」 — 이 등기에 해당할 수 있는 등록면허세 감면 '+inR.length+'가지</div>'+gamPart(inR,6,true);
+    if(other.length) h+='<details class="more"><summary>다른 등기·받는 분·부동산 종류일 때 받을 수 있는 감면 '+other.length+'가지 보기</summary>'+other.map(function(e){return gamOne(e,false,true);}).join('')+'</details>';
+  } else {
+    if(hA.length) h+='<div class="glab2">「'+esc(q)+'」(으)로 찾은 취득세 감면 '+hA.length+'가지</div>'+gamPart(hA,4,false);
+    if(hR.length) h+='<div class="glab2">「'+esc(q)+'」(으)로 찾은 등록면허세 감면 '+hR.length+'가지 <small>(근저당권 설정·임차권등기·멸실등기처럼 취득이 아닌 등기)</small></div>'+gamPart(hR,4,false);
+    h+='<p class="gamp">어떤 등기인지 위에서 고르시면 ③ 취득세·등록면허세 칸에서 이 감면의 신청 서류를 체크해 인쇄 목록에 넣을 수 있습니다.</p>';
+  }
+  return h+'</div>';
+}
 function gamHtml(r){
-  if(!r.g || !D.G || !D.G.length) return '';
-  var list=gamFor(r), h=gSearchBox(r);
-  h+='<details class="more gam"><summary>취득세 감면을 받을 수 있는 경우 '+list.length+'가지 보기</summary>';
-  h+='<p class="gnote">고르신 등기·받는 분·부동산에 해당할 수 있는 지방세특례제한법상 감면입니다. 요건을 갖추었는지는 취득일 현재를 기준으로 시·군·구청이 판단하며, 감면을 받으려면 취득세 신고 때 감면 신청서와 아래 서류를 함께 냅니다. 감면받은 뒤 정해진 기간 안에 팔거나 다른 용도로 쓰면 추징될 수 있습니다. 취득세가 전액 면제되는 경우라도 산출세액이 200만원을 넘으면 85%만 감면되고 15%는 내야 할 수 있습니다(최소납부세제, 지방자치단체 조례로 달리 정할 수 있음).</p>';
+  if(!D.G || !D.G.length) return '';
+  var all=gamFor(r), ntA=all.filter(function(e){return !isR(e) && isNT(e);}), list=all.filter(function(e){return !isR(e) && notNT(e);}), listR=all.filter(isR), otherR=gamOtherR(r), h='';
+  var GA=D.G.filter(function(e){return !isR(e) && notNT(e);}), GR2=D.G.filter(function(e){return isR(e) && notNT(e);});   /* 전체 목록은 지특법 감면만 (비과세는 그 주체일 때 상자 맨 위에) */
+  if(r.g){
+  /* 눈에 띄는 상자 + 감면 찾기 칸 + 자주 찾는 감면 단추. 이 등기의 감면 전부·법의 감면 전체는 접어 둔 '일괄 보기'로 */
+  h+='<div class="gambox" id="gamBox"><div class="gamh">💰 취득세 감면 — 받을 수 있는지 찾아보세요</div>';
+  ntA.forEach(function(e){ h+=gamOne(e,true); });   /* 받는 분이 국가·지방자치단체 등이면 비과세를 먼저 (접지 않음) */
+  h+='<p class="gamp">내 사정을 그대로 적어 찾을 수 있습니다. 예: 「신혼부부인데 아기가 태어났어요」「처음 집을 사요」「귀농해서 농지를 사요」</p>';
+  h+='<div class="srow"><input type="search" id="gamQ" placeholder="감면 찾기 — 예: 아기 출생, 처음 집, 귀농, 장애인, 국가유공자, 전세사기" aria-label="취득세 감면 찾기" autocomplete="off"></div>';
+  h+='<div class="chips gchips">'+GCHIPS.map(function(c){ return '<button type="button" class="chip gchip">'+esc(c)+'</button>'; }).join('')+'</div>';
+  h+=GONE+GORD+'<div id="gamRes" aria-live="polite"></div>';
+  h+='<details class="more gam" id="gamD"><summary>이 등기에 해당할 수 있는 감면 '+list.length+'가지 한꺼번에 보기</summary>';
+  h+='<p class="gnote">고르신 등기·받는 분·부동산에 해당할 수 있는 지방세특례제한법상 감면입니다. 감면을 받으려면 취득세 신고 때 감면 신청서와 아래 서류를 함께 냅니다. 감면받은 뒤 정해진 기간 안에 팔거나 다른 용도로 쓰면 추징될 수 있습니다. 취득세가 전액 면제되는 경우라도 산출세액이 200만원을 넘으면 85%만 감면되고 15%는 내야 할 수 있습니다(최소납부세제, 지방자치단체 조례로 달리 정할 수 있음).</p>';
   if(!list.length) h+='<div class="none">고르신 조건에 맞는 감면 사유가 없습니다. 받는 분이나 부동산 종류를 바꿔 보시거나 아래 전체 목록을 확인하세요.</div>';
   // 개인·가정이 흔히 받는 감면을 먼저, 사업·특정 용도 감면은 따로 접어 둔다
   var sc=D.subjects[+$('pR').value].c, nat=NATC.indexOf(sc)>=0;
@@ -731,14 +1055,115 @@ function gamHtml(r){
     (key?main:rest).push(e);
   });
   if(nat) main.sort(function(a,b){ return GKEY.indexOf(a.a)-GKEY.indexOf(b.a); });
-  var one=gOne;
-  main.forEach(function(e){ h+=one(e); });
-  if(rest.length) h+='<details class="more"><summary>'+(main.length?'그 밖에 ':'')+'사업·시설 등 특정 용도로 취득하는 경우의 감면 '+rest.length+'가지 보기</summary>'+rest.map(one).join('')+'</details>';
+  main.forEach(function(e){ h+=gamOne(e,true); });
+  if(rest.length) h+='<details class="more"><summary>'+(main.length?'그 밖에 ':'')+'사업·시설 등 특정 용도로 취득하는 경우의 감면 '+rest.length+'가지 보기</summary>'+rest.map(function(e){return gamOne(e,true);}).join('')+'</details>';
   h+='</details>';
-  h+='<details class="more"><summary>지방세특례제한법 취득세 감면 전체 목록 ('+D.G.length+'가지) 보기</summary><ul class="glist">'+D.G.map(function(e){return '<li>'+esc(e.n)+' <small>— '+esc(e.r)+' ('+esc(e.a)+')</small></li>';}).join('')+'</ul></details>';
+  h+='<details class="more"><summary>지방세특례제한법 취득세 감면 전체 목록 ('+GA.length+'가지) 한꺼번에 보기</summary><ul class="glist">'+GA.map(function(e){return '<li>'+esc(e.n)+' <small>— '+esc(e.r)+' ('+esc(e.a)+')</small></li>';}).join('')+'</ul></details>';
+  h+='</div>';
+  }
+  /* 등록면허세 감면 — 같은 상자 모양으로 따로 (2026-12-06) */
+  if(listR.length || otherR.length){
+    h+='<div class="gambox" id="gamBoxR"><div class="gamh">💰 등록면허세 감면 — 이 등기에 해당할 수 있는지 확인하세요</div>';
+    h+='<p class="gamp">근저당권 설정·임차권등기·멸실등기처럼 소유권을 취득하지 않는 등기는 취득세가 아니라 등록면허세를 냅니다. 아래 경우에 해당하면 등록면허세를 줄이거나 면제받을 수 있습니다.</p>';
+    var ntR=listR.filter(isNT), lR=listR.filter(notNT);
+    ntR.forEach(function(e){ h+=gamOne(e,true); });   /* 국가·지방자치단체 등이 자기를 위하여 받는 등기 — 비과세 */
+    if(lR.length || otherR.length){
+      h+=GONER;
+      if(lR.length) lR.forEach(function(e){ h+=gamOne(e,true); });
+      else if(!ntR.length) h+='<div class="none">지금 고르신 당사자에게 해당하는 등록면허세 감면은 없습니다. 당사자가 아래 기관 등이면 해당할 수 있습니다.</div>';
+    }
+    if(otherR.length) h+='<details class="more"><summary>다른 당사자(기관 등)일 때 받을 수 있는 등록면허세 감면 '+otherR.length+'가지 보기</summary>'+otherR.map(function(e){return gamOne(e,false);}).join('')+'</details>';
+    h+=GORD;
+    h+='<details class="more"><summary>지방세특례제한법 등록면허세 감면(부동산 등기) 목록 ('+GR2.length+'가지) 한꺼번에 보기</summary><ul class="glist">'+GR2.map(function(e){return '<li>'+esc(e.n)+' <small>— '+esc(e.r)+' ('+esc(e.a)+')</small></li>';}).join('')+'</ul></details>';
+    h+='</div>';
+  }
   return h;
 }
-function sec(cls,title,sub,body){ return '<section class="sec '+cls+'"><div class="hd"><span>'+title+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</div><div class="bd">'+body+'</div></section>'; }
+function gamWire(r){
+  var q=$('gamQ'); if(!q) return; var list=gamFor(r);
+  function run(){ $('gamRes').innerHTML=gamResultHtml(q.value, list); }
+  q.addEventListener('input', run);
+  document.querySelectorAll('.gchip').forEach(function(b){ b.addEventListener('click',function(){ q.value=b.textContent; run(); }); });
+}
+/* ── 상담 신청·목록 복사·메일 보내기 (2026-11-09) ── */
+function secTextAll(){
+  /* 접힌 칸도 글로 읽을 수 있게 잠깐 펼쳐서 읽고 되돌린다 */
+  var ds=$('detail').querySelectorAll('details.sec'), st=[], out=[];
+  ds.forEach(function(d){ st.push(d.open); d.open=true; });
+  ds.forEach(function(d){
+    var t=d.querySelector('.st').innerText.trim(), sub=d.querySelector('summary small'), who=sub?sub.innerText.replace(/\s*·\s*(기본 서류 \d+가지|따로 준비할 서류 없음)\s*$/,'').trim():'';
+    function lt(li){ var x=li.cloneNode(true); x.querySelectorAll('.issue').forEach(function(e){ e.insertAdjacentText('beforebegin',' — '); }); return x.textContent.replace(/\s+/g,' ').trim(); }
+    function nt(li){ return notesAfter(li).map(function(i){ return D.L[i]; }); }
+    var items=[], inotes=[]; d.querySelectorAll('.bd ol.docs > li').forEach(function(li){ if(li.closest('details.more')||li.closest('.chosen')||li.closest('.gambox')) return; items.push(lt(li)); inotes.push(nt(li)); });
+    var chosen=[], cnotes=[]; d.querySelectorAll('.chosen li').forEach(function(li){ chosen.push(lt(li)); cnotes.push(nt(li)); });
+    out.push({t:t, who:who, items:items, chosen:chosen, inotes:inotes, cnotes:cnotes});
+  });
+  ds.forEach(function(d,i){ d.open=st[i]; });
+  return out;
+}
+function rowTitle(){ var r=D.rows[cur]; return r?(r.n||r.c)+(r.t&&(r.n||r.c).indexOf(r.t)<0?' — '+r.t.replace(/^제\d+(편|장|절)\s*/,''):''):''; }
+function pageUrl(){ return /^https?:/.test(location.protocol)?location.href:'https://sanlaw.co.kr/sanlaw_등기원인별_준비서류_검색.html'; }
+function listText(){
+  saveHash();
+  var L=['[등기 준비서류] '+rowTitle(), ''], ss=secTextAll(), n=1, kn=D.rows[cur]?knowNotes(D.rows[cur]):[];
+  if(kn.length){ L.push('■ 먼저 알아 두실 점'); kn.forEach(function(s){ L.push('  - '+s); }); L.push(''); }
+  ss.forEach(function(x){
+    L.push('■ '+x.t+(x.who?' ('+x.who+')':''));
+    if(!x.items.length && !x.chosen.length) L.push('  - 따로 준비할 서류 없음');
+    x.items.forEach(function(it,i){ L.push('  '+(i+1)+'. '+it); x.inotes[i].forEach(function(s){ L.push('     '+s); }); });
+    if(x.chosen.length){ L.push('  [체크하신 서류]'); x.chosen.forEach(function(it,i){ L.push('  - '+it); x.cnotes[i].forEach(function(s){ L.push('     '+s); }); }); }
+    L.push('');
+  });
+  L.push('※ 인감증명서·주민등록표등본·초본·가족관계등록부 증명서·대장 등본 등은 발급일부터 3개월 이내의 것을 냅니다.');
+  L.push('※ 사건에 따라 서류가 달라질 수 있습니다. 확인이 필요하시면 산 법무사 사무소로 문의해 주세요.');
+  L.push('이 화면 다시 보기: '+pageUrl());
+  return L.join('\n');
+}
+function copyText(txt, cb){
+  function fb(){ try{ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); ta.remove(); cb(ok); }catch(e){ cb(false); } }
+  try{ if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(function(){cb(true);},fb); return; } }catch(e){}
+  fb();
+}
+function mailList(){
+  /* 이용자의 메일 프로그램이 열리고, 받는 사람은 이용자가 직접 적는다 — 사무소는 아무 정보도 받지 않는다 */
+  var body=listText(), MAX=1700;
+  if(body.length>MAX) body=body.slice(0,MAX)+'\n…(목록이 길어 나머지는 아래 주소에서 보실 수 있습니다)\n'+pageUrl();
+  location.href='mailto:?subject='+encodeURIComponent('[등기 준비서류] '+rowTitle())+'&body='+encodeURIComponent(body);
+  $('hbMsg').textContent='메일 프로그램이 열리지 않으면 「목록 글로 복사」를 눌러 메일에 붙여 넣으세요.';
+}
+function consultText(){
+  var r=D.rows[cur]; if(!r) return '';
+  var RO=roleOf(r), o=D.subjects[+$('pO').value].n, g=D.subjects[+$('pR').value].n;
+  var pp=PROPS.filter(function(x){return P[x.k];}).map(function(x){return x.l;});
+  var L=['[등기 준비서류 검색에서 신청]','■ 등기: '+rowTitle()];
+  if(!/없습니다/.test(RO[1])) L.push('■ '+RO[0]+': '+o);
+  L.push('■ '+RO[2]+': '+g, '■ 부동산: '+(pp.length?pp.join(', '):'아직 고르지 않음'));
+  var ck=[]; secTextAll().forEach(function(x){ x.chosen.forEach(function(c){ ck.push(c); }); });
+  if(ck.length) L.push('■ 체크하신 해당 서류: '+ck.slice(0,12).join(' / ')+(ck.length>12?' 외 '+(ck.length-12)+'가지':''));
+  L.push('■ 궁금하신 점·막히신 부분: ');
+  return L.join('\n');
+}
+/* 2026-12-23 마스터 결정 2: 「📮 이 서류로 상담 신청」은 맨 아래 상담 상자(카카오톡·메일·전화)로 내려간다.
+   이름·전화번호를 받는 신청 창(Formspree)은 쓰지 않는다 — 고른 등기·당사자·서류는 상담 상자 ①칸에 자동으로 옮겨진다(cbSummary). */
+function openConsult(){
+  var box=$('cbBox'); if(!box) return;
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+  box.classList.add('cb-hl'); setTimeout(function(){ box.classList.remove('cb-hl'); },2200);
+  setTimeout(function(){ var m=$('cbMsg'); if(m) try{ m.focus({preventScroll:true}); }catch(e){} },700);
+}
+function wireConsult(){}
+/* 2026-11-09 마스터 지시: 준비서류 ①~⑤를 한꺼번에 펼쳐 보이면 눈이 피로하므로 칸마다 눌러서 펼치게 한다.
+   펼친 상태는 등기·당사자를 바꿔도 유지하고, 인쇄할 때는 모두 펼쳐서 인쇄한다 */
+var SECOPEN={};
+function sec(cls,title,sub,body){ return '<details class="sec '+cls+'" data-sec="'+cls+'"'+(SECOPEN[cls]?' open':'')+'><summary class="hd"><span class="st">'+title+'</span><small>'+(sub?sub:'')+'<b class="cnt"></b></small></summary><div class="bd">'+body+'</div></details>'; }
+function secWire(){
+  $('detail').querySelectorAll('details.sec').forEach(function(d){
+    var n=0; d.querySelectorAll('.bd ol.docs > li').forEach(function(li){ if(!li.closest('details.more') && !li.closest('.chosen') && !li.closest('.gambox')) n++; });
+    var c=d.querySelector('.cnt'); if(c) c.textContent = n ? ' · 기본 서류 '+n+'가지' : ' · 따로 준비할 서류 없음';
+    d.addEventListener('toggle',function(){ SECOPEN[d.getAttribute('data-sec')]=d.open; });
+  });
+}
+function secAll(open){ $('detail').querySelectorAll('details.sec').forEach(function(d){ d.open=open; SECOPEN[d.getAttribute('data-sec')]=open; }); }
 function guHtml(){
   if(!D.gu||!D.gu.length) return '';
   var o='<option value="">우리 구청(시청)의 취득세 안내 페이지 고르기</option>';
@@ -761,6 +1186,14 @@ function roleOf(r){
   if(/(변경|경정)/.test(x) && !/표시/.test(x)) return ['변경으로 불리해지는 분(등기의무자)','변경으로 불리해지는 분 (등기의무자)','변경으로 이익을 얻는 분(등기권리자)','변경으로 이익을 얻는 분 (등기권리자)'];
   return ['넘겨주는 분(등기의무자)','넘겨주는 분 · 권리를 잃는 분 (등기의무자)','받는 분(등기권리자)','받는 분 · 권리를 얻는 분 (등기권리자)'];
 }
+/* 2026-11-09: 등기할 수 없는 경우·함께 신청할 등기 같은 안내를 ①~⑤ 앞에 한 번에 보여 준다 (특별법·예외 칸의 ※ 안내) */
+/* 2026-12-23 마스터 결정 77: 부동산을 고르셨으면 그 부동산에 맞는 안내만 (자료 KP: 줄 번호 → 해당 부동산 종류). KP 가 없는 줄과 부동산을 고르지 않은 때는 모두 보인다 */
+function knowOn(id){ var kp=D.KP&&D.KP[id]; return !kp || noP() || anyP(kp); }
+function knowNotes(r){ return (r.s||[]).filter(knowOn).map(function(id){ return D.L[id]; }).filter(function(s){ return /^※/.test(s); }).map(function(s){ return s.replace(/^※\s*/,''); }); }
+function knowHtml(r){
+  var ns=knowNotes(r); if(!ns.length) return '';
+  return '<div class="knowbox" role="note"><div class="kbt">이 등기에서 먼저 알아 두실 점</div><ul>'+ns.map(function(s){ return '<li>'+tt(s)+'</li>'; }).join('')+'</ul></div>';
+}
 function josa(s){ var m=s.replace(/[^가-힣]/g,''); if(!m) return '이'; var c=m.charCodeAt(m.length-1)-0xAC00; return (c%28)?'이':'가'; }
 function partySec(r, cls, title, common, per, sel, side){
   var b=D.B[per[sel]];
@@ -768,36 +1201,126 @@ function partySec(r, cls, title, common, per, sel, side){
   if(allNone) return sec(cls,title,'',' <div class="none">'+esc(D.L[D.B[per[0]][0]])+'</div>');
   var ids=b.slice(); if(common>=0) ids=ids.concat(D.B[common]);
   if(b.length===1 && /^해당 없음/.test(D.L[b[0]])) return sec(cls,title,esc(D.subjects[sel].n),'<div class="none">'+esc(D.L[b[0]])+'</div>');
-  return sec(cls,title,esc(D.subjects[sel].n),siftHtml(ids, side));
+  var pdn=(AUTO[side==='o'?'pO':'pR'] && r.pd && r.pd.m)?'<div class="note pdnote">※ 이 칸의 당사자는 보통 '+esc(r.pd.m)+'여서 「'+esc(D.subjects[sel].n)+'」 서류를 먼저 보여 드립니다. 개인이거나 다른 법인·단체이면 위 2번 「누가 등기하시나요?」에서 바꿔 고르세요.</div>':'';
+  return sec(cls,title,esc(D.subjects[sel].n),pdn+siftHtml(ids, side));
 }
-function show(i, scroll){
+/* ===== 2026-12-23 마스터 결정 6: 신청서 양식 내려받기 =====
+   양식 연결 자료는 따로 둔 파일 forms_data.json 을 불러 쓴다(자료 regdocs-data.json 과 따로 고칠 수 있게). 자료 안 D.FORMS 가 있으면 그것도 읽는다.
+   열쇠: 행 번호표(r.id, 없으면 'R'+세 자리 순번 — 예: R094). 값: [{name, hwp, pdf, alt?, note?}]
+   · 파일은 사이트 안 경로(forms/…). '/' 가 없으면 forms/ 폴더로 본다. 바깥 주소(http:·javascript: 등)는 받지 않는다.
+   · 같은 양식의 토지·건물 / 구분건물 / 관할특례 갈래는 한 묶음으로 모아 보여 준다.
+   · alt(전용 양식이 없어 다른 양식을 고쳐 쓰는 경우)는 「다른 양식을 고쳐 씀」 표시와 note(고쳐 쓰는 법)를 보여 준다.
+   · 연결된 양식이 없는 등기는 아무것도 보이지 않는다. */
+var FORMS=null, FORMS_V='20261224';
+function rowKey(i){ var r=D.rows[i]; return (r&&r.id)||('R'+('00'+i).slice(-3)); }
+function formPath(f){
+  f=String(f||'').trim(); if(!f || /:|^\/\/|\\|\.\.\//.test(f)) return '';
+  if(f.indexOf('/')<0) f='forms/'+f;
+  return encodeURI(f.replace(/^\//,''));
+}
+function formsOf(i){
+  var F=FORMS||D.FORMS; if(!F) return [];
+  var a=Array.isArray(F)?F[i]:(F[rowKey(i)]||F[String(i)]);
+  return Array.isArray(a)?a.filter(function(x){ return x && x.name && (formPath(x.hwp)||formPath(x.pdf)); }):[];
+}
+var FVAR=/^(.*?)\s*\(((?:[^()]|\([^()]*\))*)\)\s*$/;
+function formsHtml(i){
+  var fs=formsOf(i); if(!fs.length) return '';
+  var off=!!window.__RD_OFFLINE, gs=[], gm={};
+  fs.forEach(function(x){ var m=String(x.name).match(FVAR), base=m?m[1]:x.name, v=m?m[2]:'';
+    if(!gm[base]){ gm[base]={b:base, alt:false, notes:[], vs:[]}; gs.push(gm[base]); }
+    var g=gm[base]; if(x.alt) g.alt=true; if(x.note && g.notes.indexOf(x.note)<0) g.notes.push(x.note); g.vs.push({v:v,x:x}); });
+  var h='<div class="formbox" id="formBox"><div class="fbt">📄 신청서 양식 내려받기 (hwp·pdf)</div>', lastNote='';
+  if(off) h+='<p class="fbs">※ 컴퓨터에서 바로 여는 미리보기에서는 양식 파일을 내려받을 수 없습니다 — 홈페이지에 올린 뒤 이 자리에서 내려받으실 수 있습니다.</p>';
+  gs.forEach(function(g){
+    h+='<div class="fbi"><div class="fbn">'+esc(g.b)+(g.alt?' <span class="fbalt">다른 양식을 고쳐 씀</span>':'')+'</div>';
+    var nt=g.notes.join(' '); if(nt && nt!==lastNote) h+='<p class="fbnote">'+tt(nt)+'</p>'; lastNote=nt||lastNote;
+    g.vs.forEach(function(o){
+      var hw=formPath(o.x.hwp), pd=formPath(o.x.pdf), one=(g.vs.length===1 && !o.v);
+      h+='<div class="fbv">'+(one?'':'<span class="fbl">'+(o.v?tt(o.v):'기본')+'</span>')+'<span class="fbb">'
+        +(off?'<span class="fboff">한글(hwp)·PDF — 홈페이지에서 내려받기</span>'
+            :(hw?'<a class="btn sm ghost" href="'+esc(hw)+'" download>⬇ 한글(hwp)</a>':'')+(pd?'<a class="btn sm ghost" href="'+esc(pd)+'" target="_blank" rel="noopener">⬇ PDF</a>':''))
+        +'</span></div>';
+    });
+    h+='</div>';
+  });
+  return h+'<p class="fbs">출처: 인터넷등기소 양식</p></div>';
+}
+function formsRefresh(){ var s=$('formSlot'); if(s && cur>=0) s.innerHTML=formsHtml(cur); }
+function formsLoad(){
+  if(window.__RD_FORMS){ FORMS=window.__RD_FORMS; return; }   /* 컴퓨터용 미리보기: html 안에 넣은 양식 목록 */
+  try{ fetch('forms_data.json?v='+FORMS_V).then(function(r){ if(!r.ok) throw r.status; return r.json(); })
+    .then(function(f){ if(f && typeof f==='object'){ FORMS=f; formsRefresh(); } }).catch(function(){}); }catch(e){}
+}
+/* ===== 2026-12-23 마스터 결정 4: 「내 등기 비용 미리 계산하기」 딥링크 =====
+   계산기 주소 뒤에 고른 등기(등기유형 t·등기원인 c·표시 이름 n·취득 유형 g·상속 h)와
+   부동산 종류 p(house 주택 · farm 농지 · etc 그 밖) · 받는 분 who(corp 법인·단체)를 붙인다.
+   계산기(tools-calculator.html)가 이 값으로 맞는 계산 화면을 열고 고를 수 있는 칸을 골라 둔다. */
+var PT={apt:'house',house:'house',nongji:'farm',jip:'etc',bldg:'etc',land:'etc',imya:'etc'};
+var CORP_G=['법인·조합','법인 아닌 단체'], CORP_C=['merged','fcorp','forg'];
+function calcHref(r){
+  if(!r) return 'tools-calculator.html';
+  var a=['from=regdocs','t='+encodeURIComponent(r.t||''),'c='+encodeURIComponent(r.c||'')];
+  if(r.n) a.push('n='+encodeURIComponent(r.n));
+  if(r.g) a.push('g='+encodeURIComponent(r.g));
+  if(r.h) a.push('h=1');
+  if(r.ck && r.ck!=='-') a.push('k='+encodeURIComponent(r.ck));   /* 2026-12-24 행마다 정해 둔 계산 화면 — 계산기가 짐작하지 않고 바로 연다 */
+  var pv={}; PROPS.forEach(function(x){ if(P[x.k]) pv[PT[x.k]]=1; }); pv=Object.keys(pv);
+  if(pv.length===1) a.push('p='+pv[0]);
+  var s=D.subjects[+$('pR').value];
+  if(s && (CORP_G.indexOf(s.g)>=0 || CORP_C.indexOf(s.c)>=0)) a.push('who=corp');
+  return 'tools-calculator.html#'+a.join('&');
+}
+/* 2026-12-23 마스터 결정 76: 의뢰인이 신청하지 않는 등기(촉탁·직권 등, 행의 nc:1)에는 계산 단추를 보이지 않는다 */
+function setCta(){ var a=$('calcCta'), r=cur>=0?D.rows[cur]:null; if(a){ a.href=calcHref(r); a.style.display=(r&&(r.ck?r.ck==='-':r.nc))?'none':''; } }
+function show(i, scroll, push){
   if(i!==SELROW){ SEL={}; GSEL={}; SELROW=i; }
+  /* 목록 화면에서 처음 고를 때: 지금 기록(목록)에 검색어를 남겨 두어 「뒤로」로 검색 결과가 다시 보이게 */
+  if(!RESTORING && cur<0) nav(false);
+  applyPD(D.rows[i]);
   var wzPrev=cur; cur=i; var r=D.rows[i], o=+$('pO').value, g=+$('pR').value;
   Z={}; (r.z||[]).forEach(function(x){Z[x]=1;});
   defaults(r);
-  var h='<div class="picked"><div class="pc">'+esc(r.n||r.c)+'</div><div class="pt">'+(r.n?'기록례 원인: '+esc(r.c)+' · ':'')+esc(r.t||'')+(r.d?' · '+esc(r.d):'')+' · 부동산등기기록례집 기록례 '+esc(r.k)+'</div>'
+  var h='<div class="picked"><div class="pc">'+esc(r.n||r.c)+'</div><div class="pt">'+(r.n?'기록례 원인: '+esc(r.c)+' · ':'')+esc(r.t||'')+(r.d?' · '+esc(r.d):'')+'</div>'
     +'<p class="pnote">고르신 등기·당사자·부동산에 필요한 서류만 보여 드립니다'+(noP()?' (부동산 종류는 아직 고르지 않으셨습니다)':' (부동산: '+esc(PROPS.filter(function(x){return P[x.k];}).map(function(x){return x.l;}).join(', '))+')')+'. 토지거래허가구역·등기필증 분실처럼 특별한 사정이 있을 때만 필요한 서류는 각 목록 아래 「해당하는 경우에만 필요한 서류」를 펼쳐 확인하세요.</p></div>';
-  h+='<div class="tools"><button class="btn sm ghost" type="button" id="printBtn">🖨 이 목록 인쇄하기</button><button class="btn sm ghost" type="button" id="copyBtn">🔗 이 화면 주소 복사</button></div>';
+  h+='<div class="tools"><button class="btn sm" type="button" id="consultBtn">📮 이 서류로 상담 신청</button><button class="btn sm ghost" type="button" id="openAll">▼ 서류 모두 펼치기</button><button class="btn sm ghost" type="button" id="closeAll">▲ 모두 접기</button><button class="btn sm ghost" type="button" id="printBtn">🖨 이 목록 인쇄하기</button><button class="btn sm ghost" type="button" id="copyBtn">🔗 이 화면 주소 복사</button></div>';
+  var gh3=gamHtml(r);   /* 취득세 상자(gamBox)·등록면허세 상자(gamBoxR) — 있는 상자마다 바로 가기 단추 */
+  /* 2026-12-24 마스터 결정 91: 드물게 쓰는 등기에는 「접수 전 등기소 확인」 안내 (자료의 vk=1 은 원문과 다시 맞춰 본 등기) */
+  if(!r.vk&&!r.nc) h+='<div class="note rarenote"><b>접수 전 등기소 확인</b> — 자주 쓰지 않는 등기입니다. 사정에 따라 서류가 늘거나 줄 수 있으니, 신청서를 내기 전에 접수할 등기소에 한 번 확인해 주세요.</div>';
+  h+='<p class="sechint">아래 ①~⑤ 제목을 누르면 그 칸의 서류가 펼쳐집니다.'+(gh3.indexOf('id="gamBox"')>=0?' <button type="button" class="gamjump" id="gamJump">💰 취득세 감면 찾기</button>':'')+(gh3.indexOf('id="gamBoxR"')>=0?' <button type="button" class="gamjump" id="gamJumpR">💰 등록면허세 감면 보기</button>':'')+'</p>';
+  h+=knowHtml(r);
   var RO=roleOf(r);
   try{ document.querySelector('label[for=pO]').textContent=RO[1]; document.querySelector('label[for=pR]').textContent=RO[3]; }catch(e){}
   h+=partySec(r,'c1',r.h?'① 돌아가신 분(피상속인) 기준으로 갖출 서류 — 상속인이 발급받아 준비합니다':'① '+RO[0]+josa(RO[0])+' 준비할 서류',r.oc,r.o,o,'o');
   h+=partySec(r,'c2','② '+RO[2]+josa(RO[2])+' 준비할 서류',r.rc,r.r,g,'r');
-  h+=sec('c4','③ 취득세·등록면허세 신고 서류','등기 신청 전에 시·군·구청에 신고합니다', siftHtml(r.x,'','신고할 세금 서류가 없습니다')+gamHtml(r)+'<div class="note gu-note">※ 취득세·등록면허세 신고 서류는 시·군·구청마다 조금씩 다를 수 있으니, 신고하기 전에 해당 구청(세무과)에 꼭 확인하시기 바랍니다.</div>'+guHtml());
+  h+=sec('c4','③ 취득세·등록면허세 신고 서류','등기 신청 전에 시·군·구청에 신고합니다', siftHtml(r.x,'','신고할 세금 서류가 없습니다')+gh3+'<div class="note gu-note">※ 취득세·등록면허세는 부동산이 있는 시·군·구청 세무부서에 방문해 신고하거나, 위택스(서울은 서울시 ETAX)에서 신고합니다. 아래에서 우리 구청의 안내 페이지를 열어 신고 장소와 방법을 미리 보실 수 있습니다.</div>'+guHtml());
   h+=sec('c3','④ 등기소에 내는 첨부서류','위 서류 가운데 등기신청서에 붙이는 것', siftHtml(r.q,'','해당 없음'));
   var fDoc=r.f.filter(function(id){ var t=tag(id); return !t.m && !t.cl; }), fChk=r.f.filter(function(id){ return tag(id).m; });
   var fb=fDoc.length?siftHtml(fDoc,'','해당 없음'):'<div class="none">해당 없음</div>';
-  if(fChk.length) fb+='<details class="more"><summary>법무사가 함께 확인하는 사항 '+fChk.length+'개 보기</summary>'+listHtml(fChk)+'</details>';
+  if(fChk.length) fb+='<details class="more"><summary>법무사가 함께 확인하는 사항 '+fChk.filter(isDocId).length+'개 보기</summary>'+listHtml(fChk)+'</details>';
   h+=sec('c5','⑤ 법무사 사무소가 준비하는 서류','법무사에게 맡기시면 사무소가 작성·발급합니다', fb);
+  h+='<div id="formSlot">'+formsHtml(i)+'</div>';
+  /* 2026-11-09: 서류 열람은 그대로 열어 두고, 막힐 때 바로 상담으로 이어지게 — 2026-12-23: 상담은 아래 상담 상자(카카오톡·메일·전화)로 */
+  h+='<div class="helpbox"><div class="hbt">서류를 준비하다 막히셨나요?</div><p>「이 서류로 상담 신청」을 누르시면 맨 아래 상담 상자로 내려갑니다. 고르신 등기와 당사자, 화면에 나온 서류가 상담 글에 자동으로 옮겨지니 카카오톡·메일·전화로 바로 물어보실 수 있습니다. 목록은 글로 복사하거나 내 메일로 보내 두실 수도 있습니다.</p>'
+    +'<div class="hbb"><button type="button" class="btn" id="consultBtn2">📮 이 서류로 상담 신청</button><button type="button" class="btn ghost" id="copyList">📋 목록 글로 복사</button><button type="button" class="btn ghost" id="mailList">✉ 내 메일로 보내기</button></div><div class="hbmsg" id="hbMsg" aria-live="polite"></div></div>';
   $('detail').innerHTML=h;
+  secWire();
   updateChosen();
   $('printBtn').addEventListener('click',function(){ try{ window.print(); }catch(e){} });
+  gamWire(r);
+  if($('gamJump')) $('gamJump').addEventListener('click',function(){ var s4=$('detail').querySelector('details.sec.c4'); if(s4){ s4.open=true; SECOPEN.c4=true; } var b=$('gamBox'); if(b) b.scrollIntoView({behavior:'smooth',block:'start'}); try{ $('gamQ').focus({preventScroll:true}); }catch(e){} });
+  if($('gamJumpR')) $('gamJumpR').addEventListener('click',function(){ var s4=$('detail').querySelector('details.sec.c4'); if(s4){ s4.open=true; SECOPEN.c4=true; } var b=$('gamBoxR'); if(b) b.scrollIntoView({behavior:'smooth',block:'start'}); });
+  $('openAll').addEventListener('click',function(){ secAll(true); });
+  $('consultBtn').addEventListener('click',openConsult); $('consultBtn2').addEventListener('click',openConsult);
+  $('copyList').addEventListener('click',function(){ copyText(listText(), function(ok){ $('hbMsg').textContent= ok?'✔ 목록을 복사했습니다. 문자·카카오톡·메일에 붙여 넣으세요.':'복사하지 못했습니다. 「이 목록 인쇄하기」로 PDF 저장을 이용해 주세요.'; }); });
+  $('mailList').addEventListener('click',function(){ mailList(); });
+  $('closeAll').addEventListener('click',function(){ secAll(false); });
   $('copyBtn').addEventListener('click',function(){ saveHash(); var u=location.href;
     try{ if(navigator.clipboard) navigator.clipboard.writeText(u).then(function(){$('copyBtn').textContent='✔ 주소를 복사했습니다';},function(){$('copyBtn').textContent='주소창의 주소를 복사해 주세요';}); }catch(e){} });
   var gs=$('guSel'); if(gs) gs.addEventListener('change',function(){ var gg=D.gu[+gs.value], a=$('guGo');
     if(gs.value===''){a.setAttribute('aria-disabled','true'); a.href='#'; $('guSum').textContent=''; return;}
     a.href=gg.u; a.removeAttribute('aria-disabled'); $('guSum').textContent=(gg.m&&gg.m!=='None'?gg.m:'')+(gg.c&&gg.c!=='None'?' · '+gg.c:''); });
-  saveHash();
-  $('cause').value=String(i);
+  setCauseValue(i);
   if(scroll){ $('results').style.display='none'; }
   /* 검색 칸 아래에 '고른 등기 서류로 내려가기' 단추 */
   var cnt=$('count'), old=cnt.querySelector('.go'); if(old) old.remove();
@@ -807,15 +1330,28 @@ function show(i, scroll){
   if(HITS>1 && $('results').style.display==='none'){ var bk=document.createElement('button'); bk.type='button'; bk.className='go back'; bk.textContent='검색 결과 '+HITS+'건 다시 보기';
     bk.addEventListener('click',function(){ $('results').style.display=''; bk.remove(); }); cnt.appendChild(bk); }
   wzAfterShow(i,scroll,wzPrev);
+  setCta();
+  /* 목록 화면에서 등기를 처음 고르면 방문 기록을 하나 더한다 — 휴대폰 「뒤로」가 홈페이지를 떠나지 않고 목록으로 돌아오게 */
+  if(!RESTORING) nav(!!push || (wzPrev<0 && i>=0));
 }
-function saveHash(){
-  var p=[]; if(cur>=0) p.push('row='+cur); p.push('o='+$('pO').value,'r='+$('pR').value);
+function hashStr(){
+  var p=[]; if(cur>=0){ p.push('row='+cur); if(FLOW<3) p.push('w='+(FLOW+1)); }
+  p.push('o='+$('pO').value,'r='+$('pR').value);
   var pp=PROPS.filter(function(x){return P[x.k];}).map(function(x){return x.k;}); if(pp.length) p.push('pp='+pp.join(','));
   var q=$('q').value.trim(); if(q) p.push('q='+encodeURIComponent(q));
-  /* 미리보기 창·메일 첨부처럼 주소를 바꿀 수 없는 곳에서도 화면은 그대로 동작하도록 */
-  try{ history.replaceState(null,'','#'+p.join('&')); }catch(e){}
+  return '#'+p.join('&');
 }
-/* ===== 2026-11-16 차례대로 입력 =====
+/* 2026-12-23 마스터 결정 5: 화면 단계마다 방문 기록(history)을 남긴다.
+   목록 → 등기 고름(2단계) → 3단계 → 준비서류. 휴대폰·브라우저의 「뒤로」와 위 「← 뒤로」 단추가 한 단계씩 돌아간다.
+   push: 새 단계로 넘어갈 때만 / 그 밖(당사자·부동산 바꾸기 등)은 지금 기록을 고쳐 쓴다 */
+var RESTORING=false;
+function depth(){ var s=history.state; return (s&&s.rd&&s.d)||0; }
+function nav(push){
+  /* 미리보기 창·메일 첨부처럼 주소를 바꿀 수 없는 곳에서도 화면은 그대로 동작하도록 */
+  try{ if(push) history.pushState({rd:1,d:depth()+1},'',hashStr()); else history.replaceState({rd:1,d:depth()},'',hashStr()); }catch(e){}
+}
+function saveHash(){ if(!RESTORING) nav(false); }
+/* ===== 차례대로 입력 (홈페이지 2026-11-16 판에서 옮김) =====
    1단계(등기)를 고르면 고른 내용을 보여 주고 2단계로, 2단계를 확인하면 3단계로,
    3단계를 확인해야 준비서류가 나타난다. 단계를 건너뛰지 않는다. */
 var FLOW=0; /* 0: 1단계 전 · 1: 2단계 차례 · 2: 3단계 차례 · 3: 모두 마침 */
@@ -839,12 +1375,12 @@ function wzPaint(){
   $('wz3').classList.toggle('on',FLOW>=3);
   $('wzN2').hidden=(FLOW!==1); $('wzN3').hidden=(FLOW!==2);
   if(FLOW<3){ var g=document.querySelector('#count .go:not(.back)'); if(g) g.remove(); }
+  /* 위 「← 뒤로」 단추: 등기를 고른 뒤에는 한 단계 앞으로 돌아간다 */
+  var bb=$('rdBack'); if(bb){ bb.textContent=r?'← 앞 단계로':'← 뒤로'; bb.setAttribute('aria-label',r?(FLOW>=3?'앞 단계(3. 어떤 부동산인가요?)로 돌아가기':FLOW===2?'앞 단계(2. 누가 등기하시나요?)로 돌아가기':'등기 고르기(검색 결과)로 돌아가기'):'이전 화면으로 돌아가기'); }
 }
-function wzGo(el){ if(!el) return; setTimeout(function(){
-  /* 위에 붙어 있는 메뉴 띠에 단계 제목이 가려지지 않도록 그 높이만큼 덜 내려간다 */
-  var hd=document.querySelector('header.subbar'), off=hd?hd.getBoundingClientRect().height:0;
-  var y=el.getBoundingClientRect().top+window.pageYOffset-off-10;
-  try{ window.scrollTo({top:y,behavior:'smooth'}); }catch(e){ window.scrollTo(0,y); }
+/* 고른 내용(✔ 표시)이나 칸 제목이 위에 붙은 머리글·뒤로 띠에 가려지지 않게 — scroll-margin-top 과 sanlaw-header.js 의 scroll-padding-top 을 쓴다 */
+function wzGo(el, instant){ if(!el) return; setTimeout(function(){
+  try{ el.scrollIntoView({behavior:instant?'auto':'smooth',block:'start'}); }catch(e){ el.scrollIntoView(true); }
 },60); }
 function wzAfterShow(i,scroll,prev){
   if(prev!==i && FLOW>=1) FLOW=1;   /* 다른 등기를 새로 고르면 2·3단계를 다시 확인 */
@@ -854,63 +1390,130 @@ function wzAfterShow(i,scroll,prev){
   if(FLOW>=3){ if(scroll) wzGo($('wz3')); return; }
   if(scroll && prev!==i) wzGo($('wz1'));
 }
-$('wzN2').addEventListener('click',function(){ FLOW=2; wzPaint(); wzGo($('wz2')); });
-$('wzN3').addEventListener('click',function(){ FLOW=3; show(cur,true); });
+$('wzN2').addEventListener('click',function(){ FLOW=2; wzPaint(); nav(true); setCta(); wzGo($('wz2')); });
+$('wzN3').addEventListener('click',function(){ FLOW=3; show(cur,true,true); });
 ['pO','pR'].forEach(function(id){ $(id).addEventListener('change',function(){ if(cur<0) wzPaint(); }); });
-function readHash(){
+function parseHash(){
   var h={};
   try{
     location.hash.replace(/^#/,'').split('&').forEach(function(kv){ var a=kv.split('='); if(a[0]) h[a[0]]=decodeURIComponent(a[1]||''); });
     var sp=new URLSearchParams(location.search); if(sp.get('q')&&!h.q) h.q=sp.get('q');
   }catch(e){ h={}; }
-  if(h.o&&D.subjects[+h.o]) $('pO').value=h.o; if(h.r&&D.subjects[+h.r]) $('pR').value=h.r;
-  if(h.q) $('q').value=h.q;
-  /* 주소에 적힌 부동산 종류는 미리 정한 이름만 받아들인다 (주소 조작 대비) */
-  if(h.pp){ h.pp.split(',').forEach(function(k){ if(!PROPS.some(function(x){return x.k===k;})) return; var cb=document.querySelector('#props input[data-p="'+k+'"]'); if(cb){ cb.checked=true; P[k]=true; } }); }
-  search();
-  /* 공유 주소처럼 이미 다 고른 상태로 들어오면 단계 안내 없이 바로 준비서류를 보여 준다 */
-  if(h.row && D.rows[+h.row]){ cur=+h.row; FLOW=3; show(+h.row,false); }
-  else $('detail').innerHTML='<div class="tip">① 위에서 등기를 고르시면 이곳에 준비서류가 나타납니다.</div>';
-  wzPaint();
+  return h;
 }
-/* 인쇄: 본목록과 「체크하신 서류」만 나오고, 접힌 목록(해당하는 경우·감면 전체)은 나오지 않음 — 화면 CSS @media print 참고 */
-window.__REGDOCS_START=start;
-})();
-
-</script>
-<script>fetch('regdocs-data.json?v=20261029').then(function(r){if(!r.ok)throw r.status;return r.json();}).then(__REGDOCS_START).catch(function(){document.getElementById('detail').innerHTML=(location.protocol==='file:')?'<div class="warn"><span class="wt">이 파일은 홈페이지에 올리는 용도입니다</span>컴퓨터에서 바로 여실 때는 「sanlaw_등기원인별_준비서류_검색_로컬.html」 파일을 열어 주세요.</div>':'<div class="warn"><span class="wt">자료를 불러오지 못했습니다</span>잠시 뒤 다시 열어 주세요. 계속 열리지 않으면 상담 창구로 알려 주시기 바랍니다.</div>';});</script>
-<script>
-/* 2026-11-16 — 상담하기 상자에 '지금 고른 등기·당사자·부동산·준비서류'를 그대로 옮긴다 */
+var LAB0={};
+/* 주소(#…)에 적힌 상태로 화면을 맞춘다 — 처음 열 때와 「뒤로」로 돌아왔을 때 함께 쓴다 */
+function applyHash(h, popped){
+  RESTORING=true;
+  try{
+    /* 「뒤로」로 돌아올 때(popped)는 이미 고른 당사자·부동산을 그대로 둔다 — 단계만 돌아간다 */
+    if(!popped){
+      if(h.o&&D.subjects[+h.o]) $('pO').value=h.o; if(h.r&&D.subjects[+h.r]) $('pR').value=h.r;
+      PICKED.pO=(+$('pO').value!==ADULT); PICKED.pR=(+$('pR').value!==ADULT);
+      /* 주소에 적힌 부동산 종류는 미리 정한 이름만 받아들인다 (주소 조작 대비) */
+      var want={}; (h.pp||'').split(',').forEach(function(k){ if(PROPS.some(function(x){return x.k===k;})) want[k]=1; });
+      document.querySelectorAll('#props input[data-p]').forEach(function(cb){ var k=cb.getAttribute('data-p'); cb.checked=!!want[k]; P[k]=!!want[k]; });
+    }
+    $('q').value=h.q||'';
+    var row=(h.row!=null && h.row!=='' && D.rows[+h.row])?+h.row:-1;
+    if(row<0){ cur=-1; $('cause').value=''; }
+    search();
+    if(row>=0){
+      /* 공유 주소처럼 이미 다 고른 상태(w 없음)로 들어오면 단계 안내 없이 바로 준비서류를 보여 준다 */
+      var w=+h.w; cur=row; FLOW=(w===2)?1:(w===3)?2:3;
+      show(row,false);
+      $('results').style.display=popped?'none':$('results').style.display;
+    } else {
+      cur=-1; FLOW=0;
+      try{ document.querySelector('label[for=pO]').textContent=LAB0.pO; document.querySelector('label[for=pR]').textContent=LAB0.pR; }catch(e){}
+      $('detail').innerHTML='<div class="tip">① 위에서 등기를 고르시면 이곳에 준비서류가 나타납니다.</div>';
+      wzPaint(); setCta();
+    }
+  } finally { RESTORING=false; }
+  return row;
+}
+function readHash(){
+  LAB0.pO=document.querySelector('label[for=pO]').textContent; LAB0.pR=document.querySelector('label[for=pR]').textContent;
+  try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
+  applyHash(parseHash(), false);
+  wzPaint();
+  nav(false);   /* 지금 기록에 표시를 해 둔다(뒤로 단추가 이 페이지 안 기록인지 알 수 있게) */
+  window.addEventListener('popstate',function(){
+    var row=applyHash(parseHash(), true); nav(false);   /* 지금 기록의 주소를 지금 고른 당사자·부동산으로 맞춤 */
+    /* 돌아온 단계가 화면 위에 보이도록 */
+    wzGo(row<0?wzSec(1):FLOW===1?$('wz1'):FLOW===2?$('wz2'):$('wz3'), true);
+  });
+  /* 위 「← 뒤로」 단추 — 등기를 고른 뒤에는 한 단계씩 앞으로, 목록 화면에서는 종전처럼 이전 화면으로 */
+  window.__rdBack=function(){
+    if(cur<0) return (history.length>1)?(history.back(),false):true;
+    if(depth()>0){ history.back(); return false; }
+    /* 공유 주소로 바로 들어와 이 페이지 안 기록이 없을 때: 화면 안에서 한 단계 앞으로 */
+    var h=parseHash();
+    if(FLOW>=3) h.w='3'; else if(FLOW===2) h.w='2'; else { delete h.row; delete h.w; }
+    var row=applyHash(h, true); nav(false);
+    wzGo(row<0?wzSec(1):FLOW===1?$('wz1'):$('wz2'), true);
+    return false;
+  };
+}
+/* 2026-12-23 상담 상자 ①칸에 옮길 글 — 지금 고른 등기·당사자·부동산과 화면에 나온 준비서류 (홈페이지 11-16 판 cbSummary 를 새 화면 짜임(①~⑤ 접는 칸)에 맞춤) */
 window.cbSummary=function(){
-  function tx(el){ return el?(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim():''; }
-  function selText(id){ var s=document.getElementById(id); return (s&&s.selectedIndex>=0&&s.value!=='')?tx(s.options[s.selectedIndex]):''; }
-  function item(li){
-    var ck=li.querySelector('input.ck,input.ckg'); if(ck && !ck.checked) return '';
-    var c=li.cloneNode(true); [].forEach.call(c.querySelectorAll('.issue,a,input,.bub,details'),function(x){x.remove();});
-    return (c.textContent||'').replace(/\s+/g,' ').trim();
-  }
-  var d=document.getElementById('detail'), out=['보신 페이지: 등기신청 준비서류 찾기'];
-  var pk=d&&d.querySelector('.picked');
-  var cause=pk?((pk.innerText||pk.textContent||'').split('\n')[0].replace(/\s+/g,' ').trim()):selText('cause');
-  out.push('고른 등기: '+(cause||'(아직 고르지 않음)'));
-  var o=selText('pO'), r=selText('pR'); if(o||r) out.push('등기의무자: '+(o||'-')+' / 등기권리자: '+(r||'-'));
-  var props=[].map.call(document.querySelectorAll('#props input:checked'),function(i){ var b=i.parentNode.querySelector('b'); return tx(b||i.parentNode); });
-  out.push('부동산 종류: '+(props.length?props.join(', '):'(고르지 않음)'));
-  if(d && pk){
-    var docs=[];
-    [].forEach.call(d.querySelectorAll('section.sec'),function(sec){
-      var hd=sec.querySelector('.hd'); var h=hd?(hd.innerText||hd.textContent||'').split('\n')[0].replace(/\s+/g,' ').trim():'';
-      if(!h || /법무사 사무소가 준비/.test(h)) return;
-      var items=[];
-      [].forEach.call(sec.querySelectorAll('ol.docs'),function(ol){ if(ol.closest('details')||ol.closest('#gres')) return; [].forEach.call(ol.children,function(li){ var s=item(li); if(s) items.push(s); }); });
-      if(items.length) docs.push('· '+h+': '+items.slice(0,6).join(' / ')+(items.length>6?' 외 '+(items.length-6)+'건':''));
+  var out=['보신 페이지: 등기신청 준비서류 찾기'];
+  if(!D) return out.join('\n');
+  var r=cur>=0?D.rows[cur]:null;
+  out.push('고른 등기: '+(r?rowTitle():'(아직 고르지 않음)'));
+  var on=D.subjects[+$('pO').value], rn=D.subjects[+$('pR').value];
+  if(r){ var RO=roleOf(r); out.push((/없습니다/.test(RO[1])?'':RO[0]+': '+(on?on.n:'-')+' / ')+RO[2]+': '+(rn?rn.n:'-')); }
+  else out.push('등기의무자: '+(on?on.n:'-')+' / 등기권리자: '+(rn?rn.n:'-'));
+  var pp=PROPS.filter(function(x){return P[x.k];}).map(function(x){return x.l;});
+  out.push('부동산 종류: '+(pp.length?pp.join(', '):'(고르지 않음)'));
+  if(r && FLOW>=3){
+    function lt(li){ var x=li.cloneNode(true); x.querySelectorAll('.issue,input').forEach(function(e){ e.remove(); }); return (x.textContent||'').replace(/\s+/g,' ').trim(); }
+    var docs=[], ck=[];
+    $('detail').querySelectorAll('details.sec').forEach(function(d){
+      var st=d.querySelector('.st'), t=st?st.textContent.replace(/\s+/g,' ').trim():'';
+      var items=[]; d.querySelectorAll('.bd ol.docs > li').forEach(function(li){ if(li.closest('details.more')||li.closest('.chosen')||li.closest('.gambox')) return; items.push(lt(li)); });
+      d.querySelectorAll('.chosen li').forEach(function(li){ ck.push(lt(li)); });
+      if(!t || /법무사 사무소가 준비/.test(t) || !items.length) return;
+      docs.push('· '+t+': '+items.slice(0,6).join(' / ')+(items.length>6?' 외 '+(items.length-6)+'건':''));
     });
     if(docs.length){ out.push(''); out.push('화면에 나온 준비서류'); out=out.concat(docs); }
-    var ck=[].map.call(d.querySelectorAll('input.ck:checked,input.ckg:checked'),function(i){ var l=i.closest('label'); var c=l?l.cloneNode(true):null; if(c) [].forEach.call(c.querySelectorAll('.issue,a,input'),function(x){x.remove();}); return c?(c.textContent||'').replace(/\s+/g,' ').trim():''; }).filter(Boolean);
-    if(ck.length) out.push('해당한다고 표시한 사정: '+ck.join(' / '));
+    if(ck.length) out.push('해당한다고 체크한 서류: '+ck.slice(0,12).join(' / ')+(ck.length>12?' 외 '+(ck.length-12)+'건':''));
   }
   return out.join('\n');
 };
+/* 인쇄: 본목록과 「체크하신 서류」만 나오고, 접힌 목록(해당하는 경우·감면 전체)은 나오지 않음 — 화면 CSS @media print 참고 */
+window.__REGDOCS_START=start;
+})();
+</script>
+<script>/* 2026-12-23 자료 주소 번호 — 자료를 새로 올릴 때 이 번호와 tools-calculator.html 안 3곳의 번호를 함께 바꾼다 */
+fetch('regdocs-data.json?v=20261224').then(function(r){if(!r.ok)throw r.status;return r.json();}).then(__REGDOCS_START).catch(function(){document.getElementById('detail').innerHTML=(location.protocol==='file:')?'<div class="warn"><span class="wt">이 파일은 홈페이지에 올리는 용도입니다</span>컴퓨터에서 바로 여실 때는 「sanlaw_등기원인별_준비서류_검색_로컬.html」 파일을 열어 주세요.</div>':'<div class="warn"><span class="wt">자료를 불러오지 못했습니다</span>잠시 뒤 다시 열어 주세요. 계속 열리지 않으면 상담 창구로 알려 주시기 바랍니다.</div>';});</script>
+<script>
+/* 2026-12-23 용어 풍선 — PC: 마우스를 올리면 · 휴대폰: 누르면 · 키보드: Tab 으로 가서 Enter(또는 Space), ESC 로 닫기.
+   풍선 하나를 모든 줄이 함께 쓴다(화면이 새로 그려져도 됨). 인쇄할 때는 용어 뒤에 (풀이)로 펼쳐진다(CSS). */
+(function(){
+  var bub=null, curT=null;
+  function box(){ if(!bub){ bub=document.createElement('div'); bub.id='termBub'; bub.setAttribute('role','tooltip'); bub.hidden=true; document.documentElement.appendChild(bub); } return bub; }
+  function show(t){
+    var b=box(); curT=t; document.querySelectorAll('.term.on').forEach(function(x){ if(x!==t) x.classList.remove('on'); }); t.classList.add('on');
+    b.innerHTML='<b></b> — <span></span>'; b.firstChild.textContent=t.textContent; b.lastChild.textContent=t.getAttribute('data-g')||''; b.hidden=false;
+    var r=t.getBoundingClientRect(), vw=document.documentElement.clientWidth, vh=window.innerHeight, w=b.offsetWidth, h=b.offsetHeight;
+    var x=Math.max(8,Math.min(r.left,vw-w-8)), y=r.top-h-8; if(y<8) y=r.bottom+8; if(y+h>vh-4) y=Math.max(8,vh-h-4);
+    b.style.left=x+'px'; b.style.top=y+'px';
+  }
+  function hide(){ if(bub) bub.hidden=true; if(curT) curT.classList.remove('on'); curT=null; }
+  function term(e){ return e.target&&e.target.closest?e.target.closest('.term[data-g]'):null; }
+  document.addEventListener('pointerover',function(e){ if(e.pointerType!=='mouse') return; var t=term(e); if(t) show(t); });
+  document.addEventListener('pointerout',function(e){ if(e.pointerType!=='mouse') return; var t=term(e); if(t && !(e.relatedTarget&&t.contains(e.relatedTarget))) hide(); });
+  document.addEventListener('click',function(e){ var t=term(e);
+    if(t){ e.preventDefault(); e.stopPropagation(); if(curT===t && !bub.hidden && e.pointerType!=='mouse' && e.detail) hide(); else show(t); return; }   /* 체크칸 이름 안의 용어를 눌러도 체크되지 않게 */
+    hide(); },true);
+  document.addEventListener('keydown',function(e){ var t=term(e);
+    if(e.key==='Escape'){ hide(); return; }
+    if(t && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); if(curT===t && !bub.hidden) hide(); else show(t); } });
+  document.addEventListener('focusin',function(e){ var t=term(e); var kb=false; try{ kb=!!(t&&t.matches(':focus-visible')); }catch(x){ kb=!!t; } if(kb) show(t); else if(!t && curT) hide(); });   /* 키보드로 왔을 때만(누를 때는 click 이 맡음) */
+  window.addEventListener('scroll',function(){ if(curT) hide(); },{passive:true});
+  window.addEventListener('resize',hide);
+})();
 </script>
 <script>
 /* 2026-11-16 메일 단추 — PC에 메일 프로그램이 연결되어 있지 않으면 mailto 링크가 크롬 첫 화면만 여는 일이 많다.
