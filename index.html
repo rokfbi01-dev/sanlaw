@@ -1771,11 +1771,11 @@ var BOHUN=[
     {t:"이미 받은 보훈급여금을 돌려내라고 해요 (환수·반환 면제)",r:false},
     {t:"전과 때문에 유공자에서 제외됐어요 (적용 배제·다시 등록)",r:false}]},
  {n:4,t:"공무원·군인 재해보상",d:"요양·장해·순직 — 행정심판이 아니라 심사청구로 다툽니다",items:[
-    {t:"일하다 다쳤는데 공무상 요양이 승인되지 않았어요 (심사청구)",r:false},
-    {t:"출퇴근길 사고도 공무상 부상인가요",r:false},
-    {t:"공무원 장해급여 등급이 낮게 나왔어요 (심사청구)",r:false},
-    {t:"공무원 가족의 순직이 인정되지 않았어요 (순직유족급여 심사청구)",r:false},
-    {t:"군인 장애보상금·상이연금이 거절됐어요 (심사청구)",r:false}]}
+    {t:"일하다 다쳤는데 공무상 요양이 승인되지 않았어요 (심사청구)",u:"보4-1_공무상요양_불승인_심사청구.html"},
+    {t:"출퇴근길 사고도 공무상 부상인가요",u:"보4-2_출퇴근사고_공무상부상.html"},
+    {t:"공무원 장해급여 등급이 낮게 나왔어요 (심사청구)",u:"보4-3_공무원_장해급여_등급.html"},
+    {t:"공무원 가족의 순직이 인정되지 않았어요 (순직유족급여 심사청구)",u:"보4-4_공무원_순직유족급여_불인정.html"},
+    {t:"군인 장애보상금·상이연금이 거절됐어요 (심사청구)",u:"보4-5_군인_장애보상금_상이연금.html"}]}
 ];
 /* 2026-12-22 집·땅 인허가 */
 var INHEOGA=[
@@ -2278,7 +2278,7 @@ window.SANLAW_BIZ=BIZ;window.SANLAW_CATMAP=CATMAP;
   var mount = ui.getElementById('sanSearch');
   if (!mount || mount.getAttribute('data-ready')) return;
   mount.setAttribute('data-ready', '1');
-  var VER = '2026122305';
+  var VER = '2026122401';
   var GATE = mount.getAttribute('data-gate');
 
   /* ── 모양 (페이지에 한 번만) ── */
@@ -3117,6 +3117,8 @@ window.SANLAW_BIZ=BIZ;window.SANLAW_CATMAP=CATMAP;
         <form action="/api/consult" method="POST" enctype="multipart/form-data" id="consultForm" onsubmit="markConsultUnlock()">
           <input type="hidden" name="_subject" value="[홈페이지] 상담 문의">
           <input type="hidden" name="감지된분야" id="detectedField" value="">
+          <input type="hidden" name="_ms" id="consultMs" value="">
+          <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
           <input name="성함" type="text" placeholder="이름 *" required style="width:100%;padding:11px 14px;margin-bottom:8px;font-size:15.5px;border:1.5px solid #cfc2a8;border-radius:8px;box-sizing:border-box;outline:none;">
           <input name="연락처" type="tel" placeholder="연락처 (휴대폰) *" required style="width:100%;padding:11px 14px;margin-bottom:8px;font-size:15.5px;border:1.5px solid #cfc2a8;border-radius:8px;box-sizing:border-box;outline:none;">
           <input name="email" type="email" placeholder="이메일 (회신용) *" required style="width:100%;padding:11px 14px;margin-bottom:8px;font-size:15.5px;border:1.5px solid #cfc2a8;border-radius:8px;box-sizing:border-box;outline:none;">
@@ -3271,6 +3273,7 @@ window.SANLAW_BIZ=BIZ;window.SANLAW_CATMAP=CATMAP;
   // 이 폼으로 상담을 신청하면, 이후 12시간 동안은 계산기 페이지에서 상담폼이 다시 뜨지 않고 바로 계산기를 사용할 수 있습니다.
   function markConsultUnlock(){
     try{ localStorage.setItem('sanlaw_calc_unlock', String(Date.now())); }catch(e){}
+    try{ document.getElementById('consultMs').value=String(Math.round(performance.now())); }catch(e){} // 2026-12-24 — 화면을 연 뒤 보낼 때까지 걸린 시간(자동 등록 프로그램 확인용)
     return true; // 정상 제출(폼 액션)은 그대로 진행
   }
 
