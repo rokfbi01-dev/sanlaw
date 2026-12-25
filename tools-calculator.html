@@ -1537,10 +1537,11 @@ tr.pl-row td:last-child{min-width:220px;}
       <div class="note" style="border-left:3px solid var(--seal);">▸ <b>과세표준은 「분할받아 단독소유하게 된 그 부동산 전체의 시가표준액」</b>입니다(지방세법 시행령 <b>§29의2</b>, 2017.12.29. 개정으로 명확화). <b>취득 지분가액이 아닙니다.</b> <span class="tag A">A</span><br>· <b>본인 종전 지분 상당액까지</b>는 §15①4호 특례 <b>0.3%</b>, <b>이를 초과하는 부분</b>은 §11①5호 괄호에서 제외되어 <b>일반 유상승계취득</b> 세율이 적용됩니다.</div>
       <div class="line"><span class="lbl">분할 유형</span><div class="radios" onchange="calcPartition()">
         <label><input type="radio" name="pt_kind" value="share" checked> 공유물 분할 / 공유권 해소 지분이전 (§11①5호)</label>
-        <label><input type="radio" name="pt_kind" value="joint"> 합유물·총유물 분할 (§11①6호)</label></div></div>
+        <label><input type="radio" name="pt_kind" value="joint"> 합유물 분할 (§11①6호·§15①4호)</label>
+        <label><input type="radio" name="pt_kind" value="total"> 총유물 분할 — 종중·교회 등 (§11①6호)</label></div></div>
       <div class="line"><span class="lbl">취득 부동산 전체<br>시가표준액(원)</span><input type="number" class="amt" id="pt_price" placeholder="0" oninput="calcPartition()"><span class="hint">토지 공시지가·주택 공시가격 기준 · 분할받아 단독소유하는 부동산 <b>전체</b> 가액 (시행령 §29의2)</span></div>
       <div class="line"><span class="lbl">본인 종전 지분<br>상당액(원)</span><input type="number" class="amt" id="pt_ownShare" placeholder="0" oninput="calcPartition()"><span class="hint">전체 공유물 가액 × 본인 종전 지분율. 이를 <b>초과</b>하면 유상승계 <span class="tag chk">확인필요</span></span></div>
-      <div class="line" id="pt_excessWarn" style="display:none;border-top:1px dashed var(--line);padding-top:8px;"><span class="hint" style="color:var(--seal);line-height:1.55;">▸ <b>본인 지분 초과분이 발생했습니다.</b> §11①5호 괄호(<i>등기부등본상 본인 지분을 초과하는 부분의 경우에는 제외한다</i>)에 따라 초과분은 특례 대상이 <b>아니며 일반 유상승계취득</b>으로 과세됩니다. 주택 유상세율의 구간 판정 기준은 <b>[확인필요]</b>이므로 관할청 확인 후 필요시 직접 입력하십시오.</span></div>
+      <div class="line" id="pt_excessWarn" style="display:none;border-top:1px dashed var(--line);padding-top:8px;"><span class="hint" style="color:var(--seal);line-height:1.55;">▸ <b>본인 지분 초과분이 발생했습니다.</b> §11①5호 괄호(<i>등기부등본상 본인 지분을 초과하는 부분의 경우에는 제외한다</i>)에 따라 초과분은 특례 대상이 <b>아니며 일반 유상승계취득</b>으로 과세됩니다. 주택 유상세율의 구간은 지분이 아니라 <b>주택 전체의 취득당시가액</b>으로 정합니다(지방세법 §11①8호).</span></div>
       <div class="line"><span class="lbl">부동산 개수</span><div class="stepper"><button onclick="step('pt_cntEstate',-1,calcPartition)">−</button><input type="number" id="pt_cntEstate" value="1" min="1" oninput="calcPartition()"><button onclick="step('pt_cntEstate',1,calcPartition)">+</button></div></div>
       <div class="line"><span class="lbl">등기권리자</span><div class="stepper"><button onclick="step('pt_cntOwner',-1,calcPartition)">−</button><input type="number" id="pt_cntOwner" value="1" min="1" oninput="calcPartition()"><button onclick="step('pt_cntOwner',1,calcPartition)">+</button></div><span class="hint">보수기준 <b>§2②4호</b> — 당사자·이해관계인 <b>5인 이상</b> 판정용 (아래 「당사자 다수 가산」과 연동)</span></div>
       <div class="line"><span class="lbl">등기의무자</span><div class="stepper"><button onclick="step('pt_cntObl',-1,function(){oblSync('pt_');calcPartition();})">−</button><input type="number" id="pt_cntObl" value="1" min="1" oninput="oblSync('pt_');calcPartition()"><button onclick="step('pt_cntObl',1,function(){oblSync('pt_');calcPartition();})">+</button></div><span class="hint">지분을 <b>여러 명이 함께</b> 넘기면 넘기는 분(지분을 넘겨주는 공유자) 수 — 준비서류(<b>각자 준비</b>)·「당사자 다수 가산」·「확인서면 대상 인원」에 함께 반영 <span class="law" title="법무사보수기준 제2조제2항제4호·제10조제3항(당사자 5인 이상 가산) · 제10조제5항(확인서면 대상 인원 1인 초과 시 1인마다 30,000원) · 부동산등기규칙 제46조제1항제8호(자격자대리인의 등기의무자 확인) — 등기의무자가 여럿이면 각자 확인">보수기준 §10③⑤ · 규칙 §46①8호</span></span></div>
@@ -1576,7 +1577,7 @@ tr.pl-row td:last-child{min-width:220px;}
       <div class="note" style="border-left:3px solid var(--seal);">▸ <b>공유물을 공유지분율에 따라 분할하여 이전등기를 하는 경우에는 국민주택채권을 사지 않습니다</b> <span class="law" title="주택도시기금법 시행령 [별표] 부표 15호 가목 (나) — 「공유물을 공유지분율에 따라 분할하여 이전등기를 하는 경우와 신탁 또는 신탁종료에 따라 수탁자 또는 위탁자에게 소유권이전등기를 하는 경우는 제외한다」(2026-11-19 국가법령정보센터 확인)">별표 부표 15호 가목 (나)</span> <span class="tag A">A</span>.<br>· <b>지분율보다 더 많이 가져가는 부분</b>이 있으면 <b>그 넘는 부분만</b> 채권을 삽니다 <span class="law" title="2026년 국민주택채권 업무편람(국토교통부·주택도시기금, 2026.6.) 70쪽 사례 45 — 공유물을 공유지분율에 따라 분할하는 것이 아닌 소유권 이전에 해당, 본인지분의 초과분에 대해서만 채권매입">업무편람 70쪽</span> <span class="tag A">A</span>. 요율은 「유상취득」 요율입니다. 아래에서 「지분을 넘는 부분」을 고르고, <b>넘는 부분의 시가표준액</b>만 넣으십시오 <span class="law" title="법제처 찾기쉬운 생활법령정보 「공유물 분할에 의한 소유권 이전등기」(2026.10.15. 기준) — 공유지분을 초과해 분할하는 경우에는 그 초과된 면적에 대해 유상취득에 해당하는 국민주택채권을 매입해야 합니다.">생활법령정보</span> <span class="tag B">B</span></div>
       <div class="line"><span class="lbl">매입 요율</span><div class="radios" onchange="calcBondPartition()">
         <label><input type="radio" name="pt_bondKind" value="none" checked> 지분율대로 분할 — 매입 제외</label>
-        <label><input type="radio" name="pt_bondKind" value="paid"> 지분을 넘는 부분 — 유상 소유권이전 요율(주택13~31 등)</label></div></div>
+        <label><input type="radio" name="pt_bondKind" value="paid"> 지분을 넘는 부분·합유물·총유물 — 유상 소유권이전 요율(주택13~31 등)</label></div></div>
       <div class="line"><span class="lbl" id="pt_bondStdLbl">시가표준액(원)</span><input type="number" class="amt" id="pt_bondStd" placeholder="0" oninput="calcBondPartition()"><span class="hint">토지 공시지가·주택 공시가격 · 부동산마다 개별 산정 <span id="pt_bondPct" class="hint"></span></span></div>
       <div class="line" id="pt_bldgLine" style="display:none;"><span class="lbl">건물분 시가표준액(원)</span><input type="number" class="amt" id="pt_bondStdBldg" placeholder="0" oninput="calcBondPartition()"><span class="hint">상가 등 <b>주택이 아닌 건물</b>이 있을 때만 넣으십시오. 위 칸에는 <b>땅(부속토지)</b> 금액을 넣습니다 <span class="law" title="2026년 국민주택채권 업무편람(국토교통부·주택도시기금, 2026.6.) 56쪽 — 주택 및 토지외의 부동산은 주택외의 토지에 정착된 건축물만을 뜻하며, 부속토지는 「토지」 구간 적용 / 68쪽 사례 38 — (부속토지 개별공시지가 산정액 × 토지 구간 매입율) + (건물 시가표준액 × 주택및토지외의 부동산 구간 매입율)">업무편람</span> <span class="tag A">A</span> <span id="pt_bondPctBldg" class="hint"></span></span></div>
       <div class="line"><span class="lbl">지역</span><div class="radios"><label><input type="radio" name="pt_region" value="metro" checked onchange="calcBondPartition()"> 특별시·광역시</label><label><input type="radio" name="pt_region" value="other" onchange="calcBondPartition()"> 기타지역</label></div></div>
@@ -1596,7 +1597,7 @@ tr.pl-row td:last-child{min-width:220px;}
         · <b>과세표준</b> — 지방세법 시행령 <b>§29의2</b>: §15①4호를 적용할 때 공유물을 분할한 후 분할된 부동산에 대한 <b>단독 소유권을 취득하는 경우의 과세표준은 단독 소유권을 취득한 그 「분할된 부동산 전체」의 시가표준액</b>으로 한다. (2017.12.29. 대통령령 제28524호로 명확화)<br>
         · <b>취득세</b> — §11①5호(공유물의 분할 또는 「부동산 실권리자명의 등기에 관한 법률」 §2조1호나목의 <b>공유권 해소를 위한 지분이전</b>으로 인한 취득. <b>등기부등본상 본인 지분을 초과하는 부분은 제외</b>): 2.3%<br>
         &nbsp;&nbsp;→ <b>§15①4호</b> 세율특례: 2.3% − 중과기준세율 2% = <b>0.3%</b><br>
-        &nbsp;&nbsp;→ §11①6호(합유물·총유물의 분할) 2.3%도 §15①4호 적용 시 동일하게 0.3%<br>
+        &nbsp;&nbsp;→ <b>합유물</b>의 분할(§11①6호 2.3%)도 §15①4호에 따라 0.3% · <b>총유물</b>의 분할은 §15①4호에 들어 있지 않아 2.3% 그대로(지방교육세 0.06%·농특세 0.2%)<br>
         · <b>지방교육세</b> — §151①1호: (2.3% − 2%) × 20% = <b>0.06%</b><br>
         · <b>농특세 = 0</b> —<br>
         &nbsp;&nbsp;① <b>감면분</b>: 농특세법 <b>§4 8호</b>(「지방세법」에 따른 <b>형식적인 소유권의 취득</b>… 에 대한 취득세의 감면으로서 대통령령으로 정하는 것) + <b>시행령 §4④</b>가 「지방세법 <b>§15①1호부터 4호까지</b>, 7호에 따른 감면」을 명시 → <b>비과세</b><br>
@@ -1728,7 +1729,7 @@ tr.pl-row td:last-child{min-width:220px;}
         · <b>과세표준</b> — 지방세법 시행령 <b>§29의2</b>: §15①4호를 적용할 때 공유물을 분할한 후 분할된 부동산에 대한 <b>단독 소유권을 취득하는 경우의 과세표준은 단독 소유권을 취득한 그 「분할된 부동산 전체」의 시가표준액</b>으로 한다. (2017.12.29. 대통령령 제28524호로 명확화)<br>
         · <b>취득세</b> — §11①5호(공유물의 분할 또는 「부동산 실권리자명의 등기에 관한 법률」 §2조1호나목의 <b>공유권 해소를 위한 지분이전</b>으로 인한 취득. <b>등기부등본상 본인 지분을 초과하는 부분은 제외</b>): 2.3%<br>
         &nbsp;&nbsp;→ <b>§15①4호</b> 세율특례: 2.3% − 중과기준세율 2% = <b>0.3%</b><br>
-        &nbsp;&nbsp;→ §11①6호(합유물·총유물의 분할) 2.3%도 §15①4호 적용 시 동일하게 0.3%<br>
+        &nbsp;&nbsp;→ <b>합유물</b>의 분할(§11①6호 2.3%)도 §15①4호에 따라 0.3% · <b>총유물</b>의 분할은 §15①4호에 들어 있지 않아 2.3% 그대로(지방교육세 0.06%·농특세 0.2%)<br>
         · <b>지방교육세</b> — §151①1호: (2.3% − 2%) × 20% = <b>0.06%</b><br>
         · <b>농특세 = 0</b> —<br>
         &nbsp;&nbsp;① <b>감면분</b>: 농특세법 <b>§4 8호</b>(「지방세법」에 따른 <b>형식적인 소유권의 취득</b>… 에 대한 취득세의 감면으로서 대통령령으로 정하는 것) + <b>시행령 §4④</b>가 「지방세법 <b>§15①1호부터 4호까지</b>, 7호에 따른 감면」을 명시 → <b>비과세</b><br>
@@ -7990,14 +7991,14 @@ function renderDocsSintak(){
 }
 function renderDocsMarital(){
   const box=document.getElementById('mr_docsBox'); if(!box)return;
-  /* 2026-11-19 신청 내용별 안내·서류 — 부부재산약정등기규칙 §3(처음)·§4(변경)·§5(소멸) [A] */
+  /* 2026-11-19 신청 내용별 안내·서류 — 부부재산약정등기규칙 §4(처음)·§5(변경)·§6(소멸) [A] */
   const k=(typeof mrK==='function')?mrK():'new', C=(typeof mrCourt==='function')?mrCourt():null;
   const GUIDE={
-    new:'<b>혼인신고 전에</b> 약정자 <b>두 분이 함께</b> 신청합니다(비송사건절차법 §70). 혼인신고 전까지 등기하지 않으면 약정 내용을 <b>부부의 승계인이나 제3자에게 주장할 수 없고</b>(민법 §829④), 신청할 때 <b>혼인신고를 하지 않았다는 증명서면</b>을 내야 하므로(부부재산약정등기규칙 §3 3호) 혼인신고 뒤에는 이 등기를 할 수 없습니다. 신청할 곳은 <b>남편이 될 사람의 주소지</b>를 관할하는 지방법원·지원 또는 등기소입니다(비송사건절차법 §68). 등기한 약정은 혼인 중 바꿀 수 없는 것이 원칙이고, 정당한 사유가 있으면 가정법원의 허가를 받아 바꿀 수 있습니다(민법 §829②) — 위 「신청 내용」에서 고르십시오.',
-    who:'주소·이름 등 <b>약정자의 표시</b>가 바뀌면 약정자 <b>두 분이 함께</b> 변경등기를 신청합니다(비송사건절차법 §70). 약정 내용을 바꾸는 것이 아니므로 가정법원 허가는 필요 없습니다. 등기관은 종전 표시를 지우고 바뀐 뒤의 표시 전부를 새 번호로 다시 기록합니다(부부재산약정등기규칙 §4②, 『등기기록례집』 기록례 914). 신청할 곳은 약정등기 기록이 있는 등기소(비송사건절차법 §68)입니다.',
-    chg:'혼인 중에는 약정을 바꿀 수 없는 것이 원칙이고, <b>정당한 사유</b>가 있으면 가정법원의 <b>허가</b>를 받아 바꿀 수 있습니다(민법 §829②). 허가 심판은 <b>부부 두 분이 함께</b> 청구하는 라류 가사비송 사건입니다(가사소송규칙 §60, 가사소송법 §2①2호가목7)). 관할은 가사소송법 §44①3호의 가정법원입니다. 허가 심판에는 이해관계인이 즉시항고할 수 있어(가사소송규칙 §61) <b>확정되어야 효력</b>이 생깁니다(가사소송법 §40 단서). 확정 뒤 <b>허가 심판 등본</b>을 붙여 두 분이 함께 변경등기를 신청하면(부부재산약정등기규칙 §4①, 비송사건절차법 §70), 등기관이 바뀐 뒤의 약정 내용 전부를 새 번호로 다시 기록합니다(같은 규칙 §4②, 기록례 915).',
-    mgr:'약정에 따라 한쪽이 다른 쪽의 재산을 관리하다가 <b>부적당한 관리로 재산을 위태롭게</b> 하면, 다른 한쪽은 자기가 관리하겠다고 가정법원에 청구할 수 있고 그 재산이 공유이면 <b>분할</b>을 청구할 수 있습니다(민법 §829③ — 마류 가사비송, 가사소송법 §2①2호나목2)). 약정에서 정한 방법으로 관리자를 바꾸는 경우도 있습니다. 어느 경우든 그 <b>등기를 하지 않으면</b> 부부의 승계인이나 제3자에게 주장할 수 없습니다(민법 §829⑤). 변경등기에는 그 <b>재판의 등본</b>이나 이에 관한 <b>약정서</b>를 붙입니다(부부재산약정등기규칙 §4①).',
-    end:'부부 한쪽이 <b>사망</b>하면 <b>남은 배우자 혼자</b> 소멸등기를 신청합니다(비송사건절차법 §70 단서). 이혼 등 다른 사유일 때는 두 분이 함께 신청합니다(같은 조 본문, 『등기기록례집』 기록례 916). 사유를 증명하는 서면을 붙이면(부부재산약정등기규칙 §5①) 등기관이 약정자 표시를 지우고 <b>등기기록을 폐쇄</b>합니다(같은 조 ②).'
+    new:'<b>혼인신고 전에</b> 약정자 <b>두 분이 함께</b> 신청합니다(비송사건절차법 §70). 혼인신고 전까지 등기하지 않으면 약정 내용을 <b>부부의 승계인이나 제3자에게 주장할 수 없고</b>(민법 §829④), 신청할 때 <b>혼인신고를 하지 않았다는 증명서면</b>을 내야 하므로(부부재산약정등기규칙 §4 3호) 혼인신고 뒤에는 이 등기를 할 수 없습니다. 신청할 곳은 <b>남편이 될 사람의 주소지</b>를 관할하는 지방법원·지원 또는 등기소입니다(비송사건절차법 §68). 등기한 약정은 혼인 중 바꿀 수 없는 것이 원칙이고, 정당한 사유가 있으면 가정법원의 허가를 받아 바꿀 수 있습니다(민법 §829②) — 위 「신청 내용」에서 고르십시오.',
+    who:'주소·이름 등 <b>약정자의 표시</b>가 바뀌면 약정자 <b>두 분이 함께</b> 변경등기를 신청합니다(비송사건절차법 §70). 약정 내용을 바꾸는 것이 아니므로 가정법원 허가는 필요 없습니다. 등기관은 종전 표시를 지우고 바뀐 뒤의 표시 전부를 새 번호로 다시 기록합니다(부부재산약정등기규칙 §5②, 『등기기록례집』 기록례 914). 신청할 곳은 약정등기 기록이 있는 등기소(비송사건절차법 §68)입니다.',
+    chg:'혼인 중에는 약정을 바꿀 수 없는 것이 원칙이고, <b>정당한 사유</b>가 있으면 가정법원의 <b>허가</b>를 받아 바꿀 수 있습니다(민법 §829②). 허가 심판은 <b>부부 두 분이 함께</b> 청구하는 라류 가사비송 사건입니다(가사소송규칙 §60, 가사소송법 §2①2호가목7)). 관할은 가사소송법 §44①3호의 가정법원입니다. 허가 심판에는 이해관계인이 즉시항고할 수 있어(가사소송규칙 §61) <b>확정되어야 효력</b>이 생깁니다(가사소송법 §40 단서). 확정 뒤 <b>허가 심판 등본</b>을 붙여 두 분이 함께 변경등기를 신청하면(부부재산약정등기규칙 §5①, 비송사건절차법 §70), 등기관이 바뀐 뒤의 약정 내용 전부를 새 번호로 다시 기록합니다(같은 규칙 §5②, 기록례 915).',
+    mgr:'약정에 따라 한쪽이 다른 쪽의 재산을 관리하다가 <b>부적당한 관리로 재산을 위태롭게</b> 하면, 다른 한쪽은 자기가 관리하겠다고 가정법원에 청구할 수 있고 그 재산이 공유이면 <b>분할</b>을 청구할 수 있습니다(민법 §829③ — 마류 가사비송, 가사소송법 §2①2호나목2)). 약정에서 정한 방법으로 관리자를 바꾸는 경우도 있습니다. 어느 경우든 그 <b>등기를 하지 않으면</b> 부부의 승계인이나 제3자에게 주장할 수 없습니다(민법 §829⑤). 변경등기에는 그 <b>재판의 등본</b>이나 이에 관한 <b>약정서</b>를 붙입니다(부부재산약정등기규칙 §5①).',
+    end:'부부 한쪽이 <b>사망</b>하면 <b>남은 배우자 혼자</b> 소멸등기를 신청합니다(비송사건절차법 §70 단서). 이혼 등 다른 사유일 때는 두 분이 함께 신청합니다(같은 조 본문, 『등기기록례집』 기록례 916). 사유를 증명하는 서면을 붙이면(부부재산약정등기규칙 §6①) 등기관이 약정자 표시를 지우고 <b>등기기록을 폐쇄</b>합니다(같은 조 ②).'
   };
   const g=document.getElementById('mr_guide'); if(g) g.innerHTML=GUIDE[k];
   const fg=document.getElementById('mr_feeGuide');
@@ -8008,7 +8009,7 @@ function renderDocsMarital(){
      +(MR_KIND[k].court?' 가정법원 심판청구서를 함께 맡기시면 <b>심판청구서 작성 보수(Ⅶ-1①)·인지·송달료</b>가 더해집니다.':'');
 
   const ID_BOTH=d3i('<b>신분증</b>, <b>도장</b>','위임장에 찍습니다','');
-  const FOREIGN='<div class="d3note">※ <b>외국인·주민등록번호가 없는 재외국민</b>은 주민등록번호 대신 <b>생년월일을 증명하는 서면</b>(여권 등)을 내고, 본국에 인감증명 제도가 없으면 신청서·위임장의 서명이 본인 것이라는 <b>본국 관공서 증명이나 공정증서</b>로 인감증명서를 갈음합니다(부부재산약정등기규칙 §2 3호·§3 2호·5호).</div>';
+  const FOREIGN='<div class="d3note">※ <b>외국인·주민등록번호가 없는 재외국민</b>은 주민등록번호 대신 <b>생년월일을 증명하는 서면</b>(여권 등)을 내고, 본국에 인감증명 제도가 없으면 신청서·위임장의 서명이 본인 것이라는 <b>본국 관공서 증명이나 공정증서</b>로 인감증명서를 갈음합니다(부부재산약정등기규칙 §3 3호·§4 2호·5호).</div>';
   const OFF_REG=[
     d3i('<b>등기신청서</b>, <b>위임장</b>','',''),
     d3i('<b>등록면허세 신고·납부</b>','영수필확인서를 받습니다. 세금은 의뢰인 부담입니다',''),
@@ -8017,7 +8018,7 @@ function renderDocsMarital(){
     ['위임장','사무소 작성 · '+(k==='end'?'신청인':'부부')+' 날인',(k==='new'?'규칙 §3 6호':'규칙 §6 · 부동산등기규칙 §46①5호 준용')],
     ['등록면허세 영수필확인서','사무소 (신고 대행)','지방세법 §28①14호'],
     ['등기신청수수료 영수필확인서','사무소','수수료규칙 §5의4③']];
-  let client=[], office=[], attach=[], note='', law='민법 §829, 비송사건절차법 §68·§70, 부부재산약정등기규칙 §2~§6';
+  let client=[], office=[], attach=[], note='', law='민법 §829, 비송사건절차법 §68·§70, 부부재산약정등기규칙 §3~§7';
 
   if(k==='new'){
     client=[
@@ -9963,27 +9964,36 @@ function calcBondPartition(){
 function calcPartition(fromEdit){
   const price=val('pt_price'), own=val('pt_ownShare');
   const house=(radio('pt_ptype')==='house');
-  const excess=Math.max(0, price-own);        // §11①5호 괄호 — 본인 지분 초과분
+  /* 2026-12-25 [A] 총유물 분할 — §15①4호 특례는 「공유물ㆍ합유물의 분할」만이라 총유물은 §11①6호 2.3% 그대로(지분이 없어 초과분도 없음) */
+  const total=(radio('pt_kind')==='total'), joint=(radio('pt_kind')==='joint');
+  const excess=total?0:Math.max(0, price-own);        // §11①5호 괄호 — 본인 지분 초과분
   const within=price-excess;                  // 지분 범위 내
   const _ew=document.getElementById('pt_excessWarn');
   if(_ew)_ew.style.display=(excess>0)?'flex':'none';
   const _tn=document.getElementById('pt_taxNote');
-  if(_tn)_tn.innerHTML='공유물분할 세금 자동 계산 — 과세표준은 <b>분할받은 부동산 「전체」의 시가표준액</b>(시행령 <b>§29의2</b>)'+
+  if(_tn)_tn.innerHTML=total?'총유물 분할 세금 자동 계산 — 취득세 특례(0.3%)는 공유물·합유물의 분할에만 있어 <b>총유물은 2.3%</b>를 그대로 냅니다'+
+    '<br>① 취득세 <b>2.3%</b>(§11①6호) · 「본인 종전 지분」 칸은 쓰지 않습니다(총유에는 지분이 없음)'+
+    '<br>② 지방교육세 <b>0.06%</b>((2.3% − 2%) × 20%, §151①1호)'+
+    '<br>③ 농어촌특별세 <b>0.2%</b>(농특세법 §5①6호, 국민주택규모 이하 주택 0)'+
+    '<br>④ 국민주택채권: 매입 제외는 「공유물」을 지분율대로 나눌 때뿐이라 총유물 분할은 <b>삽니다</b> — 위 ②에서 「지분을 넘는 부분·합유물·총유물」을 고르고 시가표준액 전체를 넣으십시오'+
+    '<br>⑤ 등기신청수수료: 부동산마다 <b>18,000(서면)·15,000(e-Form)</b>(수수료규칙 §5의2①)'
+  :'공유물분할 세금 자동 계산 — 과세표준은 <b>분할받은 부동산 「전체」의 시가표준액</b>(시행령 <b>§29의2</b>)'+
     '<br>① 취득세: 본인 지분 범위 내 <b>0.3%</b>(§11①5호 2.3% − 2%, §15①4호) · 지분을 넘는 부분은 유상승계 — 주택 <b>1~3%</b>(§11①8호) / 농지 <b>3%</b> / 그 밖 <b>4%</b>(§11①7호)'+
     '<br>② 지방교육세: 지분 내 <b>0.06%</b>((2.3% − 2%) × 20%, §151①1호) · 넘는 부분 주택 취득세의 10% / 농지 <b>0.2%</b> / 그 밖 <b>0.4%</b>'+
     '<br>③ 농어촌특별세: 지분 내 <b>0</b>(농특세법 §4 8호·시행령 §4④) · 넘는 부분 <b>0.2%</b>(국민주택규모 이하 주택 0)'+
-    '<br>④ 국민주택채권: 지분율대로 나누면 사지 않음(별표 부표 15호 가목 (나)) · 지분을 넘는 부분만 유상 구간으로 매입'+
+    (joint?'<br>④ 국민주택채권: 매입 제외는 「공유물」을 지분율대로 나눌 때뿐이라 합유물 분할은 <b>삽니다</b> — 위 ②에서 「지분을 넘는 부분·합유물·총유물」을 고르고 시가표준액 전체를 넣으십시오':'<br>④ 국민주택채권: 지분율대로 나누면 사지 않음(별표 부표 15호 가목 (나)) · 지분을 넘는 부분만 유상 구간으로 매입')+
     '<br>⑤ 등기신청수수료: 부동산마다 <b>18,000(서면)·15,000(e-Form)</b>(수수료규칙 §5의2①)'+
     (excess>0?'<br><span style="color:#b03a3a;font-weight:700;">지분 초과분 '+won(excess)+'은 유상승계취득</span>':'');
   if(!fromEdit){
     /* 지분 범위 내 — §15①4호 */
     let acq=within*0.003, edu=within*0.0006, rural=0;
     if(radio('pt_ruralKind')==='levy')rural=within*0.004;   // 감면분 과세로 보는 견해 선택 시
+    if(total){acq=within*0.023;rural=(house&&!chk('pt_over85'))?0:within*0.002;}
     /* 지분 초과분 — 일반 유상승계취득 */
     let rateX=0;
     if(excess>0){
       const farm=(radio('pt_ptype')==='farm');   /* 2026-12-16 농지 추가 — 초과분 유상승계: 농지 §11①7호가목 3% */
-      rateX=house?houseBaseRate(price):(farm?0.03:0.04);   // 주택 유상세율 구간판정 기준 [확인필요] — 전체가액 기준
+      rateX=house?houseBaseRate(price):(farm?0.03:0.04);   // 주택 유상세율 구간 — 전체 주택의 취득당시가액 기준(§11①8호)
       acq+=excess*rateX;
       edu+=house?(excess*rateX*0.1):(excess*(rateX-0.02)*0.2);        // 주택 §151①1호 취득세×10% / 그 밖 (세율−2%)×20%: 농지 0.2%·주택외 0.4%
       rural+=(house&&!chk('pt_over85'))?0:excess*0.002;    // §5①6호 2%×10% · 85㎡↓ 주택 §4 11호 비과세
@@ -9992,10 +10002,10 @@ function calcPartition(fromEdit){
     document.getElementById('pt_eduTax').value=taxLocal(Math.round(edu));
     document.getElementById('pt_ruralTax').value=taxLocal(Math.round(rural));
     document.getElementById('pt_acqRate').textContent=
-      '(지분내 0.3% §15①4호'+(excess>0?' + 초과분 '+(rateX*100).toFixed(2)+'% 유상승계 [확인필요]':'')+')';
+      total?'(2.3% §11①6호)':'(지분내 0.3% §15①4호'+(excess>0?' + 초과분 '+(rateX*100).toFixed(2)+'% 유상승계':'')+')';
     if(typeof gsxPost==='function') gsxPost('scene-공유물분할',{acq:'pt_acqTax',edu:'pt_eduTax',rural:'pt_ruralTax',lbl:'pt_acqRate',house:house,over85:chk('pt_over85'),base:price});
     document.getElementById('pt_ruralNote').textContent=
-      (radio('pt_ruralKind')==='levy'?'(지분내 0.4% 감면분 과세 견해':'(지분내 0 — §4 8호·시행령 §4④ 비과세')
+      total?((house&&!chk('pt_over85'))?'(0 — 국민주택규모 이하 주택)':'(0.2% — §5①6호)'):(radio('pt_ruralKind')==='levy'?'(지분내 0.4% 감면분 과세 견해':'(지분내 0 — §4 8호·시행령 §4④ 비과세')
       +(excess>0?' · 초과분 '+((house&&!chk('pt_over85'))?'0':'0.2%'):'')+')';
   }
   const bondLoss=Math.round(val('pt_bondBuy')*val('bondRate')/100);
@@ -10562,7 +10572,7 @@ function calcGadeungi(fromEdit){
 
 /* ===================== 부부재산약정등기 (신설) ===================== */
 /* 2026-11-19 신청 내용(처음·변경·소멸) 추가
-   · 변경·소멸 등기: 부부재산약정등기규칙 §4·§5, 비송사건절차법 §70, 『부동산등기기록례집』 기록례 914~916 [A]
+   · 변경·소멸 등기: 부부재산약정등기규칙 §5·§6, 비송사건절차법 §70, 『부동산등기기록례집』 기록례 914~916 [A]
    · 등록면허세 §28①14호·수수료 §5의4③은 처음 등기와 같음 [A]
    · 보수: 보수표에 부부재산약정 변경·소멸 칸이 없어 Ⅲ(2) 「후견등기기록의 변경, 기타 등기」 100,000원을 기준으로 삼음(법무사님 결정 2026-11-19)
    · 처음 약정등기(new)의 계산은 종전과 똑같다 */
@@ -13788,11 +13798,18 @@ const TY_SHACQ={buy:[30,' 6)','매매 등 그 밖의 원인 — 1,000분의 30']
 const TY_RDFIX={
   r6000:{lic:'r6000',ln:'건당 6,000 × 부동산 수 · 지방세법 §28①1호 마목(그 밖의 등기)'},
   r02:{lic:'r02',ln:'부동산 가액 또는 채권금액 × 1,000분의 2(6,000원보다 적으면 6,000) · 지방세법 §28①1호 다목·라목'},
+  r15:{lic:'r15',ln:'부동산 가액 × 1,000분의 15(6,000원보다 적으면 6,000) · 지방세법 §28①1호 나목2) — 계약 해제로 원래대로 되돌리는 이전(취득세 아님). 이름만 해제이고 다시 사고파는 것이면 「매매」 화면에서 취득세로 계산'},
   r02w:{lic:'r02',ln:'월 임대차금액 × 1,000분의 2(6,000원보다 적으면 6,000) · 지방세법 §28①1호 다목5)·라목'},
   u12:{lic:'u12',ln:'입목 1개마다 12,000 · 지방세법 §28①14호(그 밖의 등기)'},
-  sh15:{lic:'sh15'}, fa9:{lic:'fa9',ln:'건당 9,000 · 지방세법 §28①5호 나목(그 밖의 등기)'}, fa9x2:{lic:'fa9',n:2,ln:'건당 9,000 × 2건(재단목록 변경 + 재단 표시변경) · 지방세법 §28①5호 나목'},
+  sh15:{lic:'sh15'}, fa9:{lic:'fa9',ln:'건당 9,000 · 지방세법 §28①5호 나목(그 밖의 등기)'}, fa9s:{lic:'fa9',reg:'상속',ln:'건당 9,000 · 지방세법 §28①5호 나목(그 밖의 등기) — 상속으로 재단을 넘겨받는 등기의 신청수수료는 상속 금액'}, fa9x2:{lic:'fa9',n:2,ln:'건당 9,000 × 2건(재단목록 변경 + 재단 표시변경) · 지방세법 §28①5호 나목'},
   ex0:{lic:'ex0',ln:'0원 — 지방세법 §26②2호(행정구역·지번·등록번호 변경, 등기 담당 공무원의 착오 등으로 인한 단순한 표시변경·경정)'},
   acq0:{lic:'acq0',ln:'0원 — 국가·지방자치단체가 취득: 취득세 비과세(지방세법 §9①)'},
+  acqR:{lic:'acq0',ln:'0원 — 공익사업에 넘긴 땅을 환매권을 행사해 되사는 경우: 취득세 면제(지방세특례제한법 §73③, 시·군·구청에 감면 신청) · 지방교육세·농어촌특별세도 없음 · 국민주택채권은 사야 합니다(「매매」 화면의 국민주택채권 칸에서 시가표준액으로 확인)'},   /* 2026-12-25 */
+  /* 2026-12-25 저당권·근저당권 이전 — 채권을 사지 않는 원인과 수수료가 4,000원인 원인(준비서류 ④·※ 칸과 같게) */
+  mCT:{lic:'r02',ln:'채권금액 × 1,000분의 2(6,000원보다 적으면 6,000) · 지방세법 §28①1호 다목',bond:true,bondAuto:'부실금융기관의 자산을 넘겨받는 계약이전결정 — 매입 면제'},
+  mDV:{lic:'r02',ln:'채권금액 × 1,000분의 2(6,000원보다 적으면 6,000) · 지방세법 §28①1호 다목',bond:true,bondAuto:'회사분할로 새로 세워진 회사 등이 넘겨받는 등기 — 매입 면제'},
+  mHF:{lic:'r02',ln:'채권금액 × 1,000분의 2(6,000원보다 적으면 6,000) · 지방세법 §28①1호 다목',bond:true,reg:'기타',bondAuto:'한국주택금융공사가 넘겨받는 등기 — 매입 면제'},
+  mSB:{lic:'r6000',reg:'기타',ln:'건당 6,000 × 부동산 수 · 지방세법 §28①1호 마목(공동저당 대위등기)'},
   acqM:{lic:'acqM',tbLab:'넘겨받는 부동산(지분)의 과세표준',ln:'지방세법 §11①2호(무상취득)'},
   acqX:{lic:'acq',ln:'지분을 넘겨받거나 지분이 늘어나는 분은 취득세 대상입니다 — 대가를 주고받았으면 매매, 대가 없이 받았으면 증여 화면으로 계산해 직접 넣으십시오'},
   acqH:{lic:'acq',ln:'지분이 늘어난 상속인은 상속 취득세 대상입니다 — 상속 화면에서 늘어난 지분으로 계산해 직접 넣으십시오'}};
@@ -13993,7 +14010,7 @@ function calcTy(fromEdit){
   fee=pwApply('ty_',fee);
   document.getElementById('ty_feeSum').textContent=won(fee);
   /* ── 공과금 ── */
-  const reg=(r.reg||base.reg||'');
+  const reg=((fx&&fx.reg)||r.reg||base.reg||'');
   let rf=0,rn='';
   const perRe=(TYS.cat==='re'||TYS.cat==='fa'||TYS.cat==='tr')?cnt:apps;
   reg.split('+').forEach(k=>{
@@ -14008,7 +14025,8 @@ function calcTy(fromEdit){
   let eduB=0,nongB=0;
   let lv=0,ln='';
   const licAmt=r.k==='sum'?amt:amt;
-  if(lic==='r02'){lv=Math.max(6000,taxLocal(licAmt*0.002));ln=(fx&&fx.ln)||'과세표준 × 1,000분의 2(최저 6,000) · 지방세법 §28①1호';}
+  if(lic==='r15'){lv=Math.max(6000,taxLocal(licAmt*0.015));ln=fx.ln;}   /* 2026-12-25 [A] 계약 해제로 되돌리는 이전 — 등기선례 제2-729호(구 지방세법 §131①2호), 현행 §28①1호 나목2) */
+  else if(lic==='r02'){lv=Math.max(6000,taxLocal(licAmt*0.002));ln=(fx&&fx.ln)||'과세표준 × 1,000분의 2(최저 6,000) · 지방세법 §28①1호';}
   else if(lic==='ex0'||lic==='acq0'){lv=0;ln=fx.ln;}
   else if(lic==='tr0'){lv=6000*cnt;ln=fx.ln;}
   else if(lic==='r6n'){const _n=Math.max(1,val('ty_tc')||1);lv=6000*_n;ln=fx.ln.replace('× 분할 후 필지 수','× '+_n+'필지').replace('× 합병 전 필지 수','× '+_n+'필지');}
@@ -14038,6 +14056,8 @@ function calcTy(fromEdit){
   else if(lic==='shAcq'){const _r10=Math.round(fx.rate*10);lv=taxLocal(tb*_r10/10000);eduB=taxLocal(tb*(_r10-200)/10000*0.2);nongB=taxTrim(tb*0.002);ln=fx.ln;}
   else if(lic==='trAcq'){lv=taxLocal(tb*0.02);eduB=0;nongB=taxTrim(tb*0.002);ln=fx.ln;}
   else if(lic==='rman'||lic==='cman'){ln=(fx&&fx.ln)||'이 등기는 세율·과세표준을 자동 계산하지 않습니다 — 관할 시·군·구 세무과 확인 후 넣으십시오';}
+  /* 2026-12-25 [A] 권리의 설정·이전과 함께 하는 신탁등기분 — 그 밖의 등기로 부동산 1개마다 6,000원을 더한다(지방세법 §28①1호 마목). 가등기는 빼고, 저당권부 권리의 질권처럼 건당 세율인 등기도 신탁등기분은 따로 든다 */
+  if(TYS.cat==='re'&&(TYS.cause||'')==='신탁'&&/(설정|이전|본등기)$/.test(cur.name||'')&&(lic==='r02'||lic==='r6000')&&lv>0){lv+=6000*cnt;ln+=' + 신탁등기분 6,000'+(cnt>1?' × 부동산 '+cnt+'개':'')+'(같은 호 마목)';}
   const le=document.getElementById('ty_lic'),ee=document.getElementById('ty_edu');
   const ne=document.getElementById('ty_nong');
   if(!fromEdit){le.value=lv;ee.value=(lic==='acq'||lic==='acq0')?0:((lic==='acqB'||lic==='acqM'||lic==='shAcq'||lic==='trAcq')?eduB:taxLocal(lv*0.2));if(ne)ne.value=nongB;}
@@ -14106,7 +14126,7 @@ function tyDocLink(){
   const want=TYS.i+'|'+TYS.cause;
   const nz=v=>String(v||'').replace(/\s+/g,'').replace(/등기$/,'');
   const nm=v=>String(v||'').replace(/\s+/g,'').toLowerCase();       /* 홈페이지 검색과 같은 정규화 */
-  const P=window.__rdData||(window.__rdData=fetch('regdocs-data.json?v=20261224b').then(r=>{if(!r.ok)throw r.status;return r.json();}));
+  const P=window.__rdData||(window.__rdData=fetch('regdocs-data.json?v=20261225').then(r=>{if(!r.ok)throw r.status;return r.json();}));
   const paint=(href,deep,q)=>{
     box.innerHTML='<div style="margin-top:8px;padding:8px 10px;background:#eef6ee;border:1px solid #b9d8b9;border-left:4px solid #2f7d3a;border-radius:6px;">'
       +(deep?'📋 <b>'+tyEsc(t.n)+' — '+tyEsc(TYS.cause)+'</b>의 준비서류를 홈페이지에서 보실 수 있습니다. '
@@ -16103,7 +16123,7 @@ function calcConsult(kind,el){
   function nz(s){ return String(s||'').toLowerCase().replace(/\s+/g,''); }
   function load(){
     if(G) return Promise.resolve(G);
-    if(!loading) loading=fetch('regdocs-data.json?v=20261224b').then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(d){ G=d.G||[]; G.forEach(function(e){ BYA[e.a]=e; }); return G; });
+    if(!loading) loading=fetch('regdocs-data.json?v=20261225').then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(d){ G=d.G||[]; G.forEach(function(e){ BYA[e.a]=e; }); return G; });
     return loading;
   }
   function ckBuiltin(id,cls){ var cb=id&&document.getElementById(id); if(!cb) return ''; return '<label class="gsx-ck'+(cls?' '+cls:'')+'"><input type="checkbox" data-cb="'+id+'"'+(cb.checked?' checked':'')+'> 계산에 넣기</label>'; }
@@ -17228,7 +17248,7 @@ function recBuild(){
       var res=fixed(o)||resolve(o), done=[]; window.__rdFee='';
       if(res.link){ openScenario(res.link);
         /* 고른 등기에 맞는 칸(협의분할·합유물분할·담보가등기 등)을 미리 고른다 */
-        try{ if(o.k) tyPreset(res.link,{type:o.t||'',cause:o.c||'',sub:(o.n||'')+' '+(o.c||''),opt:''}); if(res.pick) res.pick.split('&').forEach(function(x){ var t=x.split('~'); if(t.length===2){ var e=document.getElementById(t[0]); [].some.call(e?e.options:[],function(op){ if(op.textContent.indexOf(t[1])===0){ tyPick(t[0],op.value); return true; } }); return; } x=x.split('='); tyPick(x[0],x[1]); }); }catch(e){}
+        try{ if(o.k) tyPreset(res.link,{type:o.t||'',cause:o.c||'',sub:(o.n||'')+' '+(o.c||''),opt:''}); if(res.pick) res.pick.split('&').forEach(function(x){ var t=x.split('~'); if(t.length===2){ var e=document.getElementById(t[0]); [].some.call(e?e.options:[],function(op){ if(op.textContent.indexOf(t[1])===0){ tyPick(t[0],op.value); return true; } }); return; } x=x.split('='); var q=document.getElementById(x[0]); if(q&&q.type==='checkbox'){ var on=(x[1]==='1'); if(q.checked!==on){ q.checked=on; q.dispatchEvent(new Event('change',{bubbles:true})); } return; } tyPick(x[0],x[1]); }); }catch(e){}
         if(res.link==='상속' && !/s_taxMode/.test(res.pick||'')) tyPick('s_taxMode','acq');
         if((res.flags||[]).indexOf('fee18')>=0) window.__rdFee='일반'; if((res.flags||[]).indexOf('fee20')>=0) window.__rdFee='상속';
         if(window.__rdFee){ try{ if(res.link==='증여') calcGift(); else if(/^유증/.test(res.link)) calcBequest(); else calcInherit(); }catch(e){} }
