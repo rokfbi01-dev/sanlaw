@@ -618,7 +618,7 @@ tr.pl-row td:last-child{min-width:220px;}
       <a href="index.html" class="qp q-c1">홈</a>
 
       <a href="tools-calculator.html" class="qp q-c3" aria-current="page">비용계산</a>
-      <a href="sanlaw_등기원인별_준비서류_검색.html" class="qp q-c6">등기신청 준비서류</a>
+      <a href="index.html#biz-docs" class="qp q-c6">등기신청 준비서류</a>
       <a href="index.html#gov-links" class="qp q-c4">유용사이트</a>
       <a href="column.html" class="qp q-c5">칼럼</a>
       <a href="index.html#location" class="qp q-c7">오시는 길</a>
@@ -18144,5 +18144,22 @@ body.sx-simple .sx-feeNote{display:block;}   /* 수임 범위·협의조정·당
 }
 </style>
 
+<script id="cd-20261225">
+/* ═══ 2026-12-25 법인 준비서류 카드(상업등기·민법법인·특수법인)의 비용 계산 딥링크 ═══
+   주소: tools-calculator.html#s=화면&e=법인종류&t=변경 종류&from=corpdocs&p=카드&c=법인&n=등기번호
+   s·e 는 이미 있는 딥링크가 처리한다. 여기서는 ① 변경 종류(t)를 골라 주고 ② 「◂ 준비서류 화면으로」 단추를 단다. */
+(function(){
+  var PAGE={'상업등기':'sanlaw_상업등기_준비서류_검색.html','민법법인':'sanlaw_민법법인_준비서류_검색.html','특수법인':'sanlaw_특수법인_준비서류_검색.html'};
+  function parse(){ var o={}; location.hash.replace(/^#/,'').split('&').forEach(function(z){ var i=z.indexOf('='); if(i>0){ try{ o[z.slice(0,i)]=decodeURIComponent(z.slice(i+1)); }catch(e){} } }); return o.from==='corpdocs'?o:null; }
+  function back(o){ var r=''; try{ r=decodeURIComponent(document.referrer||''); }catch(e){} if((r.indexOf('준비서류_검색')>=0||location.protocol==='file:')&&history.length>1){ history.back(); return; }
+    location.href=(PAGE[o.p]||PAGE['상업등기'])+'#c='+encodeURIComponent(o.c||'')+'&n='+encodeURIComponent(o.n||'')+'&k='+encodeURIComponent(o.c||''); }
+  function run(){ var o=parse(); if(!o) return;
+    try{ if(o.t){ var s=document.getElementById('cv_type'); if(s&&[].some.call(s.options,function(x){return x.value===o.t;})){ s.value=o.t; if(typeof cvTypeChange==='function') cvTypeChange(); } } }catch(e){}
+    var d=document.querySelector('.dl-note'); if(!d||d.querySelector('[data-cd]')) return;
+    if(o.t) d.insertAdjacentHTML('afterbegin','<span data-cd> 변경 종류는 <b>「'+o.t.replace(/[<>&"]/g,'')+'」</b>(으)로 골라 두었습니다. </span>');
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('data-cd','back'); b.textContent='◂ 준비서류 화면으로'; b.onclick=function(){ back(o); }; d.appendChild(b); }
+  run(); window.addEventListener('hashchange',function(){ setTimeout(run,0); });
+})();
+</script>
 </body>
 </html>
