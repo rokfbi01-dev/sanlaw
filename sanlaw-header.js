@@ -126,6 +126,26 @@
       if(t.clientHeight&&t.scrollHeight>t.clientHeight+4) t.style.height=(t.scrollHeight+6)+'px';
     });
   }
+  /* 2026-12-26 계산기의 「보던 카드로 돌아가기」 — 계산기 링크를 누른 자리를 적어 두었다가, 돌아오면 그 자리부터 보여 준다 */
+  (function(){
+    var K='sanlaw_calc_from', B='sanlaw_back_to', here=location.pathname;
+    if(/\/tools-calculator(\.html)?$/.test(here)) return;
+    document.addEventListener('click',function(e){
+      var t=(e.composedPath&&e.composedPath()[0])||e.target, a=t&&t.closest?t.closest('a[href*="tools-calculator"]'):null; if(!a) return;
+      try{ localStorage.setItem(K,JSON.stringify({p:here,y:Math.round(window.pageYOffset)})); }catch(x){}
+    },true);
+    var y=0;
+    try{
+      if(sessionStorage.getItem(B)!==here) return;
+      sessionStorage.removeItem(B);
+      var o=JSON.parse(localStorage.getItem(K)||'null'); if(o&&o.p===here) y=+o.y||0;
+    }catch(x){ return; }
+    if(!(y>0)) return;
+    var moved=false;
+    ['wheel','touchstart','keydown','mousedown'].forEach(function(n){ window.addEventListener(n,function(){ moved=true; },{passive:true,once:true}); });
+    function to(){ if(!moved) window.scrollTo({top:y,left:0,behavior:'instant'}); }
+    if(document.readyState==='complete') to(); else window.addEventListener('load',function(){ to(); setTimeout(to,300); });
+  })();
   function fit(){ feCols(); wideTables(); tallText(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fit); else fit();
   document.addEventListener('toggle',function(){ setTimeout(function(){ wideTables(); tallText(); },0); },true);

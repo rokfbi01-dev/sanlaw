@@ -2076,8 +2076,8 @@ var DEUNGGI=[
    {t:"임원 선임·변경",u:"sanlaw_임원변경등기_안내.html"},
    {t:"상호·목적변경",u:"sanlaw_상호목적변경등기_안내.html"},
    {t:"본점 관내이전",u:"sanlaw_본점이전_지점등기_안내.html"},
-   {t:"본점 관외이전",u:"sanlaw_본점이전_지점등기_안내.html"},
-   {t:"지점설치·이전",u:"sanlaw_본점이전_지점등기_안내.html"},
+   {t:"본점 관외이전",u:"sanlaw_본점이전_지점등기_안내.html",k:"far"},
+   {t:"지점설치·이전",u:"sanlaw_본점이전_지점등기_안내.html",k:"branch"},
    {t:"법인 해산·청산",u:"sanlaw_해산청산등기_안내.html"}]},
  {n:3,t:"민법·특수법인 등기",d:"사단·재단법인·학교·사회복지·의료법인·조합·전문자격사 법인",items:[
    {t:"민법·특수법인 등기는 「사단·재단법인을 세우려 해요」에 모았습니다 →",u:"#biz-bupin"}]}
@@ -2167,7 +2167,7 @@ window.SANLAW_BIZ=BIZ;window.SANLAW_CATMAP=CATMAP;
       h+='<div class="bp-items">';
       g.items.forEach(function(it){
         var tx=esc(vA(it.t)), dt=' data-t="'+esc(it.t)+'"';
-        if(it.u) h+='<a class="it'+(hl&&it.u===hl?' hl':'')+'"'+dt+' href="'+esc(it.u)+'">'+tx+'</a>';
+        if(it.u) h+='<a class="it'+(hl&&it.u===hl?' hl':'')+'"'+dt+' href="'+esc(it.u+(it.k?'?k='+it.k:''))+'">'+tx+'</a>';   /* k: 한 카드를 여러 제목으로 열 때 어느 제목인지(계산기가 맞는 화면을 여는 데 씀) */
         else h+='<span class="it soon"'+dt+' title="아직 게시 전인 사례입니다. 상담 창구로 문의하시면 개별 안내를 드립니다.">'+tx+'<em>준비중</em></span>';
       });
       h+='</div></section>';
