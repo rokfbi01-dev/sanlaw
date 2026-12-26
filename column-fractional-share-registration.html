@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 이름으로 된 등기인데, 제가 지워 달라고 할 수 없다고요? — 쪼개진 공유지분과 등기인수청구 | 산 법무사·김재섭 행정사 사무소</title>
+<meta name="description" content="리조트·펜션 회원권에 가입했더니 낯선 주택의 50분의 1, 250분의 1 지분이 내 이름으로 등기되어 있는 경우가 있습니다. 왜 '말소하라'로 소를 내면 각하될 수 있는지, 부동산등기법 제23조 제4항의 '인수'가 무엇인지, 증여로 넘기라는 권유 앞에서 무엇을 따져야 하는지 정리했습니다.">
+<meta name="author" content="산 법무사·김재섭 행정사 사무소">
+<meta property="og:title" content="내 이름으로 된 등기인데, 제가 지워 달라고 할 수 없다고요?">
+<meta property="og:description" content="쪼개진 공유지분등기를 정리하려 할 때 부딪히는 '등기의무자' 문제와, 부동산등기법 제23조 제4항의 인수청구를 정리했습니다.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-26">
+<link rel="canonical" href="https://sanlaw.co.kr/column-fractional-share-registration">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1714;
+    --ink-soft:#403a33;
+    --paper:#f7f3ec;
+    --paper-2:#efe8dc;
+    --line:#d8cdb9;
+    --seal:#9c2b1f;       /* 낙관 붉은빛 */
+    --seal-deep:#7a1f15;
+    --gold:#a98a4b;
+    --muted:#6b6157;
+    --serif:'Nanum Myeongjo', serif;
+    --sans:'Noto Sans KR', sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.95;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.01em;
+  }
+  /* subtle paper grain */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(120,100,70,0.04) 1px,transparent 1px);
+    background-size:4px 4px;opacity:.6;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--line);
+    background:var(--paper);
+    position:relative;z-index:2;
+  }
+  .topbar-inner{
+    max-width:820px;margin:0 auto;padding:18px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);}
+  .brand .seal{
+    width:42px;height:42px;border-radius:6px;
+    background:var(--seal);color:#fff;
+    display:grid;place-items:center;
+    font-family:var(--serif);font-weight:800;font-size:24px;
+    box-shadow:0 2px 0 var(--seal-deep);
+  }
+  .brand .name{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.3;}
+  .brand .name small{display:block;font-family:var(--sans);font-weight:300;font-size:11.5px;color:var(--muted);letter-spacing:0;}
+  .topbar .home{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:7px 14px;border-radius:30px;transition:.2s;}
+  .topbar .home:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+  /* ---------- Article ---------- */
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+  .breadcrumb{font-size:12.5px;color:var(--muted);margin:34px 0 0;letter-spacing:0.02em;}
+  .breadcrumb a{color:var(--muted);text-decoration:none;}
+  .breadcrumb a:hover{color:var(--seal);}
+
+  header.hero{padding:26px 0 30px;border-bottom:2px solid var(--ink);}
+  .kicker{
+    display:inline-block;font-size:12px;font-weight:500;letter-spacing:0.12em;
+    color:var(--seal);border:1px solid var(--seal);border-radius:30px;
+    padding:5px 14px;margin-bottom:20px;
+  }
+  h1{
+    font-family:var(--serif);font-weight:800;
+    font-size:clamp(28px,5.4vw,42px);line-height:1.32;
+    letter-spacing:-0.02em;color:var(--ink);
+    word-break:keep-all;
+  }
+  .meta{
+    margin-top:22px;font-size:13.5px;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;
+  }
+  .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line);}
+
+  article{padding:14px 0 10px;font-size:17px;color:var(--ink-soft);}
+  article p{margin:18px 0;word-break:keep-all;}
+  .lead{
+    font-family:var(--serif);font-size:19.5px;line-height:1.9;color:var(--ink);
+    margin:30px 0 8px;
+  }
+  .lead::first-letter{
+    font-size:3.2em;float:left;line-height:.82;font-weight:800;
+    color:var(--seal);margin:6px 12px 0 0;font-family:var(--serif);
+  }
+
+  h2{
+    font-family:var(--serif);font-weight:800;
+    font-size:clamp(21px,3.6vw,26px);color:var(--ink);
+    margin:52px 0 6px;padding-top:8px;line-height:1.4;
+    word-break:keep-all;
+  }
+  h2 .num{color:var(--seal);margin-right:10px;}
+  h2 + .sub{font-size:14px;color:var(--muted);margin-top:0;margin-bottom:6px;}
+  h3{
+    font-family:var(--sans);font-weight:700;font-size:18px;color:var(--ink);
+    margin:34px 0 4px;word-break:keep-all;
+  }
+
+  /* law citation callout */
+  .law{
+    background:var(--paper-2);
+    border-left:4px solid var(--seal);
+    border-radius:0 8px 8px 0;
+    padding:18px 22px;margin:22px 0;font-size:15.5px;line-height:1.85;
+  }
+  .law .law-h{font-family:var(--serif);font-weight:700;color:var(--seal-deep);font-size:15px;display:block;margin-bottom:6px;letter-spacing:0.01em;}
+  .law ul{list-style:none;margin:6px 0 0;}
+  .law li{position:relative;padding-left:22px;margin:9px 0;color:var(--ink-soft);}
+  .law li::before{content:"§";position:absolute;left:0;top:0;color:var(--seal);font-weight:700;font-family:var(--serif);}
+
+  /* table */
+  .table-wrap{margin:24px 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px;}
+  thead th{background:var(--ink);color:var(--paper);font-weight:500;padding:13px 16px;text-align:left;font-size:13.5px;letter-spacing:0.02em;}
+  tbody td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-soft);}
+  tbody tr:nth-child(even){background:var(--paper-2);}
+  tbody td:first-child{font-weight:500;color:var(--ink);white-space:nowrap;}
+  tbody td .pt{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--seal);color:#fff;text-align:center;line-height:22px;font-size:12px;margin-right:8px;}
+
+  /* checklist */
+  .check{list-style:none;margin:18px 0;}
+  .check li{position:relative;padding:11px 0 11px 34px;border-bottom:1px dashed var(--line);font-size:16px;color:var(--ink-soft);}
+  .check li:last-child{border-bottom:none;}
+  .check li::before{
+    content:"";position:absolute;left:4px;top:16px;width:14px;height:8px;
+    border-left:2.5px solid var(--seal);border-bottom:2.5px solid var(--seal);
+    transform:rotate(-45deg);
+  }
+
+  /* caution note */
+  .note{
+    background:#fbf4ee;border:1px solid #e7c9b8;border-radius:10px;
+    padding:20px 22px;margin:30px 0;font-size:15.5px;line-height:1.85;color:var(--ink-soft);
+  }
+  .note .note-h{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--seal-deep);margin-bottom:8px;font-size:15.5px;}
+  .note .note-h::before{content:"⚖";font-size:18px;}
+
+  /* closing */
+  .closing{
+    font-family:var(--serif);font-size:18px;line-height:1.92;color:var(--ink);
+    background:var(--paper-2);border-radius:12px;padding:28px 26px;margin:30px 0;
+    border:1px solid var(--line);
+  }
+
+  .disclaimer{
+    margin:36px 0 0;padding:18px 20px;border-top:1px solid var(--line);
+    font-size:12.5px;line-height:1.8;color:var(--muted);
+  }
+
+  /* CTA */
+  .cta{
+    margin:44px 0 60px;padding:34px 28px;border-radius:16px;
+    background:linear-gradient(135deg,#1f1b17,#2c251e);color:var(--paper);
+    text-align:center;position:relative;overflow:hidden;
+  }
+  .cta::after{content:"山";position:absolute;right:-10px;bottom:-30px;font-family:var(--serif);font-size:170px;color:rgba(255,255,255,0.05);font-weight:800;line-height:1;}
+  .cta h3{font-family:var(--serif);color:#fff;font-size:22px;margin-bottom:10px;font-weight:700;}
+  .cta p{color:#cfc6b8;font-size:14.5px;margin:0 0 22px;}
+  .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+  .cta a{text-decoration:none;font-size:15px;font-weight:500;padding:13px 26px;border-radius:30px;transition:.22s;}
+  .cta .b1{background:var(--seal);color:#fff;}
+  .cta .b1:hover{background:#b6362a;transform:translateY(-2px);}
+  .cta .b2{background:transparent;color:var(--paper);border:1px solid rgba(255,255,255,.4);}
+  .cta .b2:hover{background:rgba(255,255,255,.1);}
+
+  footer.site{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center;font-size:12.5px;color:var(--muted);}
+
+  @media (max-width:560px){
+    article{font-size:16px;}
+    .lead{font-size:18px;}
+    .topbar .home{display:none;}
+    .cta{padding:28px 20px;}
+  }
+</style>
+<style id="qpill-20261116">
+/* 상단 메뉴: 메인과 같은 컬러 알약 5개 + '☰ 전체' (2026-11-16) */
+.subbar .slinks{gap:6px!important;align-items:center!important;flex-wrap:wrap!important;justify-content:flex-end!important;overflow:visible!important}
+.subbar .slinks .qp{display:inline-flex!important;align-items:center!important;justify-content:center!important;color:#fff!important;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif!important;font-size:14px!important;font-weight:700!important;line-height:1.2!important;padding:7px 13px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.4)!important;margin:0!important;box-shadow:0 3px 10px rgba(0,0,0,.18);text-decoration:none!important;white-space:nowrap!important;cursor:pointer;transition:background .2s}
+.subbar .slinks .q-c1{background:#3d5a80!important}
+.subbar .slinks .q-c2{background:#8a5a22!important}
+.subbar .slinks .q-c3{background:#2f7d5b!important}
+.subbar .slinks .q-c4{background:#2b7bbd!important}
+.subbar .slinks .q-c7{background:#b5523b!important}
+.subbar .slinks .q-c6{background:#1f7a7a!important}.subbar .slinks .q-c5{background:#6b4f9a!important}
+.subbar .slinks .q-all{background:transparent!important;border-color:rgba(255,255,255,.6)!important;box-shadow:none}
+.subbar .slinks .qp:hover,.subbar .slinks .qp:focus-visible{background:#16202e!important;border-color:#c9a878!important}
+.subbar .slinks .qp[aria-current="page"]{border:2px solid #fff!important}
+.sb-panel{position:fixed;top:0;right:0;bottom:0;width:min(300px,82vw);background:#16202e;box-shadow:-12px 0 32px rgba(0,0,0,.35);z-index:3000;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:64px 24px 28px;box-sizing:border-box}
+.sb-panel[hidden]{display:none}
+.sb-panel a{display:flex;justify-content:center;align-items:center;font:600 16px/1.2 'Pretendard',-apple-system,'Malgun Gothic',sans-serif;color:#7a5230;background:#f6ecd8;border:1px solid #e3cfa8;border-radius:999px;padding:11px 18px;text-decoration:none}
+.sb-panel a:hover,.sb-panel a:focus-visible{background:#a47148;border-color:#a47148;color:#fff}
+.sb-panel a.cta{background:#c8862d;border-color:#c8862d;color:#fff}
+.sb-panel a[aria-current="page"]{outline:2px solid #fff;outline-offset:2px}
+.sb-panel .sb-close{position:absolute;top:16px;right:18px;background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:6px}
+@media (min-width:769px) and (max-width:1100px){.subbar .slinks .qp{font-size:13px!important;padding:6px 10px!important}}
+@media (max-width:768px){
+  .subbar .slinks{flex-wrap:wrap!important;justify-content:center!important;overflow:visible!important;padding:8px 10px 10px!important;gap:5px!important}
+  .subbar .slinks::-webkit-scrollbar{display:none}
+  .subbar .slinks .qp{font-size:13px!important;padding:6px 11px!important;box-shadow:none;flex:0 0 auto}
+}
+@media (max-width:420px){.subbar .slinks{padding-left:6px!important;padding-right:6px!important;gap:4px!important}.subbar .slinks .qp{font-size:12.5px!important;padding:6px 10px!important}}
+@media (max-width:380px){.subbar .slinks .qp{font-size:12px!important;padding:6px 8px!important}}
+@media (prefers-reduced-motion:reduce){.subbar .slinks .qp{transition:none}}
+</style>
+<style>
+  .meta time{color:var(--seal);font-weight:500;}
+  article a{color:var(--seal-deep);text-decoration:underline;text-underline-offset:3px;}
+  article .closing b{color:var(--seal-deep);}
+  b.ok{color:#1f6b4a;} b.no{color:var(--seal);}
+  .stk tbody td:first-child{white-space:normal;}
+  .stk table,.two table{min-width:0;} .two tbody td:first-child{white-space:normal;}
+  .stk tbody td:first-child a{white-space:nowrap;} td,.check li,.law li,.note,.closing{word-break:keep-all;overflow-wrap:anywhere;}
+  @media (min-width:601px){.stk tbody td:first-child,.two tbody td:first-child{min-width:128px;} .nolab tbody td:first-child{width:34%;}}
+  @media screen and (max-width:600px){
+    .stk{border:0;overflow:visible;} .stk table,.stk tbody,.stk tr,.stk td{display:block;width:auto;} .stk thead{display:none;}
+    .stk tr{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;background:#fff!important;overflow:hidden;}
+    .stk tbody td{border:0;padding:8px 14px 10px;} .stk tbody td:first-child{background:var(--paper-2);font-weight:700;padding:9px 14px;}
+    .stk tbody td:not(:first-child)::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:#8a5a2b;}
+    .nolab tbody td:not(:first-child)::before{display:none!important;}
+    .two tbody td,.two thead th{padding:10px 10px;} .two tbody td:first-child{min-width:92px;width:64%;} .tl tbody td:first-child{white-space:nowrap;width:1%;}
+  }
+  @media print{.subbar,.cta{display:none;} body{background:#fff;}}
+</style>
+</head>
+<body>
+<script src="sanlaw-header.js"></script>
+
+  <!-- ===== 공통 상단 메뉴 (전 페이지 공통) ===== -->
+<style>
+.subbar{background:#16202e;padding:13px 0;position:sticky;top:0;z-index:100;font-family:'Pretendard','Malgun Gothic','맑은 고딕',sans-serif}
+.subbar .sb-in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.subbar a.sb-logo{color:#fff;text-decoration:none;font-weight:800;font-size:15.5px;white-space:nowrap;letter-spacing:-.3px}
+.subbar a.sb-logo .mk{color:#b08d57}
+.subbar .slinks{display:flex;align-items:center;gap:18px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.subbar .slinks::-webkit-scrollbar{display:none}
+.subbar .slinks a{color:rgba(255,255,255,.85);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:.3s}
+.subbar .slinks a:hover{color:#c9a878}
+.subbar .slinks a.nav-cta{background:#b08d57;color:#fff;padding:8px 15px;border-radius:2px;font-weight:600}
+.subbar .slinks a.nav-cta:hover{background:#c9a878}
+@media(max-width:640px){.subbar{padding:10px 0}.subbar .sb-in{flex-direction:column;align-items:stretch;gap:8px;padding:0 12px}.subbar a.sb-logo{text-align:center;font-size:14px}.subbar .slinks{gap:14px}}
+@media print{.subbar{display:none}}
+</style>
+<header class="subbar">
+  <div class="sb-in">
+    <a href="index.html" class="sb-logo">산 <span class="mk">법무사</span> 김재섭 행정사 사무소</a>
+    <nav class="slinks" aria-label="주요 메뉴">
+      <a href="index.html" class="qp q-c1">홈</a>
+
+      <a href="tools-calculator.html" class="qp q-c3">비용계산</a>
+      <a href="sanlaw_등기원인별_준비서류_검색.html" class="qp q-c6">등기신청 준비서류</a>
+      <a href="index.html#gov-links" class="qp q-c4">유용사이트</a>
+      <a href="column.html" class="qp q-c5">칼럼</a>
+      <a href="index.html#location" class="qp q-c7">오시는 길</a>
+    </nav>
+  </div>
+</header>
+
+  <div class="wrap">
+    <nav class="breadcrumb">
+      <a href="/index.html">홈</a> &nbsp;›&nbsp; <a href="/column.html">법률칼럼</a> &nbsp;›&nbsp; 공유지분등기 정리
+    </nav>
+
+    <header class="hero">
+      <span class="kicker">법률칼럼 · 부동산등기</span>
+      <h1>내 이름으로 된 등기인데<br>제가 지워 달라고 할 수 없다고요?</h1>
+      <div class="meta">
+        <span>작성일 <time datetime="2026-12-26">2026. 12. 26.</time></span>
+        <span class="dot"></span>
+        <span>산 법무사·김재섭 행정사 사무소</span>
+        <span class="dot"></span>
+        <span>분류 · 부동산 / 공유지분 말소</span>
+      </div>
+    </header>
+
+    <article>
+<p class="lead">리조트 회원권에 가입했을 뿐인데, 어느 날 보니 가 본 적도 없는 주택의 공유지분이 내 이름으로 등기되어 있습니다. 50분의 1, 250분의 1처럼 잘게 쪼개진 지분입니다. 쓸 수도 없고 팔 수도 없는데, 다주택자로는 잡히고 재산세는 해마다 나옵니다.</p>
+
+<p>없애려고 알아보면 더 막막합니다. 등기를 넘겨준 회사는 연락이 닿지 않고, 어디선가 전화가 와서 「돈을 내면 정리해 주겠다」고 합니다. 소송을 생각해 보지만 상대가 누구인지부터 분명하지 않습니다.</p>
+
+<div class="closing"><b>이런 사건에서 가장 많이 걸려 넘어지는 지점은 「피고는 말소등기절차를 이행하라」로 소장을 쓰는 것입니다. 내 이름을 지우는 등기에서 등기의무자는 바로 나이기 때문에, 그렇게 쓰면 각하될 수 있습니다.</b></div>
+
+<p>그래서 「말소하라」가 아니라 <strong>「인수하라」</strong>로 구합니다. 2020년에 부동산등기법이 개정되면서 이 「인수」라는 말이 법률 본문에 들어왔습니다. 아래에서 차례로 풀어 보겠습니다.</p>
+
+<h2><span class="num">1</span>이런 전화를 받으셨다면</h2>
+<p>최근 몇 해 사이 비슷한 연락을 받으셨다는 분들이 계십니다.</p>
+<div class="law"><span class="law-h">흔히 듣는 두 가지 말</span>
+<ul>
+<li>「선생님 명의 지분, 쓸모도 없는데 저희가 정리해 드리겠습니다. 비용은 ○○만원입니다.」</li>
+<li>(몇 해 전에는) 「그 지분 저희가 얼마에 사겠습니다.」</li>
+</ul></div>
+<p>받는 분은 어리둥절합니다. 산 적도 없는 물건인데 등기부에는 내 이름이 있고, 모르는 사람이 먼저 전화를 걸어 옵니다. 내가 어디에 무엇을 가지고 있는지 저쪽이 더 잘 아는 상황입니다.</p>
+<p>이상할 것은 없습니다. <strong>등기사항증명서 한 통만 떼면 공유자 전원의 성명과 주소가 나옵니다.</strong> 누구나 뗄 수 있는 서류입니다.</p>
+
+<h2><span class="num">2</span>등기부를 떼어 보면 — 모양이 비슷합니다</h2>
+<p>이런 유형의 등기부는 생김새가 닮아 있습니다. 갑구와 을구를 시간 순서대로 따라가면 대체로 이렇게 읽힙니다.</p>
+<div class="table-wrap stk tl"><table>
+<thead><tr><th>순서</th><th>등기부에 남는 모습</th></tr></thead>
+<tbody>
+<tr><td data-l="순서">①</td><td data-l="등기부에 남는 모습">어느 법인이 <b>경매로 여러 호실을 한꺼번에 취득</b></td></tr>
+<tr><td data-l="순서">②</td><td data-l="등기부에 남는 모습"><b>같은 날 바로 다음 접수번호</b>로 고액 근저당 설정 — 경락대금을 대출로 치렀다는 뜻입니다</td></tr>
+<tr><td data-l="순서">③</td><td data-l="등기부에 남는 모습">몇 달 뒤 <b>수십~수백 명 앞으로 같은 날 한꺼번에 지분이전</b>(등기원인은 '매매')</td></tr>
+<tr><td data-l="순서">④</td><td data-l="등기부에 남는 모습">몇 해 지나 그 지분들이 <b>'증여'를 원인으로</b> 특정 개인·법인에게 차곡차곡 모임</td></tr>
+<tr><td data-l="순서">⑤</td><td data-l="등기부에 남는 모습">중간중간 다른 공유자 지분에 <b>압류·가압류·강제경매개시결정</b></td></tr>
+</tbody></table></div>
+
+<h3>숫자로 보면 더 분명합니다</h3>
+<p>전유면적 20㎡ 남짓한 호실을 50명이 나누면 한 사람 몫은 <strong>0.4㎡</strong>입니다. 80㎡대 호실을 250명이 나누면 <strong>0.34㎡</strong>입니다. 사람이 설 자리도 되지 않는 넓이입니다.</p>
+<p>쓸 수도, 나눌 수도, 팔 수도 없습니다. 우연히 그렇게 된 것이 아니라 <strong>처음부터 그렇게 설계된 등기</strong>로 보입니다.</p>
+
+<h2><span class="num">3</span>그냥 두면 어떻게 되나</h2>
+<div class="table-wrap stk two"><table>
+<thead><tr><th>걸리는 곳</th><th>어떻게 걸리나</th></tr></thead>
+<tbody>
+<tr><td data-l="걸리는 곳"><b>주택 수</b></td><td data-l="어떻게 걸리나">건축물대장상 용도가 주택이면, 살고 계신 집과 합쳐 2주택이 될 수 있습니다</td></tr>
+<tr><td data-l="걸리는 곳"><b>세금</b></td><td data-l="어떻게 걸리나">1주택을 전제로 한 혜택에서 밀려날 수 있습니다. 구체적인 세액 판단은 세무사께 확인하십시오</td></tr>
+<tr><td data-l="걸리는 곳"><b>대출·청약</b></td><td data-l="어떻게 걸리나">주택 보유로 잡혀 심사에서 걸리는 경우가 있습니다</td></tr>
+<tr><td data-l="걸리는 곳"><b>재산세</b></td><td data-l="어떻게 걸리나">금액은 적어도 해마다 나옵니다</td></tr>
+<tr><td data-l="걸리는 곳"><b>압류 위험</b></td><td data-l="어떻게 걸리나">같은 등기부의 다른 공유자들에게 <b>실제로 압류·가압류가 들어와 있는 것</b>을 흔히 봅니다</td></tr>
+</tbody></table></div>
+<p>마지막 줄을 특히 눈여겨보십시오. 등기부를 펼치면 바로 옆 칸의 다른 공유자에게 세무서 압류나 은행 가압류가 걸려 있는 모습이 보입니다. 남의 일이 아닙니다.</p>
+
+<h2><span class="num">4</span>소송으로 간다면 — 여기서 많이 걸립니다</h2>
+
+<h3>「피고는 말소등기절차를 이행하라」로 쓰면 안 됩니다</h3>
+<p>말소등기도 등기권리자와 등기의무자가 함께 신청하는 것이 원칙입니다. 그런데 <strong>내 이름을 지우면 소유권은 종전 소유자에게 돌아갑니다.</strong> 그 말소로 권리를 잃는 사람은 종전 소유자가 아니라 나 자신입니다.</p>
+<p>즉 이 말소등기에서 <b class="no">등기의무자는 나</b>이고, <b class="ok">등기권리자가 종전 소유자</b>입니다. 자리가 뒤바뀌어 있습니다.</p>
+<div class="law"><span class="law-h">대법원 1994. 2. 25. 선고 93다39225 판결</span>
+<ul>
+<li>등기의무자, 즉 등기부상의 형식상 그 등기에 의하여 권리를 상실하거나 기타 불이익을 받을 자(등기명의인이거나 그 포괄승계인)가 <b>아닌 자</b>를 상대로 한 등기의 말소절차이행을 구하는 소는 <b>당사자적격이 없는 자를 상대로 한 부적법한 소</b>이다</li>
+</ul></div>
+<p>종전 소유자를 상대로 「말소하라」고 구하면, 내용을 따져 보기도 전에 <strong>각하될 수 있습니다.</strong> 소송비용만 들이고 제자리로 돌아오는 셈입니다.</p>
+
+<h3>그래서 「인수하라」로 구합니다</h3>
+<p>2001년에 대법원은 구 부동산등기법을 해석해, 등기의무자가 등기권리자를 상대로 <strong>등기를 인수받아 가라고 구할 수 있다</strong>고 판시했습니다.</p>
+<div class="law"><span class="law-h">대법원 2001. 2. 9. 선고 2000다60708 판결</span>
+<ul>
+<li>통상의 채권채무 관계에서는 채권자가 수령을 지체하는 경우 채무자는 공탁 등에 의한 방법으로 채무부담에서 벗어날 수 있으나 <b>등기에 관한 채권채무 관계에 있어서는 이러한 방법을 사용할 수 없으므로</b>, 등기의무자가 <b>자기 명의로 있어서는 안 될 등기가 자기 명의로 있음으로 인하여 사회생활상 또는 법상 불이익을 입을 우려가 있는 경우</b>에는 소의 방법으로 등기권리자를 상대로 <b>등기를 인수받아 갈 것을 구하고</b> 그 판결을 받아 등기를 강제로 실현할 수 있도록 한 것이다</li>
+</ul></div>
+<p>「자기 명의로 있어서는 안 될 등기가 자기 명의로 있다.」 이 한 문장이 바로 지금 이야기하고 있는 상황입니다.</p>
+
+<h3>지금은 법률에 「인수」가 적혀 있습니다</h3>
+<p>위 판례는 조문을 해석한 것이었습니다. 그런데 <strong>2020년 개정으로 「인수」라는 말이 조문 본문에 들어왔습니다.</strong> 판례에 기대지 않고 법률을 그대로 들 수 있게 된 것입니다.</p>
+<div class="law"><span class="law-h">부동산등기법 제23조(등기신청인)</span>
+<ul>
+<li>① 등기는 법률에 다른 규정이 없는 경우에는 <b>등기권리자와 등기의무자가 공동으로</b> 신청한다</li>
+<li>④ 등기절차의 <b>이행 또는 인수를 명하는 판결</b>에 의한 등기는 <b>승소한 등기권리자 또는 등기의무자가 단독으로</b> 신청한다 &lt;개정 2020. 2. 4.&gt;</li>
+</ul></div>
+<p>승소하면 상대방의 도장을 받으러 다닐 필요 없이 <strong>혼자서 등기를 신청할 수 있습니다.</strong> 상대 회사가 이미 사라지다시피 한 사건에서는 이 점이 특히 중요합니다.</p>
+
+<h3>소송비용은 생각보다 적습니다</h3>
+<p>등기의 인수를 구하는 소는 소송목적의 값을 따로 정해 두고 있습니다.</p>
+<div class="law"><span class="law-h">민사소송 등 인지규칙 제13조(등기·등록 등 절차에 관한 소)</span>
+<ul>
+<li>① 4. 나. 말소등기의 경우 <b>등기원인의 무효 또는 취소에 기한 경우에는</b> 제1호 내지 제3호의 규정에 의한 <b>가액의 2분의 1</b></li>
+<li>② <b>등기의 인수를 구하는 소의 소가는 목적물건 가액의 10분의 1</b></li>
+</ul></div>
+<p>시가표준액 2,000만원인 호실의 50분의 1 지분이라고 가정하면 이렇게 계산됩니다.</p>
+<div class="table-wrap stk"><table>
+<thead><tr><th>단계</th><th>어떻게 계산하나</th><th>계산해 보면</th></tr></thead>
+<tbody>
+<tr><td data-l="단계"><b>① 목적물건 가액</b></td><td data-l="어떻게 계산하나">시가표준액 × 내 지분</td><td data-l="계산해 보면">20,000,000원 × 1/50 = <b>400,000원</b></td></tr>
+<tr><td data-l="단계"><b>② 소가 — 인수를 구하는 소</b></td><td data-l="어떻게 계산하나">① × 10분의 1</td><td data-l="계산해 보면">400,000원 × 1/10 = <b>40,000원</b></td></tr>
+<tr><td data-l="단계"><b>(참고) 말소를 구하는 소였다면</b></td><td data-l="어떻게 계산하나">① × 2분의 1</td><td data-l="계산해 보면">400,000원 × 1/2 = 200,000원</td></tr>
+</tbody></table></div>
+<p>소가가 이 정도면 인지대 자체는 소액입니다. 다만 송달료가 따로 들고, 상대방에게 서류가 닿지 않으면 횟수가 늘어납니다. <a href="tools-calculator.html">비용계산</a>에서 직접 넣어 보실 수 있습니다.</p>
+
+<div class="note"><span class="note-h">진짜 관문은 인지대가 아니라 '상대방'입니다</span>이런 사건의 상대 법인은 <b>이미 해산간주된 휴면회사</b>인 경우가 많습니다. 그러면 <b>청산인을 누구로 적을지, 서류를 어디로 보낼지</b>가 실제 고비가 됩니다. 법인 등기사항증명서를 먼저 떼어 보시고, 청산인 등기가 없다면 그에 맞춘 준비가 따로 필요합니다. 또 상대 회사가 해산간주된 뒤 일정 기간이 지나면 청산이 종결된 것으로 보게 되므로, <b>시기를 놓치지 않는 것이 중요합니다.</b></div>
+
+<h2><span class="num">5</span>「그냥 증여로 넘기세요」라는 권유 앞에서</h2>
+<p>가장 흔히 듣는 제안입니다. 가족이나 지인, 또는 어느 회사 앞으로 공짜로 넘겨 버리면 한 달이면 끝난다는 이야기입니다.</p>
+<p>빠르고 간단한 것은 맞습니다. 그러나 서류를 건네기 전에 세 가지는 짚어 보시기 바랍니다.</p>
+<ul class="check">
+<li><strong>증여는 「원래 내 것이었다」는 전제에서 출발합니다.</strong> 등기가 된 경위 자체를 다투어 볼 여지가 있는 분이라면, 증여로 넘기는 순간 그 주장은 접게 됩니다.</li>
+<li><strong>받는 사람도 주택 수에 잡힙니다.</strong> 가족에게 넘기면 그분이 다주택이 됩니다. 증여세 문제도 함께 따져야 하는데, 이는 세무사께 확인하실 사항입니다.</li>
+<li><strong>누구에게 넘어가는지 보십시오.</strong> 등기부를 보면 그렇게 넘어간 지분들이 몇몇 개인과 법인에게 차곡차곡 쌓이는 모습이 보입니다. 쓸모없다던 지분이 한쪽에 모이고 있다면, 모으는 이유는 따로 있을 것입니다.</li>
+</ul>
+
+<h2><span class="num">6</span>2차 피해를 막으려면</h2>
+<p>이 유형에서 가장 조심하실 대목입니다. 한 번 당한 명부가 계속 돌기 때문입니다.</p>
+<div class="note"><span class="note-h">서류부터 건네지 마십시오</span><b>인감증명서·등기필정보(등기권리증)·위임장</b>은 어떤 경우에도 먼저 건네지 마십시오. 특히 <b>등기필정보는 잃어버리면 다시 발급되지 않습니다.</b> 비용을 요구받으셨다면 <b>그 「말소」가 어떤 등기원인에 의한 어떤 등기인지</b> 서면으로 확인받으십시오. 말소와 증여는 전혀 다른 등기입니다.</div>
+<ul class="check">
+<li><strong>먼저 걸려 온 전화</strong>는 내가 부탁한 적 없는 연락입니다. 상대가 내 이름과 주소를 안다는 사실 자체는 아무것도 증명하지 않습니다.</li>
+<li><strong>법무사 사무소 이름이 적힌 연락</strong>을 받으셨다면, 그 사무소가 실제로 등록된 곳인지 <a href="https://www.kjaa.or.kr" target="_blank" rel="noopener">대한법무사협회</a>나 해당 지방법무사회에서 확인하실 수 있습니다.</li>
+<li><strong>받은 문자·우편·명함은 버리지 마십시오.</strong> 날짜가 드러나게 보관해 두시면 나중에 쓸 데가 있습니다.</li>
+</ul>
+
+<h2><span class="num">7</span>먼저 확인하실 것</h2>
+<p>소송으로 가든 다른 길을 택하든, 아래 자료는 미리 갖추어 두시면 판단이 빨라집니다.</p>
+<div class="table-wrap stk"><table>
+<thead><tr><th>자료</th><th>어디서</th><th>무엇을 보나</th></tr></thead>
+<tbody>
+<tr><td data-l="자료"><b>등기사항전부증명서</b><br>(말소사항 포함)</td><td data-l="어디서"><a href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a></td><td data-l="무엇을 보나">내 지분 비율, 등기원인과 접수번호, 근저당 유무, <b>다른 공유자에게 압류가 걸려 있는지</b></td></tr>
+<tr><td data-l="자료"><b>건축물대장</b></td><td data-l="어디서"><a href="https://www.gov.kr" target="_blank" rel="noopener">정부24</a></td><td data-l="무엇을 보나">용도가 <b>주택</b>인지 — 주택 수에 잡히는지를 가르는 출발점입니다</td></tr>
+<tr><td data-l="자료"><b>상대 법인 등기사항증명서</b></td><td data-l="어디서">인터넷등기소</td><td data-l="무엇을 보나">해산간주 여부, <b>청산인 등기가 되어 있는지</b>, 최종 본점 주소</td></tr>
+<tr><td data-l="자료"><b>가입 당시 신청서·계약서·영수증</b></td><td data-l="어디서">본인 보관분</td><td data-l="무엇을 보나"><b>거기 적힌 물건과 실제 등기된 물건이 같은지</b></td></tr>
+<tr><td data-l="자료"><b>등기필정보·등기권리증</b></td><td data-l="어디서">본인 보관분</td><td data-l="무엇을 보나">봉인은 <b>뜯지 말고</b> 그대로 두십시오</td></tr>
+</tbody></table></div>
+<p>마지막 줄에서 하나 더 말씀드립니다. <strong>가입 당시 서류에 적힌 물건과 실제 등기된 물건이 같은지</strong> 반드시 맞춰 보십시오. 평형이 다르거나, 시·군이 아예 다르거나, 지분 비율이 들어 있지 않은 경우가 드물지 않습니다. 그 차이가 나중에 가장 중요한 자료가 됩니다.</p>
+
+<h2><span class="num">8</span>맺으며</h2>
+<div class="closing">등기부에 이름이 올라 있다는 사실이 곧 「내가 산 물건」이라는 뜻은 아닙니다. <b>어떤 서류로 그 등기가 되었는지</b>가 남아 있어야 매매가 있었다고 말할 수 있습니다. 등기사항증명서 한 통이면 지금 어떤 상태인지는 금방 확인됩니다. 정리하는 길이 하나만 있는 것도 아니니, 서류를 건네기 전에 먼저 등기부부터 펼쳐 보시기 바랍니다.</div>
+
+<h2>고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</h2>
+<p>공유지분 정리는 등기부를 읽는 일에서 시작합니다. 어떤 경위로 등기가 되었는지, 상대 법인이 지금 어떤 상태인지에 따라 밟을 절차가 달라집니다. 필요한 서류를 갖추어 드리고, 본인소송 절차를 마치실 때까지 성심껏 돕겠습니다.</p>
+<p style="font-size:15px;color:var(--muted);">본 사무소는 부동산등기 신청의 대리와, 법원에 제출하는 소장·준비서면 등 본인소송 서류의 작성을 돕습니다(법무사). 세액 판단과 절세 상담은 세무사의 업무 영역입니다.</p>
+<div class="disclaimer">※ 본 글은 일반적인 법률 정보입니다. 개별 사건의 결과는 사실관계와 증거, 등기부의 기재 내용에 따라 달라지므로, 구체적인 사안은 등기사항증명서를 확인한 뒤에 판단하셔야 합니다.<br>※ 근거: 부동산등기법 제23조 제1항·제4항, 민사소송 등 인지규칙 제13조 제1항·제2항, 대법원 1994. 2. 25. 선고 93다39225 판결, 대법원 2001. 2. 9. 선고 2000다60708 판결(2026. 12. 26. 국가법령정보센터 확인).</div>
+    </article>
+
+    <div class="cta">
+      <h3>등기부에 모르는 지분이 올라 있으신가요?</h3>
+      <p>어떤 경위로 그 등기가 되었는지부터 함께 확인해 보겠습니다.</p>
+      <div class="cta-btns">
+        <a class="b1" href="https://sanlaw.co.kr">상담 문의 · sanlaw.co.kr</a>
+        <a class="b2" href="tel:010-3748-0825">전화 010-3748-0825</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site">
+    산 법무사·김재섭 행정사 사무소 &nbsp;|&nbsp; 서울 구로구 신도림 &nbsp;|&nbsp; sanlaw.co.kr<br>
+    ⓒ 산 법무사·김재섭 행정사 사무소. 본 칼럼의 무단 전재·복제를 금합니다.
+  </footer>
+
+</body>
+</html>
