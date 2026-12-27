@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전자소송으로 혼자 소장 내기 — 전자소송 가입·제출 | 산 법무사 김재섭</title>
+<meta name="description" content="전자소송포털에서 혼자 소장을 내는 순서. 인증서와 가입, 칸별 입력, 증거 파일 용량, 인지·송달료 결제, 인지 10분의 9, 받은 서류를 1주 안에 확인하지 않아도 송달되는 규칙(전자문서법 제11조), 항소기간 계산(대법원 2014다229016), 확인하지 않아 놓친 경우(대법원 2025다213651), 피고의 전자소송 등록, 소장 입력 준비표·증거설명서·동의철회 신청서 작성례.">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#2b2b2b; --muted:#6b6b6b; --line:#e7e0d4;
+  --gold:#a47148; --gold-d:#7a5230; --paper:#fffdf9; --box:#f8f5ee;
+  --warn-bg:#fdf2ee; --warn-line:#d9694a; --warn-ink:#9c3a22;
+  --tip-bg:#eef4f8; --tip-line:#5a8db0; --tip-ink:#2f5b78;
+  --ok-bg:#eef6f0; --ok-line:#5a9a72; --ok-ink:#2f6a47;
+}
+*{box-sizing:border-box}
+body{font-family:'Pretendard',sans-serif; color:var(--ink); line-height:1.85; max-width:820px; margin:0 auto; padding:28px 18px 80px; background:var(--paper); font-size:16px; word-break:keep-all;}
+h1{font-family:'Nanum Myeongjo',serif; font-size:25px; font-weight:800; line-height:1.65; color:#241a10; margin:6px 0 20px; padding-bottom:14px; border-bottom:2px solid var(--gold);}
+h2{font-family:'Nanum Myeongjo',serif; font-size:20px; font-weight:700; color:var(--gold-d); margin:34px 0 12px; padding-left:11px; border-left:4px solid var(--gold);}
+h3{font-size:16.5px; font-weight:700; color:#241a10; margin:20px 0 8px;}
+p{margin:9px 0;}
+b,strong{font-weight:700;}
+.term{position:relative; color:var(--gold-d); font-weight:600; border-bottom:1px dotted var(--gold-d); cursor:help; outline:none;}
+.term>.bub{display:none; position:absolute; left:0; bottom:155%; z-index:30; width:min(280px,82vw); background:#241a10; color:#fff; font-weight:400; font-size:13px; line-height:1.6; text-align:left; padding:10px 13px; border-radius:9px; box-shadow:0 8px 22px rgba(0,0,0,.28); white-space:normal;}
+.term>.bub::after{content:""; position:absolute; left:18px; top:100%; border:7px solid transparent; border-top-color:#241a10;}
+.term:hover>.bub, .term:focus>.bub, .term.on>.bub{display:block;}
+.tnote{font-size:12.5px; color:var(--tip-ink); background:#eef4f8; border-radius:7px; padding:8px 12px; margin:10px 0 16px;}
+.tnote::before{content:"👆 안내  "; font-weight:700;}
+.tldr{background:linear-gradient(180deg,#fcf6ea,#faf0dc); border:1.5px solid var(--gold); border-radius:14px; padding:18px 20px; margin:8px 0 26px;}
+.tldr .tt{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:17px; margin-bottom:8px;}
+.tldr ul{margin:8px 0 0; padding-left:4px; list-style:none;}
+.tldr li{margin:7px 0; padding-left:22px; position:relative;}
+.tldr li::before{content:"\25B8"; color:var(--gold); position:absolute; left:4px; font-weight:700;}
+.case{background:var(--box); border-radius:10px; padding:14px 16px; margin:14px 0; border-left:4px solid #b9a98c;}
+.case .ct{font-weight:700; color:var(--gold-d); display:block; margin-bottom:5px;}
+.warn{background:var(--warn-bg); border:1px solid #f0c9bd; border-left:4px solid var(--warn-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.warn .wt{font-weight:700; color:var(--warn-ink); display:block; margin-bottom:4px;}
+.tip{background:var(--tip-bg); border:1px solid #cfe0ea; border-left:4px solid var(--tip-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.tip .pt{font-weight:700; color:var(--tip-ink); display:block; margin-bottom:4px;}
+.cost{background:var(--ok-bg); border:1px solid #cfe6d6; border-left:4px solid var(--ok-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.cost .ct{font-weight:700; color:var(--ok-ink); display:block; margin-bottom:4px;}
+.steps{counter-reset:st; margin:14px 0; padding:0; list-style:none;}
+.steps li{position:relative; padding:10px 12px 10px 46px; margin:8px 0; background:#faf7f0; border:1px solid var(--line); border-radius:9px;}
+.steps li::before{counter-increment:st; content:counter(st); position:absolute; left:12px; top:12px; width:24px; height:24px; line-height:24px; text-align:center; background:var(--gold); color:#fff; border-radius:50%; font-weight:700; font-size:13px;}
+.sit-wrap{display:flex; gap:12px; margin:14px 0;}
+.sit{flex:1; background:#f8f5ee; border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:10px; padding:13px 15px; font-size:14.5px; line-height:1.75;}
+.sit .sl{display:block; font-weight:700; color:var(--gold-d); margin-bottom:6px; font-size:14px;}
+@media (max-width:680px){ .sit-wrap{flex-direction:column;} }
+/* 전체 길 흐름도 (A-1 추가 — 기존 톤 재활용) */
+.flow{background:linear-gradient(180deg,#faf7f0,#f6f1e6); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin:16px 0;}
+.flow .fl-t{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:18px; text-align:center; letter-spacing:.3px;}
+.flow .node{position:relative; background:#fff; border:1px solid #e3d8c4; border-radius:11px; padding:15px 18px 15px 56px; font-size:14.5px; line-height:1.72; box-shadow:0 2px 6px rgba(122,82,48,.07);}
+.flow .node .num{position:absolute; left:15px; top:14px; width:30px; height:30px; line-height:30px; text-align:center; background:linear-gradient(145deg,#a47148,#7a5230); color:#fff; border-radius:50%; font-weight:800; font-size:15px; font-family:'Nanum Myeongjo',serif; box-shadow:0 2px 5px rgba(122,82,48,.3);}
+.flow .node b{color:#241a10;}
+.flow .down{display:flex; justify-content:center; align-items:center; padding:7px 0;}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px;}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top;}
+th{background:#f0ebe1; font-weight:700; color:#241a10;}
+td a{color:var(--gold-d); word-break:break-all;}
+.src{font-size:12.5px; color:#9a8f7d; margin-top:30px; border-top:1px solid var(--line); padding-top:12px;}
+/* 작성례 박스 */
+.formbox{border:1px solid var(--line);border-radius:11px;margin:14px 0;overflow:hidden;background:#fff;}
+details.sec{border:1px solid var(--line); border-radius:11px; margin:18px 0; background:#fff; overflow:hidden;}
+details.sec>summary{cursor:pointer; list-style:none; padding:14px 17px 14px 15px; background:var(--box); border-left:4px solid var(--gold); font-family:'Nanum Myeongjo',serif; font-size:18px; font-weight:700; color:var(--gold-d); line-height:1.55;}
+details.sec>summary::-webkit-details-marker{display:none;}
+details.sec>summary .sub{display:block; font-family:'Pretendard',sans-serif; font-size:13.5px; font-weight:400; color:var(--muted); margin-top:3px;}
+details.sec>summary::after{content:"펼치기 ▾"; float:right; font-family:'Pretendard',sans-serif; font-size:12.5px; font-weight:700; color:#1d5aa6; background:#fff; border:1px solid var(--line); border-radius:20px; padding:2px 10px; margin-left:8px;}
+details.sec[open]>summary::after{content:"접기 ▴";}
+details.sec>summary:hover{background:#f2ede3;}
+.secbody{padding:4px 17px 16px;}
+.secbody>h3:first-of-type{margin-top:14px;}
+.toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 17px; margin:8px 0 22px;}
+.toc .tct{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:9px;}
+.toc ol{margin:0; padding-left:20px;}
+.toc li{margin:5px 0; font-size:14.5px;}
+a.cl,td a.cl,a.go,td a.go{color:#1d5aa6;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;word-break:keep-all;}
+a.cl:hover,a.go:hover{color:#123f78;}
+.toc a{text-decoration:none; border-bottom:1px dotted var(--gold);}
+.allbtn{display:inline-block; margin-top:11px; font-size:13.5px; font-weight:700; color:#1d5aa6; background:var(--box); border:1px solid var(--line); border-radius:8px; padding:7px 14px; cursor:pointer;}
+.allbtn:hover{background:#f2ede3;}
+.fold-btn{width:100%;text-align:left;background:#f0ebe1;border:none;border-bottom:1px solid var(--line);padding:13px 15px;font-family:'Pretendard',sans-serif;font-size:15px;font-weight:700;color:#241a10;cursor:pointer;display:flex;align-items:center;gap:9px;}
+.fold-btn:hover{background:#ebe4d6;}
+.fold-btn .tag{margin-bottom:0;}
+.fold-btn .chev{margin-left:auto;color:var(--gold-d);transition:.2s;}
+.formbox.open .fold-btn .chev{transform:rotate(180deg);}
+.fold-body{display:none;padding:13px 15px;}
+.formbox.open .fold-body{display:block;}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold);border-radius:5px;padding:2px 9px;}
+.tag.cred{background:#5a9a72;}
+.tag.debt{background:#d9694a;}
+.form{background:#fff;border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:12px 0;font-family:'D2Coding','Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;color:#1a1a1a;overflow-x:auto;}
+.ft{display:block;text-align:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:16px;letter-spacing:2px;margin-bottom:12px;color:#241a10;}
+.howto{font-size:14px;color:#4a5b66;background:#f3f6f8;border-radius:7px;padding:9px 13px;margin:6px 0 4px;}
+.form-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px;}
+.form-tools button{font-family:'Pretendard',sans-serif;font-size:13px;font-weight:700;color:var(--gold-d);background:#fff;border:1px solid var(--gold);border-radius:8px;padding:7px 13px;cursor:pointer;transition:.15s;}
+.form-tools button:hover{background:var(--gold);color:#fff;}
+.lawbox{background:#f0ebe1;border-radius:9px;padding:13px 16px;margin:14px 0;font-size:14.5px;line-height:1.75;}
+.lawbox .ll{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold-d);border-radius:5px;padding:2px 9px;margin-right:7px;}
+.hire{background:linear-gradient(180deg,#fcf6ea,#f6ecd8); border:1.5px solid var(--gold); border-radius:13px; padding:17px 20px; margin:22px 0;}
+.hire .ht{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:7px;}
+.hire p{margin:7px 0; font-size:15px; line-height:1.8;}
+.cta{display:block;text-align:center;background:var(--gold-d);color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:15px;border-radius:11px;margin:18px 0;font-family:'Nanum Myeongjo',serif;letter-spacing:1px;}
+.cta:hover{background:#5e3f24;}
+@media print{
+  .backbar{display:none !important;}
+  body{background:#fff; max-width:100%;}
+  .tldr,.case,.warn,.tip,.cost,.steps li,.tnote,.sit,.flow,.flow li,.lawbox,.hire{background:#fff !important; border-color:#ccc !important;}
+  .tnote{display:none;}
+  .term{border:none; color:inherit; font-weight:inherit;}
+  .term>.bub{display:inline !important; position:static; width:auto; background:none; color:inherit; box-shadow:none; padding:0; font-size:inherit; line-height:inherit;}
+  .term>.bub::before{content:" ("; }
+  .term>.bub::after{content:")"; border:none; position:static;}
+  .fold-body{display:block !important;}.fold-btn .chev{display:none;}.form-tools{display:none;}
+  details.sec:not([open])>*{display:block !important;}
+  details.sec>summary::after{display:none;} .allbtn,.toc{display:none !important;}
+  .cta{background:#fff !important; color:#241a10 !important; border:1px solid #ccc;}
+}
+.cl{color:var(--gold-d);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold-d);}
+.cl:hover{background:#fbf5e8;}
+.tip .cl,.tip .cl b{color:var(--tip-ink);}
+.tip .cl{border-bottom-color:var(--tip-ink);}
+.warn .cl,.warn .cl b{color:var(--warn-ink);}
+.warn .cl{border-bottom-color:var(--warn-ink);}
+@media (max-width:680px){table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%;}table.stk tr:first-child{display:none;}table.stk tr{border:1px solid var(--line);border-radius:9px;margin:10px 0;overflow:hidden;background:#fff;}table.stk td{border:none;border-top:1px solid var(--line);padding:8px 12px;}table.stk td:first-child{border-top:none;background:#f0ebe1;}table.stk td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px;}table.stk td:first-child::before{display:none;}}
+@media (max-width:520px){.secbody{padding:4px 10px 14px;}.fold-body{padding:10px 8px;}.form{padding:12px 10px;font-size:12.5px;}}
+.ct a,.wt a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+.lawbox .ll a.cl,.lawbox .ll a{color:#fff;text-decoration-color:rgba(255,255,255,.6);border-bottom:0;}
+.lawbox .ll a.cl:hover{color:#ffe9b8;background:none;}
+.fe-tb .fi.wl,.fe-tb .fi.w10,.fe-tb .fi.w14{max-width:100%;}
+.fe .fe-tb .fi.wl{width:100%;min-width:0;}
+@media(max-width:600px){.fe .fe-tb .fi.w10{width:calc(100% - 3.2em);}}
+.fe-tb.wide{min-width:480px;}
+@media print{.lawbox .ll a.cl,.lawbox .ll a{color:#000;}}
+@media screen{.term>.bub.fx{position:fixed;left:var(--bl);top:var(--bt);bottom:auto;z-index:9999;}.term>.bub.fx::after{left:var(--ba);}.term>.bub.fx.dn::after{display:none;}}</style>
+<link rel="canonical" href="https://sanlaw.co.kr/%EB%AF%BC1-6_%EC%A0%84%EC%9E%90%EC%86%8C%EC%86%A1">
+</head>
+<body>
+<script src="sanlaw-header.js"></script>
+<nav class="backbar" aria-label="페이지 이동" style="position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--paper,#fffdf9);border-bottom:1px solid var(--line,#e7e0d4);margin:-28px -18px 22px;padding:11px 18px">
+  <a href="index.html#practice" onclick="if(history.length>1){history.back();return false;}" style="display:inline-flex;align-items:center;gap:5px;background:var(--gold-d,#7a5230);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px">← 뒤로</a>
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">🏠 홈</a>
+  <a href="index.html#practice" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">📋 업무 분야</a>
+</nav>
+
+
+<h1>[민사소송 1-6] 전자소송으로 혼자 소장 내기 — 전자소송 가입·제출</h1>
+
+<div class="tnote">어려운 법률용어에는 <b>점선 밑줄</b>이 그어져 있습니다. <b>PC는 마우스를 올리면</b>, <b>휴대폰은 손가락으로 톡 터치하면</b> 쉬운 설명이 뜹니다. (인쇄하면 괄호로 함께 나옵니다.)</div>
+
+<div class="hire">
+<div class="ht">이 매뉴얼을 끝까지 읽으시는 분께</div>
+<p>법원에 가지 않고 집에서 소장을 낼 수 있다는 말은 들었지만, 첫 화면에서 인증서와 프로그램 설치 안내를 보고 창을 닫아 버리는 분이 많습니다. 전자소송은 <b>준비물 네 가지만 갖추면 순서대로 칸을 채우는 일</b>입니다. <span class="term">인지대<span class="bub">소장을 낼 때 법원에 내는 수수료. 소가가 클수록 많아지고, 전자소송은 10% 깎아 줍니다.</span></span>가 10분의 9이고, 사건 기록도 화면에서 볼 수 있습니다. 다만 편리한 만큼 조심할 점이 하나 있습니다. <b>알림을 보고도 서류를 열어 보지 않으면 1주 뒤에는 받은 것으로 처리됩니다.</b> 이 카드는 가입부터 제출, 그 뒤 확인까지 차례로 안내합니다. 이 매뉴얼은 의뢰인이 직접 법원에 신청할 수 있도록 모든 서류 양식, 비용, 요건을 구체적으로 담았습니다. 하지만 소송은 살아있는 생물과 같아 상대방의 격렬한 저항이 뒤따릅니다. 혼자 진행하시다가 막히는 부분이 생기거나 방어막이 필요할 때, 언제든 이 매뉴얼을 들고 사무실을 찾아주십시오. 혼자 짊어지신 무거운 짐, 제가 든든한 법률적 조타수가 되어 함께 헤쳐 나가겠습니다.</p>
+</div>
+
+<div class="tldr">
+<div class="tt">⭐ 30초 결론부터</div>
+<ul>
+<li>준비물은 <b>① 공동인증서나 금융인증서 ② 증거 파일 ③ 결제 수단 ④ 상대 이름과 주소</b>입니다. 만 14세 이상이면 가입할 수 있습니다.</li>
+<li>소장은 미리 쓴 한글 파일을 붙이는 것이 아니라 <b>화면의 칸에 입력</b>합니다. <b><a class="go" href="#f1">작성례 ①</a></b> 준비표를 먼저 채워 두십시오.</li>
+<li>파일은 하나에 <b>20MB, 모두 100MB</b>까지입니다.</li>
+<li>법원이 서류를 올리고 문자·전자우편으로 알리면, 열어 본 때에 받은 것이 됩니다. <b>1주 안에 열지 않으면 받은 것으로 봅니다</b>(전자문서법 §11④). 그날부터 <span class="term">항소<span class="bub">1심 판결에 불복해 고등법원 또는 지방법원 항소부에 다시 재판을 구하는 것. 판결문을 받은 날부터 2주 안.</span></span> 기간이 흐릅니다(판례 ①).</li>
+<li>전자소송에 동의한 사건은 앞으로 <b>모든 서류를 전자로</b> 내야 합니다. 종이로 내면 내지 않은 것으로 봅니다(전자문서규칙 §12②).</li>
+</ul>
+</div>
+
+<div class="toc">
+<div class="tct">이 카드에 담긴 것 — 필요한 곳만 펼쳐 보십시오</div>
+<ol>
+<li><a href="#s1">지금 어떤 상황인가요?</a></li>
+<li><a href="#s12" style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</a></li>
+<li><a href="#s2">가입에서 소장 접수까지 — 전체 길 한눈에 보기</a></li>
+<li><a href="#s3">종이로 낼 때와 무엇이 다른가 — 한눈에</a></li>
+<li><a href="#s4">가상사례로 따라가기 — 간판 대금 1,200만원, 집에서 소장 내기</a></li>
+<li><a href="#s5">관련 법령·예규 — 쉬운 풀이</a></li>
+<li><a href="#s6">판례로 보기 — 열지 않은 판결문 · 확인하지 않은 책임</a></li>
+<li><a href="#s7">⏰ 기한·시효 정리 — 전자 송달에서 기한이 시작되는 날</a></li>
+<li><a href="#s8">소장을 내는 분(원고) — 순서대로</a></li>
+<li><a href="#s9">소장을 받은 분(피고) — 순서대로</a></li>
+<li><a href="#s10">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</a></li>
+<li><a href="#s11">고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</a></li>
+<li><a href="#s13">💰 비용 — 계산 과정 그대로</a></li>
+</ol>
+<span class="allbtn" id="allBtn" role="button" tabindex="0">전체 펼치기</span>
+</div>
+
+<h2 id="s1">지금 어떤 상황인가요?</h2>
+
+<div class="sit-wrap">
+<div class="sit"><span class="sl">상황 ① · 처음 전자소송으로 소장을 내는 분</span>→ <b><a class="go" href="#f1">작성례 ①</a></b> 준비표를 채운 뒤 화면에 옮겨 적습니다.</div>
+<div class="sit"><span class="sl">상황 ② · 증거가 여러 개인 분</span>→ 파일 이름을 정리하고 <b><a class="go" href="#f2">작성례 ②</a></b> 증거설명서를 붙입니다.</div>
+<div class="sit"><span class="sl">상황 ③ · 종이로 소장을 받은 피고</span>→ 소장에 함께 온 안내문의 <b>전자소송인증번호</b>로 사건을 등록하고 <a class="cl" href="민7-1_답변서_쓰는법.html">답변서</a>를 냅니다.</div>
+<div class="sit"><span class="sl">상황 ④ · 컴퓨터 사용이 어려워 그만두고 싶은 분</span>→ <b><a class="go" href="#f3">작성례 ③</a></b> 동의 철회 허가를 신청합니다.</div>
+</div>
+
+<p>전자소송은 <b>365일 24시간</b> 열려 있습니다. 다만 목요일 저녁 7시부터 금요일 0시까지는 정기점검으로 멈출 수 있고, 결제할 수 있는 시간은 따로 정해져 있습니다(<a class="cl" href="https://ecfs.scourt.go.kr/psp/index.on?m=PSP720M04" target="_blank" rel="noopener">이용시간 안내</a>). 마감일 밤에 시작하지 마십시오.</p>
+
+<details class="sec" id="s12"><summary><span style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</span><span class="sub">인증서 · 증거 파일 · 상대 주소 · 단체와 외국인</span></summary>
+<div class="secbody">
+<p style="font-size:13.5px;color:var(--muted)">'바로가기'를 누르면 발급·조회 화면으로 이동합니다. 로그인(공동인증서·간편인증) 화면이 먼저 뜰 수 있습니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>누가</th><th>준비할 것</th><th>어디서 · 찾아가기 경로</th></tr>
+<tr><td data-l="누가"><b>개인</b></td><td data-l="준비할 것">공동인증서 또는 금융인증서(은행용도 가능), 주민등록번호로 실명 확인</td><td data-l="어디서 · 찾아가기 경로">거래 은행 앱·누리집 → 인증센터<br><span style="font-size:12.5px;color:var(--muted)">가입은 <a class="cl" href="https://ecfs.scourt.go.kr/psp/index.on?m=PSP720M02" target="_blank" rel="noopener">전자소송포털</a>에서 합니다.</span></td></tr>
+<tr><td data-l="누가"><b>회사</b></td><td data-l="준비할 것">법인용 인증서, 법인등기사항증명서</td><td data-l="어디서 · 찾아가기 경로"><a class="cl" href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a> 첫 화면 검색칸에서 「법인」을 고르고 회사 이름 입력</td></tr>
+<tr><td data-l="누가"><b>종중·교회 같은 단체</b></td><td data-l="준비할 것">사업자등록(고유번호) + 단체 명의 인증서, 정관·규약과 대표자를 뽑은 회의록</td><td data-l="어디서 · 찾아가기 경로">관할 세무서 / 단체 보관<br><span style="font-size:12.5px;color:var(--muted)">자세한 것은 <a class="cl" href="민1-10_법인아닌_사단_소송.html">단체 소송 카드</a>에 있습니다.</span></td></tr>
+<tr><td data-l="누가"><b>외국인</b></td><td data-l="준비할 것">외국인등록번호 또는 일반여권으로 실명 확인, 인증서</td><td data-l="어디서 · 찾아가기 경로"><a class="cl" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000027" target="_blank" rel="noopener">정부24 — 외국인등록 사실증명</a><br><span style="font-size:12.5px;color:var(--muted)">영어·스페인어·필리핀어 등 <a class="cl" href="https://portal.scourt.go.kr/pgp/index.on?m=PGP1401M01&amp;l=N&amp;c=900&amp;searchFlag=01&amp;searchValue=A6003" target="_blank" rel="noopener">외국어 전자소송 안내서</a>가 있습니다.</span></td></tr>
+<tr><td data-l="누가"><b>증거 파일</b></td><td data-l="준비할 것">계약서·견적서는 스캔 또는 사진, 문자·카카오톡은 화면 저장</td><td data-l="어디서 · 찾아가기 경로">휴대전화로 찍어 PDF·JPG로 저장<br><span style="font-size:12.5px;color:var(--muted)">종이 원본은 사건이 확정될 때까지 보관해야 합니다(전자문서규칙 §12③).</span></td></tr>
+<tr><td data-l="누가"><b>행정기관 서류</b></td><td data-l="준비할 것">주민등록표초본처럼 행정기관이 가진 내 서류</td><td data-l="어디서 · 찾아가기 경로">서류를 붙이는 화면에서 행정서류를 불러오는 기능을 먼저 찾아봅니다. 불러올 수 있는 서류와 수수료는 그 화면에 나옵니다. 목록에 없으면 떼어서 파일로 올립니다(전자문서법 §8의2).</td></tr>
+<tr><td data-l="누가"><b>상대 주소</b></td><td data-l="준비할 것">계약서 주소, 회사면 법인등기사항증명서 주소</td><td data-l="어디서 · 찾아가기 경로"><a class="cl" href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a> 첫 화면 검색칸에서 「법인」을 고르고 회사 이름 입력</td></tr>
+</table></div>
+</div></details>
+
+<details class="sec" id="s2"><summary>가입에서 소장 접수까지 — 전체 길 한눈에 보기<span class="sub">7단계 순서도</span></summary>
+<div class="secbody">
+<div class="flow">
+<div class="fl-t">가입에서 소장 접수까지</div>
+<div class="node"><span class="num">1</span><b>가입</b> — <a class="cl" href="https://ecfs.scourt.go.kr/psp/index.on?m=PSP720M02" target="_blank" rel="noopener">전자소송포털</a>에서 사용자 등록을 하고 인증서를 연결합니다. 알림 받을 휴대전화와 전자우편을 정확히 적습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">2</span><b>소장 화면 열기</b> — 로그인한 뒤 <a class="cl" href="https://ecfs.scourt.go.kr/psp/index.on?m=PSPA13M04" target="_blank" rel="noopener">「서류제출 → 민사서류 → 전체서류 → 소제기 관련 → 소장」</a>으로 들어갑니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">3</span><b>동의와 기본정보</b> — 전자소송 동의를 확인하고 사건명, 청구 금액, 제출 법원을 고릅니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">4</span><b>당사자와 내용 입력</b> — 원고·피고, 청구취지, 청구원인을 칸에 붙여 넣습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">5</span><b>증거 첨부</b> — 갑 제1호증부터 차례로 올립니다. 파일 하나 20MB, 모두 100MB까지입니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">6</span><b>확인과 전자서명</b> — 만들어진 문서를 처음부터 끝까지 읽고 인증서로 서명합니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">7</span><b>결제와 제출</b> — 인지대·송달료를 결제하고 제출하면 사건번호가 나옵니다. 접수가 끝나면 제출한 때에 소를 낸 것으로 봅니다(전자문서법 §9).</div>
+</div>
+</div></details>
+
+<details class="sec" id="s3"><summary>종이로 낼 때와 무엇이 다른가 — 한눈에<span class="sub">비용 · 제출 · 받는 방법 · 기록 보기 · 동의가 이어지는 범위</span></summary>
+<div class="secbody">
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>구분</th><th>전자소송</th><th>종이 소송</th></tr>
+<tr><td data-l="구분"><b>인지대</b></td><td data-l="전자소송">10분의 9</td><td data-l="종이 소송">10분의 10</td></tr>
+<tr><td data-l="구분"><b>내는 곳</b></td><td data-l="전자소송">집에서 화면으로, 24시간</td><td data-l="종이 소송">법원 민원실 또는 우편</td></tr>
+<tr><td data-l="구분"><b>상대에게 보낼 사본</b></td><td data-l="전자소송">따로 필요 없음</td><td data-l="종이 소송">상대 수만큼 <span class="term">부본<span class="bub">상대방에게 보내기 위해 원본과 같은 내용으로 만든 사본.</span></span>을 만들어 냄</td></tr>
+<tr><td data-l="구분"><b>법원 서류 받기</b></td><td data-l="전자소송">문자·전자우편 알림 → 화면에서 열람</td><td data-l="종이 소송">우편으로 받음</td></tr>
+<tr><td data-l="구분"><b>받은 날</b></td><td data-l="전자소송">열어 본 때. 1주 안에 안 열면 1주가 지난 날</td><td data-l="종이 소송">우편을 실제로 받은 날</td></tr>
+<tr><td data-l="구분"><b>사건 기록 보기</b></td><td data-l="전자소송">진행 중인 내 사건은 화면에서 바로 봅니다. 돈이 들지 않습니다</td><td data-l="종이 소송">법원에 가서 신청</td></tr>
+<tr><td data-l="구분"><b>낸 서류 고치기</b></td><td data-l="전자소송">내가 지우거나 바꿔 올릴 수 없음. 담당 법원사무관에게 삭제·수정을 요청함(규칙 §18③)</td><td data-l="종이 소송">새 서면을 내어 바로잡음</td></tr>
+<tr><td data-l="구분"><b>주민등록초본 같은 행정서류</b></td><td data-l="전자소송">따로 떼지 않고 화면에서 불러와 붙일 수 있는 것이 있음(전자문서법 §8의2)</td><td data-l="종이 소송">떼어서 붙임</td></tr>
+<tr><td data-l="구분"><b>조심할 점</b></td><td data-l="전자소송">알림을 놓쳐도 기한이 흐름</td><td data-l="종이 소송">이사하면 주소를 신고해야 함</td></tr>
+</table></div>
+<div class="tip"><span class="pt">💡 시스템이 고장 났을 때</span>마감일에 전자소송시스템이나 통신망에 장애가 생겨 불이익을 입을 염려가 있으면, 파일을 담은 저장장치나 종이로 낼 수 있습니다(전자문서규칙 §14). 장애 화면을 사진으로 남기고 바로 법원에 전화하십시오. 시스템 장애 때문에 항소 기간 같은 불변기간을 놓쳤다면 나중에 보완할 수 있습니다(규칙 §14⑤).</div>
+<h3>소장 화면의 칸 — 무엇을 넣고 어디서 틀리나</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>칸</th><th>무엇을 넣나</th><th>자주 틀리는 곳</th></tr>
+<tr><td data-l="칸"><b>사건명</b></td><td data-l="무엇을 넣나">물품대금, 대여금처럼 짧은 이름</td><td data-l="자주 틀리는 곳">목록에 꼭 맞는 이름이 없다고 멈추는 경우. 가장 가까운 것을 고르면 됩니다</td></tr>
+<tr><td data-l="칸"><b>청구 금액</b></td><td data-l="무엇을 넣나">원금만</td><td data-l="자주 틀리는 곳">이자를 더해 인지대가 늘어나는 경우</td></tr>
+<tr><td data-l="칸"><b>제출 법원</b></td><td data-l="무엇을 넣나"><a class="cl" href="민1-2_관할.html">관할 카드</a>에서 찾은 법원</td><td data-l="자주 틀리는 곳">지원·시군법원을 고르지 않고 본원을 고르는 경우</td></tr>
+<tr><td data-l="칸"><b>당사자</b></td><td data-l="무엇을 넣나">이름, 주민등록번호(아는 경우), 주소, 연락처</td><td data-l="자주 틀리는 곳">회사인데 개인으로, 개인인데 회사로 고르는 경우</td></tr>
+<tr><td data-l="칸"><b>청구취지</b></td><td data-l="무엇을 넣나">「피고는 원고에게 …원을 지급하라」 문장</td><td data-l="자주 틀리는 곳">사정 설명을 넣는 경우</td></tr>
+<tr><td data-l="칸"><b>청구원인</b></td><td data-l="무엇을 넣나">날짜순 사실 + 증거 번호</td><td data-l="자주 틀리는 곳">글자 모양(굵게·표)이 사라져 줄이 엉키는 경우. 번호와 줄바꿈으로 구분합니다</td></tr>
+<tr><td data-l="칸"><b>입증서류</b></td><td data-l="무엇을 넣나">갑 제1호증부터 차례로 파일 올리기</td><td data-l="자주 틀리는 곳">한 파일에 증거 여러 개를 섞는 경우</td></tr>
+<tr><td data-l="칸"><b>첨부서류</b></td><td data-l="무엇을 넣나">법인등기사항증명서, 가족관계증명서 등</td><td data-l="자주 틀리는 곳">증거와 첨부서류를 바꾸어 올리는 경우</td></tr>
+<tr><td data-l="칸"><b>환급 계좌</b></td><td data-l="무엇을 넣나">내 이름의 계좌</td><td data-l="자주 틀리는 곳">다른 사람 계좌를 적는 경우</td></tr>
+</table></div>
+<h3>전자소송 동의 — 어디까지 이어지나</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>이런 때</th><th>동의가 이어지나</th><th>이렇게 하십시오</th></tr>
+<tr><td data-l="이런 때"><b>1심에서 동의하고 2심·3심으로 갈 때</b></td><td data-l="동의가 이어지나">이어집니다. 사건이 확정될 때까지입니다(규칙 §10①)</td><td data-l="이렇게 하십시오">항소심 서류도 전자로 옵니다. 알림을 계속 확인합니다</td></tr>
+<tr><td data-l="이런 때"><b>그 소송에 딸린 신청(집행정지, 문서제출명령 등)</b></td><td data-l="동의가 이어지나">이어집니다(규칙 §10③)</td><td data-l="이렇게 하십시오">신청 서류도 전자로 냅니다</td></tr>
+<tr><td data-l="이런 때"><b>가압류·가처분에서 동의하고, 뒤에 이의·취소 사건이 생길 때</b></td><td data-l="동의가 이어지나">이어지지 않는 것으로 처리합니다</td><td data-l="이렇게 하십시오">이의·취소 사건에서 다시 동의합니다. 하지 않으면 종이로 옵니다</td></tr>
+<tr><td data-l="이런 때"><b>판결이 확정된 뒤 추후보완 항소나 재심을 낼 때</b></td><td data-l="동의가 이어지나">끝난 동의입니다</td><td data-l="이렇게 하십시오">새로 동의합니다</td></tr>
+<tr><td data-l="이런 때"><b>변호사가 동의하고 소송을 하다가 그만둘 때</b></td><td data-l="동의가 이어지나">변호사의 동의는 나에게 이어지지 않습니다</td><td data-l="이렇게 하십시오">내 이름으로 다시 동의해야 화면에서 기록을 봅니다</td></tr>
+</table></div>
+<h3>증거 파일 이름 붙이는 법</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>증거</th><th>파일 이름</th><th>만드는 법</th></tr>
+<tr><td data-l="증거"><b>계약서·견적서</b></td><td data-l="파일 이름">갑 제1호증 견적서.pdf</td><td data-l="만드는 법">모든 쪽을 차례로 스캔해 파일 하나로 만듭니다. 뒷면의 약관도 빼지 않습니다</td></tr>
+<tr><td data-l="증거"><b>문자·카카오톡</b></td><td data-l="파일 이름">갑 제2호증 문자메시지.pdf</td><td data-l="만드는 법">상대 이름과 날짜가 보이게 캡처하고 앞뒤 대화가 이어지게 묶습니다</td></tr>
+<tr><td data-l="증거"><b>사진</b></td><td data-l="파일 이름">갑 제3호증의 1 사진(시공 전).jpg</td><td data-l="만드는 법">같은 종류가 여럿이면 「의 1」 「의 2」로 나눕니다</td></tr>
+<tr><td data-l="증거"><b>통화 녹음</b></td><td data-l="파일 이름">갑 제4호증 녹취록.pdf</td><td data-l="만드는 법">들은 내용을 글로 옮긴 녹취록을 냅니다. 녹음 파일도 따로 보관합니다</td></tr>
+<tr><td data-l="증거"><b>외국어 문서</b></td><td data-l="파일 이름">갑 제5호증 계약서와 번역문.pdf</td><td data-l="만드는 법">번역문을 반드시 붙입니다(민사소송규칙 §106②)</td></tr>
+</table></div>
+</div></details>
+
+<details class="sec" id="s4"><summary>가상사례로 따라가기 — 간판 대금 1,200만원, 집에서 소장 내기<span class="sub">입력 · 결제 · 판결문을 늦게 열었을 때의 기한</span></summary>
+<div class="secbody">
+<p>간판집을 하는 한서준 씨는 음식점 주인에게 대금 1,200만원을 받지 못했습니다. 저녁마다 짬을 내어 전자소송으로 소장을 내기로 했습니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>때</th><th>한 일</th><th>결과</th></tr>
+<tr><td data-l="때"><b>첫날 저녁</b></td><td data-l="한 일">은행 앱에서 금융인증서를 받고 전자소송포털에 가입</td><td data-l="결과">휴대전화·전자우편 알림 등록</td></tr>
+<tr><td data-l="때"><b>둘째 날 저녁</b></td><td data-l="한 일"><b><a class="go" href="#f1">작성례 ①</a></b> 준비표를 채우고 견적서·사진을 파일로 저장</td><td data-l="결과">갑 제1~3호증 파일 3개, 모두 9MB</td></tr>
+<tr><td data-l="때"><b>셋째 날 저녁</b></td><td data-l="한 일">소장 화면에 입력, 전자서명, 결제</td><td data-l="결과">인지 53,100원 + 송달료 112,800원 = 165,900원</td></tr>
+<tr><td data-l="때"><b>1주쯤 뒤</b></td><td data-l="한 일"><a class="cl" href="https://www.scourt.go.kr/portal/information/events/search/search.jsp" target="_blank" rel="noopener">나의 사건검색</a>에서 진행 확인</td><td data-l="결과">사건번호 20○○가소○○○○○</td></tr>
+</table></div>
+<h3>판결문 알림을 받고 열지 않으면</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>날짜</th><th>일어나는 일</th><th>계산</th></tr>
+<tr><td data-l="날짜"><b>2027. 3. 2.(화)</b></td><td data-l="일어나는 일">판결문이 올라왔다는 문자·전자우편을 받음</td><td data-l="계산">이날은 세지 않음</td></tr>
+<tr><td data-l="날짜"><b>2027. 3. 9.(화)</b></td><td data-l="일어나는 일">다음 날(3. 3.)부터 7일째</td><td data-l="계산">이날까지 열지 않음</td></tr>
+<tr><td data-l="날짜"><b>2027. 3. 10.(수) 0시</b></td><td data-l="일어나는 일">받은 것으로 봄</td><td data-l="계산">7일이 지난 날의 0시(판례 ①)</td></tr>
+<tr><td data-l="날짜"><b>2027. 3. 23.(화)</b></td><td data-l="일어나는 일">항소 마지막 날</td><td data-l="계산">0시에 시작하므로 3. 10.을 첫날로 넣어 14일째</td></tr>
+</table></div>
+</div></details>
+
+<details class="sec" id="s5"><summary>관련 법령·예규 — 쉬운 풀이<span class="sub">전자 제출 의무 · 접수 시점 · 1주 규칙 · 원본 보관 · 동의 철회</span></summary>
+<div class="secbody">
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사소송%20등에서의%20전자문서%20이용%20등에%20관한%20법률/제8조" target="_blank" rel="noopener">민사소송 등에서의 전자문서 이용 등에 관한 법률 제8조</a> — 동의하면 전자로만</span>전자소송에 동의한 등록사용자는 법원에 낼 서류를 전자소송시스템으로 내야 합니다.<br><b>쉽게</b>: 급하다고 종이로 들고 가면 받아 주지 않거나 내지 않은 것으로 봅니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사소송%20등에서의%20전자문서%20이용%20등에%20관한%20법률/제9조" target="_blank" rel="noopener">같은 법 제9조</a> — 언제 낸 것이 되나</span>전자문서는 시스템에 전자적으로 기록된 때에 접수된 것으로 봅니다. 소장은 법원의 접수 확인을 거치면 제출한 때에 접수된 것으로 봅니다.<br><b>쉽게</b>: 밤 11시 50분에 제출해도 그날 낸 것입니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사소송%20등에서의%20전자문서%20이용%20등에%20관한%20법률/제11조" target="_blank" rel="noopener">같은 법 제11조</a> — 1주 규칙</span>법원은 서류를 올리고 그 사실을 알립니다. 확인한 때에 송달된 것으로 보고, 알린 날부터 1주 안에 확인하지 않으면 1주가 지난 날에 송달된 것으로 봅니다. 시스템 장애로 하루에 1시간 넘게 볼 수 없었던 날은 1주에 넣지 않고, 마지막 날 오전 9시 뒤에 장애가 나면 하루를 더 줍니다. 미리 알린 점검 시간은 해당하지 않습니다(규칙 §28).<br><b>쉽게</b>: 안 열어 봐도 받은 것이 됩니다.</div>
+<h3>📌 규칙·예규 — 국가법령정보센터·사법정보공개포털 원문(2026. 12. 26. 확인)</h3>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사소송%20등에서의%20전자문서%20이용%20등에%20관한%20규칙/제12조" target="_blank" rel="noopener">「민사소송 등에서의 전자문서 이용 등에 관한 규칙」 제12조</a> — 종이 증거는 파일로, 원본은 보관</span>전자소송 동의를 한 사람은 종이 서류를 전자문서로 바꾸어 내야 하고, 따르지 않으면 내지 않은 것으로 봅니다. 바꾸어 낸 사람은 원본을 사건이 확정될 때까지 보관합니다.<br><b>쉽게</b>: 스캔했다고 계약서를 버리지 마십시오. 판사가 원본을 보자고 할 수 있습니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사소송%20등에서의%20전자문서%20이용%20등에%20관한%20규칙/제10조" target="_blank" rel="noopener">같은 규칙 제10조</a>·<a class="cl" href="https://www.law.go.kr/법령/민사소송%20등에서의%20전자문서%20이용%20등에%20관한%20규칙/제14조" target="_blank" rel="noopener">제14조</a> — 그만두기와 고장</span>동의는 사건이 확정될 때까지 효력이 있고, 재판장의 허가를 받아 철회할 수 있습니다. 시스템·통신망 장애로 불이익이 생길 염려가 있으면 저장장치나 종이로 낼 수 있습니다.<br><b>쉽게</b>: 그만두는 것도 신청이 필요합니다(<b><a class="go" href="#f3">작성례 ③</a></b>).</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사소송%20등에서의%20전자문서%20이용%20등에%20관한%20규칙/제17조" target="_blank" rel="noopener">같은 규칙 제17조·제18조</a> — 낸 뒤에는 바로 확인</span>파일을 낸 날부터 1주가 지나거나 재판 기일이 끝날 때까지 이의하지 않으면, 내려던 문서와 올라간 파일이 다르다고 다툴 수 없습니다. 낸 서류를 스스로 지우거나 바꿔 올릴 수 없고, 법원사무관에게 요청해야 합니다. 글자가 읽히지 않으면 재판장이 다시 내라고 할 수 있고, 따르지 않으면 내지 않은 것으로 봅니다.<br><b>쉽게</b>: 제출 단추를 누른 그날, 올라간 파일을 열어 빠진 쪽과 흐린 글자가 없는지 보십시오.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사소송%20등에서의%20전자문서%20이용%20등에%20관한%20규칙/제26조" target="_blank" rel="noopener">같은 규칙 제26조</a> — 알림은 어떻게 오나</span>등록한 전자우편으로 전자우편을, 휴대전화로 문자메시지 등을 보내고, 전송된 때 통지의 효력이 생깁니다.<br><b>쉽게</b>: 전화번호를 바꾸면 전자소송포털의 내 정보부터 고치십시오.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://portal.scourt.go.kr/pgp/main.on?w2xPath=PGP1051M04&amp;c=900&amp;jisCntntsSrno=2025000023369" target="_blank" rel="noopener">「전자문서 업무처리지침」(재판예규 제1935호)</a></span>전자소송에서 법원과 당사자가 서류를 다루는 세부 방법을 정한 예규입니다.<br><b>쉽게</b>: 화면에서 막히면 고객센터 02-3480-1715(평일 9~18시)에 물어보십시오.</div>
+</div></details>
+
+<details class="sec" id="s6"><summary>판례로 보기 — 열지 않은 판결문 · 확인하지 않은 책임<span class="sub">대법원 2014다229016 · 2025다213651 · 2013마4003</span></summary>
+<div class="secbody">
+<div class="case">
+<span class="ct">○ 판례 ① 판결문을 열지 않아도 7일이 지난 날 0시에 받은 것이 됩니다 — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=176517" target="_blank" rel="noopener">대법원 2014. 12. 22.자 2014다229016 명령</a></span>
+<p><b>[사실관계]</b> 전자소송으로 진행된 사건에서 판결문이 올라왔다는 전자우편과 문자가 2014. 9. 24.에 왔습니다. 당사자는 1주 안에 판결문을 확인하지 않았고, 10. 16.에 상고장을 냈습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 알린 날의 다음 날부터 7일이 지난 날의 0시인 10. 2.에 송달의 효력이 생기고, 0시에 시작하므로 그날을 첫날로 넣어 14일째인 10. 15.에 기간이 끝난다고 했습니다. 하루 늦은 상고장은 각하되었습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 알림이 오면 그날 여십시오. 늦게 열었다면 「연 날」이 아니라 「알림 온 날」을 기준으로 가장 이른 마감일을 계산해 두십시오.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ② 알림을 못 봤다는 사정만으로는 기한을 되살리기 어렵습니다 — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=622093" target="_blank" rel="noopener">대법원 2025. 11. 6. 선고 2025다213651 판결</a></span>
+<p><b>[사실관계]</b> 재심을 낸 사람이 판결선고기일 통지서를 전자로 받았습니다. 판결문은 1주 안에 확인하지 않아 2025. 5. 29.에 송달된 것으로 처리되었고, 6. 13.에 「판결문을 제대로 받지 못했다」며 뒤늦게 상고했습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 선고 날짜를 알고 있었으므로 법원에 물어 결과를 알아볼 수 있었고, 당사자에게는 소송이 어떻게 진행되는지 살펴볼 의무가 있다고 했습니다. 전자 송달로 간주된 경우에도 같다며 상고를 각하했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 선고기일을 받았다면 그날 저녁 <a class="cl" href="https://www.scourt.go.kr/portal/information/events/search/search.jsp" target="_blank" rel="noopener">나의 사건검색</a>으로 결과를 확인하십시오. 입원처럼 정말 어쩔 수 없었던 사정이 있을 때만 <span class="term">추후보완<span class="bub">책임질 수 없는 사유로 놓친 소송행위를 그 사유가 없어진 뒤 정해진 기간 안에 다시 할 수 있게 하는 제도.</span></span>을 생각할 수 있습니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ③ 전자우편만 오고 문자가 오지 않았다면 1주가 시작되지 않습니다 (당사자가 이긴 사례) — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=169070" target="_blank" rel="noopener">대법원 2013. 4. 26.자 2013마4003 결정</a></span>
+<p><b>[사실관계]</b> 전자소송에 전자우편 주소와 휴대전화 번호를 모두 등록한 사람에게 인지를 내라는 보정명령이 올라왔습니다. 그런데 알림이 전자우편으로만 가고 문자는 가지 않았습니다. 송달료가 들어 있지 않아 문자가 나가지 않은 것이었습니다. 법원은 1주가 지나 받은 것으로 보고 항소장을 각하했습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 두 가지를 모두 등록했다면 따로 하나만 보내 달라고 하지 않은 이상 <b>전자우편과 문자가 모두 간 날</b>부터 1주를 세어야 한다고 했습니다. 문자가 가지 않았으므로 아직 송달되지 않았다고 보아 각하명령을 깨뜨렸습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 알림을 정말 받지 못했다면 전자소송포털의 송달 기록과 휴대전화 문자 목록을 캡처해 두십시오. 그래도 다툼 없이 지키는 길은 일주일에 한 번 직접 들어가 보는 것입니다. 송달료가 바닥나지 않았는지도 확인하십시오.</p>
+</div>
+</div></details>
+
+<details class="sec" id="s7"><summary>⏰ 기한·시효 정리 — 전자 송달에서 기한이 시작되는 날<span class="sub">1주 규칙 · 항소 · 답변서 · 즉시항고</span></summary>
+<div class="secbody">
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>구분</th><th>① 언제부터 (기산일)</th><th>② 근거</th><th>③ 말일이 휴일이면</th><th>④ 최종 만료일</th></tr>
+<tr><td data-l="구분"><b>서류를 열어 본 경우의 항소</b></td><td data-l="① 언제부터 (기산일)">판결문을 연 날의 다음 날</td><td data-l="② 근거">민사소송법 §396</td><td data-l="③ 말일이 휴일이면">민법 §161(다음 평일로)</td><td data-l="④ 최종 만료일"><b>2주</b> — <span class="term">불변기간<span class="bub">법원도 늘리거나 줄일 수 없는 기간. 항소기간·즉시항고기간이 대표적입니다.</span></span></td></tr>
+<tr><td data-l="구분"><b>열지 않은 경우의 항소</b></td><td data-l="① 언제부터 (기산일)">알린 날의 다음 날부터 7일이 지난 날(그날 포함)</td><td data-l="② 근거">전자문서법 §11④ · 민법 §157 단서</td><td data-l="③ 말일이 휴일이면">민법 §161</td><td data-l="④ 최종 만료일"><b>2주</b>(사례: 2027. 3. 10. → 2027. 3. 23.)</td></tr>
+<tr><td data-l="구분"><b>피고의 답변서</b></td><td data-l="① 언제부터 (기산일)">소장 부본을 받은 날의 다음 날</td><td data-l="② 근거">민사소송법 §256①</td><td data-l="③ 말일이 휴일이면">민법 §161</td><td data-l="④ 최종 만료일"><b>30일</b></td></tr>
+<tr><td data-l="구분"><b>보정명령</b></td><td data-l="① 언제부터 (기산일)">명령을 확인한 날(또는 1주가 지난 날)</td><td data-l="② 근거">민사소송법 §254</td><td data-l="③ 말일이 휴일이면">민법 §161</td><td data-l="④ 최종 만료일">명령서에 적힌 기간</td></tr>
+<tr><td data-l="구분"><b>올린 파일이 맞는지 확인</b></td><td data-l="① 언제부터 (기산일)">파일을 낸 날의 다음 날</td><td data-l="② 근거">전자문서규칙 §17①</td><td data-l="③ 말일이 휴일이면">—</td><td data-l="④ 최종 만료일"><b>1주</b>(그 전에 재판 기일이 열리면 그 기일이 끝날 때까지)</td></tr>
+</table></div>
+<div class="warn"><span class="wt">⚠ 명절·휴가 때 특히 조심하십시오</span>긴 연휴 동안 알림을 확인하지 않아도 1주는 그대로 흐릅니다. 떠나기 전에 전자소송포털에 한 번 들어가 새 문서가 있는지 보십시오.</div>
+</div></details>
+
+<details class="sec" id="s8"><summary>소장을 내는 분(원고) — 순서대로<span class="sub">인증서 · 준비표 · 입력 · 결제 · 확인</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>인증서 준비</b><br>공동인증서나 금융인증서를 받습니다. 은행 거래에 쓰던 것도 됩니다.</li>
+<li><b>가입과 알림 설정</b><br>휴대전화·전자우편을 적습니다. 보안프로그램을 설치하라는 창이 나오면 전자소송포털 화면에서 안내하는 것만 설치합니다.</li>
+<li><b><b><a class="go" href="#f1">작성례 ①</a></b> 준비표 채우기</b><br>청구취지와 청구원인을 먼저 글로 완성합니다.</li>
+<li><b>증거 파일 정리</b><br>파일 이름을 「갑 제1호증 견적서」처럼 바꿉니다. 사진은 글자가 읽히는지 확인합니다.</li>
+<li><b>입력과 제출</b><br>칸을 채우고 미리보기를 끝까지 읽은 뒤 서명합니다. 낸 뒤에는 고칠 수 없으므로 그날 올라간 파일을 다시 열어 봅니다. 결제는 평일 9~22시, 휴일 9~20시에 할 수 있습니다(<a class="cl" href="https://ecfs.scourt.go.kr/psp/index.on?m=PSP720M04" target="_blank" rel="noopener">이용시간 안내</a>).</li>
+<li><b>제출 뒤 매주 확인</b><br>일주일에 한 번 요일을 정해 전자소송포털과 <a class="cl" href="https://www.scourt.go.kr/portal/information/events/search/search.jsp" target="_blank" rel="noopener">나의 사건검색</a>을 봅니다.</li>
+</ol>
+<div class="tip"><span class="pt">💡 내기 전 마지막 점검 다섯 가지</span>① 미리보기에서 금액과 날짜를 다시 읽었는가 ② 증거 번호와 파일 이름이 같은가 ③ 사진의 글자가 읽히는가 ④ 알림 받을 번호와 전자우편이 맞는가 ⑤ 결제를 마치고 사건번호를 받아 적었는가</div>
+</div></details>
+
+<details class="sec" id="s9"><summary>소장을 받은 분(피고) — 순서대로<span class="sub">인증번호 등록 · 답변서 · 종이로 하고 싶을 때</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>안내문 찾기</b><br>소장과 함께 온 안내문에서 <b>전자소송인증번호</b>를 찾습니다. 잃어버렸으면 신분증을 가지고 법원에 가거나 담당 재판부에 전화해 본인 확인 방법을 묻습니다. 확인되면 같은 번호를 다시 알려 줍니다.</li>
+<li><b>사건 등록</b><br>전자소송포털에 가입하고 사건번호와 인증번호로 등록한 뒤 동의합니다.</li>
+<li><b>답변서 내기</b><br>「서류제출 → 민사서류」에서 답변서를 고르고 30일 안에 냅니다(<a class="cl" href="민7-1_답변서_쓰는법.html">답변서 카드</a>).</li>
+<li><b>종이로 해도 됩니다</b><br>동의하지 않으면 종이로 답변서를 내면 됩니다. 원고가 전자소송이라고 해서 피고도 전자로 해야 하는 것은 아닙니다.</li>
+<li><b>미리 동의해 둔 경우</b><br>한 해 안의 사건을 전자로 받겠다고 미리 동의한 사람은 처음부터 전자로 소장을 받습니다. 알림을 놓치지 마십시오.</li>
+</ol>
+<p>답변서를 화면에 옮기기 전에 <b><a class="go" href="#f4">작성례 ④</a></b> 준비표에 적어 보십시오. 원고의 문장마다 「맞다·다르다·모른다」를 표시하고 증거를 붙이면 그대로 답변서가 됩니다.</p>
+</div></details>
+
+<details class="sec" id="s10"><summary><span style="color:#0b3a8f;font-weight:800">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</span><span class="sub">소장 입력 준비표 · 증거설명서 · 동의 철회 허가 신청서 · 답변서 입력 준비표(피고)</span></summary>
+<div class="secbody">
+<div class="formbox" id="f1"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ① · 원고 · 화면에 들어가기 전에 미리 적어 두는 표</span>전자소송 소장 입력 준비표<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_prep" data-file="전자소송_소장_입력준비표.docx">
+<div class="fe-title">전자소송&nbsp;소장&nbsp;입력&nbsp;준비표</div>
+<div class="fe-gap"></div>
+<div class="fe-h">① 사건 기본정보</div>
+<p class="fe-p"><span class="fe-lb">사&nbsp;건&nbsp;명</span><input class="fi wl" placeholder="물품대금" aria-label="사건 이름"></p>
+<p class="fe-p"><span class="fe-lb">청구&nbsp;금액</span><input class="fi w14" placeholder="12,000,000원" aria-label="소송목적의 값"></p>
+<p class="fe-p"><span class="fe-lb">제출&nbsp;법원</span><input class="fi wl" placeholder="○○지방법원 (○○지원)" aria-label="제출할 법원"></p>
+<div class="fe-h">② 당사자</div>
+<p class="fe-p"><span class="fe-lb">원고</span><input class="fi" placeholder="○○○" aria-label="원고 성명(법인·단체면 명칭)"> (주민등록번호 <input class="fi w14" placeholder="○○○○○○-○○○○○○○" aria-label="원고 주민등록번호(법인은 법인등록번호)">)</p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="원고 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="휴대전화 010-○○○○-○○○○ / 전자우편 ○○○@○○○" aria-label="원고 연락처"></p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">피고</span><input class="fi" placeholder="○○○" aria-label="피고 성명(법인·단체면 명칭)"> (주민등록번호 <input class="fi w14" placeholder="○○○○○○-○○○○○○○" aria-label="피고 주민등록번호(법인은 법인등록번호)">)</p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="피고 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="알면 적고, 모르면 비워 둡니다" aria-label="피고 연락처"></p>
+<div class="fe-h">③ 청구취지</div>
+<textarea class="fta" rows="7" aria-label="청구취지">1. 피고는 원고에게 12,000,000원 및 이에 대하여 2026. 10. 1.부터 이 사건 소장 부본 송달일까지는 연 6%, 그다음 날부터 다 갚는 날까지는 연 12%의 각 비율로 계산한 돈을 지급하라.
+2. 소송비용은 피고가 부담한다.
+3. 제1항은 가집행할 수 있다.
+라는 판결을 구합니다.</textarea>
+<div class="fe-h">④ 청구원인</div>
+<textarea class="fta" rows="7" aria-label="청구원인">1. 원고는 간판 제작업을 하고, 피고는 음식점을 운영합니다.
+2. 원고는 2026. 9. 10. 피고 가게에 간판을 달아 주고 대금 12,000,000원을 2026. 9. 30.까지 받기로 했습니다(갑 제1호증 견적서, 갑 제2호증 시공 사진).
+3. 피고는 간판을 받고도 대금을 주지 않고 있습니다(갑 제3호증 문자메시지).</textarea>
+<div class="fe-h">⑤ 첨부할 파일 (한 개 20MB · 모두 합쳐 100MB까지)</div>
+<textarea class="fta" rows="4" aria-label="첨부파일 목록">갑 제1호증 견적서.pdf
+갑 제2호증 시공사진.jpg
+갑 제3호증 문자메시지.pdf</textarea>
+<div class="fe-h">⑥ 환급 계좌와 알림</div>
+<p class="fe-p"><span class="fe-lb">환급&nbsp;계좌</span><input class="fi wl" placeholder="○○은행 ○○○-○○○○-○○○○" aria-label="송달료 환급 계좌"></p>
+<p class="fe-p"><span class="fe-lb">알림&nbsp;받을&nbsp;휴대전화</span><input class="fi" placeholder="010-○○○○-○○○○" aria-label="휴대전화번호"></p>
+<p class="fe-p"><span class="fe-lb">전자우편</span><input class="fi wl" placeholder="○○○@○○○.com" aria-label="전자우편"></p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>전자소송 화면은 미리 쓴 한글·워드 소장을 통째로 붙이는 방식이 아니라 칸마다 입력하는 방식입니다. 이 표를 채워 두고 칸별로 복사해 붙이면 입력 시간이 줄고 빠뜨리는 칸이 없습니다.<br>장사하는 사람끼리의 대금이라 지연손해금을 연 6%로 적었습니다(상법 §54). 개인끼리의 돈이면 연 5%입니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_prep')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_prep')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_prep')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_prep')">↺ 지우기</button><a href="https://ecfs.scourt.go.kr/psp/index.on?m=PSPA13M04" target="_blank" rel="noopener">⬇ 전자소송포털 서류제출 화면</a></div><div class="fe-meta">※ 이 서류는 공식 양식이 아니라 무엇을 적는지 보여 드리는 작성례입니다. 법원에 내는 서류가 아니라 내 준비용 표입니다. 화면에 있는 칸의 순서는 <a class="cl" href="https://ecfs.scourt.go.kr/psp/index.on?m=PSP720M02" target="_blank" rel="noopener">전자소송포털 — 전자소송 준비</a> 안내를 따랐습니다.</div>
+<div class="howto"><b>쓰는 요령</b> — 문장을 어떻게 쓰는지는 <a class="cl" href="민1-7_소장_쓰는법.html">소장 쓰는 법 카드</a>의 작성례를 보십시오.</div>
+</div></div>
+<div class="formbox" id="f2"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ② · 원고·피고 · 증거 파일이 여러 개일 때</span>증거설명서<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_ev" data-file="증거설명서.docx">
+<div class="fe-title">증&nbsp;거&nbsp;설&nbsp;명&nbsp;서</div>
+<div class="fe-gap"></div>
+<p class="fe-sign">[담당재판부: 제 <input class="fi w2" placeholder="○" aria-label="담당 재판부 번호"> 민사부(단독)]</p>
+<p class="fe-p"><span class="fe-lb">사&nbsp;&nbsp;건</span><input class="fi wl" placeholder="20○○가소○○○○○ 물품대금" aria-label="사건번호와 사건명"></p>
+<p class="fe-p"><span class="fe-lb">원&nbsp;&nbsp;고</span><input class="fi" placeholder="○○○" aria-label="원고 이름"></p>
+<p class="fe-p"><span class="fe-lb">피&nbsp;&nbsp;고</span><input class="fi" placeholder="○○○" aria-label="피고 이름"></p>
+<div class="fe-gap"></div>
+<div class="fe-tbw"><table class="fe-tb" style="min-width:620px" data-cols="10,18,15,14,30,13"><colgroup><col style="width:10.00%"><col style="width:18.00%"><col style="width:15.00%"><col style="width:14.00%"><col style="width:30.00%"><col style="width:13.00%"></colgroup>
+<tr><th>호증</th><th>서증명</th><th>작성 일자</th><th>작성자</th><th>입증취지</th><th>비고</th></tr>
+<tr><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑1 호증">갑1</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑1 서증명">견적서</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑1 작성 일자">2026. 9. 1.</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑1 작성자">원고(피고 서명)</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑1 입증취지">간판 대금이 1,200만원인 사실</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑1 비고"></span></td></tr>
+<tr><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑2 호증">갑2</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑2 서증명">시공 사진 3장</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑2 작성 일자">2026. 9. 10.</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑2 작성자">원고(촬영)</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑2 입증취지">간판을 달아 준 사실</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑2 비고"></span></td></tr>
+<tr><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑3 호증">갑3</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑3 서증명">문자메시지</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑3 작성 일자">2026. 10. 5.</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑3 작성자">피고(발송)</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑3 입증취지">피고가 대금을 주지 않은 사실을 인정한 점</span></td><td><span class="fi" style="display:block;min-height:1.5em" contenteditable="plaintext-only" role="textbox" aria-label="갑3 비고"></span></td></tr>
+</table></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">원고 <input class="fi" placeholder="○○○" aria-label="원고 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-sign">연락 가능한 전화번호: <input class="fi w10" placeholder="010-○○○○-○○○○" aria-label="연락 가능한 전화번호"></p>
+<p class="fe-court"><input class="fi w14" placeholder="○○지방법원 (○○지원)" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_ev')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_ev')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_ev')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_ev')">↺ 지우기</button><a href="forms/47_A1870%20%EC%A6%9D%EA%B1%B0%EC%84%A4%EB%AA%85%EC%84%9C.hwp" download>⬇ 공식 원본 양식(증거설명서 hwp)</a></div><div class="fe-meta">※ 전자소송포털 양식모음의 공식 양식 <a class="cl" href="forms/47_A1870%20%EC%A6%9D%EA%B1%B0%EC%84%A4%EB%AA%85%EC%84%9C.hwp" download>「증거설명서」(A1870)</a>의 제목·칸·순서·안내 문구에 맞춘 작성례입니다. 📎 근거: 민사소송규칙 제105조·제106조</div>
+<div class="howto"><b>작성 요령</b><br>표의 글자는 눌러서 바로 고칠 수 있습니다. 증거가 더 있으면 공식 원본(hwp)을 받아 줄을 늘리십시오.<br>「입증취지」는 그 증거로 보여 주려는 사실입니다. 「비고」에는 원본을 잃어버렸는지, 파일이 어디 있는지처럼 덧붙일 말을 적습니다.<br>파일 이름도 번호로 시작하게 바꾸면 판사가 찾기 쉽습니다.</div>
+</div></div>
+<div class="formbox" id="f3"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ③ · 원고·피고 · 전자소송을 더 쓸 수 없을 때</span>전자소송 동의 철회 허가 신청서<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_wd" data-file="전자소송동의철회허가신청서.docx">
+<div class="fe-title">전자소송&nbsp;동의&nbsp;철회&nbsp;허가&nbsp;신청서</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">사&nbsp;&nbsp;건</span><input class="fi wl" placeholder="20○○가소○○○○○ 물품대금" aria-label="사건번호와 사건명"></p>
+<p class="fe-p"><span class="fe-lb">원&nbsp;&nbsp;고</span><input class="fi" placeholder="○○○" aria-label="원고 이름"></p>
+<p class="fe-p"><span class="fe-lb">피&nbsp;&nbsp;고</span><input class="fi" placeholder="○○○" aria-label="피고 이름"></p>
+<div class="fe-gap"></div>
+<p class="fe-p">위 사건에 관하여 <input class="fi w10" placeholder="원고" aria-label="누구인지(원고·피고)">는 전자소송 동의의 철회를 허가하여 주시기를 신청합니다.</p>
+<div class="fe-h">신 청 이 유</div>
+<textarea class="fta" rows="3" aria-label="신청이유">신청인은 70대로 컴퓨터를 대신 다루어 주던 자녀가 해외로 나가 전자문서를 제때 확인하기 어렵습니다. 앞으로 종이로 서류를 주고받고자 합니다.</textarea>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">신청인 <input class="fi" placeholder="○○○" aria-label="신청인 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○지방법원 (○○지원)" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>전자소송에 동의하면 그 사건이 확정될 때까지 효력이 있고, 그만두려면 재판장의 허가를 받아야 합니다(전자문서규칙 §10). 허가가 나기 전까지는 계속 전자로 확인하고 제출하십시오.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_wd')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_wd')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_wd')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_wd')">↺ 지우기</button><a href="https://portal.scourt.go.kr/pgp/index.on?m=PGP1401M01&amp;l=N&amp;c=900&amp;searchFlag=01&amp;searchValue=A6203-1" target="_blank" rel="noopener">⬇ 공식 양식 받기(전자소송동의철회허가 신청서 A6203-1)</a></div><div class="fe-meta">※ 이 서류는 공식 양식이 아니라 무엇을 적는지 보여 드리는 작성례입니다. 낼 때는 공식 양식 <a class="cl" href="https://portal.scourt.go.kr/pgp/index.on?m=PGP1401M01&amp;l=N&amp;c=900&amp;searchFlag=01&amp;searchValue=A6203-1" target="_blank" rel="noopener">「전자소송동의철회허가 신청서」(A6203-1)</a>을 받아 이 내용을 옮겨 적으십시오. 📎 근거: 민사소송 등에서의 전자문서 이용 등에 관한 규칙 제10조</div>
+</div></div>
+<div class="formbox" id="f4"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ④ · 피고 · 전자소송으로 답변서를 낼 때</span>전자소송 답변서 입력 준비표<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_dapprep" data-file="전자소송_답변서_입력준비표.docx">
+<div class="fe-title">전자소송&nbsp;답변서&nbsp;입력&nbsp;준비표</div>
+<div class="fe-gap"></div>
+<div class="fe-h">① 사건 찾기</div>
+<p class="fe-p"><span class="fe-lb">사건번호</span><input class="fi wl" placeholder="20○○가소○○○○○" aria-label="사건번호"></p>
+<p class="fe-p"><span class="fe-lb">인증번호</span><input class="fi wl" placeholder="소장과 함께 온 안내문에서 찾아 화면에만 입력" aria-label="전자소송인증번호를 찾은 곳"></p>
+<p class="fe-p"><span class="fe-lb">소장&nbsp;받은&nbsp;날</span><input class="fi w14" placeholder="20○○. ○○. ○○." aria-label="소장을 받은 날"></p>
+<p class="fe-p"><span class="fe-lb">답변서&nbsp;기한</span><input class="fi wl" placeholder="받은 날의 다음 날부터 30일째" aria-label="답변서 기한"></p>
+<div class="fe-h">② 청구취지에 대한 답변</div>
+<textarea class="fta" rows="4" aria-label="청구취지에 대한 답변">1. 원고의 청구를 기각한다.
+2. 소송비용은 원고가 부담한다.
+라는 판결을 구합니다.</textarea>
+<div class="fe-h">③ 청구원인에 대한 답변</div>
+<textarea class="fta" rows="8" aria-label="청구원인에 대한 답변">1. 인정하는 사실: 원고가 2026. 9. 10. 간판을 달아 준 사실은 맞습니다.
+2. 다투는 사실: 대금은 1,200만원이 아니라 900만원으로 정했습니다(을 제1호증 문자메시지).
+3. 이미 한 일: 2026. 10. 2. 400만원을 보냈습니다(을 제2호증 이체확인증).
+4. 그러므로 남은 돈은 500만원입니다.</textarea>
+<div class="fe-h">④ 첨부할 파일</div>
+<textarea class="fta" rows="3" aria-label="첨부파일 목록">을 제1호증 문자메시지.pdf
+을 제2호증 이체확인증.pdf</textarea>
+<div class="fe-h">⑤ 알림</div>
+<p class="fe-p"><span class="fe-lb">알림&nbsp;받을&nbsp;휴대전화</span><input class="fi" placeholder="010-○○○○-○○○○" aria-label="휴대전화번호"></p>
+<p class="fe-p"><span class="fe-lb">전자우편</span><input class="fi wl" placeholder="○○○@○○○.com" aria-label="전자우편"></p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>피고의 증거는 <b>을</b> 제1호증, 을 제2호증으로 번호를 붙입니다.<br>인증번호는 이 표에 적어 남겨 두지 말고 화면에만 입력하십시오.<br>전부 맞는 청구라면 ②를 「원고의 청구를 다투지 않습니다」로 바꾸고 나누어 갚는 방법을 적을 수 있습니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_dapprep')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_dapprep')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_dapprep')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_dapprep')">↺ 지우기</button><a href="https://ecfs.scourt.go.kr/psp/index.on?m=PSPA13M04" target="_blank" rel="noopener">⬇ 전자소송포털 서류제출 화면</a></div><div class="fe-meta">※ 이 서류는 공식 양식이 아니라 무엇을 적는지 보여 드리는 작성례입니다. 법원에 내는 서류가 아니라 내 준비용 표입니다. 답변서 문장은 <a class="cl" href="민7-1_답변서_쓰는법.html">답변서 카드</a>의 작성례에서 고르십시오.</div>
+</div></div>
+</div></details>
+
+<details class="sec" id="s11"><summary>고충은 덜어드리고, 끝까지 곁에서 돕겠습니다<span class="sub">이런 분께 이런 서류를 작성해 드립니다</span></summary>
+<div class="secbody">
+<div class="hire">
+<p>화면은 혼자 채울 수 있어도, 칸에 넣을 문장은 막막할 때가 많습니다. 본 사무소에서는 청구취지와 청구원인을 화면 칸에 그대로 붙여 넣을 수 있게 정리하고, 증거 파일의 번호와 설명까지 갖추어 드립니다. 본인소송을 마치실 때까지 성심껏 돕겠습니다.</p>
+<p style="margin-top:12px"><b>· 이렇게 도와드립니다</b><br>① 전자소송용 소장 문안, ② 증거 파일 정리와 증거설명서, ③ 보정명령·답변서에 대한 준비서면, ④ 기한 확인을 지원합니다.</p>
+</div>
+</div></details>
+
+<details class="sec" id="s13"><summary>💰 비용 — 계산 과정 그대로<span class="sub">가상사례(1,200만원) 전자와 종이 견주기</span></summary>
+<div class="secbody">
+<div class="cost">
+<span class="ct">💰 비용 — 간판 대금 1,200만원을 전자소송으로 청구할 때, 계산 과정 그대로</span>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>항목</th><th>계산</th><th>금액</th></tr>
+<tr><td data-l="항목"><b>① 소송목적의 값</b></td><td data-l="계산">청구 원금(민사소송법 §27②)</td><td data-l="금액">12,000,000원</td></tr>
+<tr><td data-l="항목"><b>② 인지액(종이 소장)</b></td><td data-l="계산">12,000,000원 × 45/10,000 + 5,000원 (인지법 §2①)</td><td data-l="금액">59,000원</td></tr>
+<tr><td data-l="항목"><b>③ 인지액(전자소송)</b></td><td data-l="계산">59,000원 × 9/10 (인지법 §16)</td><td data-l="금액">53,100원</td></tr>
+<tr><td data-l="항목"><b>④ 송달료</b></td><td data-l="계산">5,640원 × 당사자 2명 × 10회분(소액사건, <a class="cl" href="https://portal.scourt.go.kr/pgp/main.on?w2xPath=PGP1051M04&amp;c=900&amp;jisCntntsSrno=2026000031884" target="_blank" rel="noopener">재판예규 제1950호</a> 별표 1)</td><td data-l="금액">112,800원</td></tr>
+<tr><td data-l="항목"><b>최솟값(전자소송)</b></td><td data-l="계산">③ 53,100원 + ④ 112,800원</td><td data-l="금액"><b>165,900원</b></td></tr>
+<tr><td data-l="항목"><b>종이로 내면</b></td><td data-l="계산">② 59,000원 + ④ 112,800원</td><td data-l="금액">171,800원</td></tr>
+</table></div>
+<span style="font-size:13px;color:var(--muted)">전자소송포털 가입과 진행 중인 내 사건의 기록 열람에는 돈이 들지 않습니다. 결제할 때 카드 등의 수수료가 붙을 수 있으니 화면에서 확인하십시오.</span>
+<div style="margin-top:11px; padding-top:10px; border-top:1px dashed #cfe6d6; color:#c0392b; font-weight:600; line-height:1.8;">※ 사건 정보를 입력하면 인지대·송달료를 포함한 예상 금액을 <a href="https://sanlaw.co.kr/tools-calculator.html#s=%EC%86%8C%EC%9E%A5%C2%B7%EB%8B%B5%EB%B3%80%EC%84%9C%C2%B7%EC%A4%80%EB%B9%84%EC%84%9C%EB%A9%B4" style="color:#c0392b; text-decoration:underline; font-weight:700;">🧮 비용 계산기</a>에서 미리 확인할 수 있습니다.</div>
+</div>
+</div></details>
+
+<a href="https://sanlaw.co.kr/tools-calculator.html#s=%EC%86%8C%EC%9E%A5%C2%B7%EB%8B%B5%EB%B3%80%EC%84%9C%C2%B7%EC%A4%80%EB%B9%84%EC%84%9C%EB%A9%B4" class="cta">🧮 내 사건 비용 미리 계산하기</a>
+<div class="cb-box" id="cbBox">
+<style>
+.cb-box{margin:20px auto;max-width:660px;background:#fbf6ec;border:1px solid #e3cfa8;border-radius:14px;padding:16px 16px 14px;box-sizing:border-box}
+.cb-box .cb-t{font-weight:800;font-size:16.5px;color:#5a3b1c;text-align:center;margin:0 0 10px}
+.cb-box .cb-l{display:block;font-size:13px;font-weight:700;color:#7a5230;margin:8px 0 4px}
+.cb-box .cb-l small{font-weight:400;color:#8a7a62}
+.cb-box textarea{width:100%;box-sizing:border-box;border:1px solid #d9c7a3;border-radius:10px;padding:9px 12px;font:14px/1.6 'Pretendard',-apple-system,'Malgun Gothic',sans-serif;color:#2a2118;background:#fff;resize:vertical}
+.cb-box #cbAuto{min-height:120px;background:#fffdf8}
+.cb-box #cbMsg{min-height:70px}
+.cb-box textarea:focus{outline:2px solid #c8862d;outline-offset:1px}
+.cb-box .cb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.cb-box .cb-row a{display:flex;align-items:center;justify-content:center;gap:6px;flex:1 1 150px;text-align:center;border-radius:999px;padding:12px 14px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.cb-box .cb-k{background:#FEE500;color:#3c1e1e}.cb-box .cb-p{background:#c8862d;color:#fff}.cb-box .cb-m{background:#3d5a80;color:#fff}
+.cb-box .cb-n{font-size:12px;color:#8a7a62;text-align:center;margin:8px 0 0;line-height:1.5}
+.cb-box .cb-row a{white-space:nowrap}
+@media(max-width:520px){.cb-box .cb-row a{flex-basis:100%;padding:11px 14px}.cb-box textarea{font-size:16px}}
+.cb-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,460px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media print{.cb-box{display:none}}
+</style>
+<div class="cb-t">💬 이 내용으로 상담하기</div>
+<label class="cb-l" for="cbAuto">① 보고 계신 내용 <small>(자동으로 옮겨집니다 · 고쳐 쓰셔도 됩니다)</small></label>
+<textarea id="cbAuto"></textarea>
+<label class="cb-l" for="cbMsg">② 덧붙일 말씀 <small>(내 상황·궁금한 점)</small></label>
+<textarea id="cbMsg" placeholder="예) 제 경우에도 해당하는지, 언제까지 해야 하는지 궁금합니다."></textarea>
+<div class="cb-row">
+<a class="cb-k" id="cbKakao" href="https://pf.kakao.com/_znJqX/chat" target="_blank" rel="noopener">💬 카카오톡으로 보내기</a>
+<a class="cb-m" id="cbMail" href="mailto:rokfbi01@gmail.com">✉️ 이메일로 보내기</a>
+<a class="cb-p" href="tel:01037480825">📞 전화 010-3748-0825</a>
+</div>
+<p class="cb-n">카카오톡은 대화창이 열리면 <b>붙여넣기</b>만 하시면 됩니다 (PC: Ctrl+V · 휴대폰: 입력칸을 길게 눌러 붙여넣기).</p>
+<script>
+(function(){
+  var box=document.getElementById('cbBox'); if(!box) return;
+  var au=document.getElementById('cbAuto'), ta=document.getElementById('cbMsg'), dirty=false, last='';
+  if(box.getAttribute('data-msg') && !ta.value) ta.value=box.getAttribute('data-msg');
+  function clean(el){ if(!el) return ''; var c=el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.bub,script,style,button,.cb-box,.tt'),function(x){x.parentNode.removeChild(x);});
+    [].forEach.call(c.querySelectorAll('br'),function(x){x.parentNode.replaceChild(document.createTextNode(' '),x);});
+    return (c.textContent||'').replace(/\s+/g,' ').trim(); }
+  function title(){ return clean(document.querySelector('h1'))||document.title; }
+  function generic(){
+    var s=clean(document.querySelector('.tldr')||document.querySelector('.lead')||document.querySelector('main p'));
+    s=s.replace(/^⭐?\s*30초 결론부터\s*/,'');
+    var parts=s.split(/(?<=[.?!])\s+/), sum='';
+    for(var i=0;i<parts.length && sum.length<170;i++){ sum+=(sum?' ':'')+parts[i]; }
+    if(sum.length>240) sum=sum.slice(0,238)+'…';
+    return '보신 페이지: '+title()+(sum?'\n요약: '+sum:'');
+  }
+  function build(){
+    var body=''; try{ body=(typeof window.cbSummary==='function')?window.cbSummary():generic(); }catch(e){ body=generic(); }
+    return '[홈페이지 상담 문의]\n'+body;
+  }
+  function refresh(){ if(dirty) return; var v=build(); if(v!==last){ au.value=v; last=v; } }
+  au.addEventListener('input',function(){ dirty=true; });
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(refresh,350); }
+  document.addEventListener('change',function(e){ if(!box.contains(e.target)) later(); });
+  document.addEventListener('click',function(e){ if(!box.contains(e.target)) later(); });
+  window.addEventListener('hashchange',later);
+  refresh(); setTimeout(refresh,1500);
+  function full(){ refresh(); var m=ta.value.trim(); return au.value+(m?'\n\n덧붙일 말씀: '+m:''); }
+  function toast(m){ var t=document.createElement('div'); t.className='cb-toast'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },6500); }
+  function copy(text){
+    var ok=false;
+    try{ var x=document.createElement('textarea'); x.value=text; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); ok=document.execCommand('copy'); document.body.removeChild(x); }catch(e){}
+    if(!ok && navigator.clipboard && window.isSecureContext){ ok=true; navigator.clipboard.writeText(text).catch(function(){}); }
+    return ok;
+  }
+  document.getElementById('cbKakao').addEventListener('click',function(){
+    var ok=copy(full());
+    toast(ok?'상담 내용을 복사했습니다. 카카오톡 대화창에 붙여넣기 하시면 됩니다.':'카카오톡 창이 열리면 위 상담 내용을 복사해 붙여넣어 주세요.');
+  });
+  document.getElementById('cbMail').addEventListener('click',function(){
+    this.href='mailto:rokfbi01@gmail.com?subject='+encodeURIComponent('[홈페이지] '+title()+' 상담 문의')+'&body='+encodeURIComponent(full());
+  });
+})();
+</script>
+</div>
+
+
+
+<div class="src">
+근거 — 민사소송 등에서의 전자문서 이용 등에 관한 법률 제8조·제9조·제11조 · 민사소송 등에서의 전자문서 이용 등에 관한 규칙 제10조~제12조·제14조·제24조·제26조 · 민사소송법 제27조·제173조·제254조·제256조·제396조 · 민사소송규칙 제105조·제106조 · 상법 제54조 · 민법 제157조·제161조 · 민사소송 등 인지법 제2조·제16조 · 재판예규 제1935호·<a class="cl" href="https://portal.scourt.go.kr/pgp/main.on?w2xPath=PGP1051M04&amp;c=900&amp;jisCntntsSrno=2026000031884" target="_blank" rel="noopener">재판예규 제1950호</a> · 전자소송포털 「전자소송 준비」·「이용안내」·「이용시간」(2026. 12. 26. 확인) · 대법원 2014. 12. 22.자 2014다229016 명령 · 대법원 2025. 11. 6. 선고 2025다213651 판결 · 전자문서법 제8조의2 · 전자문서규칙 제17조·제18조·제28조 · 대법원 2013. 4. 26.자 2013마4003 결정 · 법원공무원교육원 「2026 민사소송실무」<br>
+※ 가상사례의 인명·날짜·금액은 설명을 위한 것입니다. 법령·판례는 국가법령정보센터, 대법원규칙·예규는 사법정보공개포털 원문과 대조했습니다(작성일 2026. 12. 27.). 본 자료는 일반적인 법률정보로, 개별 사건의 법률자문이 아니며 결과를 보장하지 않습니다.
+</div>
+<style>
+/* ── 양식 작성기(Form Engine) 2026-12-06 — 공식 양식 모양 그대로 화면에서 빈칸 채우기 → Word(.docx)·인쇄 ── */
+.fe{background:#fff;border:1px solid #cdc3b1;border-radius:4px;padding:30px 30px 24px;margin:12px auto;max-width:660px;font-family:'Batang','바탕','Nanum Myeongjo','Noto Serif KR',serif;font-size:14.5px;line-height:1.95;color:#111;box-shadow:0 1px 5px rgba(60,40,10,.08);word-break:keep-all;overflow-wrap:anywhere;}
+.fe::after{content:"";display:block;clear:both;}
+.fe-stamp{float:right;border:1px solid #333;padding:3px 10px;font-size:12.5px;line-height:1.55;margin:0 0 8px 12px;text-align:center;white-space:nowrap;}
+.fe-title{text-align:center;font-size:21px;font-weight:700;letter-spacing:.1em;margin:2px 0 0;}
+.fe-sub{text-align:center;font-size:14px;margin:0 0 6px;}
+.fe-h{clear:both;text-align:center;font-weight:700;letter-spacing:.45em;margin:18px 0 6px;}
+.fe-p{margin:1px 0;}
+.fe-gap{height:.8em;}
+.fe-ind{padding-left:6.8em;}
+.fe-ind2{padding-left:1.6em;}
+.fe-lb{display:inline-block;min-width:6.8em;font-weight:700;}
+.fe-att{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:1px 0;}
+.fe-att>span:last-child{white-space:nowrap;}
+.fe .fx{width:15px;height:15px;margin:0 6px 0 0;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-off{color:#b3a993;text-decoration:line-through;}
+.fe select.fi{width:auto;padding:0 2px;}
+.fe-date{text-align:center;margin:18px 0 8px;}
+.fe-sign{text-align:right;margin:6px 0;}
+.fe-court{text-align:right;font-weight:700;margin:14px 0 8px;}
+.fe-note{border:1px solid #555;padding:8px 13px;font-size:13px;line-height:1.75;margin-top:14px;}
+.fe-pb{clear:both;border:0;border-top:2px dashed #b9ab92;margin:26px -30px 18px;height:0;position:relative;}
+.fe-pb::after{content:"여기서 다음 장(별지)으로 넘어갑니다";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:#fff;padding:0 8px;font-family:'Pretendard',sans-serif;font-size:11.5px;color:#8a7a5c;white-space:nowrap;}
+.fe .fi{font:inherit;line-height:1.5;border:0;border-bottom:1.5px solid #b08d57;background:#fff6df;color:#0b3d91;padding:0 4px;margin:0 1px;width:7.5em;max-width:100%;border-radius:3px 3px 0 0;box-sizing:border-box;vertical-align:baseline;}
+.fe .fi.w2{width:2.7em;}.fe .fi.w3{width:3.8em;}.fe .fi.w5{width:5.6em;}.fe .fi.w10{width:10.5em;}.fe .fi.w14{width:14.5em;}.fe .fi.wl{width:calc(100% - 7em);min-width:9em;}
+.fe .fi:focus{outline:2px solid #1d5aa6;outline-offset:1px;background:#fff;}
+.fe .fi::placeholder{color:#a8977a;opacity:1;}
+.fe .fta{display:block;width:100%;box-sizing:border-box;font:inherit;line-height:1.85;border:1px dashed #b08d57;border-radius:4px;background:#fffcf3;color:#0b3d91;padding:8px 10px;min-height:10em;resize:vertical;}
+.fe .fta:focus{outline:2px solid #1d5aa6;background:#fff;}
+.fe-meta{font-family:'Pretendard',sans-serif;font-size:12px;color:#7a6c55;line-height:1.6;margin:6px auto 0;max-width:660px;}
+.fe-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px auto 4px;max-width:660px;}
+.fe-tools button,.fe-tools a{font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:700;color:#7a5a1c;background:#fff;border:1px solid #b08d57;border-radius:8px;padding:8px 13px;cursor:pointer;text-decoration:none;line-height:1.4;}
+.fe-tools button:hover,.fe-tools a:hover{background:#b08d57;color:#fff;}
+.fe-tools .fe-main{background:#1d5aa6;border-color:#1d5aa6;color:#fff;}
+.fe-tools .fe-main:hover{background:#164a8c;}
+.fe-tbw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0;}
+.fe-tb{width:100%;min-width:480px;border-collapse:collapse;font-size:13.5px;line-height:1.6;table-layout:fixed;}
+.fe-tb th,.fe-tb td{border:1px solid #333;padding:4px 6px;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere;}
+.fe-tb th{background:#f3efe6;font-weight:700;text-align:center;}
+.fe-tb .fi{width:100%;margin:0;}
+.fe-tb .fi.w5{width:5.6em;}
+.fe .fck{width:15px;height:15px;margin:0 2px 0 4px;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-sm{font-size:12.5px;line-height:1.7;}
+.fe-help{font-family:'Pretendard',sans-serif;font-size:13px;color:#4a3f2e;background:#f3f7fd;border-left:4px solid #1d5aa6;border-radius:0 8px 8px 0;padding:9px 13px;margin:10px auto;max-width:660px;line-height:1.75;}
+@media (max-width:520px){
+  .fe{padding:20px 13px 16px;font-size:13.5px;line-height:1.9;}
+  .fe-title{font-size:18px;}
+  .fe-ind{padding-left:1.4em;}
+  .fe-lb{min-width:0;margin-right:.3em;}
+  .fe-pb{margin:22px -13px 16px;}
+  .fe-stamp{font-size:11.5px;padding:2px 7px;}
+  .fe .fi.wl{width:100%;}
+  .fe-tb{min-width:0;font-size:12.5px;}
+  .fe-tb th,.fe-tb td{padding:3px 4px;}
+  .fe-tb .fi.w5{width:100%;}
+}
+@media print{
+  .fe .fx,.fe-off{display:none !important;}
+  .fe-tools,.fe-help,.fe-meta{display:none !important;}
+  .fe{box-shadow:none;border:0;padding:0;}
+  .fe .fi,.fe .fta{border:0;background:none;color:#000;}
+}
+</style>
+<script>
+/* 양식 작성기 — 입력한 내용은 저장·전송하지 않고, 이 브라우저 안에서만 파일로 만듭니다. */
+(function(){
+  if(window.FE) return;
+  var W_TXT=9638, LB=1900; /* A4(11906) − 좌우 여백 20mm(1134×2), 단위 twip */
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function blank(el){var n=Math.max(3,Math.round((el.offsetWidth||80)/14));return new Array(n+1).join('　').slice(0,Math.min(n,10));}
+  function val(el){var v=(el.value||'').replace(/\s+$/,'');return v?v:blank(el);}
+  /* 화면의 한 줄(블록)을 [{t:글자,b:굵게,br:줄바꿈}] 조각으로 */
+  function segs(node,bold,out){
+    out=out||[];
+    node.childNodes.forEach(function(c){
+      if(c.nodeType===3){var t=c.nodeValue.replace(/[\t\r\n ]+/g,' ');if(t)out.push({t:t,b:bold});}
+      else if(c.nodeType===1){
+        var tg=c.tagName;
+        if(tg==='INPUT'){if(c.classList.contains('fck')){out.push({t:c.checked?'■':'□',b:bold});return;}if(c.type==='checkbox'||c.type==='radio')return;out.push({t:val(c),b:bold,f:!!c.value});}
+        else if(tg==='SELECT'){var o=c.options[c.selectedIndex];out.push({t:o?o.text:'',b:bold});}
+        else if(c.classList&&c.classList.contains('fe-lb')){out.push({t:c.textContent.replace(/\s+/g,' ').trim(),b:true,tab:1});}
+        else if(c.classList&&c.classList.contains('fe-no')){out.push({t:c.getAttribute('data-n')||c.textContent,b:bold});}
+        else if(tg==='BR'){out.push({br:1});}
+        else if(tg==='B'||tg==='STRONG'){segs(c,true,out);}
+        else if(tg==='TEXTAREA'){}
+        else segs(c,bold,out);
+      }
+    });
+    return out;
+  }
+  function trimSegs(a){
+    while(a.length&&a[0].t!==undefined&&!a[0].t.trim()){a.shift();}
+    if(a.length&&a[0].t!==undefined)a[0].t=a[0].t.replace(/^ +/,'');
+    var l=a.length-1; if(l>=0&&a[l].t!==undefined)a[l].t=a[l].t.replace(/ +$/,'');
+    return a;
+  }
+  /* ── 블록 목록(데이터) 만들기: 화면 모양과 출력 모양을 같은 자료에서 ── */
+  function blocks(fe){
+    var B=[],no=0;
+    Array.prototype.forEach.call(fe.children,function(el){
+      var c=el.classList;
+      if(c.contains('fe-h'))no=0;
+      var ck=el.querySelector('input.fx');
+      if(ck&&!ck.checked)return;
+      var nn=el.querySelector('.fe-no');
+      if(nn){no++;nn.setAttribute('data-n',no+'.');}
+      if(c.contains('fe-pb')){B.push({k:'pb'});return;}
+      var tb=el.tagName==='TABLE'?el:(c.contains('fe-tbw')?el.querySelector('table'):null);
+      if(tb){var cw=(tb.getAttribute('data-cols')||'').split(',').map(Number).filter(function(n){return n>0;});var R=[];
+        var cr=[];Array.prototype.forEach.call(tb.rows,function(tr){var row=[],col=0;function fill(){while(cr[col]&&cr[col].left>0){var q=cr[col];row.push({s:[],h:q.h,cs:q.cs,vm:2});q.left--;col+=q.cs;}}Array.prototype.forEach.call(tr.cells,function(td){fill();var cs=td.colSpan||1,rs=td.rowSpan||1,h=td.tagName==='TH';row.push({s:trimSegs(segs(td,h)),h:h,cs:cs,vm:rs>1?1:0});if(rs>1)cr[col]={left:rs-1,cs:cs,h:h};col+=cs;});fill();R.push(row);});
+        var n=0;if(R.length)R[0].forEach(function(x){n+=x.cs;});if(cw.length!==n){cw=[];for(var i=0;i<n;i++)cw.push(1);}
+        B.push({k:'tbl',cw:cw,R:R});return;}
+      if(el.tagName==='TEXTAREA'){(el.value||'').split('\n').forEach(function(line){B.push({k:'p',s:[{t:line}],pre:1});});return;}
+      if(c.contains('fe-gap')){B.push({k:'p',s:[]});return;}
+      if(c.contains('fe-att')){var sp=el.children;B.push({k:'att',s:trimSegs(segs(sp[0],false)),r:trimSegs(segs(sp[1],false))});return;}
+      if(c.contains('fe-note')){var lines=[[]];segs(el,false).forEach(function(x){if(x.br)lines.push([]);else lines[lines.length-1].push(x);});B.push({k:'note',L:lines.map(trimSegs).filter(function(l){return l.length;})});return;}
+      var k='p';
+      ['stamp','title','sub','h','date','sign','court'].forEach(function(n){if(c.contains('fe-'+n))k=n;});
+      B.push({k:k,s:trimSegs(segs(el,false)),ind:c.contains('fe-ind')?1:(c.contains('fe-ind2')?2:0)});
+    });
+    return B;
+  }
+  /* ── Word(.docx) 만들기 ── */
+  function run(x,o){
+    if(x.br)return '<w:r><w:br/></w:r>';
+    if(x.tab){return run({t:x.t,b:x.b},o)+'<w:r><w:tab/></w:r>';}
+    var rp='';if(x.b||o.b)rp+='<w:b/>';if(o.sz)rp+='<w:sz w:val="'+o.sz+'"/><w:szCs w:val="'+o.sz+'"/>';if(o.sp)rp+='<w:spacing w:val="'+o.sp+'"/>';
+    return '<w:r>'+(rp?'<w:rPr>'+rp+'</w:rPr>':'')+'<w:t xml:space="preserve">'+esc(x.t)+'</w:t></w:r>';
+  }
+  function para(s,o){
+    o=o||{};var pp='';
+    var lt=s.some(function(x){return x.tab;});
+    if(o.tab)pp+='<w:tabs><w:tab w:val="right" w:pos="'+(o.tabPos||W_TXT)+'"/></w:tabs>';
+    else if(lt)pp+='<w:tabs><w:tab w:val="left" w:pos="'+LB+'"/></w:tabs>';
+    if(o.bdr)pp+='<w:pBdr><w:top w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:left w:val="single" w:sz="6" w:space="4" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:right w:val="single" w:sz="6" w:space="4" w:color="000000"/></w:pBdr>';
+    pp+='<w:spacing w:before="'+(o.before||0)+'" w:after="'+(o.after||0)+'"/>';
+    if(o.indL||o.indR)pp+='<w:ind w:left="'+(o.indL||0)+'" w:right="'+(o.indR||0)+'"/>';
+    if(o.jc)pp+='<w:jc w:val="'+o.jc+'"/>';
+    if(o.keep)pp+='<w:keepNext/>';
+    var r=s.map(function(x){return run(x,o);}).join('');
+    if(o.tail)r+='<w:r><w:tab/></w:r>'+o.tail.map(function(x){return run(x,o);}).join('');
+    return '<w:p><w:pPr>'+pp+'</w:pPr>'+r+'</w:p>';
+  }
+  function docXml(B){
+    var b=[];
+    B.forEach(function(x){
+      switch(x.k){
+        case 'pb':b.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');break;
+        case 'tbl':(function(){var tot=x.cw.reduce(function(a,v){return a+v;},0);var gw=x.cw.map(function(v){return Math.round(W_TXT*v/tot);});
+          var t='<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:color="000000"/></w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+gw.map(function(v){return '<w:gridCol w:w="'+v+'"/>';}).join('')+'</w:tblGrid>';
+          x.R.forEach(function(row){t+='<w:tr>';var ci=0;row.forEach(function(cell){var w=0;for(var k=0;k<cell.cs;k++)w+=gw[ci+k]||0;ci+=cell.cs;
+            t+='<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(cell.cs>1?'<w:gridSpan w:val="'+cell.cs+'"/>':'')+(cell.vm===1?'<w:vMerge w:val="restart"/>':cell.vm===2?'<w:vMerge/>':'')+(cell.h?'<w:shd w:val="clear" w:color="auto" w:fill="F3EFE6"/>':'')+'<w:vAlign w:val="center"/></w:tcPr>'+para(cell.s,{sz:19,jc:cell.h?'center':null,b:cell.h?1:0,before:20,after:20})+'</w:tc>';});t+='</w:tr>';});
+          b.push(t+'</w:tbl>');b.push(para([],{after:40}));})();break;
+        case 'stamp':b.push(para(x.s,{jc:'center',indL:W_TXT-2600,bdr:1,sz:20,after:60}));break;
+        case 'title':b.push(para(x.s,{jc:'center',b:1,sz:32,sp:30,before:120,after:40}));break;
+        case 'sub':b.push(para(x.s,{jc:'center',sz:22,after:160}));break;
+        case 'h':b.push(para(x.s,{jc:'center',b:1,sz:24,before:240,after:100,keep:1}));break;
+        case 'date':b.push(para(x.s,{jc:'center',before:280,after:120}));break;
+        case 'sign':b.push(para(x.s,{jc:'right',indR:200,after:40}));break;
+        case 'court':b.push(para(x.s,{jc:'right',b:1,sz:24,before:200,after:160}));break;
+        case 'att':b.push(para(x.s,{tab:1,tail:x.r}));break;
+        case 'note':
+          b.push('<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/></w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="'+W_TXT+'"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="'+W_TXT+'" w:type="dxa"/></w:tcPr>'+x.L.map(function(l){return para(l,{sz:20});}).join('')+'</w:tc></w:tr></w:tbl>');
+          b.push(para([],{}));break;
+        default:b.push(para(x.s,{indL:x.ind===1?LB:(x.ind===2?320:0)}));
+      }
+    });
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+b.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  }
+  var STY='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="바탕" w:eastAsia="바탕" w:hAnsi="바탕" w:cs="바탕"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="312" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="a"><w:name w:val="Normal"/></w:style></w:styles>';
+  var CT='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  var RELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  var DRELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  /* 압축하지 않는(store) zip — 외부 라이브러리 없이 */
+  var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+  function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+  function u8(s){return new TextEncoder().encode(s);}
+  function zip(files){
+    var parts=[],central=[],off=0;
+    function h16(v){return [v&255,(v>>>8)&255];}function h32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+    files.forEach(function(f){
+      var name=u8(f[0]),data=u8(f[1]),crc=crc32(data);
+      var loc=[].concat(h32(0x04034b50),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0));
+      parts.push(new Uint8Array(loc),name,data);
+      central.push([].concat(h32(0x02014b50),h16(20),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0),h16(0),h16(0),h16(0),h32(0),h32(off)),name);
+      off+=loc.length+name.length+data.length;
+    });
+    var cdSize=0,cd=[];central.forEach(function(x){var a=Array.isArray(x)?new Uint8Array(x):x;cd.push(a);cdSize+=a.length;});
+    var end=new Uint8Array([].concat(h32(0x06054b50),h16(0),h16(0),h16(files.length),h16(files.length),h32(cdSize),h32(off),h16(0)));
+    return new Blob(parts.concat(cd,[end]),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  }
+  function fe(id){return document.getElementById(id);}
+  function toast(m){if(window._toast){_toast(m);return;}alert(m);}
+  function save(blob,fn){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+  /* ── 인쇄용 A4 문서 ── */
+  function printHtml(B,title){
+    function s2h(s){return s.map(function(x){return x.br?'<br>':(x.tab?'<b class="lb">'+esc(x.t)+'</b>':(x.b?'<b>'+esc(x.t)+'</b>':esc(x.t)));}).join('');}
+    var h=B.map(function(x){
+      switch(x.k){
+        case 'pb':return '<div class="pb"></div>';
+        case 'tbl':var tot=x.cw.reduce(function(a,v){return a+v;},0);return '<table class="tb"><colgroup>'+x.cw.map(function(v){return '<col style="width:'+(100*v/tot).toFixed(2)+'%">';}).join('')+'</colgroup>'+x.R.map(function(r){return '<tr>'+r.map(function(c){var tg=c.h?'th':'td';return '<'+tg+(c.cs>1?' colspan="'+c.cs+'"':'')+'>'+(s2h(c.s)||'&nbsp;')+'</'+tg+'>';}).join('')+'</tr>';}).join('')+'</table>';
+        case 'att':return '<div class="att"><span>'+s2h(x.s)+'</span><span>'+s2h(x.r)+'</span></div>';
+        case 'note':return '<div class="note">'+x.L.map(s2h).join('<br>')+'</div>';
+        default:return '<div class="'+x.k+(x.ind?' ind'+x.ind:'')+(x.pre?' pre':'')+'">'+(s2h(x.s)||'&nbsp;')+'</div>';
+      }
+    }).join('');
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4;margin:20mm;}body{margin:0;font-family:"Batang","바탕","Nanum Myeongjo",serif;font-size:11pt;line-height:1.6;color:#000;word-break:keep-all;}.stamp{float:right;border:1px solid #000;padding:2pt 8pt;font-size:10pt;}.title{text-align:center;font-size:16pt;font-weight:700;letter-spacing:1.5pt;margin-top:6pt;}.sub{text-align:center;margin-bottom:8pt;}.h{clear:both;text-align:center;font-weight:700;font-size:12pt;margin:12pt 0 5pt;page-break-after:avoid;}.ind1{padding-left:33.5mm;}.lb{display:inline-block;min-width:33.5mm;}.ind2{padding-left:5.6mm;}.pre{white-space:pre-wrap;}.att{display:flex;justify-content:space-between;gap:10pt;}.date{text-align:center;margin:14pt 0 6pt;}.sign{text-align:right;margin-right:4mm;}.court{text-align:right;font-weight:700;font-size:12pt;margin:10pt 0 8pt;}.note{border:1px solid #000;padding:5pt 8pt;font-size:10pt;margin-top:10pt;}.pb{page-break-after:always;height:0;}.tb{width:100%;border-collapse:collapse;table-layout:fixed;margin:4pt 0 6pt;}.tb th,.tb td{border:1px solid #000;padding:2pt 4pt;font-size:9.5pt;line-height:1.45;vertical-align:middle;}.tb th{background:#eee;}</style></head><body>'+h+'</body></html>';
+  }
+  function renum(f){var no=0;Array.prototype.forEach.call(f.children,function(el){if(el.classList.contains('fe-h'))no=0;var ck=el.querySelector('input.fx');var nn=el.querySelector('.fe-no');if(!nn)return;if(ck&&!ck.checked){el.classList.add('fe-off');nn.textContent='–';return;}el.classList.remove('fe-off');no++;nn.textContent=no+'.';});}
+  document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('fx')){var f=t.closest('.fe');if(f)renum(f);}});
+  document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.fe').forEach(renum);});
+  window.FE={
+    docx:function(id){var f=fe(id);if(!f)return;var B=blocks(f);var blob=zip([['[Content_Types].xml',CT],['_rels/.rels',RELS],['word/document.xml',docXml(B)],['word/_rels/document.xml.rels',DRELS],['word/styles.xml',STY]]);save(blob,f.getAttribute('data-file')||'서류.docx');toast('Word 파일을 내려받았습니다 — 한글·워드에서 열어 확인하세요');},
+    print:function(id){var f=fe(id);if(!f)return;var doc=printHtml(blocks(f),f.getAttribute('data-file')||'서류');var w=window.open('','_blank');if(w){w.document.open();w.document.write(doc);w.document.close();w.focus();setTimeout(function(){w.print();},350);return;}var fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);fr.contentDocument.open();fr.contentDocument.write(doc);fr.contentDocument.close();setTimeout(function(){fr.contentWindow.focus();fr.contentWindow.print();setTimeout(function(){fr.remove();},2000);},350);},
+    text:function(id){var f=fe(id);if(!f)return '';return blocks(f).map(function(x){if(x.k==='pb')return '\n──────── (다음 장) ────────\n';if(x.k==='tbl')return x.R.map(function(r){return r.map(function(c){return c.s.map(function(y){return y.br?' ':y.t;}).join('');}).join(' | ');}).join('\n');if(x.k==='att')return x.s.map(function(y){return y.t;}).join('')+'    '+x.r.map(function(y){return y.t;}).join('');if(x.k==='note')return x.L.map(function(l){return l.map(function(y){return y.t;}).join('');}).join('\n');var t=(x.s||[]).map(function(y){return y.br?'\n':(y.tab?y.t+'  ':y.t);}).join('');if(x.k==='title'||x.k==='sub'||x.k==='h'||x.k==='date')t='          '+t;return t;}).join('\n');},
+    copy:function(id){var t=FE.text(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('서류 내용을 복사했습니다');},function(){toast('복사하지 못했습니다');});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('서류 내용을 복사했습니다');}catch(e){}a.remove();}},
+    reset:function(id){var f=fe(id);if(!f)return;if(!confirm('이 서류에 적은 내용을 모두 지울까요?'))return;f.querySelectorAll('input.fi').forEach(function(i){i.value='';});f.querySelectorAll('textarea.fta').forEach(function(t){t.value=t.defaultValue;});}
+  };
+})();
+</script>
+<script>
+(function(){ /* 표 안에서 고친 글자도 「지우기」를 누르면 처음 글로 되돌립니다 */
+  var c=[].slice.call(document.querySelectorAll('.fe [contenteditable]')),first=c.map(function(e){return e.innerHTML;});
+  if(!c.length||!window.FE)return;
+  var old=FE.reset;
+  FE.reset=function(id){
+    var ask=window.confirm,ok=false;
+    window.confirm=function(m){ok=ask.call(window,m);return ok;};
+    try{old(id);}finally{window.confirm=ask;}
+    if(ok)c.forEach(function(e,i){var f=e.closest('.fe');if(f&&f.id===id)e.innerHTML=first[i];});
+  };
+})();
+</script>
+<script>
+(function(){
+  var terms=document.querySelectorAll('.term');
+  terms.forEach(function(t){
+    t.setAttribute('tabindex','0');
+    t.addEventListener('click',function(e){e.stopPropagation();var w=t.classList.contains('on');terms.forEach(function(x){x.classList.remove('on');});if(!w)t.classList.add('on');});
+  });
+  document.addEventListener('click',function(){terms.forEach(function(x){x.classList.remove('on');});});
+})();
+
+(function(){
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var el=document.querySelector(a.getAttribute('href'));
+      if(el&&el.tagName==='DETAILS')el.open=true;
+    });
+  });
+  var btn=document.getElementById('allBtn');
+  if(!btn)return;
+  function toggleAll(){
+    var opening=btn.textContent.indexOf('펼치기')>-1;
+    document.querySelectorAll('details.sec').forEach(function(d){d.open=opening;});
+    document.querySelectorAll('.formbox').forEach(function(fb){
+      fb.classList.toggle('open',opening);
+      var body=fb.querySelector('.fold-body');
+      if(body)body.style.display=opening?'block':'none';
+    });
+    btn.textContent=opening?'전체 접기':'전체 펼치기';
+  }
+  btn.addEventListener('click',toggleAll);
+  btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAll();}});
+})();
+(function(){
+  /* 인쇄할 때 접힌 섹션도 함께 나오도록 — 인쇄 전 모두 펼치고, 인쇄 후 원래대로 */
+  var secs=document.querySelectorAll('details.sec');
+  var btn=document.getElementById('allBtn');
+  var saved=null;
+  function sync(){
+    if(!btn||saved)return;
+    var all=secs.length>0;
+    secs.forEach(function(d){if(!d.open)all=false;});
+    btn.textContent=all?'전체 접기':'전체 펼치기';
+  }
+  secs.forEach(function(d){d.addEventListener('toggle',sync);});
+  window.addEventListener('beforeprint',function(){
+    if(saved)return;
+    saved=[];
+    secs.forEach(function(d){saved.push(d.open);d.open=true;});
+  });
+  window.addEventListener('afterprint',function(){
+    if(!saved)return;
+    var s=saved;
+    secs.forEach(function(d,i){d.open=s[i];});
+    saved=null;
+    setTimeout(sync,0);
+  });
+})();
+function toggleFold(b){var fb=b.parentElement;var body=b.nextElementSibling;var open=fb.classList.toggle('open');if(body){body.style.display=open?'block':'none';}}
+(function(){
+  /* 같은 카드 안 링크(작성례 ①·💰 비용·목차) — 접힌 섹션과 작성례를 펼친 뒤 그 자리로 이동 */
+  function openTo(el){
+    for(var p=el;p;p=p.parentElement){
+      if(p.tagName==='DETAILS')p.open=true;
+      if(p.classList&&p.classList.contains('formbox')&&!p.classList.contains('open')){p.classList.add('open');var fb=p.querySelector('.fold-body');if(fb)fb.style.display='block';}
+    }
+  }
+  function go(id,smooth){
+    var el=id&&document.getElementById(id); if(!el)return false;
+    openTo(el);
+    var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({behavior:(smooth&&!rm)?'smooth':'auto',block:'start'});
+    return true;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null; if(!a)return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1));
+    if(go(id,true)){e.preventDefault();if(history.replaceState)history.replaceState(null,'','#'+id);}
+  });
+  if(location.hash){var h=decodeURIComponent(location.hash.slice(1));setTimeout(function(){go(h,false);},60);}
+})();
+function _ft(id){var e=document.getElementById(id);return e?e.innerText.replace(/\n{3,}/g,'\n\n').trim():'';}
+function _toast(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#241a10;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:200;opacity:0;transition:.2s';document.body.appendChild(d);requestAnimationFrame(function(){d.style.opacity='1';});setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove();},200);},1600);}
+function copyForm(id){var t=_ft(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){_toast('작성례가 복사되었습니다');},function(){_fb(t);});}else{_fb(t);}}
+function _fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');_toast('작성례가 복사되었습니다');}catch(e){_toast('복사 실패 — 직접 선택해 주세요');}document.body.removeChild(a);}
+function printForm(id){var t=_ft(id).replace(/</g,'&lt;');var w=window.open('','_blank');w.document.write('<pre style="font-family:Nanum Myeongjo,serif;font-size:14px;white-space:pre-wrap;padding:24px;line-height:1.6">'+t+'</pre>');w.document.close();w.focus();w.print();}
+function downloadForm(id,fn){var t=_ft(id);var b=new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a);},120);_toast('작성례를 내려받았습니다');}
+</script>
+<script>
+/* 2026-11-16 메일 단추 — PC에 메일 프로그램이 연결되어 있지 않으면 mailto 링크가 크롬 첫 화면만 여는 일이 많다.
+   그래서 PC에서는 Gmail 편지쓰기 화면을 받는 사람·제목·본문을 채워 새 탭으로 바로 열고, 내용은 복사해 둔다(네이버·다음 메일용).
+   휴대폰은 메일 앱이 그대로 열리므로 손대지 않는다. */
+(function(){
+  if(window.__sanMailFix) return; window.__sanMailFix=1;
+  if(/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)) return;
+  function qp(s,k){ var m=s.match(new RegExp('(?:^|&)'+k+'=([^&]*)','i')); if(!m) return ''; try{ return decodeURIComponent(m[1]); }catch(e){ return m[1]; } }
+  function copy(t){ try{ var x=document.createElement('textarea'); x.value=t; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); var ok=document.execCommand('copy'); document.body.removeChild(x); return ok; }catch(e){ return false; } }
+  function toast(m){ var t=document.createElement('div'); t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100001;max-width:min(92vw,480px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },8000); }
+  document.addEventListener('click',function(e){
+    var a=(e.target&&e.target.closest)?e.target.closest('a[href^="mailto:"]'):null; if(!a||e.defaultPrevented) return;
+    var h=a.getAttribute('href').slice(7), i=h.indexOf('?'), to, q=i<0?'':h.slice(i+1);
+    try{ to=decodeURIComponent(i<0?h:h.slice(0,i)); }catch(x){ to=i<0?h:h.slice(0,i); }
+    var su=qp(q,'subject'), body=qp(q,'body'), keep=body.length, b, u, note='\n\n…(내용이 길어 일부만 담았습니다. 전체 내용은 복사되어 있으니 붙여넣어 주세요.)';
+    for(;;){ b=keep<body.length?body.slice(0,keep)+note:body;
+      u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+(su?'&su='+encodeURIComponent(su):'')+(b?'&body='+encodeURIComponent(b):'');
+      if(u.length<7500||keep<300) break; keep=Math.floor(keep*0.75); }
+    e.preventDefault();
+    var copied=body?copy(body):false;
+    var w=window.open(u,'_blank'); if(w){ try{ w.opener=null; }catch(x){} } else { location.href=u; return; }
+    toast('Gmail 편지쓰기 창을 열었습니다. 받는 사람·제목·내용이 채워져 있으니 확인하고 보내기만 누르시면 됩니다.'+(copied?' 네이버·다음 메일을 쓰시면 내용이 복사되어 있으니 그 메일 본문에 붙여넣기(Ctrl+V) 하세요.':' 다른 메일을 쓰시면 받는 사람을 '+to+' 로 적어 보내 주세요.'));
+  });
+})();
+</script>
+<script>
+(function(){
+  function headBottom(){var y=0,W=innerWidth;document.querySelectorAll('body>*,body>*>*').forEach(function(e){var p=getComputedStyle(e).position;if(p!=='sticky'&&p!=='fixed')return;var r=e.getBoundingClientRect();if(r.height&&r.top<=y+2&&r.width>W*.8&&r.bottom<innerHeight*.5)y=Math.max(y,r.bottom);});return y;}
+  function place(t){var b=t.querySelector('.bub');if(!b)return;b.classList.add('fx');b.classList.remove('dn');function v(k,n){b.style.setProperty(k,n+'px');}
+    /* 화면 확대(zoom)가 걸려 있어도 맞도록 실제 놓인 자리를 재서 환산한다 */
+    v('--bl',0);v('--bt',0);var a=b.getBoundingClientRect();if(!a.width)return;v('--bl',100);var z=(b.getBoundingClientRect().left-a.left)/100||1;
+    var c=t.getClientRects()[0]||t.getBoundingClientRect(),w=a.width,h=a.height,W=document.documentElement.getBoundingClientRect().width;W=Math.min(W,innerWidth);
+    var l=Math.max(8,Math.min(c.left,W-w-8)),y=c.top-h-12*z;if(y<headBottom()+4){y=c.bottom+10;b.classList.add('dn');}
+    v('--bl',(l-a.left)/z);v('--bt',(y-a.top)/z);v('--ba',Math.max(10,Math.min((c.left-l)/z+12,w/z-26)));}
+  var T=document.querySelectorAll('.term');
+  T.forEach(function(t){['mouseenter','focus','click'].forEach(function(k){t.addEventListener(k,function(){place(t);requestAnimationFrame(function(){place(t);});});});});
+  addEventListener('scroll',function(){T.forEach(function(t){if(t.matches(':hover,:focus,.on'))place(t);});},{passive:true});
+  addEventListener('keydown',function(e){if(e.key==='Escape'){T.forEach(function(t){t.classList.remove('on');});if(document.activeElement&&document.activeElement.classList.contains('term'))document.activeElement.blur();}});
+})();
+</script>
+</body>
+</html>
