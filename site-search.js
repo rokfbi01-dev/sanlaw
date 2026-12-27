@@ -217,7 +217,7 @@
     var d = r.d, href = d.k === 'soon' ? 'index.html#contact' : d.u;
     var snip = d.k === 'soon' ? '아직 안내를 준비 중입니다 — 상담으로 바로 도와드립니다' : (d.h || d.s || '');
     if (snip.length > 90) snip = snip.slice(0, 88) + '…';
-    var calc = d.x ? '<a class="ss-calc" href="tools-calculator.html#s=' + encodeURIComponent(d.x) + '" title="' + esc(d.x) + ' 계산 화면">🧮 비용 계산</a>' : '';
+    var calc = d.x ? '<a class="ss-calc" href="tools-calculator.html#s=' + encodeURIComponent(d.x) + '" title="' + esc(d.x.split('&')[0]) + ' 계산 화면">🧮 비용 계산</a>' : '';
     return '<li role="option"><a class="ss-main" href="' + esc(href) + '">'
       + '<div class="ss-t"><span class="ss-b ' + d.k + '">' + BADGE[d.k] + '</span>' + mark(d.t, toks) + '</div>'
       + '<div class="ss-p">' + esc(d.c || '') + '</div>'

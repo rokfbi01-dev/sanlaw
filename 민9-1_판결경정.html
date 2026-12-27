@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>판결문에 이름·숫자가 틀렸어요 — 판결경정 | 산 법무사 김재섭</title>
+<meta name="description" content="판결문의 이름·주소·금액·부동산 표시가 틀렸을 때 고치는 판결경정. 고칠 수 있는 잘못과 없는 잘못, 소장에 잘못 쓴 것도 고칠 수 있는지(대법원 2022그779), 계산식과 금액이 다른 판결(대법원 2022그554), 재판 누락과의 차이, 신청 비용 계산, 경정신청서·추가판결 신청서 작성례.">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#2b2b2b; --muted:#6b6b6b; --line:#e7e0d4;
+  --gold:#a47148; --gold-d:#7a5230; --paper:#fffdf9; --box:#f8f5ee;
+  --warn-bg:#fdf2ee; --warn-line:#d9694a; --warn-ink:#9c3a22;
+  --tip-bg:#eef4f8; --tip-line:#5a8db0; --tip-ink:#2f5b78;
+  --ok-bg:#eef6f0; --ok-line:#5a9a72; --ok-ink:#2f6a47;
+}
+*{box-sizing:border-box}
+body{font-family:'Pretendard',sans-serif; color:var(--ink); line-height:1.85; max-width:820px; margin:0 auto; padding:28px 18px 80px; background:var(--paper); font-size:16px; word-break:keep-all;}
+h1{font-family:'Nanum Myeongjo',serif; font-size:25px; font-weight:800; line-height:1.65; color:#241a10; margin:6px 0 20px; padding-bottom:14px; border-bottom:2px solid var(--gold);}
+h2{font-family:'Nanum Myeongjo',serif; font-size:20px; font-weight:700; color:var(--gold-d); margin:34px 0 12px; padding-left:11px; border-left:4px solid var(--gold);}
+h3{font-size:16.5px; font-weight:700; color:#241a10; margin:20px 0 8px;}
+p{margin:9px 0;}
+b,strong{font-weight:700;}
+.term{position:relative; color:var(--gold-d); font-weight:600; border-bottom:1px dotted var(--gold-d); cursor:help; outline:none;}
+.term>.bub{display:none; position:absolute; left:0; bottom:155%; z-index:30; width:min(280px,82vw); background:#241a10; color:#fff; font-weight:400; font-size:13px; line-height:1.6; text-align:left; padding:10px 13px; border-radius:9px; box-shadow:0 8px 22px rgba(0,0,0,.28); white-space:normal;}
+.term>.bub::after{content:""; position:absolute; left:18px; top:100%; border:7px solid transparent; border-top-color:#241a10;}
+.term:hover>.bub, .term:focus>.bub, .term.on>.bub{display:block;}
+.tnote{font-size:12.5px; color:var(--tip-ink); background:#eef4f8; border-radius:7px; padding:8px 12px; margin:10px 0 16px;}
+.tnote::before{content:"👆 안내  "; font-weight:700;}
+.tldr{background:linear-gradient(180deg,#fcf6ea,#faf0dc); border:1.5px solid var(--gold); border-radius:14px; padding:18px 20px; margin:8px 0 26px;}
+.tldr .tt{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:17px; margin-bottom:8px;}
+.tldr ul{margin:8px 0 0; padding-left:4px; list-style:none;}
+.tldr li{margin:7px 0; padding-left:22px; position:relative;}
+.tldr li::before{content:"\25B8"; color:var(--gold); position:absolute; left:4px; font-weight:700;}
+.case{background:var(--box); border-radius:10px; padding:14px 16px; margin:14px 0; border-left:4px solid #b9a98c;}
+.case .ct{font-weight:700; color:var(--gold-d); display:block; margin-bottom:5px;}
+.warn{background:var(--warn-bg); border:1px solid #f0c9bd; border-left:4px solid var(--warn-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.warn .wt{font-weight:700; color:var(--warn-ink); display:block; margin-bottom:4px;}
+.tip{background:var(--tip-bg); border:1px solid #cfe0ea; border-left:4px solid var(--tip-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.tip .pt{font-weight:700; color:var(--tip-ink); display:block; margin-bottom:4px;}
+.cost{background:var(--ok-bg); border:1px solid #cfe6d6; border-left:4px solid var(--ok-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.cost .ct{font-weight:700; color:var(--ok-ink); display:block; margin-bottom:4px;}
+.steps{counter-reset:st; margin:14px 0; padding:0; list-style:none;}
+.steps li{position:relative; padding:10px 12px 10px 46px; margin:8px 0; background:#faf7f0; border:1px solid var(--line); border-radius:9px;}
+.steps li::before{counter-increment:st; content:counter(st); position:absolute; left:12px; top:12px; width:24px; height:24px; line-height:24px; text-align:center; background:var(--gold); color:#fff; border-radius:50%; font-weight:700; font-size:13px;}
+.sit-wrap{display:flex; gap:12px; margin:14px 0;}
+.sit{flex:1; background:#f8f5ee; border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:10px; padding:13px 15px; font-size:14.5px; line-height:1.75;}
+.sit .sl{display:block; font-weight:700; color:var(--gold-d); margin-bottom:6px; font-size:14px;}
+@media (max-width:680px){ .sit-wrap{flex-direction:column;} }
+/* 전체 길 흐름도 (A-1 추가 — 기존 톤 재활용) */
+.flow{background:linear-gradient(180deg,#faf7f0,#f6f1e6); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin:16px 0;}
+.flow .fl-t{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:18px; text-align:center; letter-spacing:.3px;}
+.flow .node{position:relative; background:#fff; border:1px solid #e3d8c4; border-radius:11px; padding:15px 18px 15px 56px; font-size:14.5px; line-height:1.72; box-shadow:0 2px 6px rgba(122,82,48,.07);}
+.flow .node .num{position:absolute; left:15px; top:14px; width:30px; height:30px; line-height:30px; text-align:center; background:linear-gradient(145deg,#a47148,#7a5230); color:#fff; border-radius:50%; font-weight:800; font-size:15px; font-family:'Nanum Myeongjo',serif; box-shadow:0 2px 5px rgba(122,82,48,.3);}
+.flow .node b{color:#241a10;}
+.flow .down{display:flex; justify-content:center; align-items:center; padding:7px 0;}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px;}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top;}
+th{background:#f0ebe1; font-weight:700; color:#241a10;}
+td a{color:var(--gold-d); word-break:break-all;}
+.src{font-size:12.5px; color:#9a8f7d; margin-top:30px; border-top:1px solid var(--line); padding-top:12px;}
+/* 작성례 박스 */
+.formbox{border:1px solid var(--line);border-radius:11px;margin:14px 0;overflow:hidden;background:#fff;}
+details.sec{border:1px solid var(--line); border-radius:11px; margin:18px 0; background:#fff; overflow:hidden;}
+details.sec>summary{cursor:pointer; list-style:none; padding:14px 17px 14px 15px; background:var(--box); border-left:4px solid var(--gold); font-family:'Nanum Myeongjo',serif; font-size:18px; font-weight:700; color:var(--gold-d); line-height:1.55;}
+details.sec>summary::-webkit-details-marker{display:none;}
+details.sec>summary .sub{display:block; font-family:'Pretendard',sans-serif; font-size:13.5px; font-weight:400; color:var(--muted); margin-top:3px;}
+details.sec>summary::after{content:"펼치기 ▾"; float:right; font-family:'Pretendard',sans-serif; font-size:12.5px; font-weight:700; color:#1d5aa6; background:#fff; border:1px solid var(--line); border-radius:20px; padding:2px 10px; margin-left:8px;}
+details.sec[open]>summary::after{content:"접기 ▴";}
+details.sec>summary:hover{background:#f2ede3;}
+.secbody{padding:4px 17px 16px;}
+.secbody>h3:first-of-type{margin-top:14px;}
+.toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 17px; margin:8px 0 22px;}
+.toc .tct{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:9px;}
+.toc ol{margin:0; padding-left:20px;}
+.toc li{margin:5px 0; font-size:14.5px;}
+a.cl,td a.cl,a.go,td a.go{color:#1d5aa6;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;word-break:keep-all;}
+a.cl:hover,a.go:hover{color:#123f78;}
+.toc a{text-decoration:none; border-bottom:1px dotted var(--gold);}
+.allbtn{display:inline-block; margin-top:11px; font-size:13.5px; font-weight:700; color:#1d5aa6; background:var(--box); border:1px solid var(--line); border-radius:8px; padding:7px 14px; cursor:pointer;}
+.allbtn:hover{background:#f2ede3;}
+.fold-btn{width:100%;text-align:left;background:#f0ebe1;border:none;border-bottom:1px solid var(--line);padding:13px 15px;font-family:'Pretendard',sans-serif;font-size:15px;font-weight:700;color:#241a10;cursor:pointer;display:flex;align-items:center;gap:9px;}
+.fold-btn:hover{background:#ebe4d6;}
+.fold-btn .tag{margin-bottom:0;}
+.fold-btn .chev{margin-left:auto;color:var(--gold-d);transition:.2s;}
+.formbox.open .fold-btn .chev{transform:rotate(180deg);}
+.fold-body{display:none;padding:13px 15px;}
+.formbox.open .fold-body{display:block;}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold);border-radius:5px;padding:2px 9px;}
+.tag.cred{background:#5a9a72;}
+.tag.debt{background:#d9694a;}
+.form{background:#fff;border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:12px 0;font-family:'D2Coding','Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;color:#1a1a1a;overflow-x:auto;}
+.ft{display:block;text-align:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:16px;letter-spacing:2px;margin-bottom:12px;color:#241a10;}
+.howto{font-size:14px;color:#4a5b66;background:#f3f6f8;border-radius:7px;padding:9px 13px;margin:6px 0 4px;}
+.form-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px;}
+.form-tools button{font-family:'Pretendard',sans-serif;font-size:13px;font-weight:700;color:var(--gold-d);background:#fff;border:1px solid var(--gold);border-radius:8px;padding:7px 13px;cursor:pointer;transition:.15s;}
+.form-tools button:hover{background:var(--gold);color:#fff;}
+.lawbox{background:#f0ebe1;border-radius:9px;padding:13px 16px;margin:14px 0;font-size:14.5px;line-height:1.75;}
+.lawbox .ll{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold-d);border-radius:5px;padding:2px 9px;margin-right:7px;}
+.hire{background:linear-gradient(180deg,#fcf6ea,#f6ecd8); border:1.5px solid var(--gold); border-radius:13px; padding:17px 20px; margin:22px 0;}
+.hire .ht{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:7px;}
+.hire p{margin:7px 0; font-size:15px; line-height:1.8;}
+.cta{display:block;text-align:center;background:var(--gold-d);color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:15px;border-radius:11px;margin:18px 0;font-family:'Nanum Myeongjo',serif;letter-spacing:1px;}
+.cta:hover{background:#5e3f24;}
+@media print{
+  .backbar{display:none !important;}
+  body{background:#fff; max-width:100%;}
+  .tldr,.case,.warn,.tip,.cost,.steps li,.tnote,.sit,.flow,.flow li,.lawbox,.hire{background:#fff !important; border-color:#ccc !important;}
+  .tnote{display:none;}
+  .term{border:none; color:inherit; font-weight:inherit;}
+  .term>.bub{display:inline !important; position:static; width:auto; background:none; color:inherit; box-shadow:none; padding:0; font-size:inherit; line-height:inherit;}
+  .term>.bub::before{content:" ("; }
+  .term>.bub::after{content:")"; border:none; position:static;}
+  .fold-body{display:block !important;}.fold-btn .chev{display:none;}.form-tools{display:none;}
+  details.sec:not([open])>*{display:block !important;}
+  details.sec>summary::after{display:none;} .allbtn,.toc{display:none !important;}
+  .cta{background:#fff !important; color:#241a10 !important; border:1px solid #ccc;}
+}
+.cl{color:var(--gold-d);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold-d);}
+.cl:hover{background:#fbf5e8;}
+.tip .cl,.tip .cl b{color:var(--tip-ink);}
+.tip .cl{border-bottom-color:var(--tip-ink);}
+.warn .cl,.warn .cl b{color:var(--warn-ink);}
+.warn .cl{border-bottom-color:var(--warn-ink);}
+@media (max-width:680px){table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%;}table.stk tr:first-child{display:none;}table.stk tr{border:1px solid var(--line);border-radius:9px;margin:10px 0;overflow:hidden;background:#fff;}table.stk td{border:none;border-top:1px solid var(--line);padding:8px 12px;}table.stk td:first-child{border-top:none;background:#f0ebe1;}table.stk td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px;}table.stk td:first-child::before{display:none;}}
+@media (max-width:520px){.secbody{padding:4px 10px 14px;}.fold-body{padding:10px 8px;}.form{padding:12px 10px;font-size:12.5px;}}
+.ct a,.wt a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+.lawbox .ll a.cl,.lawbox .ll a{color:#fff;text-decoration-color:rgba(255,255,255,.6);border-bottom:0;}
+.lawbox .ll a.cl:hover{color:#ffe9b8;background:none;}
+.fe-tb .fi.wl,.fe-tb .fi.w10,.fe-tb .fi.w14{max-width:100%;}
+.fe .fe-tb .fi.wl{width:100%;min-width:0;}
+@media(max-width:600px){.fe .fe-tb .fi.w10{width:calc(100% - 3.2em);}}
+.fe-tb.wide{min-width:480px;}
+@media print{.lawbox .ll a.cl,.lawbox .ll a{color:#000;}}
+</style>
+<link rel="canonical" href="https://sanlaw.co.kr/%EB%AF%BC9-1_%ED%8C%90%EA%B2%B0%EA%B2%BD%EC%A0%95">
+</head>
+<body>
+<script src="sanlaw-header.js"></script>
+<nav class="backbar" aria-label="페이지 이동" style="position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--paper,#fffdf9);border-bottom:1px solid var(--line,#e7e0d4);margin:-28px -18px 22px;padding:11px 18px">
+  <a href="index.html#practice" onclick="if(history.length>1){history.back();return false;}" style="display:inline-flex;align-items:center;gap:5px;background:var(--gold-d,#7a5230);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px">← 뒤로</a>
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">🏠 홈</a>
+  <a href="index.html#practice" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">📋 업무 분야</a>
+</nav>
+
+
+<h1>[민사소송 9-1] 판결문에 이름·숫자가 틀렸어요 — 판결경정</h1>
+
+<div class="tnote">어려운 법률용어에는 <b>점선 밑줄</b>이 그어져 있습니다. <b>PC는 마우스를 올리면</b>, <b>휴대폰은 손가락으로 톡 터치하면</b> 쉬운 설명이 뜹니다. (인쇄하면 괄호로 함께 나옵니다.)</div>
+
+<div class="hire">
+<div class="ht">이 매뉴얼을 끝까지 읽으시는 분께</div>
+<p>어렵게 이긴 판결문을 들고 은행이나 등기소에 갔더니 「이름이 달라서 안 됩니다」라는 말을 들으셨습니까? 다시 재판해야 하나 싶어 가슴이 내려앉으셨을 것입니다. 다행히 <b>분명한 오타나 계산 잘못</b>은 새 재판 없이 신청서 한 장으로 고칠 수 있습니다. 다만 「고칠 수 있는 잘못」과 「항소해야 하는 잘못」은 다릅니다. 이것부터 가려 보겠습니다. 이 매뉴얼은 의뢰인이 직접 법원에 신청할 수 있도록 모든 서류 양식, 비용, 요건을 구체적으로 담았습니다. 하지만 소송은 살아있는 생물과 같아 상대방의 격렬한 저항이 뒤따릅니다. 혼자 진행하시다가 막히는 부분이 생기거나 방어막이 필요할 때, 언제든 이 매뉴얼을 들고 사무실을 찾아주십시오. 혼자 짊어지신 무거운 짐, 제가 든든한 법률적 조타수가 되어 함께 헤쳐 나가겠습니다.</p>
+</div>
+
+<div class="tldr">
+<div class="tt">⭐ 30초 결론부터</div>
+<ul>
+<li>판결에 <b>잘못된 계산이나 기재</b>가 있는 것이 분명하면 법원에 <span class="term">경정결정<span class="bub">판결문의 이름·숫자처럼 분명히 잘못 적힌 곳을 법원이 결정으로 고쳐 주는 것.</span></span>을 신청합니다(민사소송법 §211①). 정해진 기한은 없습니다.</li>
+<li>법원의 실수뿐 아니라 <b>내가 소장에 잘못 적은 것</b> 때문에 생긴 오타도 고칠 수 있습니다.</li>
+<li>판결의 <b>내용을 바꾸는 것</b>은 안 됩니다. 「더 받아야 한다」「판단이 틀렸다」는 받은 날부터 2주 안에 <a class="cl" href="민9-3_항소장.html">항소</a>하십시오.</li>
+<li>인지는 붙이지 않고 <b>송달료만</b> 냅니다. 신청은 <b>그 판결을 한 법원</b>에 냅니다.</li>
+<li>청구한 것에 대한 답이 아예 없으면 경정이 아니라 <b><a class="go" href="#f3">작성례 ③</a></b> 추가판결입니다.</li>
+</ul>
+</div>
+
+<div class="toc">
+<div class="tct">이 카드에 담긴 것 — 필요한 곳만 펼쳐 보십시오</div>
+<ol>
+<li><a href="#s1">지금 어떤 상황인가요?</a></li>
+<li><a href="#s12" style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</a></li>
+<li><a href="#s2">판결경정 — 전체 길 한눈에 보기</a></li>
+<li><a href="#s3">고칠 수 있는 잘못, 없는 잘못</a></li>
+<li><a href="#s4">가상사례로 따라가기 — 받침 하나 때문에 막힌 최은호 씨</a></li>
+<li><a href="#s5">관련 법령 — 쉬운 풀이</a></li>
+<li><a href="#s6">판례로 보기 — 계산식과 다른 금액 · 뒤늦게 나온 제적등본</a></li>
+<li><a href="#s7">⏰ 기한 정리 — 경정에는 없고, 항소에는 있습니다</a></li>
+<li><a href="#s8">신청하는 분 — 순서대로</a></li>
+<li><a href="#s9">상대가 경정을 신청했다면 — 이렇게 준비하십시오</a></li>
+<li><a href="#s10">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</a></li>
+<li><a href="#s11">고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</a></li>
+<li><a href="#s13">💰 비용 — 계산 과정 그대로</a></li>
+</ol>
+<span class="allbtn" id="allBtn" role="button" tabindex="0">전체 펼치기</span>
+</div>
+
+<h2 id="s1">지금 어떤 상황인가요?</h2>
+
+<div class="sit-wrap">
+<div class="sit"><span class="sl">상황 ① · 이름·주소·번호가 틀린 분</span>→ <b><a class="go" href="#f1">작성례 ①</a></b>에 틀린 글자와 바른 글자를 나란히 적고 주민등록초본을 붙입니다.</div>
+<div class="sit"><span class="sl">상황 ② · 금액 계산이 틀린 분</span>→ 판결문의 계산식을 다시 셈해 보고 <b><a class="go" href="#f2">작성례 ②</a></b>를 냅니다.</div>
+<div class="sit"><span class="sl">상황 ③ · 부동산 지번·면적이 틀린 분</span>→ <b><a class="go" href="#f2">작성례 ②</a></b>에 등기사항증명서를 붙입니다.</div>
+<div class="sit"><span class="sl">상황 ④ · 청구 하나가 통째로 빠진 분</span>→ <b><a class="go" href="#f3">작성례 ③</a></b>을 살핍니다.</div>
+<div class="sit"><span class="sl">상황 ⑤ · 판단이 억울한 분</span>→ 경정이 아닙니다. 2주가 지나기 전에 항소하십시오.</div>
+</div>
+
+<p>판결은 한번 선고하면 판사도 마음대로 고칠 수 없습니다. 그렇지만 「김동만」을 「김동민」으로 적은 오타까지 못 고친다면 이긴 사람이 아무것도 할 수 없게 됩니다. 그래서 법은 <b>누가 보아도 분명한 잘못</b>만 간단한 절차로 고치게 해 두었습니다. 이것이 판결경정입니다.</p>
+
+<details class="sec" id="s12"><summary><span style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</span><span class="sub">판결정본 · 잘못을 보여 줄 자료 · 외국인·해외 거주자</span></summary>
+<div class="secbody">
+<p style="font-size:13.5px;color:var(--muted)">'바로가기'를 누르면 발급·조회 화면으로 이동합니다. 로그인(공동인증서·간편인증) 화면이 먼저 뜰 수 있습니다.</p>
+<h3>① 누구나 필요한 것</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>무엇을</th><th>어디서 · 찾아가기 경로</th><th>왜 필요한가</th></tr>
+<tr><td data-l="무엇을"><b>판결정본(사본)</b></td><td data-l="어디서 · 찾아가기 경로">보관본. 없으면 판결한 법원에 <a class="cl" href="forms/41_A2753%20%EC%9E%AC%ED%8C%90%EC%84%9C%20%EC%A1%B0%EC%84%9C%EC%9D%98%20%EC%A0%95%EB%B3%B8%2C%EB%93%B1%EB%B3%B8%2C%EC%B4%88%EB%B3%B8%20%EA%B5%90%EB%B6%80%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp" download>재판서 정본·등본 교부신청서</a> 제출(1통 1,000원)</td><td data-l="왜 필요한가">틀린 곳을 표시해 붙입니다</td></tr>
+<tr><td data-l="무엇을"><b>경정신청서와 <span class="term">부본<span class="bub">상대방에게 보내기 위해 원본과 같은 내용으로 만든 사본.</span></span></b></td><td data-l="어디서 · 찾아가기 경로"><b><a class="go" href="#f1">작성례 ①</a></b>·<b><a class="go" href="#f2">작성례 ②</a></b>, <a class="cl" href="forms/132_%ED%8C%90%EA%B2%B0%28%EA%B2%B0%EC%A0%95%29%EA%B2%BD%EC%A0%95%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp" download>「판결(결정)경정신청서」 공식 양식</a></td><td data-l="왜 필요한가">법원용 1통, 상대방 수만큼 부본</td></tr>
+<tr><td data-l="무엇을"><b>송달료</b></td><td data-l="어디서 · 찾아가기 경로">법원 안 은행, 전자소송 화면</td><td data-l="왜 필요한가">상대방에게 결정문을 보내는 비용</td></tr>
+</table></div>
+<h3>② 틀린 내용별로 붙일 것</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>틀린 것</th><th>바른 내용을 보여 줄 서류</th><th>어디서</th></tr>
+<tr><td data-l="틀린 것"><b>개인의 이름·주소</b></td><td data-l="바른 내용을 보여 줄 서류">주민등록초본(이름·주소 변경 이력 포함)</td><td data-l="어디서"><a class="cl" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000015" target="_blank" rel="noopener">정부24</a> 또는 주민센터. 상대방 것은 판결문을 가지고 이해관계인으로 주민센터에 신청</td></tr>
+<tr><td data-l="틀린 것"><b>개명한 이름</b></td><td data-l="바른 내용을 보여 줄 서류">기본증명서(상세)</td><td data-l="어디서"><a class="cl" href="https://efamily.scourt.go.kr/pt/PtFrrpApplrInfoInqW.do?menuFg=03" target="_blank" rel="noopener">전자가족관계등록시스템</a></td></tr>
+<tr><td data-l="틀린 것"><b>회사 이름·본점</b></td><td data-l="바른 내용을 보여 줄 서류">법인 등기사항증명서(말소사항 포함)</td><td data-l="어디서"><a class="cl" href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a></td></tr>
+<tr><td data-l="틀린 것"><b>부동산의 지번·면적</b></td><td data-l="바른 내용을 보여 줄 서류">등기사항증명서, 토지대장·건축물대장</td><td data-l="어디서"><a class="cl" href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a>, 정부24</td></tr>
+<tr><td data-l="틀린 것"><b>금액 계산</b></td><td data-l="바른 내용을 보여 줄 서류">계산 과정을 적은 표</td><td data-l="어디서">직접 작성</td></tr>
+<tr><td data-l="틀린 것"><b>상속인의 지분</b></td><td data-l="바른 내용을 보여 줄 서류">가족관계증명서와 <b>제적등본</b></td><td data-l="어디서"><a class="cl" href="https://efamily.scourt.go.kr/pt/PtFrrpApplrInfoInqW.do?menuFg=02" target="_blank" rel="noopener">전자가족관계등록시스템</a></td></tr>
+</table></div>
+<h3>외국인이거나 외국에 사는 분</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>내 사정</th><th>더 준비할 것</th><th>어디서 · 어떻게</th></tr>
+<tr><td data-l="내 사정"><b>외국인의 영문 이름이 틀림</b></td><td data-l="더 준비할 것">여권 사본, 외국인등록 사실증명</td><td data-l="어디서 · 어떻게"><a class="cl" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000027" target="_blank" rel="noopener">정부24 — 외국인등록 사실증명</a>. 성과 이름의 순서, 띄어쓰기까지 같게 적습니다</td></tr>
+<tr><td data-l="내 사정"><b>외국 국적을 얻어 이름이 바뀜</b></td><td data-l="더 준비할 것">시민권 증서나 이름 변경 증명, 한글 번역문, <span class="term">아포스티유<span class="bub">외국 관공서 문서를 우리나라에서 쓸 수 있도록 그 나라가 확인해 붙여 주는 증명.</span></span></td><td data-l="어디서 · 어떻게">옛 이름과 새 이름이 같은 사람임을 보여 줍니다</td></tr>
+<tr><td data-l="내 사정"><b>외국 거주자의 주소가 틀림</b></td><td data-l="더 준비할 것">거주 확인 서류(재외공관의 재외국민등록부 등본 등)</td><td data-l="어디서 · 어떻게">외국 서류에는 번역문을 붙입니다</td></tr>
+</table></div>
+</div></details>
+
+<details class="sec" id="s2"><summary>판결경정 — 전체 길 한눈에 보기<span class="sub">7단계 순서도</span></summary>
+<div class="secbody">
+<div class="flow">
+<div class="fl-t">틀린 곳을 발견한 날</div>
+<div class="node"><span class="num">1</span><b>어떤 잘못인지 가리기</b> — <a class="cl" href="#s3">구분표</a>에서 경정·항소·추가판결 가운데 무엇인지 봅니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">2</span><b>2주가 남았는지 보기</b> — 내용이 문제라면 항소기간을 먼저 지킵니다. 경정신청을 했다고 항소기간이 멈추지 않습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">3</span><b>자료 떼기</b> — 바른 내용을 보여 줄 공적 서류를 준비합니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">4</span><b>신청서 내기</b> — <b><a class="go" href="#f1">작성례 ①</a></b> 또는 <b><a class="go" href="#f2">작성례 ②</a></b>를 판결한 법원에 냅니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">5</span><b>상대 의견</b> — 법원이 상대에게 의견을 물을 수 있습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">6</span><b>경정결정</b> — 법원이 고치면 판결문 끝에 덧붙이거나 결정문을 따로 보내 줍니다(§211②).</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">7</span><b>함께 쓰기</b> — 집행·등기할 때 <b>판결정본과 경정결정정본을 함께</b> 냅니다.</div>
+</div>
+</div></details>
+
+<details class="sec" id="s3"><summary>고칠 수 있는 잘못, 없는 잘못<span class="sub">구분표 · 신청 전 확인 · 자주 틀리는 곳</span></summary>
+<div class="secbody">
+<h3>① 나란히 놓고 보기</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>상황</th><th>경정이 되나</th><th>이유와 다음 길</th></tr>
+<tr><td data-l="상황"><b>「김동만」을 「김동민」으로 적음</b></td><td data-l="경정이 되나"><b>됩니다</b></td><td data-l="이유와 다음 길">같은 사람임이 분명한 오타</td></tr>
+<tr><td data-l="상황"><b>주소·등록번호의 숫자가 틀림</b></td><td data-l="경정이 되나">됩니다</td><td data-l="이유와 다음 길">표시의 잘못</td></tr>
+<tr><td data-l="상황"><b>계산식은 맞는데 결과 금액이 틀림</b></td><td data-l="경정이 되나"><b>됩니다</b></td><td data-l="이유와 다음 길">계산 착오</td></tr>
+<tr><td data-l="상황"><b>별지 부동산 지번이 틀림</b></td><td data-l="경정이 되나">됩니다</td><td data-l="이유와 다음 길">등기부와 소장으로 분명하면</td></tr>
+<tr><td data-l="상황"><b>상속인들의 지분 비율이 틀림</b></td><td data-l="경정이 되나">전체 금액이 그대로면 될 수 있습니다</td><td data-l="이유와 다음 길">대법원 2022그779</td></tr>
+<tr><td data-l="상황"><b>소송에 없던 상속인을 새로 넣음</b></td><td data-l="경정이 되나"><b>안 됩니다</b></td><td data-l="이유와 다음 길">당사자를 늘리는 것은 내용 변경</td></tr>
+<tr><td data-l="상황"><b>피고를 다른 사람으로 바꿈</b></td><td data-l="경정이 되나">안 됩니다</td><td data-l="이유와 다음 길">새로 소송해야 합니다</td></tr>
+<tr><td data-l="상황"><b>이자율이나 인정 금액이 부당함</b></td><td data-l="경정이 되나">안 됩니다</td><td data-l="이유와 다음 길">판단의 문제이므로 <a class="cl" href="민9-3_항소장.html">항소</a></td></tr>
+<tr><td data-l="상황"><b>청구 하나에 대한 답이 없음</b></td><td data-l="경정이 되나">안 됩니다</td><td data-l="이유와 다음 길"><b><a class="go" href="#f3">작성례 ③</a></b> 추가판결(§212①)</td></tr>
+</table></div>
+<h3>② 신청하기 전에 확인할 세 가지</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>질문</th><th>확인 방법</th></tr>
+<tr><td data-l="질문"><b>판결문만 보아도, 또는 간단한 서류로 잘못이 분명한가</b></td><td data-l="확인 방법">옆 사람에게 보여 주어 바로 알아차리는지 봅니다</td></tr>
+<tr><td data-l="질문"><b>고치면 누군가의 의무가 늘거나 바뀌는가</b></td><td data-l="확인 방법">그렇다면 다툼이 생길 수 있으니 자료를 더 갖춥니다</td></tr>
+<tr><td data-l="질문"><b>같은 잘못이 다른 곳에도 있는가</b></td><td data-l="확인 방법">표지, 주문, 이유, 별지를 모두 살펴 한 번에 신청합니다</td></tr>
+</table></div>
+<h3>③ 자주 틀리는 곳</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>이렇게 하면</th><th>이렇게 됩니다</th><th>바른 방법</th></tr>
+<tr><td data-l="이렇게 하면"><b>경정을 기다리다 2주를 넘긴다</b></td><td data-l="이렇게 됩니다">항소할 기회를 잃습니다</td><td data-l="바른 방법">내용이 걱정되면 항소장부터 냅니다</td></tr>
+<tr><td data-l="이렇게 하면"><b>펜으로 판결문을 고친다</b></td><td data-l="이렇게 됩니다">쓸 수 없는 문서가 되고 문제가 될 수 있습니다</td><td data-l="바른 방법">반드시 법원의 결정을 받습니다</td></tr>
+<tr><td data-l="이렇게 하면"><b>집행할 때 원래 판결문만 낸다</b></td><td data-l="이렇게 됩니다">다시 거절됩니다</td><td data-l="바른 방법">경정결정정본과 송달증명도 함께</td></tr>
+<tr><td data-l="이렇게 하면"><b>다른 재판부나 상대 주소지 법원에 낸다</b></td><td data-l="이렇게 됩니다">옮기느라 늦어집니다</td><td data-l="바른 방법">판결을 한 법원에 제출</td></tr>
+</table></div>
+</div></details>
+
+<details class="sec" id="s4"><summary>가상사례로 따라가기 — 받침 하나 때문에 막힌 최은호 씨<span class="sub">은행의 거절 · 신청 · 확정까지</span></summary>
+<div class="secbody">
+<p>최은호 씨는 빌려준 돈 1,200만원을 갚으라는 판결을 받아 확정되었습니다. 피고 「김동만」의 예금을 압류하려고 보니, 소장을 쓸 때 들은 대로 적은 「김동민」이 판결문에도 그대로 적혀 있었습니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>날짜</th><th>있었던 일</th><th>최은호 씨가 한 일</th></tr>
+<tr><td data-l="날짜"><b>2027. 3. 24.(수)</b></td><td data-l="있었던 일">판결 선고</td><td data-l="최은호 씨가 한 일">이름이 틀린 것을 모름</td></tr>
+<tr><td data-l="날짜"><b>2027. 4. 16.(금)</b></td><td data-l="있었던 일">판결 확정</td><td data-l="최은호 씨가 한 일">확정증명을 뗌</td></tr>
+<tr><td data-l="날짜"><b>2027. 5. 6.(목)</b></td><td data-l="있었던 일">압류를 준비하다 이름이 다른 것을 앎</td><td data-l="최은호 씨가 한 일">판결문과 이해관계 자료로 피고의 초본을 발급</td></tr>
+<tr><td data-l="날짜"><b>2027. 5. 12.(수)</b></td><td data-l="있었던 일"><b><a class="go" href="#f1">작성례 ①</a></b> 제출</td><td data-l="최은호 씨가 한 일">송달료 22,560원 납부</td></tr>
+<tr><td data-l="날짜"><b>2027. 5. 26.(수)</b></td><td data-l="있었던 일">경정결정</td><td data-l="최은호 씨가 한 일">「김동민」을 「김동만」으로 경정한다</td></tr>
+<tr><td data-l="날짜"><b>2027. 5. 31.(월)</b></td><td data-l="있었던 일">양쪽이 결정문을 받음</td><td data-l="최은호 씨가 한 일">상대의 즉시항고 기간 1주</td></tr>
+<tr><td data-l="날짜"><b>2027. 6. 8.(화)</b></td><td data-l="있었던 일">경정결정 확정</td><td data-l="최은호 씨가 한 일">판결정본·경정결정정본·송달증명을 모아 압류 신청</td></tr>
+</table></div>
+<h3>즉시항고 기간을 세는 법 (§211③·§444, 민법 §157·§161)</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>순서</th><th>날짜</th><th>설명</th></tr>
+<tr><td data-l="순서"><b>결정문을 받은 날</b></td><td data-l="날짜">2027. 5. 31.(월)</td><td data-l="설명">세지 않습니다</td></tr>
+<tr><td data-l="순서"><b>1일째</b></td><td data-l="날짜">6. 1.(화)</td><td data-l="설명">다음 날부터</td></tr>
+<tr><td data-l="순서"><b>7일째</b></td><td data-l="날짜"><b>6. 7.(월)</b></td><td data-l="설명">이날까지 즉시항고가 없으면 확정</td></tr>
+</table></div>
+<div class="tip"><span class="pt">💡 처음부터 막는 방법</span>소장을 내기 전에 상대의 이름을 확인하십시오. 모르면 소송을 낸 뒤 <a class="cl" href="민8-3_주소보정_특별송달.html">주소보정</a> 과정에서 초본을 떼어 보고, 이름이 다르면 판결 전에 <a class="cl" href="민8-7_당사자표시정정_피고경정.html">당사자표시정정</a>을 신청하는 것이 훨씬 빠릅니다.</div>
+</div></details>
+
+<details class="sec" id="s5"><summary>관련 법령 — 쉬운 풀이<span class="sub">경정 · 불복 · 누락</span></summary>
+<div class="secbody">
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사소송법/제211조" target="_blank" rel="noopener">민사소송법 제211조 제1항</a> — 분명한 잘못만</span>판결에 잘못된 계산이나 기재, 그 밖에 이와 비슷한 잘못이 있음이 분명한 때에 법원은 스스로 또는 신청에 따라 경정결정을 할 수 있습니다.<br><b>쉽게</b>: 오타와 셈 잘못을 고치는 규정입니다.</div>
+<div class="lawbox"><span class="ll">민사소송법 제211조 제2항 — 덧붙여 적는다</span>경정결정은 판결의 원본과 정본에 덧붙여 적고, 그럴 수 없으면 결정의 정본을 만들어 당사자에게 보냅니다.<br><b>쉽게</b>: 판결문과 경정결정문은 한 몸처럼 함께 가지고 다녀야 합니다.</div>
+<div class="lawbox"><span class="ll">민사소송법 제211조 제3항 — 불복은 1주</span>경정결정에는 즉시항고할 수 있습니다. 판결에 적법한 항소가 있으면 즉시항고 대신 항소심에서 다룹니다.<br><b>쉽게</b>: 상대가 「내용이 바뀌었다」고 생각하면 다툴 수 있습니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사소송법/제449조" target="_blank" rel="noopener">민사소송법 제449조</a> — 신청이 기각되면</span>경정신청을 기각한 결정은 보통의 항고로 다툴 수 없고, 헌법 위반이 있다는 등의 이유로 대법원에 <span class="term">특별항고<span class="bub">원래 불복할 수 없는 결정·명령에 헌법·법률 위반이 있을 때 대법원에 하는 예외적인 불복입니다.</span></span>(1주)를 할 수 있을 뿐입니다.<br><b>쉽게</b>: 처음 신청할 때 자료를 충분히 내는 것이 중요합니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사소송법/제212조" target="_blank" rel="noopener">민사소송법 제212조</a> — 빠뜨린 재판</span>청구의 일부에 대한 재판을 빠뜨렸으면 그 부분은 그 법원이 계속 재판합니다.<br><b>쉽게</b>: 답이 없는 청구는 아직 끝나지 않은 청구입니다.</div>
+</div></details>
+
+<details class="sec" id="s6"><summary>판례로 보기 — 계산식과 다른 금액 · 뒤늦게 나온 제적등본<span class="sub">대법원 2022그554 · 2022그779</span></summary>
+<div class="secbody">
+<div class="case">
+<span class="ct">○ 판례 ① 계산식은 3,862만원인데 주문은 292만원 — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=235459" target="_blank" rel="noopener">대법원 2022. 6. 8.자 2022그554 결정</a></span>
+<p><b>[사실관계]</b> 지하철 상가를 빌려준 공사가 가게를 무단으로 쓴 회사에 사용료 상당의 돈을 청구했습니다. 판결문 이유에는 월세 × 면적 비율 × 기간이라는 계산식이 적혀 있었습니다. 그대로 셈하면 38,628,633원인데, 판결문에는 아무 설명 없이 <b>2,920,701원</b>이라고 적혀 있었습니다. 고쳐 달라고 했지만 법원은 이유도 밝히지 않고 기각했습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 판결문에 적힌 계산식대로 셈한 금액과 다르게 적은 것은 <b>명백한 계산상 착오</b>이고, 고쳐도 판결 내용을 실질적으로 바꾸는 것이 아니라고 했습니다. 경정해야 할 사안인데 기각한 것은 공정한 재판을 받을 권리를 침해한 것이라며 결정을 깼습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 금액 차이가 13배가 넘어도 계산식이 판결문에 있으면 경정 대상입니다. 판결문을 받으면 <b>계산기로 직접 다시 셈해 보십시오</b>. 신청서에는 「몇 쪽의 식을 계산하면 얼마」라고 적으면 됩니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ② 소장에 잘못 적은 탓이어도, 나중에 찾은 서류로도 고칩니다 — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=236455" target="_blank" rel="noopener">대법원 2023. 8. 18.자 2022그779 결정</a></span>
+<p><b>[사실관계]</b> 소송 중 피고가 사망했습니다. 원고는 시청에서 받은 가족관계증명서를 보고 배우자와 자녀 세 명에게 상속지분대로 청구해 이겼습니다. 그런데 집행하려고 보니 <b>2006년에 먼저 사망한 장남</b>의 가족도 상속인이었습니다. 가족관계증명서에는 없고 제적등본에만 나오는 사실이었습니다. 원고는 지분을 고치고 빠진 상속인도 넣어 달라고 했습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 당사자의 청구에 잘못이 있어 생긴 오류도 고칠 수 있고, 판결 뒤에 낸 자료도 살필 수 있다고 했습니다. 상속인들이 낼 전체 금액은 그대로이므로 <b>네 사람의 지분을 고치는 경정은 해야 한다</b>고 했습니다. 그러나 소송에 없던 상속인을 새로 당사자로 넣는 것은 경정으로 할 수 없다고 했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 2008년 이후 사망한 사람의 상속인을 확인할 때는 가족관계증명서와 <b>제적등본</b>을 함께 떼십시오. 이 사건처럼 소송 중에 사망한 사람의 상속인이 빠졌다면 경정이 아니라, 그 상속인에 대한 소송이 멈춰 있는 <b>항소심 법원에 <a class="cl" href="5-1_소송수계의_기본_개념및_신청.html">소송수계신청</a></b>을 해야 한다고 했습니다.</p>
+</div>
+<p>판결뿐 아니라 결정문도 고칠 수 있습니다. 가압류결정에 적힌 제3채무자를 파산한 회사에서 <span class="term">파산관재인<span class="bub">파산한 사람의 재산을 관리하고 나누도록 법원이 정한 사람.</span></span>으로 고치는 경정을 허용한 결정이 있습니다(<a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=623019" target="_blank" rel="noopener">대법원 2026. 6. 12.자 2025마7365 결정</a>).</p>
+</div></details>
+
+<details class="sec" id="s7"><summary>⏰ 기한 정리 — 경정에는 없고, 항소에는 있습니다<span class="sub">경정신청 · 즉시항고 · 항소</span></summary>
+<div class="secbody">
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>구분</th><th>① 언제부터 (기산일)</th><th>② 근거</th><th>③ 말일이 휴일이면</th><th>④ 최종 만료일</th></tr>
+<tr><td data-l="구분"><b>판결경정 신청</b></td><td data-l="① 언제부터 (기산일)">—</td><td data-l="② 근거">민사소송법 §211①</td><td data-l="③ 말일이 휴일이면">—</td><td data-l="④ 최종 만료일">정해진 기한 없음. 확정된 뒤에도 가능</td></tr>
+<tr><td data-l="구분"><b>경정결정에 대한 즉시항고</b></td><td data-l="① 언제부터 (기산일)">결정문을 받은 <b>다음 날</b>(사례: 2027. 6. 1.)</td><td data-l="② 근거">민사소송법 §211③·§444, 민법 §157</td><td data-l="③ 말일이 휴일이면">민법 §161 — 토요일·공휴일이면 그다음 날</td><td data-l="④ 최종 만료일"><b>2027. 6. 7.(월)</b> (1주, <span class="term">불변기간<span class="bub">법원도 늘리거나 줄일 수 없는 기간. 항소기간·즉시항고기간이 대표적입니다.</span></span>)</td></tr>
+<tr><td data-l="구분"><b>경정신청 기각결정에 대한 특별항고</b></td><td data-l="① 언제부터 (기산일)">결정문을 받은 다음 날</td><td data-l="② 근거">민사소송법 §449②③</td><td data-l="③ 말일이 휴일이면">민법 §161</td><td data-l="④ 최종 만료일"><b>1주</b> (불변기간)</td></tr>
+<tr><td data-l="구분"><b>판결 내용에 대한 항소</b></td><td data-l="① 언제부터 (기산일)">판결문을 받은 다음 날</td><td data-l="② 근거">민사소송법 §396①</td><td data-l="③ 말일이 휴일이면">민법 §161</td><td data-l="④ 최종 만료일"><b>2주</b> (불변기간). 경정신청으로 멈추지 않음</td></tr>
+</table></div>
+<div class="warn"><span class="wt">⚠ 기한이 없다고 미루지 마십시오</span>판결로 확정된 돈도 <span class="term">소멸시효<span class="bub">권리를 일정 기간 행사하지 않으면 그 권리를 주장할 수 없게 되는 제도.</span></span>가 흐릅니다. 틀린 이름 때문에 집행을 못 하는 사이 상대의 재산이 사라질 수 있으니 발견한 즉시 신청하십시오.</div>
+</div></details>
+
+<details class="sec" id="s8"><summary>신청하는 분 — 순서대로<span class="sub">찾기 · 가리기 · 작성 · 사용</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>판결문 전체 점검</b><br>이름, 주소, 등록번호, 금액, 날짜, 별지 목록을 하나씩 대조합니다.</li>
+<li><b>잘못의 종류 가리기</b><br><a class="cl" href="#s3">구분표</a>로 경정·항소·추가판결을 나눕니다.</li>
+<li><b>공적 서류 떼기</b><br>초본, 등기사항증명서처럼 다툼이 없는 서류를 준비합니다.</li>
+<li><b>신청서 쓰기</b><br>「무엇」을 「무엇」으로 고치는지 따옴표로 묶어 적습니다.</li>
+<li><b>제출</b><br>판결한 법원 민원실이나 전자소송으로 냅니다.</li>
+<li><b>결정문과 증명 받기</b><br>결정이 나면 송달증명을 떼어 둡니다. <a class="cl" href="민9-2_확정증명_송달증명.html">확정증명·송달증명 카드</a>를 보십시오.</li>
+<li><b>집행·등기에 쓰기</b><br>판결정본, 경정결정정본, 증명서를 한 묶음으로 냅니다.</li>
+</ol>
+<div class="tip"><span class="pt">💡 내기 전 마지막 점검 다섯 가지</span>① 고칠 곳을 모두 찾았는가 ② 바른 내용을 보여 줄 서류가 있는가 ③ 항소기간이 남아 있지 않은가 ④ 판결한 법원인가 ⑤ 부본을 붙였는가</div>
+</div></details>
+
+<details class="sec" id="s9"><summary>상대가 경정을 신청했다면 — 이렇게 준비하십시오<span class="sub">확인 · 의견 · 불복</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>무엇이 바뀌는지 보기</b><br>글자만 바뀌는지, 내가 낼 돈이나 의무가 달라지는지 살핍니다.</li>
+<li><b>같은 사람·같은 물건인지 확인</b><br>다른 사람이나 다른 부동산으로 바뀐다면 경정으로 할 수 없다고 답합니다.</li>
+<li><b>의견서 내기</b><br>법원이 의견을 물으면 정해진 날까지 냅니다.</li>
+<li><b>즉시항고</b><br>경정결정이 부당하면 받은 날부터 1주 안에 <a class="cl" href="민9-5_즉시항고_항고.html">즉시항고</a>합니다. 판결에 항소가 되어 있으면 항소심에서 다툽니다.</li>
+</ol>
+<p>단순한 오타를 고치는 것이라면 다투어도 얻을 것이 없습니다. 비용만 늘 수 있습니다.</p>
+</div></details>
+
+<details class="sec" id="s10"><summary><span style="color:#0b3a8f;font-weight:800">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</span><span class="sub">판결경정 신청서 두 가지 · 추가판결 신청서</span></summary>
+<div class="secbody">
+<div class="formbox" id="f1"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ① · 이름·주소가 틀렸을 때</span>판결경정 신청서 (이름·주소·등록번호)<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_kj_name" data-file="판결경정신청서(이름).docx">
+<div class="fe-title">판&nbsp;결&nbsp;경&nbsp;정&nbsp;신&nbsp;청&nbsp;서</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">사&nbsp;&nbsp;건</span><input class="fi wl" placeholder="20○○가소○○○○○ 대여금" aria-label="사건번호와 사건명"></p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">원&nbsp;&nbsp;고</span><input class="fi" placeholder="○○○" aria-label="원고 성명(법인·단체면 명칭)"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="원고 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="휴대전화 010-○○○○-○○○○ / 전자우편 ○○○@○○○" aria-label="원고 연락처"></p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">피&nbsp;&nbsp;고</span><input class="fi" placeholder="○○○" aria-label="피고 이름"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="피고 주소"></p>
+<div class="fe-gap"></div>
+<p class="fe-p">위 사건에 대하여 <input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="판결 선고일">에 판결을 선고하였으나, 다음과 같이 판결을 경정하여 주시기 바랍니다.</p>
+<div class="fe-h">경 정 할 사 항</div>
+<textarea class="fta" rows="13" aria-label="경정할 사항">위 판결의 당사자표시 중 피고 「김동민」을 「김동만」으로 경정한다.
+
+(경정하여야 하는 까닭)
+1. 신청인은 위 사건의 소장에 피고의 이름을 「김동민」으로 적었고, 판결문에도 그대로 적혔습니다.
+2. 그러나 피고의 주민등록상 이름은 「김동만」입니다. 판결문에 적힌 주소와 주민등록초본의 주소가 같고, 피고 본인이 재판에 나와 다투었으므로 같은 사람이라는 점이 분명합니다(소명자료 1, 2).
+3. 이는 판결에 잘못된 기재가 있음이 분명한 때에 해당하고, 이름을 고쳐도 판결의 내용은 달라지지 않습니다.
+4. 이름이 달라 강제집행을 할 수 없으므로, 민사소송법 제211조 제1항에 따라 경정하여 주시기 바랍니다.</textarea>
+<div class="fe-h">첨 부 서 류</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 판결정본 사본 넣기">&nbsp;1. 판결정본 사본</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 주민등록초본 넣기">&nbsp;2. 주민등록초본</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="3. 변론조서 등본 넣기">&nbsp;3. 변론조서 등본</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="4. 신청서 부본 넣기">&nbsp;4. 신청서 부본</span><span>1통</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">신청인 원고 <input class="fi" placeholder="○○○" aria-label="신청인 원고 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○지방법원" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>「판결문의 <b>어느 곳</b>에 있는 <b>「무엇」을 「무엇」으로</b>」 고치는지 글자 그대로 적습니다. 같은 잘못이 여러 곳에 있으면 모두 적습니다.<br>「같은 사람」임을 보여 주는 자료를 붙입니다. 사람이 아예 바뀌는 것은 경정으로 할 수 없습니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_kj_name')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_kj_name')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_kj_name')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_kj_name')">↺ 지우기</button><a href="forms/132_%ED%8C%90%EA%B2%B0%28%EA%B2%B0%EC%A0%95%29%EA%B2%BD%EC%A0%95%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp" download>⬇ 공식 원본 양식(판결(결정)경정신청서 hwp)</a></div><div class="fe-meta">※ 공식 양식 「판결(결정)경정신청서」의 칸(사건, 원고, 피고, 경정할 사항, 첨부서류)에 맞춘 작성례입니다. 📎 근거: 민사소송법 제211조</div>
+</div></div>
+<div class="formbox" id="f2"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ② · 금액·계산·부동산 표시가 틀렸을 때</span>판결경정 신청서 (계산·표시 잘못)<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_kj_amt" data-file="판결경정신청서(계산).docx">
+<div class="fe-title">판&nbsp;결&nbsp;경&nbsp;정&nbsp;신&nbsp;청&nbsp;서</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">사&nbsp;&nbsp;건</span><input class="fi wl" placeholder="20○○가단○○○○○ 부당이득금" aria-label="사건번호와 사건명"></p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">원&nbsp;&nbsp;고</span><input class="fi" placeholder="○○○" aria-label="원고 성명(법인·단체면 명칭)"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="원고 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="휴대전화 010-○○○○-○○○○ / 전자우편 ○○○@○○○" aria-label="원고 연락처"></p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">피&nbsp;&nbsp;고</span><input class="fi" placeholder="○○○" aria-label="피고 이름"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="피고 주소"></p>
+<div class="fe-gap"></div>
+<p class="fe-p">위 사건에 대하여 <input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="판결 선고일">에 판결을 선고하였으나, 다음과 같이 판결을 경정하여 주시기 바랍니다.</p>
+<div class="fe-h">경 정 할 사 항</div>
+<textarea class="fta" rows="12" aria-label="경정할 사항">위 판결의 주문 제1항 중 「5,400,000원」을 「54,000,000원」으로 경정한다.
+
+(경정하여야 하는 까닭)
+1. 판결 이유(5쪽 아래에서 4째 줄)는 피고가 돌려줄 돈을 「월 1,500,000원 × 36개월」로 계산하였습니다.
+2. 이를 계산하면 1,500,000원 × 36 = 54,000,000원입니다. 그런데 이유와 주문에는 5,400,000원으로 적혀 있습니다.
+3. 판결문에 적힌 계산식만으로도 잘못이 분명하고, 이를 고쳐도 판결이 판단한 내용은 달라지지 않습니다.
+4. 따라서 주문을 경정하여 주시기 바랍니다.</textarea>
+<div class="fe-h">첨 부 서 류</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 판결정본 사본 넣기">&nbsp;1. 판결정본 사본</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 계산표 넣기">&nbsp;2. 계산표</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="3. 신청서 부본 넣기">&nbsp;3. 신청서 부본</span><span>1통</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">신청인 원고 <input class="fi" placeholder="○○○" aria-label="신청인 원고 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○지방법원" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>「판결문 안에 <b>이미 적힌 계산식</b>」과 결과가 다르다는 것을 보여 주는 것이 가장 좋습니다.<br>부동산이면 「별지 목록 기재 부동산의 표시 중 「○○동 12-3」을 「○○동 12-13」으로」처럼 적고 등기사항증명서를 붙입니다.<br>「더 받아야 할 이유가 있다」는 것은 경정이 아니라 <a class="cl" href="민9-3_항소장.html">항소</a>로 다툴 일입니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_kj_amt')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_kj_amt')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_kj_amt')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_kj_amt')">↺ 지우기</button><a href="forms/132_%ED%8C%90%EA%B2%B0%28%EA%B2%B0%EC%A0%95%29%EA%B2%BD%EC%A0%95%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp" download>⬇ 공식 원본 양식(판결(결정)경정신청서 hwp)</a></div><div class="fe-meta">※ 공식 양식 「판결(결정)경정신청서」의 칸(사건, 원고, 피고, 경정할 사항, 첨부서류)에 맞춘 작성례입니다. 📎 근거: 민사소송법 제211조</div>
+</div></div>
+<div class="formbox" id="f3"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ③ · 판단이 아예 빠졌을 때</span>추가판결 신청서 (재판 누락)<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_kj_add" data-file="추가판결 신청서.docx">
+<div class="fe-title">추&nbsp;가&nbsp;판&nbsp;결&nbsp;신&nbsp;청&nbsp;서</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">사&nbsp;&nbsp;건</span><input class="fi wl" placeholder="20○○가단○○○○○ 건물인도 등" aria-label="사건번호와 사건명"></p>
+<p class="fe-p"><span class="fe-lb">원&nbsp;&nbsp;고</span><input class="fi" placeholder="○○○" aria-label="원고 이름"></p>
+<p class="fe-p"><span class="fe-lb">피&nbsp;&nbsp;고</span><input class="fi" placeholder="○○○" aria-label="피고 이름"></p>
+<div class="fe-gap"></div>
+<div class="fe-h">신 청 취 지</div>
+<textarea class="fta" rows="4" aria-label="신청취지">위 사건의 원고 청구 중 20○○. ○○. ○○.부터 건물 인도일까지 월 700,000원의 지급을 구하는 부분에 대하여 재판이 누락되었으므로 추가로 재판하여 주시기 바랍니다.</textarea>
+<div class="fe-h">신 청 이 유</div>
+<textarea class="fta" rows="7" aria-label="신청이유">1. 원고는 소장에서 ① 건물 인도와 ② 인도할 때까지 월 700,000원의 지급을 함께 청구하였습니다(소장 청구취지 제1항, 제2항).
+2. 판결의 주문과 이유에는 ①에 관한 판단만 있고, ②를 받아들인다거나 기각한다는 말이 없습니다.
+3. 민사소송법 제212조 제1항에 따라 이 부분은 여전히 위 법원에 남아 있으므로 재판하여 주시기 바랍니다.</textarea>
+<div class="fe-h">첨 부 서 류</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 판결정본 사본 넣기">&nbsp;1. 판결정본 사본</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 소장 사본 넣기">&nbsp;2. 소장 사본</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="3. 신청서 부본 넣기">&nbsp;3. 신청서 부본</span><span>1통</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">원고 <input class="fi" placeholder="○○○" aria-label="원고 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○지방법원" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<p class="fe-sign">연락 가능한 전화번호 <input class="fi w10" placeholder="010-○○○○-○○○○" aria-label="연락 가능한 전화번호"></p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>「나머지 청구를 기각한다」는 주문이 있으면 누락이 아니라 <b>진 것</b>입니다. 그때는 2주 안에 항소해야 합니다.<br>소송비용에 관한 재판이 빠졌을 때도 신청할 수 있습니다(§212②).</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_kj_add')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_kj_add')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_kj_add')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_kj_add')">↺ 지우기</button><a href="https://ecfs.scourt.go.kr/psp/index.on?m=PSP720M24" target="_blank" rel="noopener">⬇ 공식 양식 찾기(전자소송포털 양식모음)</a></div><div class="fe-meta">※ 이 서류는 공식 양식이 아니라 무엇을 적는지 보여 드리는 작성례입니다. 📎 근거: 민사소송법 제212조</div>
+</div></div>
+</div></details>
+
+<details class="sec" id="s11"><summary>고충은 덜어드리고, 끝까지 곁에서 돕겠습니다<span class="sub">이런 분께 이런 서류를 작성해 드립니다</span></summary>
+<div class="secbody">
+<div class="hire">
+<p>한 글자 때문에 집행도 등기도 막히면 그동안의 고생이 헛일처럼 느껴지실 것입니다. 본 사무소에서는 판결문을 처음부터 끝까지 대조해 고칠 곳을 한 번에 찾고, 경정으로 될 일인지 항소가 필요한 일인지 가려 서류를 작성해 드립니다. 본인소송을 마치실 때까지 성심껏 돕겠습니다.</p>
+<p style="margin-top:12px"><b>· 이렇게 도와드립니다</b><br>① 판결문 점검, ② 판결경정 신청서 작성, ③ 추가판결 신청서 작성, ④ 경정 뒤 필요한 증명 발급신청서 작성, ⑤ 판결에 따른 등기 신청대리를 지원합니다.</p>
+</div>
+<div class="warn"><span class="wt">⚠ 항소기간이 남아 있다면 먼저 알려 주십시오</span>받은 지 2주가 지나지 않은 판결이면 경정보다 항소 여부를 먼저 판단해야 할 수 있습니다.</div>
+</div></details>
+
+<details class="sec" id="s13"><summary>💰 비용 — 계산 과정 그대로<span class="sub">인지 없음 · 송달료 2회</span></summary>
+<div class="secbody">
+<div class="cost">
+<span class="ct">💰 비용 — 최은호 씨의 판결경정 신청, 계산 과정 그대로</span>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>항목</th><th>계산</th><th>금액</th></tr>
+<tr><td data-l="항목"><b>① 신청서 인지</b></td><td data-l="계산">판결경정 신청서에는 붙이지 않습니다</td><td data-l="금액">0원</td></tr>
+<tr><td data-l="항목"><b>② 송달료</b></td><td data-l="계산">5,640원 × 2명 × 2회분</td><td data-l="금액">22,560원</td></tr>
+<tr><td data-l="항목"><b>③ 상대방 주민등록초본</b></td><td data-l="계산">이해관계인으로 발급</td><td data-l="금액">주민센터 수수료</td></tr>
+<tr><td data-l="항목"><b>합계(③ 제외)</b></td><td data-l="계산">① + ②</td><td data-l="금액"><b>22,560원</b></td></tr>
+</table></div>
+<span style="font-size:13px;color:var(--muted)">송달료 회차는 재판예규 제1950호 별표 1의 판결경정사건 기준(한 사람에 2회)입니다. 법원에 따라 다르게 안내할 수 있으니 접수창구의 금액에 맞추십시오.</span>
+<div style="margin-top:11px; padding-top:10px; border-top:1px dashed #cfe6d6; color:#c0392b; font-weight:600; line-height:1.8;">※ 사건 정보를 입력하면 인지대·송달료를 포함한 예상 금액을 <a href="https://sanlaw.co.kr/tools-calculator.html#s=%EB%AF%BC%EC%82%AC%20%EC%8B%A0%EC%B2%AD%EC%82%AC%EA%B1%B4(%EA%B8%B0%ED%83%80)&amp;m=pangyeong" style="color:#c0392b; text-decoration:underline; font-weight:700;">🧮 비용 계산기</a>에서 미리 확인할 수 있습니다.</div>
+</div>
+</div></details>
+
+<a href="https://sanlaw.co.kr/tools-calculator.html#s=%EB%AF%BC%EC%82%AC%20%EC%8B%A0%EC%B2%AD%EC%82%AC%EA%B1%B4(%EA%B8%B0%ED%83%80)&amp;m=pangyeong" class="cta">🧮 내 사건 비용 미리 계산하기</a>
+<div class="cb-box" id="cbBox">
+<style>
+.cb-box{margin:20px auto;max-width:660px;background:#fbf6ec;border:1px solid #e3cfa8;border-radius:14px;padding:16px 16px 14px;box-sizing:border-box}
+.cb-box .cb-t{font-weight:800;font-size:16.5px;color:#5a3b1c;text-align:center;margin:0 0 10px}
+.cb-box .cb-l{display:block;font-size:13px;font-weight:700;color:#7a5230;margin:8px 0 4px}
+.cb-box .cb-l small{font-weight:400;color:#8a7a62}
+.cb-box textarea{width:100%;box-sizing:border-box;border:1px solid #d9c7a3;border-radius:10px;padding:9px 12px;font:14px/1.6 'Pretendard',-apple-system,'Malgun Gothic',sans-serif;color:#2a2118;background:#fff;resize:vertical}
+.cb-box #cbAuto{min-height:120px;background:#fffdf8}
+.cb-box #cbMsg{min-height:70px}
+.cb-box textarea:focus{outline:2px solid #c8862d;outline-offset:1px}
+.cb-box .cb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.cb-box .cb-row a{display:flex;align-items:center;justify-content:center;gap:6px;flex:1 1 150px;text-align:center;border-radius:999px;padding:12px 14px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.cb-box .cb-k{background:#FEE500;color:#3c1e1e}.cb-box .cb-p{background:#c8862d;color:#fff}.cb-box .cb-m{background:#3d5a80;color:#fff}
+.cb-box .cb-n{font-size:12px;color:#8a7a62;text-align:center;margin:8px 0 0;line-height:1.5}
+.cb-box .cb-row a{white-space:nowrap}
+@media(max-width:520px){.cb-box .cb-row a{flex-basis:100%;padding:11px 14px}.cb-box textarea{font-size:16px}}
+.cb-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,460px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media print{.cb-box{display:none}}
+</style>
+<div class="cb-t">💬 이 내용으로 상담하기</div>
+<label class="cb-l" for="cbAuto">① 보고 계신 내용 <small>(자동으로 옮겨집니다 · 고쳐 쓰셔도 됩니다)</small></label>
+<textarea id="cbAuto"></textarea>
+<label class="cb-l" for="cbMsg">② 덧붙일 말씀 <small>(내 상황·궁금한 점)</small></label>
+<textarea id="cbMsg" placeholder="예) 제 경우에도 해당하는지, 언제까지 해야 하는지 궁금합니다."></textarea>
+<div class="cb-row">
+<a class="cb-k" id="cbKakao" href="https://pf.kakao.com/_znJqX/chat" target="_blank" rel="noopener">💬 카카오톡으로 보내기</a>
+<a class="cb-m" id="cbMail" href="mailto:rokfbi01@gmail.com">✉️ 이메일로 보내기</a>
+<a class="cb-p" href="tel:01037480825">📞 전화 010-3748-0825</a>
+</div>
+<p class="cb-n">카카오톡은 대화창이 열리면 <b>붙여넣기</b>만 하시면 됩니다 (PC: Ctrl+V · 휴대폰: 입력칸을 길게 눌러 붙여넣기).</p>
+<script>
+(function(){
+  var box=document.getElementById('cbBox'); if(!box) return;
+  var au=document.getElementById('cbAuto'), ta=document.getElementById('cbMsg'), dirty=false, last='';
+  if(box.getAttribute('data-msg') && !ta.value) ta.value=box.getAttribute('data-msg');
+  function clean(el){ if(!el) return ''; var c=el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.bub,script,style,button,.cb-box,.tt'),function(x){x.parentNode.removeChild(x);});
+    [].forEach.call(c.querySelectorAll('br'),function(x){x.parentNode.replaceChild(document.createTextNode(' '),x);});
+    return (c.textContent||'').replace(/\s+/g,' ').trim(); }
+  function title(){ return clean(document.querySelector('h1'))||document.title; }
+  function generic(){
+    var s=clean(document.querySelector('.tldr')||document.querySelector('.lead')||document.querySelector('main p'));
+    s=s.replace(/^⭐?\s*30초 결론부터\s*/,'');
+    var parts=s.split(/(?<=[.?!])\s+/), sum='';
+    for(var i=0;i<parts.length && sum.length<170;i++){ sum+=(sum?' ':'')+parts[i]; }
+    if(sum.length>240) sum=sum.slice(0,238)+'…';
+    return '보신 페이지: '+title()+(sum?'\n요약: '+sum:'');
+  }
+  function build(){
+    var body=''; try{ body=(typeof window.cbSummary==='function')?window.cbSummary():generic(); }catch(e){ body=generic(); }
+    return '[홈페이지 상담 문의]\n'+body;
+  }
+  function refresh(){ if(dirty) return; var v=build(); if(v!==last){ au.value=v; last=v; } }
+  au.addEventListener('input',function(){ dirty=true; });
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(refresh,350); }
+  document.addEventListener('change',function(e){ if(!box.contains(e.target)) later(); });
+  document.addEventListener('click',function(e){ if(!box.contains(e.target)) later(); });
+  window.addEventListener('hashchange',later);
+  refresh(); setTimeout(refresh,1500);
+  function full(){ refresh(); var m=ta.value.trim(); return au.value+(m?'\n\n덧붙일 말씀: '+m:''); }
+  function toast(m){ var t=document.createElement('div'); t.className='cb-toast'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },6500); }
+  function copy(text){
+    var ok=false;
+    try{ var x=document.createElement('textarea'); x.value=text; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); ok=document.execCommand('copy'); document.body.removeChild(x); }catch(e){}
+    if(!ok && navigator.clipboard && window.isSecureContext){ ok=true; navigator.clipboard.writeText(text).catch(function(){}); }
+    return ok;
+  }
+  document.getElementById('cbKakao').addEventListener('click',function(){
+    var ok=copy(full());
+    toast(ok?'상담 내용을 복사했습니다. 카카오톡 대화창에 붙여넣기 하시면 됩니다.':'카카오톡 창이 열리면 위 상담 내용을 복사해 붙여넣어 주세요.');
+  });
+  document.getElementById('cbMail').addEventListener('click',function(){
+    this.href='mailto:rokfbi01@gmail.com?subject='+encodeURIComponent('[홈페이지] '+title()+' 상담 문의')+'&body='+encodeURIComponent(full());
+  });
+})();
+</script>
+</div>
+
+
+
+<div class="src">
+근거 — 민사소송법 제211조·제212조·제396조·제444조·제449조 · 민법 제157조·제161조 · 민사소송 등 인지법 제9조 · 대법원 2022. 6. 8.자 2022그554 결정 · 대법원 2023. 8. 18.자 2022그779 결정 · 대법원 2026. 6. 12.자 2025마7365 결정 · 전자소송포털 「재판서·조서의 정본·등본·초본 교부신청서」(A2753)·「판결(결정)경정신청서」 원본 대조<br>
+※ 가상사례의 인명·날짜·금액은 설명을 위한 것입니다. 법령·대법원규칙·판례는 국가법령정보센터(법제처) 원문과 대조했습니다(작성일 2026. 12. 26.). 본 자료는 일반적인 법률정보로, 개별 사건의 법률자문이 아니며 결과를 보장하지 않습니다.
+</div>
+<style>
+/* ── 양식 작성기(Form Engine) 2026-12-06 — 공식 양식 모양 그대로 화면에서 빈칸 채우기 → Word(.docx)·인쇄 ── */
+.fe{background:#fff;border:1px solid #cdc3b1;border-radius:4px;padding:30px 30px 24px;margin:12px auto;max-width:660px;font-family:'Batang','바탕','Nanum Myeongjo','Noto Serif KR',serif;font-size:14.5px;line-height:1.95;color:#111;box-shadow:0 1px 5px rgba(60,40,10,.08);word-break:keep-all;overflow-wrap:anywhere;}
+.fe::after{content:"";display:block;clear:both;}
+.fe-stamp{float:right;border:1px solid #333;padding:3px 10px;font-size:12.5px;line-height:1.55;margin:0 0 8px 12px;text-align:center;white-space:nowrap;}
+.fe-title{text-align:center;font-size:21px;font-weight:700;letter-spacing:.1em;margin:2px 0 0;}
+.fe-sub{text-align:center;font-size:14px;margin:0 0 6px;}
+.fe-h{clear:both;text-align:center;font-weight:700;letter-spacing:.45em;margin:18px 0 6px;}
+.fe-p{margin:1px 0;}
+.fe-gap{height:.8em;}
+.fe-ind{padding-left:6.8em;}
+.fe-ind2{padding-left:1.6em;}
+.fe-lb{display:inline-block;min-width:6.8em;font-weight:700;}
+.fe-att{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:1px 0;}
+.fe-att>span:last-child{white-space:nowrap;}
+.fe .fx{width:15px;height:15px;margin:0 6px 0 0;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-off{color:#b3a993;text-decoration:line-through;}
+.fe select.fi{width:auto;padding:0 2px;}
+.fe-date{text-align:center;margin:18px 0 8px;}
+.fe-sign{text-align:right;margin:6px 0;}
+.fe-court{text-align:right;font-weight:700;margin:14px 0 8px;}
+.fe-note{border:1px solid #555;padding:8px 13px;font-size:13px;line-height:1.75;margin-top:14px;}
+.fe-pb{clear:both;border:0;border-top:2px dashed #b9ab92;margin:26px -30px 18px;height:0;position:relative;}
+.fe-pb::after{content:"여기서 다음 장(별지)으로 넘어갑니다";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:#fff;padding:0 8px;font-family:'Pretendard',sans-serif;font-size:11.5px;color:#8a7a5c;white-space:nowrap;}
+.fe .fi{font:inherit;line-height:1.5;border:0;border-bottom:1.5px solid #b08d57;background:#fff6df;color:#0b3d91;padding:0 4px;margin:0 1px;width:7.5em;max-width:100%;border-radius:3px 3px 0 0;box-sizing:border-box;vertical-align:baseline;}
+.fe .fi.w2{width:2.7em;}.fe .fi.w3{width:3.8em;}.fe .fi.w5{width:5.6em;}.fe .fi.w10{width:10.5em;}.fe .fi.w14{width:14.5em;}.fe .fi.wl{width:calc(100% - 7em);min-width:9em;}
+.fe .fi:focus{outline:2px solid #1d5aa6;outline-offset:1px;background:#fff;}
+.fe .fi::placeholder{color:#a8977a;opacity:1;}
+.fe .fta{display:block;width:100%;box-sizing:border-box;font:inherit;line-height:1.85;border:1px dashed #b08d57;border-radius:4px;background:#fffcf3;color:#0b3d91;padding:8px 10px;min-height:10em;resize:vertical;}
+.fe .fta:focus{outline:2px solid #1d5aa6;background:#fff;}
+.fe-meta{font-family:'Pretendard',sans-serif;font-size:12px;color:#7a6c55;line-height:1.6;margin:6px auto 0;max-width:660px;}
+.fe-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px auto 4px;max-width:660px;}
+.fe-tools button,.fe-tools a{font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:700;color:#7a5a1c;background:#fff;border:1px solid #b08d57;border-radius:8px;padding:8px 13px;cursor:pointer;text-decoration:none;line-height:1.4;}
+.fe-tools button:hover,.fe-tools a:hover{background:#b08d57;color:#fff;}
+.fe-tools .fe-main{background:#1d5aa6;border-color:#1d5aa6;color:#fff;}
+.fe-tools .fe-main:hover{background:#164a8c;}
+.fe-tbw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0;}
+.fe-tb{width:100%;min-width:480px;border-collapse:collapse;font-size:13.5px;line-height:1.6;table-layout:fixed;}
+.fe-tb th,.fe-tb td{border:1px solid #333;padding:4px 6px;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere;}
+.fe-tb th{background:#f3efe6;font-weight:700;text-align:center;}
+.fe-tb .fi{width:100%;margin:0;}
+.fe-tb .fi.w5{width:5.6em;}
+.fe .fck{width:15px;height:15px;margin:0 2px 0 4px;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-sm{font-size:12.5px;line-height:1.7;}
+.fe-help{font-family:'Pretendard',sans-serif;font-size:13px;color:#4a3f2e;background:#f3f7fd;border-left:4px solid #1d5aa6;border-radius:0 8px 8px 0;padding:9px 13px;margin:10px auto;max-width:660px;line-height:1.75;}
+@media (max-width:520px){
+  .fe{padding:20px 13px 16px;font-size:13.5px;line-height:1.9;}
+  .fe-title{font-size:18px;}
+  .fe-ind{padding-left:1.4em;}
+  .fe-lb{min-width:0;margin-right:.3em;}
+  .fe-pb{margin:22px -13px 16px;}
+  .fe-stamp{font-size:11.5px;padding:2px 7px;}
+  .fe .fi.wl{width:100%;}
+  .fe-tb{min-width:0;font-size:12.5px;}
+  .fe-tb th,.fe-tb td{padding:3px 4px;}
+  .fe-tb .fi.w5{width:100%;}
+}
+@media print{
+  .fe .fx,.fe-off{display:none !important;}
+  .fe-tools,.fe-help,.fe-meta{display:none !important;}
+  .fe{box-shadow:none;border:0;padding:0;}
+  .fe .fi,.fe .fta{border:0;background:none;color:#000;}
+}
+</style>
+<script>
+/* 양식 작성기 — 입력한 내용은 저장·전송하지 않고, 이 브라우저 안에서만 파일로 만듭니다. */
+(function(){
+  if(window.FE) return;
+  var W_TXT=9638, LB=1900; /* A4(11906) − 좌우 여백 20mm(1134×2), 단위 twip */
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function blank(el){var n=Math.max(3,Math.round((el.offsetWidth||80)/14));return new Array(n+1).join('　').slice(0,Math.min(n,10));}
+  function val(el){var v=(el.value||'').replace(/\s+$/,'');return v?v:blank(el);}
+  /* 화면의 한 줄(블록)을 [{t:글자,b:굵게,br:줄바꿈}] 조각으로 */
+  function segs(node,bold,out){
+    out=out||[];
+    node.childNodes.forEach(function(c){
+      if(c.nodeType===3){var t=c.nodeValue.replace(/[\t\r\n ]+/g,' ');if(t)out.push({t:t,b:bold});}
+      else if(c.nodeType===1){
+        var tg=c.tagName;
+        if(tg==='INPUT'){if(c.classList.contains('fck')){out.push({t:c.checked?'■':'□',b:bold});return;}if(c.type==='checkbox'||c.type==='radio')return;out.push({t:val(c),b:bold,f:!!c.value});}
+        else if(tg==='SELECT'){var o=c.options[c.selectedIndex];out.push({t:o?o.text:'',b:bold});}
+        else if(c.classList&&c.classList.contains('fe-lb')){out.push({t:c.textContent.replace(/\s+/g,' ').trim(),b:true,tab:1});}
+        else if(c.classList&&c.classList.contains('fe-no')){out.push({t:c.getAttribute('data-n')||c.textContent,b:bold});}
+        else if(tg==='BR'){out.push({br:1});}
+        else if(tg==='B'||tg==='STRONG'){segs(c,true,out);}
+        else if(tg==='TEXTAREA'){}
+        else segs(c,bold,out);
+      }
+    });
+    return out;
+  }
+  function trimSegs(a){
+    while(a.length&&a[0].t!==undefined&&!a[0].t.trim()){a.shift();}
+    if(a.length&&a[0].t!==undefined)a[0].t=a[0].t.replace(/^ +/,'');
+    var l=a.length-1; if(l>=0&&a[l].t!==undefined)a[l].t=a[l].t.replace(/ +$/,'');
+    return a;
+  }
+  /* ── 블록 목록(데이터) 만들기: 화면 모양과 출력 모양을 같은 자료에서 ── */
+  function blocks(fe){
+    var B=[],no=0;
+    Array.prototype.forEach.call(fe.children,function(el){
+      var c=el.classList;
+      if(c.contains('fe-h'))no=0;
+      var ck=el.querySelector('input.fx');
+      if(ck&&!ck.checked)return;
+      var nn=el.querySelector('.fe-no');
+      if(nn){no++;nn.setAttribute('data-n',no+'.');}
+      if(c.contains('fe-pb')){B.push({k:'pb'});return;}
+      var tb=el.tagName==='TABLE'?el:(c.contains('fe-tbw')?el.querySelector('table'):null);
+      if(tb){var cw=(tb.getAttribute('data-cols')||'').split(',').map(Number).filter(function(n){return n>0;});var R=[];
+        var cr=[];Array.prototype.forEach.call(tb.rows,function(tr){var row=[],col=0;function fill(){while(cr[col]&&cr[col].left>0){var q=cr[col];row.push({s:[],h:q.h,cs:q.cs,vm:2});q.left--;col+=q.cs;}}Array.prototype.forEach.call(tr.cells,function(td){fill();var cs=td.colSpan||1,rs=td.rowSpan||1,h=td.tagName==='TH';row.push({s:trimSegs(segs(td,h)),h:h,cs:cs,vm:rs>1?1:0});if(rs>1)cr[col]={left:rs-1,cs:cs,h:h};col+=cs;});fill();R.push(row);});
+        var n=0;if(R.length)R[0].forEach(function(x){n+=x.cs;});if(cw.length!==n){cw=[];for(var i=0;i<n;i++)cw.push(1);}
+        B.push({k:'tbl',cw:cw,R:R});return;}
+      if(el.tagName==='TEXTAREA'){(el.value||'').split('\n').forEach(function(line){B.push({k:'p',s:[{t:line}],pre:1});});return;}
+      if(c.contains('fe-gap')){B.push({k:'p',s:[]});return;}
+      if(c.contains('fe-att')){var sp=el.children;B.push({k:'att',s:trimSegs(segs(sp[0],false)),r:trimSegs(segs(sp[1],false))});return;}
+      if(c.contains('fe-note')){var lines=[[]];segs(el,false).forEach(function(x){if(x.br)lines.push([]);else lines[lines.length-1].push(x);});B.push({k:'note',L:lines.map(trimSegs).filter(function(l){return l.length;})});return;}
+      var k='p';
+      ['stamp','title','sub','h','date','sign','court'].forEach(function(n){if(c.contains('fe-'+n))k=n;});
+      B.push({k:k,s:trimSegs(segs(el,false)),ind:c.contains('fe-ind')?1:(c.contains('fe-ind2')?2:0)});
+    });
+    return B;
+  }
+  /* ── Word(.docx) 만들기 ── */
+  function run(x,o){
+    if(x.br)return '<w:r><w:br/></w:r>';
+    if(x.tab){return run({t:x.t,b:x.b},o)+'<w:r><w:tab/></w:r>';}
+    var rp='';if(x.b||o.b)rp+='<w:b/>';if(o.sz)rp+='<w:sz w:val="'+o.sz+'"/><w:szCs w:val="'+o.sz+'"/>';if(o.sp)rp+='<w:spacing w:val="'+o.sp+'"/>';
+    return '<w:r>'+(rp?'<w:rPr>'+rp+'</w:rPr>':'')+'<w:t xml:space="preserve">'+esc(x.t)+'</w:t></w:r>';
+  }
+  function para(s,o){
+    o=o||{};var pp='';
+    var lt=s.some(function(x){return x.tab;});
+    if(o.tab)pp+='<w:tabs><w:tab w:val="right" w:pos="'+(o.tabPos||W_TXT)+'"/></w:tabs>';
+    else if(lt)pp+='<w:tabs><w:tab w:val="left" w:pos="'+LB+'"/></w:tabs>';
+    if(o.bdr)pp+='<w:pBdr><w:top w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:left w:val="single" w:sz="6" w:space="4" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:right w:val="single" w:sz="6" w:space="4" w:color="000000"/></w:pBdr>';
+    pp+='<w:spacing w:before="'+(o.before||0)+'" w:after="'+(o.after||0)+'"/>';
+    if(o.indL||o.indR)pp+='<w:ind w:left="'+(o.indL||0)+'" w:right="'+(o.indR||0)+'"/>';
+    if(o.jc)pp+='<w:jc w:val="'+o.jc+'"/>';
+    if(o.keep)pp+='<w:keepNext/>';
+    var r=s.map(function(x){return run(x,o);}).join('');
+    if(o.tail)r+='<w:r><w:tab/></w:r>'+o.tail.map(function(x){return run(x,o);}).join('');
+    return '<w:p><w:pPr>'+pp+'</w:pPr>'+r+'</w:p>';
+  }
+  function docXml(B){
+    var b=[];
+    B.forEach(function(x){
+      switch(x.k){
+        case 'pb':b.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');break;
+        case 'tbl':(function(){var tot=x.cw.reduce(function(a,v){return a+v;},0);var gw=x.cw.map(function(v){return Math.round(W_TXT*v/tot);});
+          var t='<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:color="000000"/></w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+gw.map(function(v){return '<w:gridCol w:w="'+v+'"/>';}).join('')+'</w:tblGrid>';
+          x.R.forEach(function(row){t+='<w:tr>';var ci=0;row.forEach(function(cell){var w=0;for(var k=0;k<cell.cs;k++)w+=gw[ci+k]||0;ci+=cell.cs;
+            t+='<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(cell.cs>1?'<w:gridSpan w:val="'+cell.cs+'"/>':'')+(cell.vm===1?'<w:vMerge w:val="restart"/>':cell.vm===2?'<w:vMerge/>':'')+(cell.h?'<w:shd w:val="clear" w:color="auto" w:fill="F3EFE6"/>':'')+'<w:vAlign w:val="center"/></w:tcPr>'+para(cell.s,{sz:19,jc:cell.h?'center':null,b:cell.h?1:0,before:20,after:20})+'</w:tc>';});t+='</w:tr>';});
+          b.push(t+'</w:tbl>');b.push(para([],{after:40}));})();break;
+        case 'stamp':b.push(para(x.s,{jc:'center',indL:W_TXT-2600,bdr:1,sz:20,after:60}));break;
+        case 'title':b.push(para(x.s,{jc:'center',b:1,sz:32,sp:30,before:120,after:40}));break;
+        case 'sub':b.push(para(x.s,{jc:'center',sz:22,after:160}));break;
+        case 'h':b.push(para(x.s,{jc:'center',b:1,sz:24,before:240,after:100,keep:1}));break;
+        case 'date':b.push(para(x.s,{jc:'center',before:280,after:120}));break;
+        case 'sign':b.push(para(x.s,{jc:'right',indR:200,after:40}));break;
+        case 'court':b.push(para(x.s,{jc:'right',b:1,sz:24,before:200,after:160}));break;
+        case 'att':b.push(para(x.s,{tab:1,tail:x.r}));break;
+        case 'note':
+          b.push('<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/></w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="'+W_TXT+'"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="'+W_TXT+'" w:type="dxa"/></w:tcPr>'+x.L.map(function(l){return para(l,{sz:20});}).join('')+'</w:tc></w:tr></w:tbl>');
+          b.push(para([],{}));break;
+        default:b.push(para(x.s,{indL:x.ind===1?LB:(x.ind===2?320:0)}));
+      }
+    });
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+b.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  }
+  var STY='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="바탕" w:eastAsia="바탕" w:hAnsi="바탕" w:cs="바탕"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="312" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="a"><w:name w:val="Normal"/></w:style></w:styles>';
+  var CT='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  var RELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  var DRELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  /* 압축하지 않는(store) zip — 외부 라이브러리 없이 */
+  var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+  function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+  function u8(s){return new TextEncoder().encode(s);}
+  function zip(files){
+    var parts=[],central=[],off=0;
+    function h16(v){return [v&255,(v>>>8)&255];}function h32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+    files.forEach(function(f){
+      var name=u8(f[0]),data=u8(f[1]),crc=crc32(data);
+      var loc=[].concat(h32(0x04034b50),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0));
+      parts.push(new Uint8Array(loc),name,data);
+      central.push([].concat(h32(0x02014b50),h16(20),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0),h16(0),h16(0),h16(0),h32(0),h32(off)),name);
+      off+=loc.length+name.length+data.length;
+    });
+    var cdSize=0,cd=[];central.forEach(function(x){var a=Array.isArray(x)?new Uint8Array(x):x;cd.push(a);cdSize+=a.length;});
+    var end=new Uint8Array([].concat(h32(0x06054b50),h16(0),h16(0),h16(files.length),h16(files.length),h32(cdSize),h32(off),h16(0)));
+    return new Blob(parts.concat(cd,[end]),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  }
+  function fe(id){return document.getElementById(id);}
+  function toast(m){if(window._toast){_toast(m);return;}alert(m);}
+  function save(blob,fn){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+  /* ── 인쇄용 A4 문서 ── */
+  function printHtml(B,title){
+    function s2h(s){return s.map(function(x){return x.br?'<br>':(x.tab?'<b class="lb">'+esc(x.t)+'</b>':(x.b?'<b>'+esc(x.t)+'</b>':esc(x.t)));}).join('');}
+    var h=B.map(function(x){
+      switch(x.k){
+        case 'pb':return '<div class="pb"></div>';
+        case 'tbl':var tot=x.cw.reduce(function(a,v){return a+v;},0);return '<table class="tb"><colgroup>'+x.cw.map(function(v){return '<col style="width:'+(100*v/tot).toFixed(2)+'%">';}).join('')+'</colgroup>'+x.R.map(function(r){return '<tr>'+r.map(function(c){var tg=c.h?'th':'td';return '<'+tg+(c.cs>1?' colspan="'+c.cs+'"':'')+'>'+(s2h(c.s)||'&nbsp;')+'</'+tg+'>';}).join('')+'</tr>';}).join('')+'</table>';
+        case 'att':return '<div class="att"><span>'+s2h(x.s)+'</span><span>'+s2h(x.r)+'</span></div>';
+        case 'note':return '<div class="note">'+x.L.map(s2h).join('<br>')+'</div>';
+        default:return '<div class="'+x.k+(x.ind?' ind'+x.ind:'')+(x.pre?' pre':'')+'">'+(s2h(x.s)||'&nbsp;')+'</div>';
+      }
+    }).join('');
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4;margin:20mm;}body{margin:0;font-family:"Batang","바탕","Nanum Myeongjo",serif;font-size:11pt;line-height:1.6;color:#000;word-break:keep-all;}.stamp{float:right;border:1px solid #000;padding:2pt 8pt;font-size:10pt;}.title{text-align:center;font-size:16pt;font-weight:700;letter-spacing:1.5pt;margin-top:6pt;}.sub{text-align:center;margin-bottom:8pt;}.h{clear:both;text-align:center;font-weight:700;font-size:12pt;margin:12pt 0 5pt;page-break-after:avoid;}.ind1{padding-left:33.5mm;}.lb{display:inline-block;min-width:33.5mm;}.ind2{padding-left:5.6mm;}.pre{white-space:pre-wrap;}.att{display:flex;justify-content:space-between;gap:10pt;}.date{text-align:center;margin:14pt 0 6pt;}.sign{text-align:right;margin-right:4mm;}.court{text-align:right;font-weight:700;font-size:12pt;margin:10pt 0 8pt;}.note{border:1px solid #000;padding:5pt 8pt;font-size:10pt;margin-top:10pt;}.pb{page-break-after:always;height:0;}.tb{width:100%;border-collapse:collapse;table-layout:fixed;margin:4pt 0 6pt;}.tb th,.tb td{border:1px solid #000;padding:2pt 4pt;font-size:9.5pt;line-height:1.45;vertical-align:middle;}.tb th{background:#eee;}</style></head><body>'+h+'</body></html>';
+  }
+  function renum(f){var no=0;Array.prototype.forEach.call(f.children,function(el){if(el.classList.contains('fe-h'))no=0;var ck=el.querySelector('input.fx');var nn=el.querySelector('.fe-no');if(!nn)return;if(ck&&!ck.checked){el.classList.add('fe-off');nn.textContent='–';return;}el.classList.remove('fe-off');no++;nn.textContent=no+'.';});}
+  document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('fx')){var f=t.closest('.fe');if(f)renum(f);}});
+  document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.fe').forEach(renum);});
+  window.FE={
+    docx:function(id){var f=fe(id);if(!f)return;var B=blocks(f);var blob=zip([['[Content_Types].xml',CT],['_rels/.rels',RELS],['word/document.xml',docXml(B)],['word/_rels/document.xml.rels',DRELS],['word/styles.xml',STY]]);save(blob,f.getAttribute('data-file')||'서류.docx');toast('Word 파일을 내려받았습니다 — 한글·워드에서 열어 확인하세요');},
+    print:function(id){var f=fe(id);if(!f)return;var doc=printHtml(blocks(f),f.getAttribute('data-file')||'서류');var w=window.open('','_blank');if(w){w.document.open();w.document.write(doc);w.document.close();w.focus();setTimeout(function(){w.print();},350);return;}var fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);fr.contentDocument.open();fr.contentDocument.write(doc);fr.contentDocument.close();setTimeout(function(){fr.contentWindow.focus();fr.contentWindow.print();setTimeout(function(){fr.remove();},2000);},350);},
+    text:function(id){var f=fe(id);if(!f)return '';return blocks(f).map(function(x){if(x.k==='pb')return '\n──────── (다음 장) ────────\n';if(x.k==='tbl')return x.R.map(function(r){return r.map(function(c){return c.s.map(function(y){return y.br?' ':y.t;}).join('');}).join(' | ');}).join('\n');if(x.k==='att')return x.s.map(function(y){return y.t;}).join('')+'    '+x.r.map(function(y){return y.t;}).join('');if(x.k==='note')return x.L.map(function(l){return l.map(function(y){return y.t;}).join('');}).join('\n');var t=(x.s||[]).map(function(y){return y.br?'\n':(y.tab?y.t+'  ':y.t);}).join('');if(x.k==='title'||x.k==='sub'||x.k==='h'||x.k==='date')t='          '+t;return t;}).join('\n');},
+    copy:function(id){var t=FE.text(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('서류 내용을 복사했습니다');},function(){toast('복사하지 못했습니다');});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('서류 내용을 복사했습니다');}catch(e){}a.remove();}},
+    reset:function(id){var f=fe(id);if(!f)return;if(!confirm('이 서류에 적은 내용을 모두 지울까요?'))return;f.querySelectorAll('input.fi').forEach(function(i){i.value='';});f.querySelectorAll('textarea.fta').forEach(function(t){t.value=t.defaultValue;});}
+  };
+})();
+</script>
+<script>
+(function(){
+  var terms=document.querySelectorAll('.term');
+  terms.forEach(function(t){
+    t.setAttribute('tabindex','0');
+    t.addEventListener('click',function(e){e.stopPropagation();var w=t.classList.contains('on');terms.forEach(function(x){x.classList.remove('on');});if(!w)t.classList.add('on');});
+  });
+  document.addEventListener('click',function(){terms.forEach(function(x){x.classList.remove('on');});});
+})();
+
+(function(){
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var el=document.querySelector(a.getAttribute('href'));
+      if(el&&el.tagName==='DETAILS')el.open=true;
+    });
+  });
+  var btn=document.getElementById('allBtn');
+  if(!btn)return;
+  function toggleAll(){
+    var opening=btn.textContent.indexOf('펼치기')>-1;
+    document.querySelectorAll('details.sec').forEach(function(d){d.open=opening;});
+    document.querySelectorAll('.formbox').forEach(function(fb){
+      fb.classList.toggle('open',opening);
+      var body=fb.querySelector('.fold-body');
+      if(body)body.style.display=opening?'block':'none';
+    });
+    btn.textContent=opening?'전체 접기':'전체 펼치기';
+  }
+  btn.addEventListener('click',toggleAll);
+  btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAll();}});
+})();
+(function(){
+  /* 인쇄할 때 접힌 섹션도 함께 나오도록 — 인쇄 전 모두 펼치고, 인쇄 후 원래대로 */
+  var secs=document.querySelectorAll('details.sec');
+  var btn=document.getElementById('allBtn');
+  var saved=null;
+  function sync(){
+    if(!btn||saved)return;
+    var all=secs.length>0;
+    secs.forEach(function(d){if(!d.open)all=false;});
+    btn.textContent=all?'전체 접기':'전체 펼치기';
+  }
+  secs.forEach(function(d){d.addEventListener('toggle',sync);});
+  window.addEventListener('beforeprint',function(){
+    if(saved)return;
+    saved=[];
+    secs.forEach(function(d){saved.push(d.open);d.open=true;});
+  });
+  window.addEventListener('afterprint',function(){
+    if(!saved)return;
+    var s=saved;
+    secs.forEach(function(d,i){d.open=s[i];});
+    saved=null;
+    setTimeout(sync,0);
+  });
+})();
+function toggleFold(b){var fb=b.parentElement;var body=b.nextElementSibling;var open=fb.classList.toggle('open');if(body){body.style.display=open?'block':'none';}}
+(function(){
+  /* 같은 카드 안 링크(작성례 ①·💰 비용·목차) — 접힌 섹션과 작성례를 펼친 뒤 그 자리로 이동 */
+  function openTo(el){
+    for(var p=el;p;p=p.parentElement){
+      if(p.tagName==='DETAILS')p.open=true;
+      if(p.classList&&p.classList.contains('formbox')&&!p.classList.contains('open')){p.classList.add('open');var fb=p.querySelector('.fold-body');if(fb)fb.style.display='block';}
+    }
+  }
+  function go(id,smooth){
+    var el=id&&document.getElementById(id); if(!el)return false;
+    openTo(el);
+    var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({behavior:(smooth&&!rm)?'smooth':'auto',block:'start'});
+    return true;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null; if(!a)return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1));
+    if(go(id,true)){e.preventDefault();if(history.replaceState)history.replaceState(null,'','#'+id);}
+  });
+  if(location.hash){var h=decodeURIComponent(location.hash.slice(1));setTimeout(function(){go(h,false);},60);}
+})();
+function _ft(id){var e=document.getElementById(id);return e?e.innerText.replace(/\n{3,}/g,'\n\n').trim():'';}
+function _toast(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#241a10;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:200;opacity:0;transition:.2s';document.body.appendChild(d);requestAnimationFrame(function(){d.style.opacity='1';});setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove();},200);},1600);}
+function copyForm(id){var t=_ft(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){_toast('작성례가 복사되었습니다');},function(){_fb(t);});}else{_fb(t);}}
+function _fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');_toast('작성례가 복사되었습니다');}catch(e){_toast('복사 실패 — 직접 선택해 주세요');}document.body.removeChild(a);}
+function printForm(id){var t=_ft(id).replace(/</g,'&lt;');var w=window.open('','_blank');w.document.write('<pre style="font-family:Nanum Myeongjo,serif;font-size:14px;white-space:pre-wrap;padding:24px;line-height:1.6">'+t+'</pre>');w.document.close();w.focus();w.print();}
+function downloadForm(id,fn){var t=_ft(id);var b=new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a);},120);_toast('작성례를 내려받았습니다');}
+</script>
+<script>
+/* 2026-11-16 메일 단추 — PC에 메일 프로그램이 연결되어 있지 않으면 mailto 링크가 크롬 첫 화면만 여는 일이 많다.
+   그래서 PC에서는 Gmail 편지쓰기 화면을 받는 사람·제목·본문을 채워 새 탭으로 바로 열고, 내용은 복사해 둔다(네이버·다음 메일용).
+   휴대폰은 메일 앱이 그대로 열리므로 손대지 않는다. */
+(function(){
+  if(window.__sanMailFix) return; window.__sanMailFix=1;
+  if(/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)) return;
+  function qp(s,k){ var m=s.match(new RegExp('(?:^|&)'+k+'=([^&]*)','i')); if(!m) return ''; try{ return decodeURIComponent(m[1]); }catch(e){ return m[1]; } }
+  function copy(t){ try{ var x=document.createElement('textarea'); x.value=t; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); var ok=document.execCommand('copy'); document.body.removeChild(x); return ok; }catch(e){ return false; } }
+  function toast(m){ var t=document.createElement('div'); t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100001;max-width:min(92vw,480px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },8000); }
+  document.addEventListener('click',function(e){
+    var a=(e.target&&e.target.closest)?e.target.closest('a[href^="mailto:"]'):null; if(!a||e.defaultPrevented) return;
+    var h=a.getAttribute('href').slice(7), i=h.indexOf('?'), to, q=i<0?'':h.slice(i+1);
+    try{ to=decodeURIComponent(i<0?h:h.slice(0,i)); }catch(x){ to=i<0?h:h.slice(0,i); }
+    var su=qp(q,'subject'), body=qp(q,'body'), keep=body.length, b, u, note='\n\n…(내용이 길어 일부만 담았습니다. 전체 내용은 복사되어 있으니 붙여넣어 주세요.)';
+    for(;;){ b=keep<body.length?body.slice(0,keep)+note:body;
+      u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+(su?'&su='+encodeURIComponent(su):'')+(b?'&body='+encodeURIComponent(b):'');
+      if(u.length<7500||keep<300) break; keep=Math.floor(keep*0.75); }
+    e.preventDefault();
+    var copied=body?copy(body):false;
+    var w=window.open(u,'_blank'); if(w){ try{ w.opener=null; }catch(x){} } else { location.href=u; return; }
+    toast('Gmail 편지쓰기 창을 열었습니다. 받는 사람·제목·내용이 채워져 있으니 확인하고 보내기만 누르시면 됩니다.'+(copied?' 네이버·다음 메일을 쓰시면 내용이 복사되어 있으니 그 메일 본문에 붙여넣기(Ctrl+V) 하세요.':' 다른 메일을 쓰시면 받는 사람을 '+to+' 로 적어 보내 주세요.'));
+  });
+})();
+</script>
+</body>
+</html>

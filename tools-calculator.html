@@ -3029,16 +3029,23 @@ tr.pl-row td:last-child{min-width:220px;}
 
   <!-- ===== 2026-12-27 소송 중 신청서·서면 — 소장과 따로 내는 서류. 소장 화면과 섞지 않는다 ===== -->
   <style>.sn-go{border:1px solid #2f6b3d;background:#fff;color:#2f6b3d;border-radius:14px;padding:4px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin:4px 0;}
-  #sn_kind{max-width:100%;flex:1 1 260px;}#sn_lim{width:100%;background:#fdf6e8;border:1px solid #e8dcc0;border-radius:6px;padding:8px 10px;margin-top:10px;}#sn_lim summary{cursor:pointer;font-weight:800;color:var(--gold-d);}
+  #sn_kind{max-width:100%;flex:1 1 260px;}
   #scene-소송중서류 .sn-ask{padding:10px 12px;background:#f0f7f0;border:1px solid #9fd6a8;border-radius:6px;line-height:1.7;}
   #sn_t_grand{white-space:nowrap;}
-  @media (max-width:600px){#scene-소송중서류 .line select{max-width:100%;width:100%;} #sn_t_lbl{font-size:17px;}}</style>
+  @media (max-width:600px){#scene-소송중서류 .line select{max-width:100%;width:100%;}}</style>
   <div class="scene" id="scene-소송중서류">
     <button class="back" onclick="goMenu()">‹ 메인메뉴</button>
     <h2 class="stitle" id="sn_title">소송 중 신청서·서면 <small>소장과 따로 계산</small></h2>
     <div class="card blue"><h2 id="sn_h1">① 서류 고르기</h2><div class="body">
       <div class="line" id="sn_kindRow"><span class="lbl">서류</span><select id="sn_kind" onchange="var n=document.querySelector('.dl-note');if(n)n.remove();snKind(this.value)"></select></div>
       <div id="sn_in"></div>
+      <div class="line" id="sn_sgaRow"><span class="lbl" id="sn_sgaLbl">소가(원)</span><input type="number" class="amt" id="sn_sga" placeholder="0" oninput="calcSN()"><span class="hint">보수를 정하는 기준입니다. 모르거나 없으면 비워 두십시오 → <b>5천만원</b>으로 봅니다(보수기준 §23① 후단)</span></div>
+      <div id="sn_s24Box"></div><div id="sn_pwBox"></div><div class="line" id="sn_adjRow"><span class="lbl">보수 협의조정(감액·가산)</span><select id="sn_adjust" onchange="calcSN()">
+        <option value="0.6">60% (감액)</option><option value="0.7">70% (감액)</option><option value="0.8">80% (감액)</option>
+        <option value="0.9">90%</option><option value="1" selected>100% (기본)</option>
+        <option value="1.1">110%</option><option value="1.2">120%</option><option value="1.3">130%</option>
+        <option value="1.4">140%</option><option value="1.5">150%</option><option value="1.6">160%</option>
+        <option value="1.7">170%</option><option value="1.8">180%</option><option value="1.9">190%</option><option value="2">200%</option></select></div>
       <div class="sn-ask" id="sn_guide" style="margin-top:10px;font-size:14.5px;"></div>
     </div></div>
     <div class="card blue"><h2>② 공과금·실비 (VAT 비과세)</h2><div class="body">
@@ -3050,22 +3057,20 @@ tr.pl-row td:last-child{min-width:220px;}
         <tr class="subtot"><td>공과금·실비계</td><td id="sn_publicSum">0 원</td></tr>
       </table>
     </div></div>
-    <div class="card pink"><h2>③ 수수료 (법무사 보수, VAT 별도)</h2><div class="body">
-      <div class="sn-ask"><b>직접 써서 내시면 수수료는 들지 않습니다.</b><br>사무소에 작성을 맡기실 때의 보수는 서류의 분량과 난이도에 따라 <b>상담 때 정합니다.</b></div>
+    <div class="card pink"><h2>③ 수수료 (법무사 보수, VAT 별도) <span class="tag A">A</span></h2><div class="body">
+      <div class="sn-ask" id="sn_why"></div>
       <table class="t">
-        <tr class="sx-proOnly"><td>받을 보수 <span class="hint">(위임인과 정한 금액을 직접 입력)</span></td><td><input class="cell" id="sn_fee" type="number" value="0" oninput="calcSN(true)"></td></tr>
-        <tr class="sx-proOnly"><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="sn_submit" onchange="calcSN(true)"><span id="sn_subT"> 제출대행 (Ⅸ-8 40,000)</span></label></td><td class="auto" id="sn_subC">40,000 원</td></tr>
-        <tr class="subtot"><td>수수료계</td><td id="sn_feeSum">상담 때 정함</td></tr>
+        <tr><td>기본보수 <span class="hint" id="sn_feeBaseNote"></span></td><td class="auto" id="sn_feeBaseCell">0 원</td></tr>
+        <tr id="sn_s24Row" style="display:none;"><td>특례 가산보수 <span class="hint" id="sn_s24RowNote"></span></td><td class="auto" id="sn_s24Cell">0 원</td></tr>
+        <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="sn_submit" checked onchange="calcSN(true)"><span id="sn_subT"> 제출대행 (Ⅸ-8 40,000)</span></label></td><td class="auto" id="sn_subC">40,000 원</td></tr>
+        <tr class="subtot"><td>수수료계 (보수)</td><td id="sn_feeSum">0 원</td></tr>
       </table>
-      <div id="sn_over" class="note alert" style="display:none;"></div>
-      <details id="sn_lim"><summary>보수기준이 정한 최고 한도 보기</summary><div style="margin-top:8px;line-height:1.8;font-size:13px;">
-        <div class="line" id="sn_sgaRow" style="border:none;"><span class="lbl">소가(원)</span><input type="number" class="amt" id="sn_sga" placeholder="0" oninput="calcSN(true)"><span class="hint">비워 두시면 5천만원으로 봅니다(보수기준 §23① 후단)</span></div>
-        <div id="sn_limTxt"></div></div></details>
     </div></div>
-    <div class="total"><div class="row"><span>공과금·실비계</span><span id="sn_t_public">0 원</span></div>
-      <div class="row"><span>법무사 보수 소계</span><span id="sn_t_fee">상담 때 정함</span></div>
-      <div class="row sub" id="sn_t_vatRow"><span>부가가치세 (10%)</span><span id="sn_t_vat">0 원</span></div>
-      <div class="row grand"><span id="sn_t_lbl">직접 써서 내실 때 드는 돈</span><span id="sn_t_grand">0 원</span></div></div>
+    <div class="total"><div class="row"><span>법무사 보수 소계</span><span id="sn_t_fee">0 원</span></div>
+      <div class="row sub"><span>부가가치세 (10%)</span><span id="sn_t_vat">0 원</span></div>
+      <div class="row"><span>공과금·실비계</span><span id="sn_t_public">0 원</span></div>
+      <div class="row grand"><span>총 합계</span><span id="sn_t_grand">0 원</span></div></div>
+    <div class="sn-ask" id="sn_self" style="margin:10px 0;"></div>
     <div class="actions"><button class="btn" onclick="calcSN()">다시 계산</button><button class="btn" onclick="exportExcel()" style="background:#1d7a46;">엑셀/한셀 출력</button><a class="btn" href="https://pf.kakao.com/_znJqX/chat" target="_blank" rel="noopener" onclick="calcConsult('kakao',this)" style="background:#FEE500;color:#3c1e1e;text-decoration:none;">💬 카톡 상담</a><a class="btn" href="mailto:rokfbi01@gmail.com" onclick="calcConsult('mail',this)" style="background:#3d5a80;text-decoration:none;">✉️ 이메일 상담</a><a class="btn" href="tel:01037480825" style="background:#c8862d;text-decoration:none;">📞 전화 상담</a></div>
     <div class="card green"><h2>④ 준비서류</h2><div class="body"><div class="docs" id="sn_docsBox"></div></div></div>
   </div>
@@ -3073,12 +3078,12 @@ tr.pl-row td:last-child{min-width:220px;}
   <!-- ===== 민사 신청사건(기타) 만능 — 전자소송 포털 50종 ===== -->
   <div class="scene" id="scene-기타신청">
     <button class="back" onclick="goMenu()">‹ 메인메뉴</button>
-    <h2 class="stitle">민사 신청사건 (기타) <small>전자소송 포털 신청사건 종류 · 인지 자동 · 보수 Ⅶ-1②</small></h2>
+    <h2 class="stitle">민사 신청사건 (기타) <small>전자소송 포털 신청사건 종류 · 인지·송달료·보수 자동</small></h2>
     <div class="card blue"><h2>① 신청 종류 선택 <span class="tag A">전자소송 포털</span></h2><div class="body">
-      <div class="note">전자소송 포털 "신청사건 종류"를 그대로 담았습니다. 종류를 고르면 인지가 자동 세팅됩니다. 포털 금액과 다르면 인지칸을 직접 수정하세요(대부분 1,000원·전자 900원, 보전처분 10,000원·전자 9,000원).</div>
+      <div class="note">전자소송 포털 "신청사건 종류"를 그대로 담았습니다. 종류를 고르면 인지와 송달료, 보수표의 칸(첫째 표·둘째 표)이 그 신청서에 맞게 바뀝니다. 포털 금액과 다르면 인지칸을 직접 수정하세요(대부분 1,000원·전자 900원, 보전처분 10,000원·전자 9,000원).</div>
       <div class="line"><span class="lbl">신청 종류</span><select id="mi_type" onchange="buildMisc()" style="max-width:none;flex:1;"></select></div>
-      <div class="line"><span class="lbl">청구(소송목적)금액(원)</span><input type="number" class="amt" id="mi_claim" placeholder="0" oninput="calcMisc()"><span class="hint">보수 Ⅶ-1② 기준 · <b>소송물가액이 없거나 산정할 수 없으면 5천만원으로 의제</b>(보수기준 <b>§23①</b> 후단 → 262,000원) <span class="tag A">A</span></span></div>
-      <div class="line"><span class="lbl">당사자 수</span><div class="stepper"><button onclick="step('mi_party',-1,calcMisc)">−</button><input type="number" id="mi_party" value="2" min="1" oninput="calcMisc()"><button onclick="step('mi_party',1,calcMisc)">+</button></div><span class="hint">신청인+상대방</span></div>
+      <div class="line"><span class="lbl">청구(소송목적)금액(원)</span><input type="number" class="amt" id="mi_claim" placeholder="0" oninput="calcMisc()"><span class="hint" id="mi_tblHint"></span></div>
+      <div class="line"><span class="lbl">당사자 수</span><div class="stepper"><button onclick="step('mi_party',-1,calcMisc)">−</button><input type="number" id="mi_party" value="2" min="1" oninput="calcMisc()"><button onclick="step('mi_party',1,calcMisc)">+</button></div><span class="hint" id="mi_partyHint">신청인+상대방</span></div>
       <div class="line"><span class="lbl">전자소송 진행</span><label class="checks" style="display:inline-flex;"><input type="checkbox" id="mi_e" checked onchange="buildMisc()"> 예(인지 10% 할인)</label></div>
       <div id="mi_s24Box"></div><div id="mi_pwBox"></div><div class="line"><span class="lbl">보수 조정</span><select id="mi_adjust" onchange="calcMisc()">
         <option value="0.8">80%</option><option value="0.9">90%</option><option value="1" selected>100%</option><option value="1.2">120%</option><option value="1.5">150%</option><option value="2">200%</option></select></div>
@@ -4662,7 +4667,9 @@ const SCENARIO={
  "해산·청산종결·계속":{cat:'corp',full:'corpChange',ref:'Ⅱ-4(4) 120,000'},
  // 민사·비송·기타
  "소장·답변서·준비서면":{cat:'civil',full:'lawsuit',ref:'Ⅶ-1① 첫째 표',label:'소장·상소장(민사)'},   /* 2026-12-27 — 이 화면은 소장·상소장만. 이름(열쇠)은 카드·검색 링크 때문에 그대로 둔다 */
- "소송 중 신청서·서면":{cat:'civil',full:'inSuit',ref:'소장과 따로 내는 서류'},   /* 2026-12-27 추가 */
+ "소송 중 신청서·서면":{cat:'civil',full:'inSuit',ref:'답변서·준비서면·증거신청'},   /* 2026-12-27 추가 */
+ "판결 뒤 신청서·증명":{cat:'civil',full:'inSuit',sn:'jeuk',ref:'즉시항고·확정증명·기록열람'},
+ "고소장·항고장 등 형사 서류":{cat:'civil',full:'inSuit',sn:'gosojang',ref:'고소·항고·재정신청·배상명령'},
  "내용증명":{cat:'civil',full:'inSuit',sn:'naeyong',ref:'Ⅸ-5'},   /* 2026-12-27 추가 */
  "행정소송(소장·항소장·상고장)":{cat:'civil',full:'adminSuit',ref:'Ⅶ-1① 첫째 표'},   /* 2026-12-22 추가 */
  "부동산가압류":{cat:'civil',full:'attach',ref:'Ⅶ-1①'},
@@ -4671,7 +4678,7 @@ const SCENARIO={
  "자동차가압류":{cat:'civil',full:'attachCar',ref:'Ⅶ-1①'},
  "가처분":{cat:'civil',full:'injunction',ref:'Ⅶ-1①'},
  "압류·추심명령":{cat:'civil',full:'seizure',ref:'Ⅶ-1①'},
- "민사 신청사건(기타)":{cat:'civil',full:'misc',ref:'Ⅶ-1② 둘째 표'},
+ "민사 신청사건(기타)":{cat:'civil',full:'misc',ref:'신청서 49종 · 서류별 보수표'},
  "재산명시신청":{s242:true,cat:'civil',kind:'tier',tier:'Ⅶ-1①',baseLabel:'집행채권액(비우면 5천만 의제)',prof:{injiKind:'flat',injiFlat:1000,songCnt:5,songParty:'신청인+상대방',partyDef:2,
    guide:'▸ <b>재산명시신청서에는 1,000원의 인지</b>를 첩부하고 <b>송달료 5회분</b>을 납부합니다(대법원 「나홀로소송」 안내). <span class="tag A">A</span><br>· <b>집행권원</b>(판결정본 등)의 <b>원본과 사본</b>을 함께 제출합니다.<br>· 채무자가 명시기일에 <b>출석하지 아니하거나</b> 재산목록 제출·선서를 거부하면 <b>감치</b>될 수 있고, <b>거짓 목록을 제출하면 형사처벌</b> 대상입니다(민사집행법 §68).<br>· 재산명시절차를 거친 후 <b>재산조회</b>를 신청할 수 있습니다(민사집행법 §74).'}},
  "재산조회신청":{s242:true,cat:'civil',kind:'tier',tier:'Ⅶ-1①',baseLabel:'집행채권액(비우면 5천만 의제)',prof:{injiKind:'flat',injiFlat:1000,songCnt:2,songParty:'신청인',partyDef:1,
@@ -4750,6 +4757,7 @@ const SCENARIO={
    guide:'▸ <b>마류</b>(이혼 후 친권자 지정·변경, 상대방 있음) — 인지 <b>10,000원 × 자녀 수</b>(양육 병합 시 20,000원), 송달료 <b>12회분 × (청구인 + 상대방)</b>. 매뉴얼 205쪽.<br>'
    +'▸ <b>라류</b>(단독 친권자가 사망하는 등 친권자를 다시 정하는 경우, 상대방 없음) — 인지 <b>5,000원 × 자녀 수</b>, 송달료 <b>10회분 × 청구인 수</b>. 매뉴얼 190쪽. 위 「사건 종류」에서 고르십시오.'
    +'<span class="law" title="가사소송수수료규칙 제3조제1항(라류 5,000원·마류 10,000원)·제5조제3항(사건본인마다) · 재일 87-4 별표1 — 라류 중 친권자 지정 청구사건 10회, 마류 12회">가수규 §3①·§5③ · 재일 87-4 별표1</span> <span class="tag A">A</span>'}},
+ "가사 신청·허가(그 밖)":{cat:'family',full:'inSuit',sn:'iheng',ref:'이행명령·성본변경·유언검인·특별대리인'},
  "개명·가족관계등록 정정":{s242:true,cat:'family',kind:'tier',tier:'Ⅶ-1①',noSga:true,prof:{injiKind:'flat',injiFlat:1000,songCnt:6,songParty:'신청인 수',partyDef:1,fam:true,
    guide:'▸ 개명허가·가족관계등록부 정정허가 신청서에는 <b>인지 1,000원</b>, <b>송달료 6회분</b>(신청인 1인당)을 냅니다'
    +'<span class="law" title="민사소송 등 인지법 제9조제5항 · 「송달료규칙의 시행에 따른 업무처리요령」 별표1 — 개명사건(호명) 6회, 가족관계등록(제적)비송사건(호기) 6회 / 서울가정법원 『2025 민원상담 매뉴얼』 263·285쪽">인지법 §9⑤ · 재일 87-4 별표1</span>. <span class="tag A">A</span><br>'
@@ -5229,7 +5237,7 @@ function paintBondRateDay(){
   const t=todayKey();
   if(src!=='office'||!day||day===t){el.textContent=t;el.title='';try{bondBankLink(t);}catch(e){}return;}
   el.textContent=day;try{bondBankLink(day);}catch(e){}
-  el.title=day>t?'오늘 업무가 끝났거나(평일 18:30 이후) 주말·공휴일이어서, 우리은행 고시표에 올라온 다음 영업일('+day+') 할인율을 기준으로 합니다.'
+  el.title=day>t?'오늘 업무가 끝났거나(평일 17:30 이후) 주말·공휴일이어서, 우리은행 고시표에 올라온 다음 영업일('+day+') 할인율을 기준으로 합니다.'
                :'오늘 할인율을 아직 받지 못해 가장 최근 고시일('+day+')의 할인율을 기준으로 합니다. 「오늘 고시율 조회」로 확인하실 수 있습니다.';
 }
 function paintBondRateBadge(){
@@ -5243,7 +5251,7 @@ function paintBondRateBadge(){
   const G='#9fd6a8',Y='#f3d27a';
   if(src==='office'&&day&&day>t){const wd='일월화수목금토'.charAt(new Date(day+'T00:00:00').getDay());
     el.textContent='✓ 다음 영업일('+day.slice(5).replace('-','. ')+'. '+wd+') 적용 할인율 자동 반영';el.style.color=G;
-    el.title='오늘 업무가 끝났거나(평일 18:30 이후) 주말·공휴일이어서, 우리은행 고시표에 올라온 다음 영업일 적용 할인율을 보여 드립니다.';}
+    el.title='오늘 업무가 끝났거나(평일 17:30 이후) 주말·공휴일이어서, 우리은행 고시표에 올라온 다음 영업일 적용 할인율을 보여 드립니다.';}
   else if(src==='office'&&day===t){el.textContent='✓ 오늘('+day+') 고시율 자동 반영';el.style.color=G;el.title='사무소가 오늘 은행 고시율을 확인해 넣은 값입니다.';}
   else if(src==='office'&&lastBiz){el.textContent='✓ 최근 영업일('+day+') 고시율 자동 반영';el.style.color=G;el.title='주말에는 고시율이 새로 나오지 않습니다. 등기는 평일에 하므로 그날 값으로 다시 확인됩니다.';}
   else if(src==='office'&&day){el.textContent='⚠ '+day+' 사무소 확인값 ('+gap+'일 전) — 오늘 값은 아직 등록 전입니다';el.style.color=Y;el.title='오늘 값이 등록되면 자동으로 바뀝니다. 급하시면 조회 버튼으로 직접 확인해 넣으셔도 됩니다.';}
@@ -5267,14 +5275,22 @@ function saveSongUnit(){try{localStorage.setItem('sanlaw_songUnit',document.getE
 try{paintBondRateBadge();}catch(e){}      /* 할인율 최신 여부 배지 */
 /* ═══ 국민주택채권 할인율 — 사무소 확인값 자동 반영 (2026-09 신설) ═══
    ① 서버(Cloudflare Pages Functions + KV · /api/bond-rate)가 우리은행 고시표를 정해진 때에만 가져온다(2026-11-22 개정).
-      18:30 다음 영업일 값 / 00:30 못 받았으면 보충 / 08:00 영업일 아침 점검 — 주말·공휴일은 고시표 날짜로 알아서 건너뛴다.
+      17:40~18:05 1분마다 다음 영업일 값 / 00:30 못 받았으면 보충 / 08:00 영업일 아침 점검 — 주말·공휴일은 고시표 날짜로 알아서 건너뛴다.
    ② 보여 주는 값(법무사님 결정) — 고시표에 다음 영업일 값이 올라와 있으면 그 값, 아직 없으면 오늘 값. 머리줄 「기준일」도 그 날짜로 바뀐다.
-      평일 18:30 조회 뒤부터, 주말·공휴일에는 내내 다음 영업일 값이 나온다(당일 업무가 끝나면 그날 할인율로 살 일이 없음).
+      평일 17:30(은행 매입 마감) 뒤 값을 받는 대로, 주말·공휴일에는 내내 다음 영업일 값이 나온다(당일 업무가 끝나면 그날 할인율로 살 일이 없음).
       「📤 의뢰인 화면에 적용」은 자동값이 은행 고시율과 다를 때만 쓴다(지금 의뢰인 화면에 보이는 적용일의 값을 바로잡음).
    ③ 의뢰인이 계산기를 열면 그 값을 읽어 칸에 넣고 기준일을 표시한다.
    ④ 서버 기능이 없거나 응답이 없으면 종전 방식(직접 입력)으로 그대로 동작한다. */
 const BOND_API='/api/bond-rate';
-let BOND_SHARED=null;
+let BOND_SHARED=null, BOND_AT=0;
+/* 2026-12-27(지시) — 계산기를 열어 둔 채로도 할인율이 바뀌게 한다.
+   평일 17:40~18:06에는 1분마다 다시 읽고(다음 영업일 값을 받으면 그친다), 다른 창을 보다가 돌아오면 한 번 더 읽는다. */
+function bondWatch(){
+  const k=new Date(Date.now()+9*3600*1000), d=k.getUTCDay(), m=k.getUTCHours()*60+k.getUTCMinutes(), t=k.toISOString().slice(0,10);
+  if(d===0||d===6||m<1060||m>1086)return;
+  if(BOND_SHARED&&BOND_SHARED.date>t)return;
+  bondFetchShared();
+}
 function bondValidRate(r){r=Number(r);return isFinite(r)&&r>0&&r<50;}
 function bondIsAdmin(){try{return localStorage.getItem('sanlaw_calc_admin')==='1';}catch(e){return false;}}
 function bondApplyShared(j){
@@ -5292,6 +5308,7 @@ function bondApplyShared(j){
 }
 function bondFetchShared(){
   if(typeof fetch!=='function')return;
+  BOND_AT=Date.now();
   fetch(BOND_API,{cache:'no-store',headers:{'Accept':'application/json'}})
     .then(function(r){return (r.ok&&/json/.test(r.headers.get('content-type')||''))?r.json():null;})
     .then(function(j){if(j)bondApplyShared(j);})
@@ -5318,7 +5335,8 @@ function bondPublish(){
     .then(function(){if(btn){btn.disabled=false;btn.textContent='📤 의뢰인 화면에 적용';}});
 }
 (function(){try{if(bondIsAdmin()){const b=document.getElementById('bondPubBtn');if(b)b.style.display='inline-block';}}catch(e){}
-  bondFetchShared();})();
+  bondFetchShared(); setInterval(bondWatch,60000);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden&&Date.now()-BOND_AT>60000)bondFetchShared(); });})();
 (function(){try{var u=localStorage.getItem('sanlaw_songUnit');
   if(u!==null&&u!==''&&!isNaN(parseFloat(u))&&parseFloat(u)>0){
     if(parseFloat(u)===5500){localStorage.removeItem('sanlaw_songUnit');}  // 2026.7.1. 인상 전 저장값은 폐기하고 신규 기준(5,640) 적용
@@ -5366,7 +5384,7 @@ function _doOpenScenario(name){
   else if(SCENARIO[name].full==='change'){document.getElementById('scene-변경등기').classList.add('active');chgSetKind(SCENARIO[name].chg);}
   else if(SCENARIO[name].full==='mortgageCancel'){document.getElementById('scene-근저당말소').classList.add('active');calcMortCancel();}
   else if(SCENARIO[name].full==='mortgageAdd'){document.getElementById('scene-담보권추가설정').classList.add('active');calcMortgageAdd();}
-  else if(SCENARIO[name].full==='inSuit'){document.getElementById('scene-소송중서류').classList.add('active');snKind(SCENARIO[name].sn||(SN_K&&!SN_KIND[SN_K].solo?SN_K:'munseo'));}
+  else if(SCENARIO[name].full==='inSuit'){document.getElementById('scene-소송중서류').classList.add('active');{const _k=SN_PICK||SCENARIO[name].sn||(SN_K&&snFace(SN_K)==='in'?SN_K:'munseo');SN_PICK='';snKind(_k);}}
   else if(SCENARIO[name].full==='lawsuit'){document.getElementById('scene-소장').classList.add('active');soFace('suit');document.getElementById('so_type').value='sm';calcLawsuit();}
   else if(SCENARIO[name].full==='adminSuit'){document.getElementById('scene-소장').classList.add('active');soFace('ad');document.getElementById('so_type').value='ad1';calcLawsuit();}
   else if(SCENARIO[name].full==='payorder'){document.getElementById('scene-소장').classList.add('active');soFace('pay');document.getElementById('so_type').value='jd';calcLawsuit();}
@@ -12850,24 +12868,28 @@ const SONG_CNT={sm:10,dan:15,hs:12,sg:8,hg:5,hw:4,jo:5,jd:6,ad1:10,ad2:10,ad3:8}
      가압류 이의 8회 / 가압류 취소(사정변경·3년 미제소) 8회 → 가처분 이의·취소도 동일 적용
    ★ 주택·상가 임차권등기명령 신청서 인지 2,000원 — 임차권등기명령 절차에 관한 규칙 §2③ [A] (2026.12.7. 1,000→2,000 정정)
    인지 0 = 소가 연동 필요 → calcMisc에서 직접입력 안내 */
-const MISC_APPS=[
- ['가압류 신청서',10000,3],['가처분 신청서(계쟁물)',10000,3],['가처분 신청서(임시지위) ※본안×1/2·상한50만 → 가처분 화면 이용',0,8],
- ['가압류이의 신청서',10000,8],['가처분이의 신청서(계쟁물)',10000,8],['가처분이의 신청서(임시지위) ※본안×1/2·상한50만',0,8],
- ['가압류취소 신청서',10000,8],['가처분취소 신청서(계쟁물)',10000,8],['가처분취소 신청서(임시지위) ※본안×1/2·상한50만',0,8],
- ['가압류집행취소 신청서(해방공탁·§9⑤4호)',1000,2],['제소명령 신청서',1000,2],['강제집행정지 신청서',1000,2],
- ['관할법원지정 신청서',1000,2],['권리행사최고 및 담보취소 신청서',1000,2],['담보권리행사최고 신청서',1000,3],
- ['담보물변경 신청서',1000,2],['담보취소 신청서',1000,2],['담보제공명령 신청서',1000,2],
- ['기피 신청서',1000,2],['법관·직원 제척 신청서',1000,2],['법원사무관등 처분 이의신청서',1000,2],
- ['변호사·집행관 보수·체당금 비용액확정 신청서',1000,2],['열람 등 제한 신청서',1000,2],['열람 등 제한 취소 신청서',1000,2],
- ['소송구조 신청서',1000,2],['소송구조 취소 신청서',1000,2],['소송비용 담보제공 신청서',1000,2],
- ['소송비용액확정 신청서',1000,3],['소송이송 신청서',1000,2],['위헌법률심판제청 신청서',1000,2],
- ['제3자 소송비용액상환 신청서',1000,2],['조정사건 이송 신청서',1000,2],['증거보전 신청서',1000,3],
- ['특별대리인선임 신청서',1000,2],['판결경정 신청서',1000,2],['결정경정 신청서',1000,2],
- ['소송비용 부담 및 확정 신청서',1000,2],['준재심 신청서(결정·명령)',1000,2],['공시최고 신청서',1000,3],
- ['의사표시 공시송달 신청서',1000,2],['주택임차권등기명령 신청서 (등록면허세 별도)',2000,2],['상가임차권등기명령 신청서 (등록면허세 별도)',2000,2],
- ['임차권등기명령 이의·취소 신청서',1000,2],['선박감수보존 신청서',1000,2],['비밀보호 판결열람제한 신청서',1000,2],
- ['판결서 열람제한결정 취소 신청서',1000,2],['비밀유지명령 신청서',1000,2],['기타 신청서',1000,2]
+const MISC_APPS=[   /* [이름, 인지(0=소가 연동·-1=없음), 송달 회차, 보수표(1=첫째·2=둘째), 주소 값(&m=), 1=송달료를 신청인 몫만] */
+ ['가압류 신청서',10000,3,1,'gaap'],['가처분 신청서(계쟁물)',10000,3,1,'gach'],['가처분 신청서(임시지위) ※본안×1/2·상한50만 → 가처분 화면 이용',0,8,1,'gaim'],
+ ['가압류이의 신청서',10000,8,1,'gaapiui'],['가처분이의 신청서(계쟁물)',10000,8,1,'gachiui'],['가처분이의 신청서(임시지위) ※본안×1/2·상한50만',0,8,1,'gaimiui'],
+ ['가압류취소 신청서',10000,8,1,'gaapchwi'],['가처분취소 신청서(계쟁물)',10000,8,1,'gachchwi'],['가처분취소 신청서(임시지위) ※본안×1/2·상한50만',0,8,1,'gaimchwi'],
+ ['가압류집행취소 신청서(해방공탁·§9⑤4호)',1000,2,1,'haebang'],['제소명령 신청서',1000,2,1,'jeso'],['강제집행정지 신청서',1000,2,2,'jeongji'],
+ ['관할법원지정 신청서',1000,2,2,'gwanhal'],['권리행사최고 및 담보취소 신청서',2000,3,2,'choegochwi'],['담보권리행사최고 신청서',1000,3,2,'choego'],
+ ['담보물변경 신청서',1000,2,2,'dambobyeon'],['담보취소 신청서',1000,2,2,'dambochwi'],['담보제공명령 신청서',1000,2,2,'damboje'],
+ ['기피 신청서',1000,1,2,'gipi',1],['법관·직원 제척 신청서',1000,1,2,'jecheok',1],['법원사무관등 처분 이의신청서',1000,1,2,'samuiui',1],
+ ['변호사·집행관 보수·체당금 비용액확정 신청서',1000,2,2,'byeonbosu'],['열람 등 제한 신청서',1000,2,2,'yeolje'],['열람 등 제한 취소 신청서',1000,2,2,'yeoljechwi'],
+ ['소송구조 신청서',1000,2,2,'gujo',1],['소송구조 취소 신청서',1000,2,2,'gujochwi',1],['소송비용 담보제공 신청서',1000,2,2,'biyongdambo'],
+ ['소송비용액확정 신청서',1000,3,2,'biyong'],['소송이송 신청서',1000,2,2,'isong'],['위헌법률심판제청 신청서',1000,2,2,'wiheon'],
+ ['제3자 소송비용액상환 신청서',1000,2,2,'jesam'],['조정사건 이송 신청서',1000,2,2,'jojeongisong'],['증거보전 신청서',1000,3,2,'jeunggeo'],
+ ['특별대리인선임 신청서',1000,2,2,'teukbyeol'],['판결경정 신청서',-1,2,2,'pangyeong'],['결정경정 신청서',-1,2,2,'gyeolgyeong'],
+ ['소송비용 부담 및 확정 신청서',1000,2,2,'budam'],['준재심 신청서(결정·명령)',1000,2,2,'junjaesim'],['공시최고 신청서',1000,3,2,'gongsichoego'],
+ ['의사표시 공시송달 신청서',1000,1,2,'uisagongsi',1],['주택임차권등기명령 신청서 (등록면허세 별도)',2000,3,2,'imcha'],['상가임차권등기명령 신청서 (등록면허세 별도)',2000,3,2,'imchasang'],
+ ['임차권등기명령 이의·취소 신청서',1000,3,2,'imchaiui'],['선박감수보존 신청서',1000,2,1,'seonbak'],['비밀보호 판결열람제한 신청서',1000,2,2,'bimil'],
+ ['판결서 열람제한결정 취소 신청서',1000,2,2,'bimilchwi'],['비밀유지명령 신청서',1000,2,2,'biyu'],['가등기가처분명령 신청서(부동산등기법 §90)',2000,2,1,'gadeunggi'],['기타 신청서',1000,2,2,'etc']
 ];
+/* 2026-12-27(지시) — 신청서마다 보수기준 §23① 표의 어느 칸인지에 따라 기본보수를 정한다.
+   첫째 표 = 표에 이름이 있는 「보전처분·집행·비송사건의 신청서」(가압류·가처분과 그 이의·취소·집행취소·제소명령, 선박 감수보존은 §23③ 준용)
+   둘째 표 = 「공시최고·소송비용확정신청서, 민사·가사·형사·소년신청(보전신청 제외) 기타 문안을 요하는 서류」 */
+const FEE_TBL={1:['Ⅶ-1①','첫째 표'],2:['Ⅶ-1②','둘째 표'],3:['Ⅶ-2','문안을 요하지 않는 서류']};
 /* 인지 배수 — 「민사소송 등 인지법」 [시행 2025.3.1.] [법률 제20003호, 2024.1.16., 타법개정] [A]
    ※ 제20003호 개정은 §14①6의2호(인지 환급사유) 신설 → 인지 산정과 무관. 산정 조문은 아래와 같이 유지
    sm·dan: §2① 1심 4구간 역진제 / hs: §3 항소장 1.5배 / sg: §3 상고장 2배
@@ -12923,31 +12945,36 @@ function soFace(k){
 /* ═══ 2026-12-27 「소송 중 신청서·서면」 화면 — 소장과 따로 내는 서류를 하나씩 계산한다(마스터님 지시: 소장 화면에 함께 나오면 안 됨) ═══
    · 인지: 증거신청서·답변서는 인지법 §10 단서, 그 밖의 신청서는 인지규칙 §2의2에 따라 붙이지 않는다. 예외 — 청구변경(인지법 §5), 독립당사자참가·다투는 승계참가(§6).
    · 송달료: 소장 때 예납한 돈에서 쓴다(재판예규 제1950호). 새 당사자가 늘어나는 서류만 예상액을 보인다.
-   · 보수: 보수기준 §2⑤의 표는 최고 한도이므로 「받을 돈」으로 더하지 않는다. 한도는 접어 둔 칸에서만 보인다.
+   · 보수(2026-12-27 고침, 지시 「보수 지침에 나와 있는 근거를 기준으로」): 보수기준 §23 표의 칸 그대로 자동으로 계산해 합계에 넣는다.
+     f:1 = §23① 첫째 표(소장·항고장·답변서·준비서면·증거신청서·고소장·이유서·보전·집행·비송 신청서) — 같은 칸이면 소장과 기본보수가 같다
+     f:2 = §23① 둘째 표(소송비용확정, 민사·가사·형사·소년신청 기타 문안을 요하는 서류) / f:3 = §23② 문안을 요하지 않는 서류 1건 40,000원
+     w = 표에 적힌 이름. u:1 = 표에 이름이 없어 사무소가 나눈 것(마스터님 확인 대상). ns = 소가를 묻지 않음(5천만원으로 봄). sl = 소가 칸 이름
    주소의 d(#s=소송 중 신청서·서면&d=munseo)로 서류를 고른다. */
-var SN_K='';
+var SN_K='', SN_PICK='';
+const Q_E={i:'e',l:'제출 방법',c:'전자소송으로 냄 (인지 10% 할인)'};
+function snE(v){ return snQ('e')?Math.floor(Math.round(v*9)/1000)*100:v; }   /* 신청서 인지의 10분의 9, 100원 미만 버림 */
 const SN_SONG0='(소장을 낼 때 낸 송달료에서 쓰입니다. 모자라면 법원이 더 내라고 알려 줍니다)', SN_INJI0='(인지를 붙이지 않는 서류)';
 const SN_COURT=[['dan','1심 (3천만원 초과)'],['sm','1심 소액 (3천만원 이하)'],['hs','항소심']];
 function snQ(i){ const e=document.getElementById('sn_q_'+i); return e?(e.type==='checkbox'?e.checked:(e.tagName==='SELECT'?e.value:(numOf(e.value)||0))):0; }
 function snAdd(n){ return {a:n*15*songUnit(), t:n>0?('('+n+'명 × 15회 × '+songUnit().toLocaleString()+'원으로 어림한 금액. 재판부가 알려 주는 금액을 냅니다)'):SN_SONG0}; }
 const SN_KIND={
-  munseo:{g:'증거신청', t:'문서제출명령신청서', f:1, etc:'기록 복사비', d:'상대방이나 회사가 가진 문서를 내게 해 달라는 신청입니다. 문서가 도착하면 필요한 것을 골라 <b>증거로 다시 내야</b> 합니다. 신청에 관한 결정에는 즉시항고를 할 수 있고, 항고장에는 인지 2,000원을 붙입니다(민사소송 등 인지법 §11②).'},
-  songbu:{g:'증거신청', t:'문서송부촉탁신청서', f:1, etc:'기록 복사·우편 비용', d:'법원·공소청·관공서가 보관하는 기록을 재판부로 보내 달라는 신청입니다. 복사·우편 비용은 <b>기록을 보관한 기관이 알려 주는 금액</b>입니다.'},
-  sahoe:{g:'증거신청', t:'사실조회신청서', f:1, etc:'조회받는 곳이 청구한 비용', d:'관공서·회사·단체에 사실을 물어 달라는 신청입니다. 회신이 오면 내용을 확인하고 <b>증거로 쓰겠다고</b> 밝혀야 합니다.'},
-  geumyung:{g:'증거신청', t:'금융거래정보·과세정보 제출명령신청서', f:1, etc:'그 밖의 비용',
+  munseo:{g:'증거신청', t:'문서제출명령신청서', f:1, w:'증거신청서', etc:'기록 복사비', d:'상대방이나 회사가 가진 문서를 내게 해 달라는 신청입니다. 문서가 도착하면 필요한 것을 골라 <b>증거로 다시 내야</b> 합니다. 신청에 관한 결정에는 즉시항고를 할 수 있고, 항고장에는 인지 2,000원을 붙입니다(민사소송 등 인지법 §11②).'},
+  songbu:{g:'증거신청', t:'문서송부촉탁신청서', f:1, w:'증거신청서', etc:'기록 복사·우편 비용', d:'법원·공소청·관공서가 보관하는 기록을 재판부로 보내 달라는 신청입니다. 복사·우편 비용은 <b>기록을 보관한 기관이 알려 주는 금액</b>입니다.'},
+  sahoe:{g:'증거신청', t:'사실조회신청서', f:1, w:'증거신청서', etc:'조회받는 곳이 청구한 비용', d:'관공서·회사·단체에 사실을 물어 달라는 신청입니다. 회신이 오면 내용을 확인하고 <b>증거로 쓰겠다고</b> 밝혀야 합니다.'},
+  geumyung:{g:'증거신청', t:'금융거래정보·과세정보 제출명령신청서', f:1, w:'증거신청서', etc:'그 밖의 비용',
     q:[{i:'bank',l:'금융기관 수',v:1},{i:'who',l:'명의인 수',v:1,h:'계좌 주인이 몇 명인지'}],
     x:function(){ const b=snQ('bank'),w=snQ('who'); return {n:'금융기관 통보비용', a:b*w*2000, t:'(금융기관 '+b+'곳 × 명의인 '+w+'명 × 2,000원 · 재판예규 제1882호 §4)'}; },
     d:'은행이 계좌 주인에게 알리는 비용을 신청한 쪽이 미리 냅니다. <b>세무서에 내는 과세정보 제출명령</b>에는 이 통보비용이 들지 않으니 금융기관 수를 0으로 두십시오.'},
-  jeungin:{g:'증거신청', t:'증인신청서·증인신문사항', f:1, etc:'증인 교통비·식비·숙박료',
+  jeungin:{g:'증거신청', t:'증인신청서·증인신문사항', f:1, w:'증거신청서', etc:'증인 교통비·식비·숙박료',
     q:[{i:'wit',l:'증인 수',v:1}],
     x:function(){ const n=snQ('wit'); return {n:'증인 일당', a:n*50000, t:'(증인 '+n+'명 × 1일 50,000원 · 2026년 금액 · 재판예규 제1872호 §2)'}; },
     d:'증인 일당과 교통비는 신청한 쪽이 미리 냅니다. 교통비는 증인이 오는 거리에 따라 달라 <b>재판부가 알려 주는 금액</b>을 넣으십시오. 일당은 해마다 새로 정합니다.'},
-  gamjeong:{g:'증거신청', t:'감정신청서', f:1, etc:'그 밖의 감정료',
+  gamjeong:{g:'증거신청', t:'감정신청서', f:1, w:'증거신청서', etc:'그 밖의 감정료',
     q:[{i:'gk',l:'감정 종류',s:[['pil','글씨·도장 감정'],['etc','그 밖의 감정 (집값·수리비·신체·측량 등)']]},{i:'gn',l:'감정할 글씨·도장 수',v:1,h:'「감정 종류」가 글씨·도장일 때',on:function(){return snQ('gk')==='pil';}}],
     x:function(){ if(snQ('gk')!=='pil') return null; const n=Math.max(1,snQ('gn')); return {n:'감정료', a:350000+140000*(n-1), t:'(기본 1건 350,000원'+(n>1?' + 추가 '+(n-1)+'개 × 140,000원':'')+' · 재판예규 제1932호 §36)'}; },
     d:'감정료는 신청한 쪽이 미리 냅니다. 글씨·도장 밖의 감정은 종류마다 계산이 달라 <b>감정인이 낸 예상 감정료</b>를 「그 밖의 감정료」 칸에 넣으십시오. 이긴 뒤에는 소송비용으로 돌려받을 수 있습니다.'},
-  geomjeung:{g:'증거신청', t:'검증신청서·증거설명서(카카오톡·녹음·영상)', f:1, etc:'녹취록 작성 비용', d:'대화 화면과 녹음·영상을 증거로 낼 때의 서류입니다. 녹취록을 속기사무소에 맡기면 그 비용이 듭니다. 분량에 따라 다르니 <b>맡길 곳에서 들은 금액</b>을 넣으십시오.'},
-  juso:{g:'송달·당사자', t:'주소보정서·특별송달신청서', f:2, etc:'집행관 여비',
+  geomjeung:{g:'증거신청', t:'검증신청서·증거설명서(카카오톡·녹음·영상)', f:1, w:'증거신청서', etc:'녹취록 작성 비용', d:'대화 화면과 녹음·영상을 증거로 낼 때의 서류입니다. 녹취록을 속기사무소에 맡기면 그 비용이 듭니다. 분량에 따라 다르니 <b>맡길 곳에서 들은 금액</b>을 넣으십시오.'},
+  juso:{g:'송달·당사자', t:'주소보정서·특별송달신청서', f:3, u:1, etc:'집행관 여비',
     q:[{i:'cho',l:'상대방 주민등록초본',v:1,h:'통'},{i:'sp',l:'집행관 송달',s:[['0','신청하지 않음 (우편으로 다시 보냄)'],['1000','낮에 송달'],['1500','야간·휴일에 송달']]},{i:'spn',l:'집행관 송달 건수',v:1,on:function(){return snQ('sp')!=='0';}}],
     x:function(){ const c=snQ('cho'),p=+snQ('sp'),n=p?Math.max(1,snQ('spn')):0; return {n:p?'초본 발급 + 집행관 송달 수수료':'초본 발급 수수료', a:c*500+p*n, t:'(초본 '+c+'통 × 500원'+(p?' + 송달 '+n+'건 × '+p.toLocaleString()+'원 · 집행관수수료규칙 §2②':'')+')'}; },
     d:'집행관이 직접 찾아가는 송달은 수수료와 <b>여비</b>가 듭니다. 여비는 법원과 거리에 따라 다르니 안내받은 금액을 넣으십시오.'},
@@ -12956,7 +12983,7 @@ const SN_KIND={
     x:function(){ const c=snQ('cho'); return {n:'초본 발급 수수료', a:c*500, t:'(초본 '+c+'통 × 500원)'}; },
     d:'상대방의 주소를 찾아도 알 수 없을 때, 법원 게시판이나 인터넷에 올려 <b>전달된 것으로 보게</b> 해 달라는 신청입니다. 주소를 찾아본 자료를 함께 냅니다.'},
   gyeong:{g:'송달·당사자', t:'당사자표시정정신청서·피고경정신청서', f:2, etc:'그 밖의 비용', d:'피고 이름을 잘못 적었으면 <b>표시정정</b>, 피고로 삼을 사람 자체를 잘못 골랐으면 <b>피고경정</b>을 신청합니다. 피고경정은 1심 변론이 끝나기 전까지만 할 수 있습니다(민사소송법 §260①).'},
-  video:{g:'재판날', t:'영상재판 신청서', f:2, etc:'그 밖의 비용', d:'법정에 가기 어려운 사정이 있을 때 <b>영상으로 재판받게</b> 해 달라는 신청입니다. 신청하는 데 드는 돈은 없습니다. 재판날까지 답이 없으면 <b>허락되지 않은 것</b>으로 보고 법정에 나가야 합니다(민사소송규칙 §73의2).'},
+  video:{g:'재판날', t:'영상재판 신청서', f:3, u:1, etc:'그 밖의 비용', d:'법정에 가기 어려운 사정이 있을 때 <b>영상으로 재판받게</b> 해 달라는 신청입니다. 신청하는 데 드는 돈은 없습니다. 재판날까지 답이 없으면 <b>허락되지 않은 것</b>으로 보고 법정에 나가야 합니다(민사소송규칙 §73의2).'},
   byeon:{g:'송달·당사자', t:'청구취지변경신청서', f:2, etc:'그 밖의 비용',
     q:[{i:'old',l:'바꾸기 전 소가(원)',amt:1},{i:'sga',l:'바꾼 뒤 소가(원)',amt:1},{i:'ct',l:'어느 재판',s:[['dan','1심'],['hs','항소심']]},{i:'e',l:'제출 방법',c:'전자소송으로 냄 (인지 10% 할인)'}],
     inji:function(){ const a=snQ('old'),b=snQ('sga'),m=snQ('ct')==='hs'?1.5:1,e=snQ('e'); if(!(a>0&&b>0)) return {a:0,t:'(위에 소가 두 가지를 넣으면 계산됩니다)'};
@@ -12977,48 +13004,253 @@ const SN_KIND={
     inji:function(){ const b=snQ('sga'),m=snQ('ct')==='hs'?1.5:1,e=snQ('e'); if(!(b>0)) return {a:0,t:'(위에 소가를 넣으면 계산됩니다)'}; let v=injiBase(b)*m; if(e) v*=0.9; v=v<1000?1000:Math.floor(v/100)*100; return {a:v,t:'(소장과 같은 금액'+(m>1?' × 1.5':'')+(e?' × 9/10':'')+' · 인지법 §6①)'}; },
     song:function(){ const c={dan:15,sm:10,hs:12}[snQ('ct')]; return {a:c*songUnit(), t:'(1명 × '+c+'회 × '+songUnit().toLocaleString()+'원으로 어림한 금액. 재판부가 알려 주는 금액을 냅니다)'}; },
     d:'남들이 다투는 것이 <b>사실은 내 것이라고</b> 주장하며 들어가는 신청이라 소장과 같은 인지를 붙입니다.'},
-  dap:{g:'서면', t:'답변서', f:1, etc:'복사비', d:'소장 부본을 받은 날부터 <b>30일 안에</b> 냅니다. 내지 않으면 변론 없이 원고의 말대로 판결이 날 수 있습니다(민사소송법 §256①·§257①).'},
-  junbi:{g:'서면', t:'준비서면', f:1, etc:'복사비', d:'재판날에 할 말을 미리 적어 내는 서면입니다. 한 번 낼 때마다 한 건입니다.'},
+  dap:{g:'서면', t:'답변서', f:1, w:'답변서', etc:'복사비', d:'소장 부본을 받은 날부터 <b>30일 안에</b> 냅니다. 내지 않으면 변론 없이 원고의 말대로 판결이 날 수 있습니다(민사소송법 §256①·§257①).'},
+  junbi:{g:'서면', t:'준비서면', f:1, w:'준비서면', etc:'복사비', d:'재판날에 할 말을 미리 적어 내는 서면입니다. 한 번 낼 때마다 한 건입니다.'},
   inbu:{g:'서면', t:'서증인부서·증거설명서', f:2, etc:'복사비', d:'상대방이 낸 문서를 인정하는지 다투는지 밝히거나, 내가 낸 증거가 무엇을 보여 주는지 적는 서면입니다. 글씨·도장을 다투면 <b>감정신청서</b>를 따로 냅니다.'},
-  sangso:{g:'서면', t:'항소이유서·상고이유서', f:1, etc:'복사비', d:'<b>항소이유서</b>는 항소법원이 기록을 받았다는 통지를 받은 날부터 40일 안에(민사소송법 §402의2①), <b>상고이유서</b>는 같은 통지를 받은 날부터 20일 안에 냅니다(§427). 항소장·상고장에 이유를 이미 적었으면 따로 내지 않아도 됩니다.'},
+  sangso:{g:'서면', t:'항소이유서·상고이유서', f:1, w:'상소이유서', etc:'복사비', d:'<b>항소이유서</b>는 항소법원이 기록을 받았다는 통지를 받은 날부터 40일 안에(민사소송법 §402의2①), <b>상고이유서</b>는 같은 통지를 받은 날부터 20일 안에 냅니다(§427). 항소장·상고장에 이유를 이미 적었으면 따로 내지 않아도 됩니다.'},
   naeyong:{solo:1, noct:1, t:'내용증명', lim:80000, limT:'보수표 Ⅸ-5 · 문서 한 종류마다', sub:{t:' 우체국 발송 대행 (Ⅸ-11 50,000)',a:50000}, etc:'그 밖의 비용',
     q:[{i:'pg',l:'문서 장수',v:1,h:'붙임 사본도 장수에 넣습니다'},{i:'to',l:'받는 사람 수',v:1},{i:'bd',l:'배달증명',c:'함께 신청 (받은 날을 증명해 줍니다)',on1:1}],
     x:function(){ const p=Math.max(1,snQ('pg')),n=Math.max(1,snQ('to')),b=snQ('bd'),u=500+2400+1300+650*(p-1)+(b?1600:0); return {n:'우체국 요금', a:u*n, t:'(기본요금 500 + 등기 2,400 + 내용증명 '+(1300+650*(p-1)).toLocaleString()+(b?' + 배달증명 1,600':'')+' = '+u.toLocaleString()+'원'+(n>1?' × '+n+'명':'')+')'}; },
     d:'소송을 내기 전에 <b>무엇을 언제 보냈는지 우체국이 증명해 주는</b> 편지입니다. 같은 문서를 3통 준비합니다. 요금은 2026년 우체국 창구, 25g 이하 규격봉투 기준입니다. 봉투가 무거워지거나 인터넷우체국으로 보내면 달라집니다.'},
-  gosojang:{g:'형사 서류', noct:1, t:'고소장·고발장', f:1, etc:'복사비', d:'고소장은 <b>경찰서에 냅니다</b>. 피해를 입은 사람이 하면 고소, 다른 사람이 하면 고발입니다(형사소송법 §223·§234·§237).'}
+  gosojang:{g:'형사 서류', noct:1, t:'고소장·고발장', f:1, w:'고소·고발장', ns:1, etc:'복사비', d:'고소장은 <b>경찰서에 냅니다</b>. 피해를 입은 사람이 하면 고소, 다른 사람이 하면 고발입니다(형사소송법 §223·§234·§237).'}
 };
 Object.assign(SN_KIND,{
-  tanwon:{g:'형사 서류', noct:1, t:'진정서·탄원서', f:2, etc:'진단서 등 발급비', d:'<b>진정서</b>는 조사해 달라는 글이고, <b>탄원서</b>는 형을 정할 때 사정을 살펴 달라는 글입니다. 처벌을 바라시면 고소장을 내야 합니다. 내는 데 드는 돈은 없습니다.'},
-  hanggo:{g:'형사 서류', noct:1, t:'불기소 항고장·항고이유서', f:1, etc:'그 밖의 비용',
+  tanwon:{g:'형사 서류', noct:1, t:'진정서·탄원서', f:2, ns:1, etc:'진단서 등 발급비', d:'<b>진정서</b>는 조사해 달라는 글이고, <b>탄원서</b>는 형을 정할 때 사정을 살펴 달라는 글입니다. 처벌을 바라시면 고소장을 내야 합니다. 내는 데 드는 돈은 없습니다.'},
+  hanggo:{g:'형사 서류', noct:1, t:'불기소 항고장·항고이유서', f:1, w:'항고장, 항고이유서', ns:1, etc:'그 밖의 비용',
     q:[{i:'pg',l:'불기소 이유서 장수',v:5,h:'공소청이 떼어 주는 장수'},{i:'cp',l:'접수증명',c:'한 부 떼기'}],
     x:function(){ return snReason('불기소 이유 고지'); },
     d:'불기소 통지를 받은 날부터 <b>30일 안에</b>, 처분한 지방공소청이나 지청에 냅니다(공소청법 §57①). 항고장에는 인지를 붙이지 않습니다.'},
-  jaejeong:{g:'형사 서류', noct:1, t:'재정신청서', f:2, etc:'그 밖의 비용',
+  jaejeong:{g:'형사 서류', noct:1, t:'재정신청서', f:2, ns:1, etc:'그 밖의 비용',
     q:[{i:'pg',l:'항고기각 이유서 장수',v:5,h:'공소청이 떼어 주는 장수'},{i:'cp',l:'접수증명',c:'한 부 떼기'}],
     x:function(){ return snReason('항고기각 이유 고지'); },
     d:'항고기각 통지를 받은 날부터 <b>10일 안에</b>, 처음 불기소한 지방공소청이나 지청에 냅니다(형사소송법 §260③). 신청이 기각되면 절차 비용을 물게 될 수 있습니다(§262의3).'},
-  baesang:{g:'형사 서류', noct:1, t:'배상명령신청서', f:2, etc:'영수증·진단서 발급비', d:'형사재판을 하고 있는 법원에 <b>변론이 끝나기 전까지</b> 냅니다. 인지를 붙이지 않고(소송촉진 등에 관한 특례법 §26①), 절차 비용은 따로 정한 때를 빼고 나라가 냅니다(§35).'},
-  bosang:{g:'형사 서류', noct:1, t:'형사보상·비용보상 청구서', f:2, etc:'재판서 등본·증명서 발급비', d:'무죄가 확정된 것을 안 날부터 <b>3년</b>, 확정된 때부터 <b>5년</b> 안에 무죄를 선고한 법원에 냅니다(형사보상 및 명예회복에 관한 법률 §8, 형사소송법 §194의3②).'}
+  baesang:{g:'형사 서류', noct:1, t:'배상명령신청서', f:2, sl:'배상받을 금액(원)', etc:'영수증·진단서 발급비', d:'형사재판을 하고 있는 법원에 <b>변론이 끝나기 전까지</b> 냅니다. 인지를 붙이지 않고(소송촉진 등에 관한 특례법 §26①), 절차 비용은 따로 정한 때를 빼고 나라가 냅니다(§35).'},
+  bosang:{g:'형사 서류', noct:1, t:'형사보상·비용보상 청구서', f:2, sl:'보상받을 금액(원)', etc:'재판서 등본·증명서 발급비', d:'무죄가 확정된 것을 안 날부터 <b>3년</b>, 확정된 때부터 <b>5년</b> 안에 무죄를 선고한 법원에 냅니다(형사보상 및 명예회복에 관한 법률 §8, 형사소송법 §194의3②).'}
 });
-function snReason(n){ const p=Math.max(1,snQ('pg')),r=500+50*Math.max(0,p-5),c=snQ('cp'); return {n:n+(c?' + 접수증명':''), a:r+(c?500:0), t:'(5장까지 500원'+(p>5?' + '+(p-5)+'장 × 50원':'')+(c?' + 접수증명 500원':'')+' · 공소청보존사무규칙 별지 제7호의2서식)'}; }
-function snFill(){
-  const S=document.getElementById('sn_kind'); if(S.options.length) return; const G={};
-  Object.keys(SN_KIND).forEach(function(k){ const o=SN_KIND[k]; if(o.solo) return; if(!G[o.g]){ G[o.g]=document.createElement('optgroup'); G[o.g].label=o.g; S.appendChild(G[o.g]); } const e=document.createElement('option'); e.value=k; e.textContent=o.t; G[o.g].appendChild(e); });
+/* ── 2026-12-27(지시) 업무카드의 신청서마다 맞는 항목으로 연결하기 위해 추가 ──
+   인지·송달: 민사소송 등 인지법 §3·§4②·§10·§11, 가사소송수수료규칙 §2·§3·§4, 재판예규 제1916호(재민 91-1) 별표, 제1950호(재일 87-4) 별표1
+   doc = 준비서류 [누가, [[서류, 설명, 발급처]…], [사무소 작성], 근거 법조문, 내는 곳] / card = 자세한 작성례가 있는 업무카드 */
+const SN_FAM0='(인지를 붙이지 않습니다)';
+function snFam(g,t,o){   /* 가정법원 신청 — inji: 1건 인지, nl: 사건본인 칸 이름(인지를 사람 수만큼), cnt: 송달 회차, pl/pv: 당사자 칸 이름·기본 수(송달료를 사람 수만큼) */
+  return Object.assign({},o,{g:g,t:t,q:(o.nl?[{i:'n',l:o.nl,v:1}]:[]).concat(o.pl?[{i:'p',l:o.pl,v:o.pv||1}]:[]).concat(o.inji?[Q_E]:[]),
+    inji:function(){ const n=o.nl?Math.max(1,snQ('n')):1; return o.inji?{a:snE(o.inji)*n,t:'('+(n>1?n+'명 × ':'')+o.inji.toLocaleString()+'원'+(snQ('e')?' × 9/10':'')+')'}:{a:0,t:o.injiT||SN_FAM0}; },
+    song:o.song||function(){ const p=o.pl?Math.max(1,snQ('p')):1; return {a:p*o.cnt*songUnit(),t:'('+(o.pl?p+'명 × ':'')+o.cnt+'회 × '+songUnit().toLocaleString()+'원)'}; }});
+}
+const ECFM='판결한 법원 민원실 또는 '+LKC.ecfs, BANK='거래 은행', HGR='법원 후견 담당 창구';
+Object.assign(SN_KIND,{
+  gigil:{g:'재판날', t:'기일지정·기일변경 신청서', f:3, w:'기일변경·지정신청서', etc:'그 밖의 비용', d:'정해진 재판날을 미루거나, 새로 잡아 달라는 신청입니다. 인지를 붙이지 않고 송달료도 따로 내지 않습니다. 답이 없으면 <b>원래 날짜에 나가야</b> 합니다.', card:'민8-15_기일변경.html',
+    doc:['재판날을 바꾸려는 까닭',[['<b>기일통지서</b>','재판날과 법정이 적혀 있습니다',''],['<b>나가기 어려운 까닭을 보여 줄 자료</b>','진단서·입원확인서, 다른 재판의 기일통지서, 출장명령서 등','치료받은 병원, 직장'],['<b>상대방의 동의서</b>','첫 재판날은 양쪽이 동의하면 바꿀 수 있습니다','']],['<b>기일변경신청서</b> 또는 <b>기일지정신청서</b>'],'민사소송법 §165·§268, 민사소송규칙 §40~§42·§67']},
+  jaegae:{g:'재판날', t:'변론재개신청서', f:2, etc:'그 밖의 비용', d:'변론이 끝난 뒤에 중요한 증거를 찾았을 때 <b>재판을 다시 열어 달라</b>고 하는 신청입니다. 받아들일지는 재판부가 정합니다. 인지를 붙이지 않습니다.', card:'민8-8_준비서면.html',
+    doc:['다시 열어야 할 까닭',[['<b>새로 찾은 증거</b>','왜 이제야 냈는지도 함께 적습니다',''],['<b>선고기일 통지서</b>','선고 전에 내야 합니다','']],['<b>변론재개신청서</b>','<b>참고서면</b>'],'민사소송법 §142']},
+  chwiha:{g:'소송을 끝내는 서류', t:'소취하서·취하동의서', f:3, u:1, etc:'그 밖의 비용', d:'소송을 거두어들이는 서류입니다. 1심 변론이 끝나기 전에 거두면 낸 인지의 절반을 돌려받습니다. 낸 인지가 20만원보다 적으면 10만원을 뺀 나머지입니다(민사소송 등 인지법 §14①). 상대방이 답변서를 냈거나 변론을 했으면 <b>상대방의 동의</b>가 있어야 합니다(민사소송법 §266②).', card:'민8-24_소취하_재판상화해.html',
+    doc:['소송을 끝내기로 한 자료',[['<b>합의서</b>','돈을 다 받은 뒤에 취하서를 내는 것이 안전합니다',''],['<b>돈을 받은 기록</b>','계좌 입금 내역',BANK],['<b>인지를 돌려받을 통장 사본</b>','',BANK]],['<b>소취하서</b>','<b>합의서</b>'],'민사소송법 §266·§267, 민사소송 등 인지법 §14']},
+  iui:{g:'소송을 끝내는 서류', t:'이의신청서(지급명령·이행권고결정·화해권고결정·조정을 갈음하는 결정)', f:1, w:'답변서, 준비서면', why:'이의신청서라는 이름은 표에 없지만, 다투는 이유까지 적는 서류이므로 법무사보수기준 §23① <b>첫째 표</b>의 <b>「답변서, 준비서면」</b>과 같은 서류로 보아 소장과 같은 표로 계산합니다.', sl:'다투는 금액(원)', etc:'그 밖의 비용', d:'결정문을 받은 날부터 <b>2주 안에</b> 그 결정을 한 법원에 냅니다. 하루라도 늦으면 판결과 같은 힘이 생깁니다. 인지를 붙이지 않습니다. 직접 내실 때는 이의한다는 뜻만 먼저 적어 내고 이유는 뒤에 답변서나 준비서면으로 적어도 됩니다. 맡기시면 <b>다투는 이유까지</b> 함께 적어 드립니다.', card:'민8-17_화해권고결정.html',
+    doc:['결정문을 받으신 분',[['<b>결정문과 우편봉투</b>','받은 날부터 2주를 셉니다',''],['<b>다툴 까닭을 보여 줄 자료</b>','갚은 기록, 합의서, 상속포기 심판문 등','']],['<b>이의신청서</b>(다투는 이유 포함)','<b>답변서</b>(소송으로 넘어간 뒤)'],'민사소송법 §226·§227·§469·§470, 소액사건심판법 §5의4, 민사조정법 §34'],
+    ex:'<div class="d3warn">⚠ 받은 날부터 <b>2주</b>가 지나면 다투기 어렵습니다. 이유를 다 쓰지 못했어도 신청서부터 내십시오.</div>'},
+  jeuk:{g:'판결 뒤', t:'즉시항고장·항고장', f:1, w:'항고장', etc:'그 밖의 비용',
+    q:[{i:'of',l:'어떤 결정에 대한 항고인가',s:[['1000','이송·기피·소송비용액확정·담보취소 등 (신청서 인지 1,000원)'],['0','문서제출명령·항소장 각하 등 (신청서에 인지가 없던 것)'],['2000','채권 압류·추심·전부명령 (신청서 인지 2,000원)'],['5000','부동산 경매 (신청서 인지 5,000원)'],['10000','가압류·가처분 (신청서 인지 10,000원)']]},{i:'p',l:'당사자 수',v:2,h:'항고한 사람과 상대방'}],
+    inji:function(){ const b=+snQ('of'); return b?{a:b*2,t:'(신청서 인지 '+b.toLocaleString()+'원 × 2배 · 인지법 §11①)'}:{a:2000,t:'(인지법 §11②)'}; },
+    song:function(){ const p=Math.max(1,snQ('p')); return {a:p*5*songUnit(),t:'('+p+'명 × 5회 × '+songUnit().toLocaleString()+'원)'}; },
+    d:'결정을 고지받은 날부터 <b>1주일 안에</b>, 그 결정을 한 법원에 냅니다(민사소송법 §444). 항고장에는 전자소송 할인이 없습니다. 가정법원의 심판에 대한 항고는 기간이 14일이고 인지도 다르니 「가사 신청·허가」의 서류를 보십시오.',
+    doc:['결정을 받으신 분',[['<b>결정문과 우편봉투</b>','받은 날부터 1주일을 셉니다',''],['<b>처음 낸 신청서와 자료</b>','',''],['<b>결정이 잘못됐다는 자료</b>','','']],['<b>즉시항고장</b>','<b>항고이유서</b>'],'민사소송법 §439·§444, 민사소송 등 인지법 §11','결정을 한 법원'],
+    ex:'<div class="d3warn">⚠ 즉시항고 기간은 <b>1주일</b>이고, 늘려 달라고 할 수 없습니다(민사소송법 §444).</div>'},
+  budae:{g:'판결 뒤', t:'부대항소장', f:1, w:'상소장', etc:'그 밖의 비용',
+    q:[{i:'sga',l:'더 달라고 하는 금액(원)',amt:1},Q_E],
+    inji:function(){ const b=snQ('sga'); if(!(b>0)) return {a:0,t:'(위에 금액을 넣으면 계산됩니다)'}; const v=Math.max(1000,snE(injiBase(b)*1.5)); return {a:Math.floor(v/100)*100,t:'(소장 인지 × 1.5배'+(snQ('e')?' × 9/10':'')+' · 항소장과 같음)'}; },
+    song0:'(항소인이 낸 송달료에서 쓰입니다. 법원이 더 내라고 하면 그 금액을 넣으십시오)',
+    d:'상대방이 항소한 재판에서 <b>나도 판결을 고쳐 달라</b>고 하는 서류입니다. 항소기간이 지났어도 항소심 변론이 끝날 때까지 낼 수 있습니다(민사소송법 §403). 상대방이 항소를 거두면 부대항소도 힘을 잃습니다(§404).',
+    doc:['항소심에서 다툴 자료',[['<b>1심 판결문</b>','',''],['<b>상대방의 항소장과 항소이유서</b>','',''],['<b>더 받을 돈의 계산표와 증거</b>','','']],['<b>부대항소장</b>'],'민사소송법 §403~§405, 민사소송 등 인지법 §3','항소심 재판부']},
+  gaji:{g:'판결 뒤', t:'가지급물 반환신청서', f:2, etc:'그 밖의 비용',
+    q:[{i:'sga',l:'돌려달라는 금액(원)',amt:1},{i:'old',l:'본소의 소가(원)',amt:1},Q_E],
+    inji:function(){ const b=snQ('sga'),a=snQ('old'); if(!(b>0&&a>0)) return {a:0,t:'(위에 두 금액을 넣으면 계산됩니다)'}; const d=injiBase(b)*1.5-injiBase(a)*1.5; return d<=0?{a:0,t:'(본소의 인지보다 많지 않아 더 낼 것이 없습니다 · 인지법 §4②)'}:{a:Math.floor(snE(d)/100)*100,t:'(신청액의 항소심 인지 − 본소의 항소심 인지'+(snQ('e')?', × 9/10':'')+' · 인지법 §4②)'}; },
+    d:'가집행으로 돈을 냈는데 항소심에서 판결이 바뀔 때, <b>낸 돈을 돌려달라</b>고 항소심 재판부에 하는 신청입니다(민사소송법 §215②). 항소심 변론이 끝나기 전에 냅니다.',
+    doc:['가집행으로 돈을 내신 분',[['<b>1심 판결문</b>','가집행할 수 있다는 문장이 있는지 봅니다',''],['<b>돈을 낸 기록</b>','송금 영수증, 추심·배당 내역',BANK],['<b>영수증이나 합의서</b>','','']],['<b>가지급물 반환신청서</b>'],'민사소송법 §215, 민사소송 등 인지법 §4②','항소심 재판부']},
+  hwak:{g:'판결 뒤', nosong:1, t:'판결확정증명원·송달증명원', f:3, w:'판결확정·송달증명신청서', etc:'그 밖의 비용', q:[{i:'n',l:'증명서 통수',v:2,h:'확정증명과 송달증명을 함께 떼면 2통'}],
+    inji:function(){ const n=Math.max(1,snQ('n')); return {a:500*n,t:'('+n+'통 × 500원 · 재판기록 열람·복사 규칙 §4①)'}; },
+    d:'판결이 <b>확정됐다는 것</b>과 <b>상대방에게 전달됐다는 것</b>을 법원이 증명해 주는 서류입니다. 압류나 경매, 판결에 따른 등기를 할 때 필요합니다. 전자소송으로 진행한 사건은 전자소송포털에서 바로 뗄 수 있습니다.',
+    doc:['증명서를 떼실 분',[['<b>판결문</b>','사건번호와 당사자 이름을 적습니다',''],['<b>신분증 · 도장</b>','다른 사람이 가면 위임장과 인감증명서','']],['<b>확정증명원·송달증명원 신청서</b>'],'민사소송법 §499, 재판기록 열람·복사 규칙 §4','1심 법원 민원실(기록이 상급심에 있으면 그 법원)']},
+  jipmun:{g:'판결 뒤', nosong:1, t:'집행문 부여 신청서', f:3, w:'집행문부여신청서', etc:'그 밖의 비용', q:[{i:'n',l:'집행문 통수',v:1}],
+    inji:function(){ const n=Math.max(1,snQ('n')); return {a:500*n,t:'('+n+'통 × 500원 · 재판기록 열람·복사 규칙 §4①)'}; },
+    d:'판결문 끝에 「<b>강제집행할 수 있다</b>」는 도장 글을 받는 신청입니다. 상속이나 채권양도로 당사자가 바뀌었으면 승계집행문을 신청합니다.',
+    doc:['강제집행을 하실 분',[['<b>판결 정본</b>','복사본이 아닌 법원에서 받은 것',''],['<b>송달증명원·확정증명원</b>','',ECFM],['<b>당사자가 바뀐 것을 보여 줄 서류</b>','승계집행문일 때. 가족관계증명서, 채권양도 통지서 등','']],['<b>집행문 부여 신청서</b>'],'민사집행법 §28~§31, 재판기록 열람·복사 규칙 §4','1심 법원 민원실(기록이 상급심에 있으면 그 법원)']},
+  yeol:{g:'판결 뒤', noct:1, t:'재판기록 열람·복사 신청서', f:3, w:'기록열람신청서', etc:'그 밖의 비용',
+    q:[{i:'who',l:'누가 신청하나',s:[['0','재판이 진행 중인 당사자 (수수료 면제)'],['500','재판이 끝난 뒤의 당사자, 이해관계인 (1건 500원)'],['1000','당사자가 아닌 사람이 확정된 기록을 볼 때 (1건 1,000원)']]},{i:'pg',l:'복사할 장수',v:10,h:'법원 복사기 1장 50원'}],
+    x:function(){ const w=+snQ('who'),p=snQ('pg'); return {n:'열람 수수료 + 복사 비용',a:w+50*p,t:'('+(w?w.toLocaleString()+'원':'수수료 면제')+' + '+p+'장 × 50원 · 재판기록 열람·복사 규칙 §4·§5)'}; },
+    d:'내 재판의 기록을 보거나 복사하는 신청입니다. 재판의 녹음도 같은 신청서로 듣거나 복사합니다. 전자소송으로 진행한 사건은 화면에서 바로 볼 수 있습니다.',
+    doc:['기록을 보실 분',[['<b>사건번호와 당사자 이름</b>','',''],['<b>신분증</b>','다른 사람이 가면 위임장과 인감증명서',''],['<b>이해관계를 보여 줄 자료</b>','당사자가 아닐 때','']],['<b>재판기록 열람·복사 신청서</b>'],'민사소송법 §162, 재판기록 열람·복사 규칙 §4·§5','기록이 있는 재판부 또는 법원 기록열람실']},
+  haeje:{g:'판결 뒤', t:'가압류·가처분 취하 및 집행해제 신청서', f:2, sl:'가압류·가처분한 금액(원)', etc:'그 밖의 비용', q:[{i:'n',l:'풀어 줄 부동산 수',v:1,h:'통장·급여나 물건이면 0'}],
+    x:function(){ const n=snQ('n'); return {n:'등기를 지우는 비용',a:n*11200,t:'(부동산 '+n+'개 × (등록면허세 6,000 + 지방교육세 1,200 + 등기신청수수료 4,000))'}; },
+    song0:'(취하를 알리는 우편료입니다. 법원 신청과에서 알려 주는 금액을 넣으십시오)',
+    d:'내가 걸어 둔 가압류나 가처분을 <b>거두어들이고 풀어 달라</b>고 하는 신청입니다. 인지를 붙이지 않습니다. 돈을 다 받은 뒤에 내십시오.', card:'B-8_가처분_취하_집행해제.html',
+    doc:['가압류·가처분을 하신 분',[['<b>가압류·가처분 결정문</b>','사건번호를 적습니다',''],['<b>부동산 등기사항전부증명서</b>','지울 등기의 순위번호와 접수번호를 옮겨 적습니다',LKC.iros],['<b>세금·수수료 영수필확인서</b>','부동산마다 냅니다','']],['<b>신청취하 및 집행해제 신청서</b>','<b>별지 부동산목록</b>'],'민사집행법 §23·§291·§301, 민사소송법 §266','결정을 한 법원 신청과']},
+
+  iheng:snFam('밀린 양육비','양육비 이행명령 신청서',{f:2,inji:1000,cnt:10,sl:'밀린 양육비(원)',etc:'증명서 발급비',card:'가양-1_양육비_이행명령_감치.html',
+    d:'판결이나 양육비부담조서대로 양육비를 주지 않을 때 가정법원이 <b>기간을 정해 주라고 명령</b>해 달라는 신청입니다(가사소송법 §64). 명령을 어기면 과태료나 감치를 신청할 수 있습니다.',
+    doc:['양육비를 받아야 할 분',[['<b>양육비를 정한 문서</b>','판결문·심판문·조정조서·양육비부담조서',ECFM],['<b>확정증명원·송달증명원</b>','',ECFM],['<b>밀린 달의 계산표와 통장 거래내역</b>','',BANK],['<b>자녀의 주민등록표 초본</b>','어느 가정법원인지 정할 때',LKC.jumin],['<b>상대방의 주민등록표 초본</b>','판결문 정본을 가지고 가면 떼어 줍니다',LKC.center]],['<b>이행명령 신청서</b>','밀린 양육비 계산표'],'가사소송법 §64, 가사소송수수료규칙 §4','미성년 자녀 주소지의 가정법원']}),
+  gamchi:snFam('밀린 양육비','양육비 감치·과태료 신청서',{f:2,inji:1000,cnt:10,sl:'밀린 양육비(원)',etc:'증명서 발급비',card:'가양-1_양육비_이행명령_감치.html',
+    d:'이행명령을 받고도 양육비를 주지 않는 사람을 <b>가두거나 과태료를 물려</b> 달라는 신청입니다(가사소송법 §67·§68).',
+    doc:['이행명령을 받아 두신 분',[['<b>이행명령 결정문</b>','','이행명령을 한 가정법원'],['<b>이행명령 송달증명원</b>','','이행명령을 한 가정법원'],['<b>명령 뒤에도 받지 못한 자료</b>','통장 거래내역',BANK]],['<b>감치 신청서</b> 또는 <b>과태료 신청서</b>'],'가사소송법 §67·§68','이행명령을 한 가정법원']}),
+  jikjeop:snFam('밀린 양육비','양육비 직접지급명령 신청서',{f:2,inji:2000,cnt:3,pl:'당사자 수',pv:2,sl:'청구하는 양육비(원)',etc:'증명서 발급비',card:'가양-2_양육비_직접지급명령.html',
+    d:'상대방의 <b>회사가 월급에서 양육비를 떼어 바로 보내게</b> 해 달라는 신청입니다(가사소송법 §63의2). 정기로 받는 양육비를 두 번 이상 받지 못했을 때 냅니다.',
+    doc:['양육비를 받아야 할 분',[['<b>집행문을 받은 판결문·조서 정본</b>','',ECFM],['<b>송달·확정증명원</b>','',ECFM],['<b>회사의 법인등기사항전부증명서</b>','정식 이름과 본점 주소를 적습니다',LKC.iros],['<b>상대방의 주민등록표 초본</b>','',LKC.center],['<b>받지 못한 기록</b>','통장 거래내역',BANK]],['<b>직접지급명령 신청서</b>','당사자·청구채권 목록'],'가사소송법 §63의2','미성년 자녀 주소지의 가정법원']}),
+  dambo:snFam('밀린 양육비','양육비 담보제공명령 신청서',{f:2,inji:1000,cnt:3,pl:'당사자 수',pv:2,sl:'담보를 구하는 금액(원)',etc:'증명서 발급비',card:'가양-3_양육비_담보제공_일시금지급명령.html',
+    d:'양육비를 자꾸 밀리는 사람에게 <b>담보를 내놓게</b> 해 달라는 신청입니다(가사소송법 §63의3②).',
+    doc:['양육비를 받아야 할 분',[['<b>양육비를 정한 문서와 송달·확정증명원</b>','',ECFM],['<b>밀린 기록</b>','통장 거래내역',BANK],['<b>상대방의 주민등록표 초본</b>','',LKC.center]],['<b>담보제공명령 신청서</b>'],'가사소송법 §63의3','미성년 자녀 주소지의 가정법원']}),
+  ilsi:snFam('밀린 양육비','양육비 일시금 지급명령 신청서',{f:2,inji:1000,cnt:3,pl:'당사자 수',pv:2,sl:'한꺼번에 받을 금액(원)',etc:'증명서 발급비',card:'가양-3_양육비_담보제공_일시금지급명령.html',
+    d:'담보를 내놓으라는 명령을 어긴 사람에게 양육비를 <b>한꺼번에 주게</b> 해 달라는 신청입니다(가사소송법 §63의3④).',
+    doc:['담보제공명령을 받아 두신 분',[['<b>담보제공명령 결정문과 송달증명원</b>','','결정을 한 가정법원'],['<b>양육비를 정한 문서</b>','',ECFM],['<b>담보를 내지 않았다는 자료</b>','','']],['<b>일시금 지급명령 신청서</b>'],'가사소송법 §63의3④','담보제공명령을 한 가정법원']}),
+  imchi:snFam('밀린 양육비','양육비 금전임치 신청서',{f:2,inji:1000,cnt:3,pl:'당사자 수',pv:2,sl:'맡길 금액(원)',etc:'그 밖의 비용',card:'가양-4_양육비_금전임치.html',
+    d:'상대가 받지 않거나 연락이 되지 않을 때 줄 돈을 <b>가정법원에 맡기는</b> 신청입니다(가사소송법 §65).',
+    doc:['돈을 줄 분',[['<b>양육비를 정한 문서</b>','',ECFM],['<b>받지 않으려 한 자료</b>','거절 문자, 되돌아온 송금 기록, 내용증명',BANK]],['<b>금전임치 신청서</b>'],'가사소송법 §65','양육비를 정한 재판을 한 가정법원']}),
+
+  seongbyeon:snFam('성·본과 가족관계','자의 성과 본의 변경허가 심판청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,nl:'아이 수',cnt:10,etc:'증명서 발급비',card:'족1-2_성본변경허가.html',
+    d:'재혼한 새아빠의 성이나 엄마의 성으로 <b>아이의 성을 바꾸게</b> 해 달라는 청구입니다(민법 §781⑥). 허가를 받으면 1개월 안에 시·구·읍·면에 신고합니다.',
+    doc:['청구하는 분과 아이',[['<b>아이의 기본증명서·가족관계증명서(상세)</b>','',LKC.famBasic],['<b>청구인의 가족관계증명서·혼인관계증명서(상세)</b>','',LKC.famMarr],['<b>주민등록표 등본</b>','함께 사는 것을 보여 줍니다',LKC.jumin],['<b>이혼 판결문이나 조정조서</b>','','이혼 사건을 처리한 가정법원'],['<b>아이의 진술서</b>','13세 이상이면 아이의 생각을 적습니다','']],['<b>자의 성과 본의 변경허가 심판청구서</b>','청구하는 까닭을 적은 진술서'],'민법 §781⑥, 가사소송법 §2①2호 가목 6), 가사소송수수료규칙 §3①','아이 주소지의 가정법원']}),
+  seonggye:snFam('성·본과 가족관계','자의 종전 성과 본의 계속사용허가 심판청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,nl:'아이 수',cnt:10,etc:'증명서 발급비',card:'족1-6_종전성본_계속사용.html',
+    d:'아버지가 아이를 인지했지만 <b>지금까지 쓰던 성을 그대로 쓰게</b> 해 달라는 청구입니다(민법 §781⑤).',
+    doc:['청구하는 분과 아이',[['<b>아이의 기본증명서(상세)</b>','',LKC.famBasic],['<b>아이와 어머니의 가족관계증명서(상세)</b>','',LKC.famRel],['<b>주민등록표 등본</b>','',LKC.jumin],['<b>지금 성으로 지내 온 자료</b>','재원·재학증명서, 병원 기록 등','']],['<b>자의 성과 본의 계속사용허가 심판청구서</b>'],'민법 §781⑤, 가사소송법 §2①2호 가목 5)','아이 주소지의 가정법원']}),
+  seongchang:snFam('성·본과 가족관계','성과 본의 창설허가 심판청구서(부모를 알 수 없을 때)',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,cnt:6,etc:'증명서 발급비',card:'족1-3_창성창본.html',
+    d:'부모를 알 수 없는 분이 <b>성과 본을 새로 만드는</b> 청구입니다(민법 §781④).',
+    doc:['성·본을 만들 분',[['<b>주민등록표 초본</b>','',LKC.jumin],['<b>부모를 알 수 없다는 자료</b>','보호시설 입소 기록, 경찰·입양기관 회신','보호시설, 경찰서, 입양기관']],['<b>성과 본의 창설허가 심판청구서</b>','<b>성장환경진술서</b>'],'민법 §781④, 가사소송법 §2①2호 가목 4)','본인 주소지의 가정법원']}),
+  gwihwa:snFam('성·본과 가족관계','국적취득자의 성과 본의 창설허가 신청서',{f:1,w:'비송사건의 신청서',ns:1,inji:1000,cnt:6,etc:'증명서 발급비',card:'족1-3_창성창본.html',
+    d:'귀화한 분이 외국식 이름 대신 <b>한국식 성과 본을 새로 만드는</b> 신청입니다(가족관계의 등록 등에 관한 법률 §96). 이름은 개명허가를 따로 냅니다.',
+    doc:['국적을 얻으신 분',[['<b>기본증명서·가족관계증명서(상세)</b>','',LKC.famBasic],['<b>주민등록표 초본</b>','',LKC.jumin],['<b>귀화허가 통지서 사본</b>','','']],['<b>국적취득자의 성과 본의 창설허가 신청서</b>'],'가족관계의 등록 등에 관한 법률 §96, 민사소송 등 인지법 §9⑤','등록기준지·주소지의 가정법원']}),
+  chulsaeng:snFam('성·본과 가족관계','출생확인 신청서(출생증명서가 없을 때)',{f:1,w:'비송사건의 신청서',ns:1,inji:1000,cnt:6,pl:'신청인 수',etc:'유전자검사·진료기록 발급비',card:'족3-5_출생증명서없음_출생확인.html',
+    d:'병원 밖에서 아이를 낳아 출생증명서가 없을 때 <b>가정법원이 출생을 확인</b>해 달라는 신청입니다(가족관계의 등록 등에 관한 법률 §44의2).',
+    doc:['부모와 아이',[['<b>어머니의 가족관계증명서·혼인관계증명서(상세)</b>','',LKC.famRel],['<b>임신·출산을 보여 줄 자료</b>','산부인과 진료기록, 사진, 출산을 도운 사람의 확인서','진료받은 병원'],['<b>유전자검사 결과</b>','','검사기관'],['<b>주민등록표 등본</b>','',LKC.jumin]],['<b>출생확인 신청서</b>','경위를 적은 진술서'],'가족관계의 등록 등에 관한 법률 §44의2, 민사소송 등 인지법 §9⑤','아이가 태어난 곳이나 신청인 주소지의 가정법원 — 접수 전에 확인하십시오']}),
+  mihonbu:snFam('성·본과 가족관계','미혼부의 출생신고를 위한 확인신청서',{f:1,w:'비송사건의 신청서',ns:1,inji:1000,cnt:6,pl:'신청인 수',etc:'유전자검사비',card:'족3-4_미혼부_출생신고.html',
+    d:'혼인하지 않은 아버지가 어머니의 서류를 갖추지 못할 때, <b>아버지가 출생신고를 할 수 있도록</b> 가정법원의 확인을 받는 신청입니다(가족관계의 등록 등에 관한 법률 §57).',
+    doc:['아버지와 아이',[['<b>유전자검사 결과</b>','','검사기관'],['<b>출생증명서</b>','','출산한 병원'],['<b>아버지의 가족관계증명서·혼인관계증명서(상세)</b>','',LKC.famRel],['<b>어머니에 대해 아는 자료</b>','연락해 본 기록, 주소를 찾아본 기록','']],['<b>친생자출생신고를 위한 확인신청서</b>'],'가족관계의 등록 등에 관한 법률 §57, 민사소송 등 인지법 §9⑤','아버지의 등록기준지나 주소지의 가정법원']}),
+  changseol:snFam('성·본과 가족관계','가족관계등록 창설허가 신청서',{f:1,w:'비송사건의 신청서',ns:1,inji:1000,cnt:6,pl:'신청인 수',etc:'증명서 발급비',card:'족3-7_가족관계등록_창설.html',
+    d:'가족관계등록부가 없는 분이 <b>등록부를 새로 만드는</b> 신청입니다(가족관계의 등록 등에 관한 법률 §101). 허가를 받으면 1개월 안에 신고합니다.',
+    doc:['등록부가 없는 분',[['<b>가족관계등록부 부존재증명서</b>','','시·구·읍·면사무소'],['<b>주민등록신고 확인서</b>','',LKC.center],['<b>살아온 길을 보여 줄 자료</b>','학적부, 시설 입소확인서, 근무 확인서','학교·시설·직장']],['<b>가족관계등록창설허가 신청서</b>(신분표 포함)','<b>성장환경진술서</b>'],'가족관계의 등록 등에 관한 법률 §101','등록기준지로 정할 곳의 가정법원']}),
+  bulbok:snFam('성·본과 가족관계','시·구·읍·면장 처분에 대한 불복신청서',{f:1,w:'비송사건의 신청서',ns:1,inji:1000,cnt:6,pl:'신청인 수',etc:'증명서 발급비',card:'족3-9_불수리_불복신청.html',
+    d:'구청이 출생·혼인 등의 신고를 <b>받아 주지 않을 때</b> 가정법원에 판단해 달라는 신청입니다(가족관계의 등록 등에 관한 법률 §109).',
+    doc:['신고가 거절된 분',[['<b>냈던 신고서와 첨부서류</b>','',''],['<b>불수리통지서</b>','','신고한 구청'],['<b>기본·가족관계·혼인관계증명서(상세)</b>','',LKC.famBasic]],['<b>불복신청서</b>'],'가족관계의 등록 등에 관한 법률 §109·§110','신고를 받은 시·구·읍·면을 맡는 가정법원']}),
+  chinheo:snFam('성·본과 가족관계','친생부인의 허가·인지의 허가 청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,nl:'아이 수',cnt:6,etc:'유전자검사비',card:'족3-11_출생통보제_보호출산.html',
+    d:'이혼한 뒤 300일 안에 태어난 아이가 전남편의 아이가 아닐 때, <b>소송보다 가벼운 절차로</b> 아버지를 바로잡는 청구입니다. 어머니나 전남편은 친생부인의 허가(민법 §854의2), 생부는 인지의 허가(§855의2)를 청구합니다. 아이가 혼인 중의 자녀로 출생신고되기 전에만 할 수 있습니다.',
+    doc:['청구하는 분',[['<b>어머니의 혼인관계증명서(상세)</b>','이혼한 날이 나옵니다',LKC.famMarr],['<b>출생증명서</b>','','출산한 병원'],['<b>유전자검사 결과</b>','','검사기관']],['<b>친생부인의 허가 청구서</b> 또는 <b>인지의 허가 청구서</b>'],'민법 §854의2·§855의2, 가사소송법 §2①2호 가목 7)의2·7)의3','아이 주소지의 가정법원']}),
+
+  teukdae:snFam('상속·유언','특별대리인 선임 심판청구서(미성년 자녀와 함께 상속받을 때)',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,nl:'미성년 자녀 수',cnt:6,etc:'증명서 발급비',card:'1-2_미성년자_특별대리인.html',
+    d:'부모와 미성년 자녀가 함께 상속인이면 부모가 자녀의 몫을 대신 정할 수 없습니다. 자녀를 위해 도장을 찍을 사람을 <b>가정법원이 정해</b> 달라는 청구입니다(민법 §921). 자녀가 둘이면 자녀마다 다른 사람을 둡니다.',
+    doc:['청구하는 부모와 자녀',[['<b>자녀의 기본증명서·가족관계증명서(상세)</b>','',LKC.famBasic],['<b>돌아가신 분의 기본증명서·가족관계증명서(상세), 제적등본</b>','',LKC.famJejeok],['<b>상속재산분할협의서 초안</b>','도장을 찍기 전의 것',''],['<b>부동산 등기사항전부증명서, 예금 잔액증명서</b>','',LKC.iros],['<b>특별대리인 후보자의 동의서·주민등록등본·신분증 사본</b>','',LKC.jumin]],['<b>특별대리인 선임 심판청구서</b>','<b>상속재산분할협의서안</b>'],'민법 §921, 가사소송법 §2①2호 가목 16)','자녀 주소지의 가정법원']}),
+  sanggwan:snFam('상속·유언','상속재산관리인 선임 심판청구서',{f:1,w:'비송사건의 신청서',sl:'상속재산 가액(원)',inji:5000,cnt:6,pl:'청구인 수',etc:'공고료·관리인 보수 예납금',card:'5-5_특별연고자.html',
+    d:'상속인이 아무도 없거나 모두 상속을 포기했을 때 <b>재산을 맡아 정리할 사람을 정해</b> 달라는 청구입니다(민법 §1053·§1023). 관리인의 보수와 공고 비용을 미리 내라고 할 수 있습니다.',
+    doc:['청구하는 분',[['<b>돌아가신 분의 기본증명서·가족관계증명서(상세), 제적등본</b>','',LKC.famJejeok],['<b>말소된 주민등록표 초본</b>','',LKC.jumin],['<b>상속인이 없거나 모두 포기했다는 자료</b>','상속포기 심판문','심판한 가정법원'],['<b>재산 자료</b>','부동산 등기사항전부증명서, 안심상속 조회 결과',LKC.iros],['<b>이해관계를 보여 줄 자료</b>','채권 서류 등','']],['<b>상속재산관리인 선임 심판청구서</b>','<b>상속재산 목록</b>'],'민법 §1023·§1053, 가사소송법 §2①2호 가목 31)·37)','돌아가신 분 마지막 주소지의 가정법원']}),
+  yeongo:snFam('상속·유언','특별연고자의 상속재산 분여 청구서',{f:1,w:'비송사건의 신청서',sl:'나누어 받을 재산 가액(원)',inji:5000,cnt:6,pl:'청구인 수',etc:'그 밖의 비용',card:'5-5_특별연고자.html',
+    d:'상속인이 없을 때, 돌아가신 분과 함께 살거나 돌본 사람이 <b>남은 재산을 나누어 달라</b>고 하는 청구입니다(민법 §1057의2). 상속인을 찾는 공고 기간이 끝난 뒤 <b>2개월 안에</b> 해야 합니다.',
+    doc:['고인을 돌보신 분',[['<b>함께 산 기록</b>','주민등록표 등본·초본',LKC.jumin],['<b>돌본 자료</b>','진료·요양 기록, 통장 거래내역, 사진, 이웃의 확인서','병원·요양시설·거래 은행'],['<b>상속재산관리인 선임 심판문</b>','','심판한 가정법원']],['<b>상속재산 분여 심판청구서</b>'],'민법 §1057의2, 가사소송법 §2①2호 가목 39)','돌아가신 분 마지막 주소지의 가정법원']}),
+  yugeom:snFam('상속·유언','유언증서 검인 심판청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,cnt:6,pl:'청구인과 상속인 수',pv:2,etc:'검인조서 등본 발급비',card:'6-2_유언장검인_개봉절차.html',
+    d:'유언장을 가지고 있거나 발견한 분이 <b>뜯거나 고치지 않은 채로 가정법원에 내어 확인받는</b> 청구입니다(민법 §1091). 공정증서 유언은 검인을 받지 않습니다.',
+    doc:['청구하는 분',[['<b>유언장</b>','청구서에는 사본을 붙이고 원본도 가지고 갑니다',''],['<b>유언하신 분의 기본증명서·가족관계증명서(상세)</b>','',LKC.famBasic],['<b>말소된 주민등록표 초본</b>','',LKC.jumin],['<b>상속인 모두의 가족관계증명서와 주민등록표 초본</b>','',LKC.famRel]],['<b>유언증서검인 심판청구서</b>','<b>상속인 목록</b>'],'민법 §1091·§1092, 가사소송규칙 §86','돌아가신 분 마지막 주소지의 가정법원']}),
+  yujip:snFam('상속·유언','유언집행자 선임 심판청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,cnt:6,pl:'청구인 수',etc:'증명서 발급비',card:'6-6_유언집행자_역할과절차.html',
+    d:'유언을 실행할 사람이 없거나 할 수 없게 됐을 때 <b>가정법원이 정해</b> 달라는 청구입니다(민법 §1096).',
+    doc:['청구하는 분',[['<b>유언장과 검인조서 등본</b>','','검인한 가정법원'],['<b>돌아가신 분의 기본증명서·가족관계증명서(상세)</b>','',LKC.famBasic],['<b>상속인이 없거나 집행할 사람이 없다는 자료</b>','',''],['<b>후보자의 동의서와 주민등록표 등본</b>','',LKC.jumin]],['<b>유언집행자 선임 심판청구서</b>'],'민법 §1096, 가사소송법 §2①2호 가목 43)','돌아가신 분 마지막 주소지의 가정법원']}),
+  yuchwi:snFam('상속·유언','부담 있는 유언의 취소 심판청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,cnt:6,pl:'청구인 수',etc:'내용증명 요금',card:'6-7_유언의_철회와_취소.html',
+    d:'「모셔 달라」처럼 조건을 붙여 재산을 물려받은 사람이 <b>그 약속을 지키지 않을 때</b>, 먼저 기간을 정해 지키라고 알리고 그래도 안 지키면 유언을 취소해 달라고 하는 청구입니다(민법 §1111).',
+    doc:['청구하는 상속인·유언집행자',[['<b>유언장</b>','부담을 적은 부분을 확인합니다',''],['<b>지키라고 알린 내용증명</b>','보낸 것과 배달된 것을 증명하는 서류','우체국'],['<b>지키지 않은 자료</b>','',''],['<b>돌아가신 분의 기본증명서·가족관계증명서(상세)</b>','',LKC.famBasic]],['<b>유언취소 심판청구서</b>'],'민법 §1111, 가사소송법 §2①2호 가목 48)','돌아가신 분 마지막 주소지의 가정법원']}),
+
+  hu_jaesan:snFam('후견','재산목록 작성기간 연장허가·처분명령 청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,nl:'사건본인 수',cnt:10,etc:'증명서 발급비',card:'후4-1_후견인_재산목록_사무보고.html',
+    d:'후견인이 재산목록을 2개월 안에 다 만들지 못할 때 <b>기간을 늘려</b> 달라고 하거나, 인출 한도를 넘는 돈을 쓸 때 허락을 받는 청구입니다(민법 §941·§954).',
+    doc:['후견인',[['<b>후견등기사항전부증명서</b>','',HGR],['<b>후견 개시 심판문과 확정증명원</b>','','심판한 가정법원'],['<b>기간을 늘리거나 돈을 써야 할 자료</b>','견적서, 병원비 청구서, 은행 회신','']],['<b>연장허가 청구서</b> 또는 <b>처분명령 청구서</b>'],'민법 §941·§954, 가사소송법 §2①2호 가목 20)·22)','후견 개시 심판을 한 가정법원']}),
+  hu_maedo:snFam('후견','피후견인 거주 부동산 처분허가 청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,nl:'사건본인 수',cnt:10,etc:'감정·증명서 발급비',card:'후4-2_거주부동산_매도허가.html',
+    d:'후견인이 부모님이 사시던 집을 <b>팔거나 세를 놓거나 담보로 잡히려면</b> 먼저 가정법원의 허가를 받아야 합니다(민법 §947의2⑤). 허가 없이 한 계약은 효력이 없습니다.',
+    doc:['후견인',[['<b>후견등기사항전부증명서</b>','',HGR],['<b>부동산 등기사항전부증명서</b>','',LKC.iros],['<b>시세 자료</b>','공인중개사 의견서, 실거래가, 감정평가서',''],['<b>왜 팔아야 하는지 보여 줄 자료</b>','병원비·요양비 내역, 쓸 계획표',''],['<b>상속인들의 동의서와 인감증명서</b>','','']],['<b>처분허가 심판청구서</b>','<b>별지 부동산목록</b>'],'민법 §947의2⑤, 가사소송법 §2①2호 가목 21)의2','후견 개시 심판을 한 가정법원']}),
+  hu_uiryo:snFam('후견','의료행위 동의에 대한 허가 청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,nl:'사건본인 수',cnt:10,etc:'진단서 발급비',card:'후4-3_의료행위_동의허가.html',
+    d:'목숨이 위험하거나 큰 장애가 남을 수 있는 수술에 후견인이 동의하려면 가정법원의 허가를 받아야 합니다(민법 §947의2④). <b>급하면 먼저 수술을 받고</b> 나중에 허가를 청구할 수 있습니다.',
+    doc:['후견인',[['<b>후견등기사항전부증명서</b>','의료행위 동의 권한이 적혀 있는지 봅니다',HGR],['<b>진단서·소견서와 수술 설명서</b>','','치료받는 병원'],['<b>가족들의 의견서</b>','','']],['<b>의료행위 동의 허가 청구서</b>'],'민법 §947의2③·④, 가사소송법 §2①2호 가목 21)','후견 개시 심판을 한 가정법원']}),
+  hu_gyeok:snFam('후견','피후견인 격리에 대한 허가 청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,nl:'사건본인 수',cnt:10,etc:'진단서 발급비',card:'후4-4_피후견인_격리허가.html',
+    d:'부모님을 <b>드나드는 것이 막힌 병원이나 시설</b>에 모시려면 가정법원의 허가를 받아야 합니다(민법 §947의2②).',
+    doc:['후견인',[['<b>후견등기사항전부증명서</b>','',HGR],['<b>진단서·소견서</b>','왜 그런 시설이 필요한지 적힌 것','치료받는 병원'],['<b>시설의 안내문·계약서</b>','','들어갈 시설']],['<b>격리 허가 청구서</b>'],'민법 §947의2②, 가사소송법 §2①2호 가목 21)','후견 개시 심판을 한 가정법원']}),
+  hu_teuk:snFam('후견','후견인과 이해가 부딪칠 때의 특별대리인 선임 청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,nl:'사건본인 수',cnt:10,etc:'증명서 발급비',card:'후4-5_이해상반_특별대리인.html',
+    d:'후견인과 부모님이 함께 상속인이 된 때처럼 <b>서로 이해가 부딪칠 때</b>, 부모님을 위해 일할 사람을 가정법원이 정해 달라는 청구입니다(민법 §949의3).',
+    doc:['후견인',[['<b>후견등기사항전부증명서</b>','',HGR],['<b>돌아가신 분의 기본증명서·가족관계증명서(상세)</b>','',LKC.famBasic],['<b>상속재산분할협의서 초안</b>','',''],['<b>특별대리인 후보자의 동의서와 주민등록표 등본</b>','',LKC.jumin]],['<b>특별대리인 선임 청구서</b>','<b>상속재산분할협의서안</b>'],'민법 §949의3·§921, 가사소송법 §2①2호 가목 16)','후견 개시 심판을 한 가정법원']}),
+  hu_bosu:snFam('후견','후견인 보수수여 심판청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,nl:'사건본인 수',cnt:10,etc:'그 밖의 비용',card:'후4-6_후견인_보수.html',
+    d:'후견인이 일한 대가를 <b>부모님 재산에서 받게</b> 해 달라는 청구입니다(민법 §955). 스스로 꺼내 쓰면 안 됩니다.',
+    doc:['후견인',[['<b>후견등기사항전부증명서</b>','',HGR],['<b>후견사무보고서와 일한 기록</b>','',''],['<b>피후견인의 재산·수입 자료</b>','',BANK]],['<b>보수수여 심판청구서</b>'],'민법 §955, 가사소송법 §2①2호 가목 23)','후견 개시 심판을 한 가정법원']}),
+  hu_byeon:snFam('후견','후견인 변경 심판청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,nl:'사건본인 수',cnt:10,etc:'증명서 발급비',card:'후5-1_후견인_변경.html',
+    d:'후견인이 재산을 함부로 쓰거나 돌보지 않을 때 <b>다른 사람으로 바꾸어</b> 달라는 청구입니다(민법 §940).',
+    doc:['청구하는 가족',[['<b>후견등기사항전부증명서</b>','',HGR],['<b>후견인이 잘못한 자료</b>','통장 거래내역, 병원비 미납 통지, 사진',BANK],['<b>새 후보자의 가족관계증명서·신용조회서</b>','',LKC.famRel],['<b>후견등기부존재증명서</b>','새 후보자의 것',HGR]],['<b>후견인 변경 심판청구서</b>','<b>직무집행정지 사전처분 신청서</b>(급할 때)'],'민법 §940, 가사소송법 §2①2호 가목 18)','후견 개시 심판을 한 가정법원']}),
+  hu_sa:snFam('후견','후견인 사임허가·새 후견인 선임 청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,nl:'사건본인 수',cnt:10,etc:'증명서 발급비',card:'후5-2_후견인_사임허가.html',
+    d:'후견인은 마음대로 그만둘 수 없고 가정법원의 허가를 받아야 합니다. <b>새 후견인을 정해 달라는 청구를 함께</b> 냅니다(민법 §939).',
+    doc:['그만두려는 후견인',[['<b>후견등기사항전부증명서</b>','',HGR],['<b>그만두어야 하는 자료</b>','진단서, 이사·이민 서류 등',''],['<b>새 후보자의 가족관계증명서·신용조회서·동의서</b>','',LKC.famRel]],['<b>사임 허가 및 후견인 선임 청구서</b>'],'민법 §939, 가사소송법 §2①2호 가목 19)','후견 개시 심판을 한 가정법원']}),
+  hu_jong:snFam('후견','후견 종료 심판청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,nl:'사건본인 수',cnt:10,etc:'감정료·진단서 발급비',card:'후5-3_후견종료_심판.html',
+    d:'부모님이 <b>스스로 일을 처리할 수 있을 만큼 나아졌을 때</b> 후견을 끝내 달라는 청구입니다(민법 §11). 돌아가셨을 때는 이 청구 없이 종료등기를 신청합니다.',
+    doc:['청구하는 본인·가족·후견인',[['<b>진단서와 인지기능검사 결과</b>','','진료받는 병원, 치매안심센터'],['<b>후견등기사항전부증명서</b>','',HGR],['<b>기본증명서·가족관계증명서(상세)</b>','',LKC.famBasic],['<b>본인의 진술서</b>','','']],['<b>성년후견종료 심판청구서</b>'],'민법 §11, 가사소송법 §2①2호 가목 1)','본인 주소지의 가정법원']}),
+  hu_imsi:snFam('후견','임시후견인 선임 사전처분 신청서',{f:2,ns:1,inji:0,injiT:'(접수하는 가정법원이 알려 주는 금액을 넣으십시오)',cnt:3,etc:'그 밖의 비용',card:'후1-5_임시후견인_사전처분.html',
+    d:'후견 재판이 끝나기 전에 급한 일이 있을 때 <b>그동안만 맡을 사람을 먼저 정해</b> 달라는 신청입니다(가사소송법 §62). 후견 개시 청구를 먼저 하거나 함께 내야 합니다.',
+    doc:['신청하는 가족',[['<b>후견 개시 심판청구서</b>','먼저 내거나 함께 냅니다',''],['<b>급하다는 자료</b>','진단서, 통장 거래내역, 부동산을 내놓은 광고 등',BANK],['<b>신청인·본인·후보자의 가족관계증명서·기본증명서(상세)</b>','',LKC.famRel],['<b>후견등기부존재증명서</b>','본인과 후보자의 것',HGR]],['<b>임시후견인 선임 사전처분 신청서</b>'],'가사소송법 §62, 가사소송규칙 §32','후견 개시 청구를 한 가정법원']}),
+  hu_mi:snFam('후견','미성년후견인 선임 심판청구서',{f:1,w:'비송사건의 신청서',ns:1,inji:5000,nl:'아이 수',cnt:10,pl:'청구인과 상대방·후보자 수',pv:2,etc:'증명서 발급비',card:'후1-6_미성년후견인_선임.html',
+    d:'부모가 모두 없거나 친권을 쓸 수 없는 <b>아이를 맡아 줄 사람을 정해</b> 달라는 청구입니다(민법 §932).',
+    doc:['청구하는 친족',[['<b>아이의 기본증명서·가족관계증명서(상세)</b>','',LKC.famBasic],['<b>부모의 기본증명서(상세)</b>','돌아가신 것이 나옵니다',LKC.famBasic],['<b>후보자의 신용조회서·후견등기부존재증명서</b>','',HGR],['<b>아이의 자필 의견서</b>','13세 이상이면 냅니다','']],['<b>미성년후견인 선임 심판청구서</b>'],'민법 §932, 가사소송법 §2①2호 가목 18)','아이 주소지의 가정법원']}),
+
+  famhang:{g:'심판에 대한 항고', t:'즉시항고장·항고장(가정법원)', f:1, w:'항고장', ns:1, etc:'그 밖의 비용',
+    q:[{i:'of',l:'처음 낸 신청서·청구서의 인지',s:[['5000','5,000원 — 성·본, 후견, 상속재산관리인, 유언 등'],['10000','10,000원 — 양육비·친권·기여분 등'],['1000','1,000원 — 개명·등록부 정정, 이행명령·감치·담보제공'],['2000','2,000원 — 양육비 직접지급명령']]},{i:'p',l:'송달받을 사람 수',v:1,h:'상대방이 있으면 상대방도 넣습니다'}],
+    inji:function(){ const b=+snQ('of'); return {a:b*2,t:'('+b.toLocaleString()+'원 × 2배 · '+(b>=5000?'가사소송수수료규칙 §3②':'인지법 §11①')+')'}; },
+    song:function(){ const p=Math.max(1,snQ('p')); return {a:p*5*songUnit(),t:'('+p+'명 × 5회 × '+songUnit().toLocaleString()+'원)'}; },
+    d:'가정법원의 심판이나 결정에 따를 수 없을 때 내는 서류입니다. 심판은 받은 날부터 <b>14일</b>(가사소송법 §43⑤), 양육비 직접지급명령은 <b>1주일</b>, 감치 결정은 <b>3일</b>처럼 서류마다 기간이 다르니 결정문에 적힌 안내를 먼저 보십시오.',
+    doc:['심판·결정을 받으신 분',[['<b>심판문·결정문과 우편봉투</b>','받은 날부터 기간을 셉니다',''],['<b>처음 낸 청구서와 자료</b>','',''],['<b>심판이 잘못됐다는 자료</b>','','']],['<b>즉시항고장</b>','<b>항고이유서</b>'],'가사소송법 §43, 가사소송수수료규칙 §3②, 민사소송 등 인지법 §11','심판·결정을 한 가정법원']},
+
+  gasoso:snFam('가사소송','가사소송 소장(혼인무효·친생자관계·인지청구·상속권 상실 선고 등)',{f:1,w:'소장',ns:1,inji:20000,cnt:15,pl:'원고와 피고 수',pv:2,etc:'유전자검사비 등',
+    d:'혼인·이혼·입양의 무효나 취소, 친생자관계가 있는지 없는지, 인지청구, <b>상속권 상실 선고</b>처럼 신분을 바로잡는 소송입니다(가사소송법 §2①1호 가목·나목). 인지는 청구 한 건에 20,000원으로 정해져 있습니다(가사소송수수료규칙 §2①).',
+    doc:['소송을 내는 분',[['<b>원고와 피고의 기본·가족관계·혼인관계증명서(상세)</b>','',LKC.famRel],['<b>주민등록표 초본</b>','관할과 주소를 확인합니다',LKC.jumin],['<b>주장을 뒷받침할 자료</b>','유전자검사 결과, 문자·사진, 판결문 등','']],['<b>가사소송 소장</b>','증거 목록'],'가사소송법 §2①1호·§13, 가사소송수수료규칙 §2①','피고 주소지의 가정법원(사건마다 따로 정해진 곳이 있으면 그 법원)']}),
+  jaebun:{g:'가사소송', t:'재산분할 심판청구서', f:1, w:'비송사건의 신청서', etc:'감정료',
+    q:[{i:'sga',l:'나누어 달라는 금액(원)',amt:1},{i:'p',l:'청구인과 상대방 수',v:2},Q_E],
+    inji:function(){ const b=snQ('sga'); if(!(b>0)) return {a:0,t:'(위에 금액을 넣으면 계산됩니다)'}; const v=injiBase(b)*0.5; return {a:Math.max(1000,Math.floor(snE(v)/100)*100),t:'(민사 소장 인지의 1/2'+(snQ('e')?' × 9/10':'')+' · 가사소송수수료규칙 §3①1호)'}; },
+    song:function(){ const p=Math.max(1,snQ('p')); return {a:p*12*songUnit(),t:'('+p+'명 × 12회 × '+songUnit().toLocaleString()+'원)'}; },
+    d:'이혼한 뒤에 <b>혼인 중에 함께 모은 재산을 나누어 달라</b>고 하는 청구입니다(민법 §839의2). 이혼한 날부터 <b>2년 안에</b> 해야 합니다. 이혼 소송을 하면서 함께 청구할 때는 「재판상 이혼」 화면에서 계산하십시오.', card:'가1-1_혼인전재산_재산분할여부.html',
+    doc:['청구하는 분',[['<b>혼인관계증명서(상세)</b>','이혼한 날이 나옵니다',LKC.famMarr],['<b>부동산 등기사항전부증명서</b>','',LKC.iros],['<b>통장 거래내역·보험·주식·퇴직금 자료</b>','',BANK],['<b>재산을 모으는 데 보탠 자료</b>','급여명세서, 대출을 갚은 기록 등','']],['<b>재산분할 심판청구서</b>','<b>재산목록</b>','<b>재산명시 신청서</b>'],'민법 §839의2, 가사소송법 §2①2호 나목 4), 가사소송수수료규칙 §3①','상대방 주소지의 가정법원']},
+  buyang:snFam('가사소송','부양료 심판청구서',{f:1,w:'비송사건의 신청서',sl:'청구하는 부양료(원)',inji:10000,nl:'부양받을 사람 수',cnt:12,pl:'청구인과 상대방 수',pv:2,etc:'증명서 발급비',card:'1-3_기여분.html',
+    d:'부모나 형제를 돌본 사람이 <b>생활비를 함께 부담해 달라</b>고 하는 청구입니다(민법 §974~§977).',
+    doc:['청구하는 분',[['<b>가족관계증명서(상세)</b>','',LKC.famRel],['<b>부양에 쓴 돈의 자료</b>','병원비·생활비 영수증, 통장 거래내역',BANK],['<b>수입과 재산 자료</b>','소득금액증명 등','']],['<b>부양료 심판청구서</b>'],'민법 §974~§977, 가사소송법 §2①2호 나목 8), 가사소송수수료규칙 §3①3호','상대방 주소지의 가정법원']}),
+  gajojeong:{g:'가사소송', t:'가사조정 신청서', f:1, w:'조정신청서', etc:'그 밖의 비용', q:[Q_E],
+    inji:function(){ return {a:snE(5000),t:'(5,000원'+(snQ('e')?' × 9/10':'')+' · 가사소송수수료규칙 §6①)'}; },
+    song0:'(가정법원이 알려 주는 금액을 넣으십시오)',
+    d:'이혼·재산분할·위자료·약혼해제 손해배상은 <b>소송 전에 조정을 먼저</b> 거칩니다(가사소송법 §50). 조정이 되면 판결과 같은 힘이 생기고, 안 되면 소송으로 넘어가면서 모자란 인지를 더 냅니다(가사소송수수료규칙 §6④).', card:'가5-1_약혼해제_위자료.html',
+    doc:['신청하는 분',[['<b>혼인관계증명서·가족관계증명서(상세)</b>','',LKC.famMarr],['<b>주민등록표 초본</b>','',LKC.jumin],['<b>주장을 뒷받침할 자료</b>','사진, 영수증, 문자 등','']],['<b>가사조정 신청서</b>','손해액 계산표'],'가사소송법 §50·§55, 가사소송수수료규칙 §6','가정법원']},
+  daryu:{g:'가사소송', t:'손해배상 소장(약혼해제·사실혼 파기·이혼 위자료)', f:1, w:'소장', etc:'그 밖의 비용',
+    q:[{i:'sga',l:'청구하는 금액(원)',amt:1},{i:'p',l:'원고와 피고 수',v:2},Q_E],
+    inji:function(){ const b=snQ('sga'); if(!(b>0)) return {a:0,t:'(위에 금액을 넣으면 계산됩니다)'}; const v=injiBase(b)*0.5; return {a:Math.max(1000,Math.floor(snE(v)/100)*100),t:'(민사 소장 인지의 1/2'+(snQ('e')?' × 9/10':'')+' · 가사소송수수료규칙 §2②)'}; },
+    song:function(){ const p=Math.max(1,snQ('p')); return {a:p*15*songUnit(),t:'('+p+'명 × 15회 × '+songUnit().toLocaleString()+'원)'}; },
+    d:'약혼을 깨거나 사실혼을 함부로 끝낸 사람, 이혼에 책임이 있는 사람에게 <b>위자료와 손해배상, 예물 반환</b>을 청구하는 소송입니다. 가정법원에 냅니다(가사소송법 §2①1호 다목). 인지는 민사 소장의 절반입니다. 소송 전에 조정을 먼저 거칩니다(§50).', card:'가5-1_약혼해제_위자료.html',
+    doc:['소송을 내는 분',[['<b>약혼·사실혼을 보여 줄 자료</b>','상견례·결혼식 사진, 예식장 계약서, 함께 산 기록',''],['<b>쓴 돈의 영수증</b>','예식장·예물·신혼집 비용',BANK],['<b>깨진 책임을 보여 줄 자료</b>','문자, 통화 녹음, 진술서',''],['<b>혼인관계증명서(상세)</b>','',LKC.famMarr]],['<b>소장</b>','손해액 계산표'],'가사소송법 §2①1호 다목·§50, 민법 §806·§843','가정법원']}
+});
+const SN_FACES={in:['증거신청','송달·당사자','재판날','서면','소송을 끝내는 서류'],after:['판결 뒤'],crim:['형사 서류'],fam:['밀린 양육비','성·본과 가족관계','상속·유언','후견','심판에 대한 항고','가사소송']};
+const SN_FACET={in:'소장과 따로 계산',after:'판결·결정을 받은 뒤',crim:'형사 사건',fam:'가정법원에 내는 서류',solo:'소송을 내기 전'};
+function snFace(k){ const o=SN_KIND[k]; if(!o) return 'in'; if(o.solo) return 'solo'; return Object.keys(SN_FACES).find(function(f){ return SN_FACES[f].indexOf(o.g)>=0; })||'in'; }
+function snReason(n){ const p=Math.max(1,snQ('pg')),r=500+50*Math.max(0,p-5),c=snQ('cp'); return {n:n+(c?' + 접수증명':''), a:r+(c?500:0), t:'(5장까지 500원'+(p>5?' + '+(p-5)+'장 × 50원':'')+(c?' + 접수증명 500원':'')+' · 공소청보존사무규칙 별지 제7호서식)'}; }
+function snFill(f){   /* 한 화면에는 같은 때 쓰는 서류만 고르게 한다(소송 중 / 판결 뒤 / 형사 / 가사) */
+  const S=document.getElementById('sn_kind'); if(f==='solo'||S.getAttribute('data-face')===f) return; S.setAttribute('data-face',f); S.innerHTML='';
+  SN_FACES[f].forEach(function(gn){ const G=document.createElement('optgroup'); G.label=gn;
+    Object.keys(SN_KIND).forEach(function(k){ const o=SN_KIND[k]; if(o.solo||o.g!==gn) return; const e=document.createElement('option'); e.value=k; e.textContent=o.t; G.appendChild(e); });
+    if(G.children.length) S.appendChild(G); });
 }
 function snKind(k){
-  snFill(); if(!SN_KIND[k]) k='munseo'; SN_K=k; const o=SN_KIND[k], g=function(i){return document.getElementById(i);};
-  g('sn_kind').value=k; g('sn_title').innerHTML=o.t+' <small>'+(o.solo?'소송을 내기 전':'소장과 따로 계산')+'</small>'; g('sn_kindRow').style.display=o.solo?'none':''; g('sn_h1').textContent=o.solo?'① 내용 넣기':'① 서류 고르기';
-  ['sn_injiRow','sn_songRow'].forEach(function(i){ g(i).style.display=o.noct?'none':''; }); g('sn_subT').textContent=o.sub?o.sub.t:' 제출대행 (Ⅸ-8 40,000)'; g('sn_subC').textContent=won(o.sub?o.sub.a:40000);
+  if(!SN_KIND[k]) k='munseo'; const face=snFace(k); snFill(face); SN_K=k; const o=SN_KIND[k], g=function(i){return document.getElementById(i);};
+  if(!o.solo) g('sn_kind').value=k; g('sn_title').innerHTML=o.t+' <small>'+SN_FACET[face]+'</small>'; g('sn_kindRow').style.display=o.solo?'none':''; g('sn_h1').textContent=o.solo?'① 내용 넣기':'① 서류 고르기';
+  g('sn_injiRow').style.display=o.noct?'none':''; g('sn_songRow').style.display=(o.noct||o.nosong)?'none':''; g('sn_subT').textContent=o.sub?o.sub.t:' 제출대행 (Ⅸ-8 40,000)'; g('sn_subC').textContent=won(o.sub?o.sub.a:40000);
   g('sn_in').innerHTML=(o.q||[]).map(function(q){ const id='sn_q_'+q.i;
     const c=q.s?'<select id="'+id+'" onchange="calcSN()">'+q.s.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('')+'</select>'
       :q.c?'<label class="checks" style="display:inline-flex;"><input type="checkbox" id="'+id+'"'+(q.on1?' checked':'')+' onchange="calcSN()"> '+q.c+'</label>'
       :q.amt?'<input type="number" class="amt" id="'+id+'" placeholder="0" oninput="calcSN()">'
       :'<div class="stepper"><button onclick="step(\''+id+'\',-1,calcSN)">−</button><input type="number" id="'+id+'" value="'+q.v+'" min="0" oninput="calcSN()"><button onclick="step(\''+id+'\',1,calcSN)">+</button></div>';
     return '<div class="line" id="'+id+'_row"><span class="lbl">'+q.l+'</span>'+c+(q.h?'<span class="hint">'+q.h+'</span>':'')+'</div>'; }).join('');
-  g('sn_etcName').textContent=o.etc||'그 밖의 비용'; ['sn_etc','sn_fee'].forEach(function(i){ g(i).value=0; }); g('sn_submit').checked=false; g('sn_sga').value='';
-  g('sn_guide').innerHTML=o.d+(o.noct?'':'<br><span class="hint">소장을 낼 때의 인지대·송달료는 여기에 넣지 않았습니다.</span>');
+  const own=(o.q||[]).some(function(q){return q.i==='sga';}), tbl=!o.lim&&o.f!==3;
+  g('sn_sgaRow').style.display=(tbl&&!o.ns&&!own)?'':'none'; g('sn_sgaLbl').textContent=o.sl||'소가(원)'; g('sn_sga').value='';
+  g('sn_s24Box').style.display=(tbl&&face!=='crim')?'':'none'; if(typeof s242Reset==='function') s242Reset('sn_');
+  g('sn_etcName').textContent=o.etc||'그 밖의 비용'; g('sn_etc').value=0; g('sn_submit').checked=!o.sub; g('sn_adjust').value='1';
+  g('sn_guide').innerHTML=o.d+(o.noct||face!=='in'?'':'<br><span class="hint">소장을 낼 때의 인지대·송달료는 여기에 넣지 않았습니다.</span>')+(o.card?'<br>📖 <a href="'+encodeURI(o.card)+'">작성례와 자세한 준비서류 보기</a>':'');
   g('sn_docsBox').innerHTML=d3c(snDocs(k));
   calcSN();
+}
+/* 이 서류가 보수기준 어느 칸인지 — 근거를 그대로 보여 준다 */
+function snWhy(o){
+  const u=o.u?' 표에 이 서류의 이름이 따로 없어, 정해진 서식에 적어 내는 서류로 보고 계산했습니다.':'';
+  if(o.lim) return '법무사보수기준 '+o.limT+' 금액입니다.';
+  if(o.why) return o.why;
+  if(o.f===3) return '법무사보수기준 §23② 「문안을 요하지 않는 서류」'+(o.w?'에 <b>「'+o.w+'」</b>가 들어 있어':'로 보아')+' <b>1건 40,000원</b>입니다.'+u;
+  if(o.f===1) return '법무사보수기준 §23① <b>첫째 표</b>에 <b>「'+o.w+'」</b>'+(/[서장]$/.test(o.w)?'가':'이')+' 들어 있어, 소장과 같은 표로 계산합니다.';
+  return '법무사보수기준 §23① <b>둘째 표</b>의 「민사·가사·형사·소년신청 기타 문안을 요하는 서류」로 계산합니다.';
 }
 function calcSN(fromEdit){
   if(!SN_K) return snKind('munseo');
@@ -13026,19 +13258,24 @@ function calcSN(fromEdit){
   (o.q||[]).forEach(function(q){ if(q.on) g('sn_q_'+q.i+'_row').style.display=q.on()?'':'none'; });
   const x=o.x?o.x():null; g('sn_xRow').style.display=x?'':'none';
   if(!fromEdit){
-    const j=o.inji?o.inji():{a:0,t:o.inji0||SN_INJI0}, m=o.song?o.song():{a:0,t:o.song0||SN_SONG0};
+    const j=o.inji?o.inji():{a:0,t:o.inji0||SN_INJI0}, m=o.nosong?{a:0,t:''}:o.song?o.song():{a:0,t:o.song0||SN_SONG0};
     g('sn_inji').value=Math.round(j.a); g('sn_injiNote').textContent=j.t; g('sn_song').value=Math.round(m.a); g('sn_songNote').textContent=m.t;
     g('sn_x').value=x?x.a:0; if(x){ g('sn_xName').textContent=x.n; g('sn_xNote').textContent=x.t; }
   }
-  const pub=(o.noct?0:val('sn_inji'))+(x?val('sn_x'):0)+(o.noct?0:val('sn_song'))+val('sn_etc')+pubCustomSum('scene-소송중서류');
-  const own=val('sn_sga'), sga=own>0?own:(snQ('sga')||0), lim=o.lim||Math.round(tierFee(o.f===1?'Ⅶ-1①':'Ⅶ-1②',sga>0?sga:5e7)), fee0=val('sn_fee'), fee=fee0+(chk('sn_submit')?(o.sub?o.sub.a:40000):0), vat=Math.round(fee*0.1);
-  g('sn_limTxt').innerHTML='이 서류 한 건의 <b>최고 한도는 '+won(lim)+'</b>입니다('+(o.lim?o.limT:(o.f===1?'첫째 표 Ⅶ-1①':'둘째 표 Ⅶ-1②')+' · '+(sga>0?'소가 '+won(sga):'소가 5천만원으로 봄'))+' · 부가세 별도).<br>법무사는 이 금액을 <b>넘겨 받을 수 없습니다</b>(법무사보수기준 §2⑤). 실제로 받는 금액이 아니라 상한이며, 난이도와 드는 시간을 헤아려 그 안에서 정합니다(§2①).';
-  g('sn_sgaRow').style.display=o.lim?'none':'';
-  g('sn_over').style.display=fee0>lim?'block':'none'; if(fee0>lim) g('sn_over').textContent='입력한 보수가 보수기준의 한도 '+won(lim)+'을 넘습니다.';
+  const pub=(o.noct?0:val('sn_inji'))+(x?val('sn_x'):0)+((o.noct||o.nosong)?0:val('sn_song'))+val('sn_etc')+pubCustomSum('scene-소송중서류');
+  /* 기본보수 — 보수기준 표 그대로. 소가를 모르거나 없으면 5천만원(§23① 후단) */
+  const T=FEE_TBL[o.f], own=o.ns?0:(snQ('sga')||val('sn_sga')), adj=parseFloat(g('sn_adjust').value)||1;
+  const feeRaw=o.lim||(o.f===3?FLAT['Ⅶ-2']:Math.round(tierFee(T[0],own>0?own:5e7))), feeBase=Math.round(feeRaw*adj);
+  let fee=feeBase; if(!o.lim&&o.f!==3&&snFace(SN_K)!=='crim') fee+=s242Add('sn_',feeRaw,adj,'calcSN'); else g('sn_s24Row').style.display='none';
+  g('sn_feeBaseCell').textContent=won(feeBase);
+  g('sn_feeBaseNote').textContent='('+(o.lim?o.limT.replace('보수표 ',''):T[1]+' '+T[0]+(o.f===3?'':own>0?' · 소가 '+won(own):' · 소가 없음 → 5천만원으로 봄(§23①)'))+(adj!==1?' ×'+Math.round(adj*100)+'%':'')+')';
+  if(chk('sn_submit')) fee+=o.sub?o.sub.a:40000;
+  fee=pwApply('sn_',fee);
+  g('sn_why').innerHTML='<b>직접 써서 내시면 이 수수료는 들지 않습니다.</b> 아래는 사무소에 맡기실 때의 금액입니다.<br>'+snWhy(o)+' 표의 금액은 <b>상한</b>이어서, 서류의 양과 난이도에 따라 그보다 낮게 정할 수 있습니다(§2⑤).';
+  const vat=Math.round(fee*0.1);
   g('sn_publicSum').textContent=g('sn_t_public').textContent=won(pub);
-  g('sn_feeSum').textContent=g('sn_t_fee').textContent=fee>0?won(fee):'상담 때 정함';
-  g('sn_t_vat').textContent=won(vat); g('sn_t_vatRow').style.display=fee>0?'':'none';
-  g('sn_t_lbl').textContent=fee>0?'총 합계':'직접 써서 내실 때 드는 돈'; g('sn_t_grand').textContent=won(pub+fee+vat);
+  g('sn_feeSum').textContent=g('sn_t_fee').textContent=won(fee); g('sn_t_vat').textContent=won(vat); g('sn_t_grand').textContent=won(pub+fee+vat);
+  g('sn_self').innerHTML='✍ 직접 써서 내실 때 드는 돈은 공과금·실비 <b>'+won(pub)+'</b>입니다.';
 }
 function snDocs(k){
   const FR={who:'외국인이거나 외국어로 된 자료가 있으면', items:[
@@ -13215,7 +13452,8 @@ function snDocs(k){
         d3i('<b>날짜 순서로 적은 일의 경과</b>','','')],
       off:['<b>고소장</b> 또는 <b>고발장</b>','증거 목록'], att:[['고소장 또는 고발장',W,'형사소송법 §237①'],['증거 자료의 사본',U,'형사소송법 §237①']], law:'형사소송법 §223·§234·§237', where:'상대방의 주소지나 일이 벌어진 곳의 경찰서', nocase:1}
   };
-  const o=D[k]; if(o.fr) FR.items[1]=d3i('<b>한국어 번역문</b>',o.fr,'');
+  const N=SN_KIND[k].doc;
+  const o=D[k]||{who:N[0],items:N[1].map(function(x){return d3i(x[0],x[1],x[2]);}),off:N[2],att:N[2].map(function(x){return [x.replace(/<\/?b>/g,''),W,''];}).concat(N[1].map(function(x){return [x[0].replace(/<\/?b>/g,''),U,''];})),law:N[3],where:N[4],ex:SN_KIND[k].ex}; if(o.fr) FR.items[1]=d3i('<b>한국어 번역문</b>',o.fr,'');
   return {client:[{who:o.who,items:o.items,extra:o.ex||''}].concat(o.nocase?[]:[CASE]).concat([FR]),
     clientNote:'※ 자료는 원본을 보관하고 사본을 내십시오.',
     office:o.off.map(function(x){return d3i(x,'','');}).concat([d3i(SN_KIND[k].sub?'<b>우체국 발송 대행</b>(보수표 Ⅸ-11)':'<b>제출 대행</b>(보수표 Ⅸ-8)','','')]),
@@ -13410,7 +13648,13 @@ function buildMisc(){
     MISC_APPS.forEach((a,i)=>{const o=document.createElement('option');o.value=i;o.textContent=a[0];sel.appendChild(o);});
   }
   const idx=parseInt(sel.value)||0, app=MISC_APPS[idx], e=chk('mi_e');
-  if(app[1]>0){   // 정액 인지
+  const one=!!app[5], PE=document.getElementById('mi_party'); if(PE.getAttribute('data-one')!==String(one)){ PE.setAttribute('data-one',String(one)); PE.value=one?1:2; document.getElementById('mi_partyHint').textContent=one?'신청인만 셉니다(재일 87-4 별표1)':'신청인+상대방'; }
+  const tb=FEE_TBL[app[3]];
+  document.getElementById('mi_tblHint').innerHTML='보수기준 §23① <b>'+tb[1]+'</b>('+tb[0]+') 기준 · <b>소송물가액이 없거나 산정할 수 없으면 5천만원으로 봅니다</b>(§23① 후단 → '+Math.round(tierFee(tb[0],5e7)).toLocaleString()+'원)';
+  if(app[1]<0){   // 인지를 붙이지 않는 신청서
+    document.getElementById('mi_inji').value=0;
+    document.getElementById('mi_injiNote').textContent='(인지를 붙이지 않는 신청서)';
+  }else if(app[1]>0){   // 정액 인지
     document.getElementById('mi_inji').value=Math.floor(app[1]*(e?0.9:1)/100)*100;
     document.getElementById('mi_injiNote').textContent='(정액 '+app[1].toLocaleString()+(e?'·전자10%':'')+')';
   }else{          // 인지 0 = 소가 연동 필요(§9② 단서 임시지위 가처분) → 자동계산 정지
@@ -13431,10 +13675,11 @@ function calcMisc(fromEdit){
   document.getElementById('mi_publicSum').textContent=won(publicSum);
   const adj=parseFloat(document.getElementById('mi_adjust').value)||1;
   /* 보수기준 §23① 후단 — 「소송물가액이 없거나 소송물가액을 산정할 수 없는 경우에는 5천만원으로 한다」 [A] */
-  const feeRaw=tierFee('Ⅶ-1②',claim>0?claim:5e7);   /* 표상 기본보수 — §24② 가산의 모수 */
+  const _tb=FEE_TBL[(MISC_APPS[parseInt(document.getElementById('mi_type').value)||0]||[])[3]||2];
+  const feeRaw=tierFee(_tb[0],claim>0?claim:5e7);   /* 표상 기본보수 — §24② 가산의 모수. 신청서마다 첫째 표·둘째 표 */
   const feeBase=Math.round(feeRaw*adj);
   document.getElementById('mi_feeBaseCell').textContent=won(feeBase);
-  document.getElementById('mi_feeBaseNote').textContent='(Ⅶ-1②'+(claim<=0?' · 소가 없음 → 5천만원으로 봄(§23①)':'·청구액')+(adj!==1?' ×'+(adj*100)+'%':'')+')';
+  document.getElementById('mi_feeBaseNote').textContent='('+_tb[1]+' '+_tb[0]+(claim<=0?' · 소가 없음 → 5천만원으로 봄(§23①)':'·청구액')+(adj!==1?' ×'+(adj*100)+'%':'')+')';
   let fee=feeBase;
   fee+=s242Add('mi_',feeRaw,adj,'calcMisc');   /* §24② 송무·비송·집행 특례 가산(2026.8.20. 신설) */ if(chk('mi_submit'))fee+=40000;
   fee=pwApply('mi_',fee);   /* §6·§5① 부분수임·중단 감액 */
@@ -17458,11 +17703,26 @@ function recBuild(){
   /* 2026-12-27 — 소장과 따로 내는 서류: 주소의 d(예: &d=munseo) 또는 카드 이름으로 서류를 고른다. 소장 화면으로 온 옛 주소(#s=소장…&d=…)도 이 화면으로 보낸다 */
   var SNAME='소송 중 신청서·서면', CARD2SN={"민1-9_영상재판.html":"video","민8-3_주소보정_특별송달.html":"juso","민8-4_문서진정성립_인영도용.html":"inbu","민8-6_공시송달.html":"gongsi","민8-7_당사자표시정정_피고경정.html":"gyeong","민8-8_준비서면.html":"junbi","민8-9_청구취지변경.html":"byeon","민8-10_증인신청.html":"jeungin","민8-11_문서제출명령_문서송부촉탁.html":"munseo","민8-12_사실조회_금융거래정보.html":"sahoe","민8-13_감정신청.html":"gamjeong","민8-18_카카오톡_녹음_증거.html":"geomjeung","민8-21_소송승계_승계인수.html":"insu","민8-22_보조참가_독립당사자참가.html":"bojo","민8-23_회생파산과_소송.html":"sugye","민8-25_형사판결의_증명력.html":"songbu","민7-1_답변서_쓰는법.html":"dap","민7-2_무변론판결.html":"dap","5-1_소송수계의_기본_개념및_신청.html":"sugye","5-2_상속포기_수계신청_대응.html":"dap","5-3_한정승인_수계_책임범위유보.html":"dap","3-5_상속포기후_독촉장_대응_안내.html":"dap","2-6_생전증여_계좌내역_확보.html":"geumyung","민7-6_시효지난빚_일부변제.html":"dap","형1-1_고소장.html":"gosojang","형1-2_고발장_고소장_차이.html":"gosojang","형1-3_진정서_탄원서.html":"tanwon","형2-1_불기소_항고이유서.html":"hanggo","형2-2_재정신청.html":"jaejeong","형3-1_배상명령신청.html":"baesang","형3-2_형사보상_비용보상.html":"bosang"};
   function snFile(){ try{ var u=new URL(document.referrer), bare=function(x){return x.replace(/^www\./,'');}; if(bare(u.hostname)!==bare(location.hostname)) return ''; var f=decodeURIComponent(u.pathname.split('/').pop()||''); if(f && !/\.html$/.test(f)) f+='.html'; return f; }catch(e){ return ''; } }
-  function snKey(){ var h=location.hash.replace(/^#/,''); try{ h=decodeURIComponent(h); }catch(e){} var m=h.match(/(?:^|&)d=([a-z0-9]+)/), k=m?m[1]:''; k=({nokeum:'geomjeung',hyeongsa:'songbu',jinjeong:'inbu'})[k]||k; if(k&&SN_KIND[k]) return k; return CARD2SN[snFile()]||''; }
-  function snRoute(n){ if(typeof SCENARIO==='undefined'||!SCENARIO[n]) return n; if(SCENARIO[n].full==='lawsuit' && snKey()) n=SNAME; if(n===SNAME) SN_K=snKey()||SN_K; else if(SCENARIO[n].sn) SN_K=SCENARIO[n].sn; return n; }
+  function hashStr(){ var h=location.hash.replace(/^#/,''); try{ h=decodeURIComponent(h); }catch(e){} return h; }
+  function snHash(){ var m=hashStr().match(/(?:^|&)d=([a-z0-9_]+)/), k=m?m[1]:''; k=({nokeum:'geomjeung',hyeongsa:'songbu',jinjeong:'inbu'})[k]||k; return (k&&SN_KIND[k])?k:''; }
+  function snKey(){ return snHash()||CARD2SN[snFile()]||''; }
+  /* 어느 서류 화면으로 왔든 d(서류)가 있으면 그 서류를 연다. d가 없고 그 화면의 첫 서류가 정해져 있으면 그것을 연다 */
+  function snRoute(n){ if(typeof SCENARIO==='undefined'||!SCENARIO[n]) return n; if(SCENARIO[n].full==='lawsuit' && snKey()) n=SNAME; if(SCENARIO[n].full==='inSuit') SN_PICK=snHash()||(SCENARIO[n].sn?'':snKey()); return n; }
   /* 주소의 t(사건유형)·j=1(전자소송) — 예: #s=소장·답변서·준비서면&t=dan. 어디서 눌러도 같은 유형이 골라진다 */
   var SOT={sm:'1심 소액사건을',dan:'1심 단독·합의사건을',hs:'항소사건을',sg:'상고사건을',jd:'지급명령을',jo:'민사 조정사건을',hw:'제소전화해를',ad1:'행정소송 1심을',ad2:'행정소송 항소심을',ad3:'행정소송 상고심을'};
   function pickType(n){ try{ if(!SCENARIO[n]||['lawsuit','adminSuit','payorder'].indexOf(SCENARIO[n].full)<0) return false; var h=location.hash; try{ h=decodeURIComponent(h); }catch(e){} var m=h.match(/&t=([a-z0-9]+)/), S=document.getElementById('so_type'); if(!m||!SOT[m[1]]) return false; S.value=m[1]; if(S.value!==m[1]) return false; var j=/&j=1(?:&|$)/.test(h); if(j) document.getElementById('so_e').checked=true; S.dispatchEvent(new Event('change',{bubbles:true})); var d=document.querySelector('.dl-note'); if(d){ var b=document.createElement('span'); b.textContent=' '+(j?SOT[m[1]].replace(/을$/,'')+'·전자소송을':SOT[m[1]])+' 골라 두었습니다.'; d.insertBefore(b,d.querySelector('button')); } return true; }catch(e){ return false; } }
+  /* 2026-12-27 — 주소의 m(「민사 신청사건(기타)」의 신청서)·p(그 화면의 고르는 칸:값, 쉼표로 여러 개). 예: #s=민사 신청사건(기타)&m=pangyeong / #s=후견 신청 및 등기&p=gd_type:한정후견 */
+  function pickMisc(n){ try{ if(!SCENARIO[n]||SCENARIO[n].full!=='misc') return false; var m=hashStr().match(/&m=([a-z]+)/); if(!m) return false;
+    var i=MISC_APPS.findIndex(function(a){return a[4]===m[1];}), S=document.getElementById('mi_type'); if(i<0) return false; S.value=i; S.dispatchEvent(new Event('change',{bubbles:true}));
+    say(' 「'+MISC_APPS[i][0].replace(/ [(※].*$/,'')+'」 항목을 골라 두었습니다.'); return true; }catch(e){ return false; } }
+  function say(t){ var d=document.querySelector('.dl-note'); if(d){ var b=document.createElement('span'); b.textContent=t; d.insertBefore(b,d.querySelector('button')); } }
+  function pickAny(){ try{ var m=hashStr().match(/&p=([^&]+)/), sc=document.querySelector('.scene.active'); if(!m||!sc) return false; var ok=0, nm=[];
+    m[1].split(',').forEach(function(x){ var i=x.indexOf(':'), k=x.slice(0,i), v=x.slice(i+1); if(!/^[a-z]{2,4}_[A-Za-z0-9]+$/.test(k)) return;
+      var e=sc.querySelector('#'+k), r=e?null:[].filter.call(sc.querySelectorAll('input[name="'+k+'"]'),function(y){return y.value===v;})[0]; if(r){ r.checked=true; e=r; nm.push(r.parentNode.textContent.trim()); }
+      else if(!e) return; else if(e.type==='checkbox'){ e.checked=v==='1'; if(v==='1') nm.push(e.parentNode.textContent.trim()); } else { var o=e.value; e.value=v; if(e.value!==v){ e.value=o; return; } if(e.tagName==='SELECT') nm.push(e.options[e.selectedIndex].textContent.trim()); }
+      e.dispatchEvent(new Event('change',{bubbles:true})); ok++; });
+    if(ok&&nm.length) say(' 「'+nm.join(', ')+'」 항목을 골라 두었습니다.'); return ok>0; }catch(e){ return false; } }
+  function picks(n){ return pickType(n)|pickMisc(n)|pickAny(); }
   function refName(){
     try{
       var r=document.referrer; if(!r) return null;
@@ -17506,8 +17766,8 @@ function recBuild(){
     }catch(e){}
   }
   var h=hashName();
-  if(h){ h=snRoute(h); go(h,'link'); pickEnt(h); if(!pickType(h)) pickCard(h); } else { var c=refName(); if(c){ c=snRoute(c); go(c,'card'); pickCard(c); } }
-  window.addEventListener('hashchange', function(){ var n=hashName(); if(n){ n=snRoute(n); go(n,'link'); pickEnt(n); pickType(n); } });
+  if(h){ h=snRoute(h); go(h,'link'); pickEnt(h); if(!picks(h)) pickCard(h); } else { var c=refName(); if(c){ c=snRoute(c); go(c,'card'); pickCard(c); } }
+  window.addEventListener('hashchange', function(){ var n=hashName(); if(n){ n=snRoute(n); go(n,'link'); pickEnt(n); picks(n); } });
   /* 메뉴로 돌아가면 안내줄과 주소의 화면 이름을 지운다(새로고침 때 엉뚱한 화면이 열리지 않게) */
   var _gm=window.goMenu;
   if(typeof _gm==='function') window.goMenu=function(){
