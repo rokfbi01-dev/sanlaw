@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISO 45001 안전보건 인증을 받으려고 해요 — 위험성평가부터 하고, 인증으로 되는 것과 안 되는 것 가리기 | 산 법무사 김재섭</title>
+<meta name="description" content="ISO 45001 안전보건 인증을 처음 받는 작은 회사를 위한 안내. KOSHA-MS와의 차이, 2026년 말 바뀐 위험성평가 의무와 과태료, 중대재해처벌법 9가지 의무와 인증의 관계, 위험성평가 점수 셈, 방침·평가표·의견 기록·훈련 기록 작성례.">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#2b2b2b; --muted:#6b6b6b; --line:#e7e0d4;
+  --gold:#a47148; --gold-d:#7a5230; --paper:#fffdf9; --box:#f8f5ee;
+  --warn-bg:#fdf2ee; --warn-line:#d9694a; --warn-ink:#9c3a22;
+  --tip-bg:#eef4f8; --tip-line:#5a8db0; --tip-ink:#2f5b78;
+  --ok-bg:#eef6f0; --ok-line:#5a9a72; --ok-ink:#2f6a47;
+}
+*{box-sizing:border-box}
+body{font-family:'Pretendard',sans-serif; color:var(--ink); line-height:1.85; max-width:820px; margin:0 auto; padding:28px 18px 80px; background:var(--paper); font-size:16px; word-break:keep-all;}
+h1{font-family:'Nanum Myeongjo',serif; font-size:25px; font-weight:800; line-height:1.65; color:#241a10; margin:6px 0 20px; padding-bottom:14px; border-bottom:2px solid var(--gold);}
+h2{font-family:'Nanum Myeongjo',serif; font-size:20px; font-weight:700; color:var(--gold-d); margin:34px 0 12px; padding-left:11px; border-left:4px solid var(--gold);}
+h3{font-size:16.5px; font-weight:700; color:#241a10; margin:20px 0 8px;}
+p{margin:9px 0;}
+b,strong{font-weight:700;}
+.term{position:relative; color:var(--gold-d); font-weight:600; border-bottom:1px dotted var(--gold-d); cursor:help; outline:none;}
+.term>.bub{display:none; position:absolute; left:0; bottom:155%; z-index:30; width:min(280px,82vw); background:#241a10; color:#fff; font-weight:400; font-size:13px; line-height:1.6; text-align:left; padding:10px 13px; border-radius:9px; box-shadow:0 8px 22px rgba(0,0,0,.28); white-space:normal;}
+.term>.bub::after{content:""; position:absolute; left:18px; top:100%; border:7px solid transparent; border-top-color:#241a10;}
+.term:hover>.bub, .term:focus>.bub, .term.on>.bub{display:block;}
+.tnote{font-size:12.5px; color:var(--tip-ink); background:#eef4f8; border-radius:7px; padding:8px 12px; margin:10px 0 16px;}
+.tnote::before{content:"👆 안내  "; font-weight:700;}
+.tldr{background:linear-gradient(180deg,#fcf6ea,#faf0dc); border:1.5px solid var(--gold); border-radius:14px; padding:18px 20px; margin:8px 0 26px;}
+.tldr .tt{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:17px; margin-bottom:8px;}
+.tldr ul{margin:8px 0 0; padding-left:4px; list-style:none;}
+.tldr li{margin:7px 0; padding-left:22px; position:relative;}
+.tldr li::before{content:"\25B8"; color:var(--gold); position:absolute; left:4px; font-weight:700;}
+.case{background:var(--box); border-radius:10px; padding:14px 16px; margin:14px 0; border-left:4px solid #b9a98c;}
+.case .ct{font-weight:700; color:var(--gold-d); display:block; margin-bottom:5px;}
+.warn{background:var(--warn-bg); border:1px solid #f0c9bd; border-left:4px solid var(--warn-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.warn .wt{font-weight:700; color:var(--warn-ink); display:block; margin-bottom:4px;}
+.tip{background:var(--tip-bg); border:1px solid #cfe0ea; border-left:4px solid var(--tip-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.tip .pt{font-weight:700; color:var(--tip-ink); display:block; margin-bottom:4px;}
+.cost{background:var(--ok-bg); border:1px solid #cfe6d6; border-left:4px solid var(--ok-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.cost .ct{font-weight:700; color:var(--ok-ink); display:block; margin-bottom:4px;}
+.steps{counter-reset:st; margin:14px 0; padding:0; list-style:none;}
+.steps li{position:relative; padding:10px 12px 10px 46px; margin:8px 0; background:#faf7f0; border:1px solid var(--line); border-radius:9px;}
+.steps li::before{counter-increment:st; content:counter(st); position:absolute; left:12px; top:12px; width:24px; height:24px; line-height:24px; text-align:center; background:var(--gold); color:#fff; border-radius:50%; font-weight:700; font-size:13px;}
+.sit-wrap{display:flex; gap:12px; margin:14px 0;}
+.sit{flex:1; background:#f8f5ee; border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:10px; padding:13px 15px; font-size:14.5px; line-height:1.75;}
+.sit .sl{display:block; font-weight:700; color:var(--gold-d); margin-bottom:6px; font-size:14px;}
+@media (max-width:680px){ .sit-wrap{flex-direction:column;} }
+/* 전체 길 흐름도 (A-1 추가 — 기존 톤 재활용) */
+.flow{background:linear-gradient(180deg,#faf7f0,#f6f1e6); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin:16px 0;}
+.flow .fl-t{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:18px; text-align:center; letter-spacing:.3px;}
+.flow .node{position:relative; background:#fff; border:1px solid #e3d8c4; border-radius:11px; padding:15px 18px 15px 56px; font-size:14.5px; line-height:1.72; box-shadow:0 2px 6px rgba(122,82,48,.07);}
+.flow .node .num{position:absolute; left:15px; top:14px; width:30px; height:30px; line-height:30px; text-align:center; background:linear-gradient(145deg,#a47148,#7a5230); color:#fff; border-radius:50%; font-weight:800; font-size:15px; font-family:'Nanum Myeongjo',serif; box-shadow:0 2px 5px rgba(122,82,48,.3);}
+.flow .node b{color:#241a10;}
+.flow .down{display:flex; justify-content:center; align-items:center; padding:7px 0;}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px;}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top;}
+th{background:#f0ebe1; font-weight:700; color:#241a10;}
+td a{color:var(--gold-d); word-break:break-all;}
+.src{font-size:12.5px; color:#9a8f7d; margin-top:30px; border-top:1px solid var(--line); padding-top:12px;}
+/* 작성례 박스 */
+.formbox{border:1px solid var(--line);border-radius:11px;margin:14px 0;overflow:hidden;background:#fff;}
+details.sec{border:1px solid var(--line); border-radius:11px; margin:18px 0; background:#fff; overflow:hidden;}
+details.sec>summary{cursor:pointer; list-style:none; padding:14px 17px 14px 15px; background:var(--box); border-left:4px solid var(--gold); font-family:'Nanum Myeongjo',serif; font-size:18px; font-weight:700; color:var(--gold-d); line-height:1.55;}
+details.sec>summary::-webkit-details-marker{display:none;}
+details.sec>summary .sub{display:block; font-family:'Pretendard',sans-serif; font-size:13.5px; font-weight:400; color:var(--muted); margin-top:3px;}
+details.sec>summary::after{content:"펼치기 ▾"; float:right; font-family:'Pretendard',sans-serif; font-size:12.5px; font-weight:700; color:#1d5aa6; background:#fff; border:1px solid var(--line); border-radius:20px; padding:2px 10px; margin-left:8px;}
+details.sec[open]>summary::after{content:"접기 ▴";}
+details.sec>summary:hover{background:#f2ede3;}
+.secbody{padding:4px 17px 16px;}
+.secbody>h3:first-of-type{margin-top:14px;}
+.toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 17px; margin:8px 0 22px;}
+.toc .tct{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:9px;}
+.toc ol{margin:0; padding-left:20px;}
+.toc li{margin:5px 0; font-size:14.5px;}
+a.cl,td a.cl,a.go,td a.go{color:#1d5aa6;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;word-break:keep-all;}
+a.cl:hover,a.go:hover{color:#123f78;}
+.toc a{text-decoration:none; border-bottom:1px dotted var(--gold);}
+.allbtn{display:inline-block; margin-top:11px; font-size:13.5px; font-weight:700; color:#1d5aa6; background:var(--box); border:1px solid var(--line); border-radius:8px; padding:7px 14px; cursor:pointer;}
+.allbtn:hover{background:#f2ede3;}
+.fold-btn{width:100%;text-align:left;background:#f0ebe1;border:none;border-bottom:1px solid var(--line);padding:13px 15px;font-family:'Pretendard',sans-serif;font-size:15px;font-weight:700;color:#241a10;cursor:pointer;display:flex;align-items:center;gap:9px;}
+.fold-btn:hover{background:#ebe4d6;}
+.fold-btn .tag{margin-bottom:0;}
+.fold-btn .chev{margin-left:auto;color:var(--gold-d);transition:.2s;}
+.formbox.open .fold-btn .chev{transform:rotate(180deg);}
+.fold-body{display:none;padding:13px 15px;}
+.formbox.open .fold-body{display:block;}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold);border-radius:5px;padding:2px 9px;}
+.tag.cred{background:#5a9a72;}
+.tag.debt{background:#d9694a;}
+.form{background:#fff;border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:12px 0;font-family:'D2Coding','Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;color:#1a1a1a;overflow-x:auto;}
+.ft{display:block;text-align:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:16px;letter-spacing:2px;margin-bottom:12px;color:#241a10;}
+.howto{font-size:14px;color:#4a5b66;background:#f3f6f8;border-radius:7px;padding:9px 13px;margin:6px 0 4px;}
+.form-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px;}
+.form-tools button{font-family:'Pretendard',sans-serif;font-size:13px;font-weight:700;color:var(--gold-d);background:#fff;border:1px solid var(--gold);border-radius:8px;padding:7px 13px;cursor:pointer;transition:.15s;}
+.form-tools button:hover{background:var(--gold);color:#fff;}
+.lawbox{background:#f0ebe1;border-radius:9px;padding:13px 16px;margin:14px 0;font-size:14.5px;line-height:1.75;}
+.lawbox .ll{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold-d);border-radius:5px;padding:2px 9px;margin-right:7px;}
+.hire{background:linear-gradient(180deg,#fcf6ea,#f6ecd8); border:1.5px solid var(--gold); border-radius:13px; padding:17px 20px; margin:22px 0;}
+.hire .ht{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:7px;}
+.hire p{margin:7px 0; font-size:15px; line-height:1.8;}
+.cta{display:block;text-align:center;background:var(--gold-d);color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:15px;border-radius:11px;margin:18px 0;font-family:'Nanum Myeongjo',serif;letter-spacing:1px;}
+.cta:hover{background:#5e3f24;}
+@media print{
+  .backbar{display:none !important;}
+  body{background:#fff; max-width:100%;}
+  .tldr,.case,.warn,.tip,.cost,.steps li,.tnote,.sit,.flow,.flow li,.lawbox,.hire{background:#fff !important; border-color:#ccc !important;}
+  .tnote{display:none;}
+  .term{border:none; color:inherit; font-weight:inherit;}
+  .term>.bub{display:inline !important; position:static; width:auto; background:none; color:inherit; box-shadow:none; padding:0; font-size:inherit; line-height:inherit;}
+  .term>.bub::before{content:" ("; }
+  .term>.bub::after{content:")"; border:none; position:static;}
+  .fold-body{display:block !important;}.fold-btn .chev{display:none;}.form-tools{display:none;}
+  details.sec:not([open])>*{display:block !important;}
+  details.sec>summary::after{display:none;} .allbtn,.toc{display:none !important;}
+  .cta{background:#fff !important; color:#241a10 !important; border:1px solid #ccc;}
+}
+.cl{color:var(--gold-d);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold-d);}
+.cl:hover{background:#fbf5e8;}
+.tip .cl,.tip .cl b{color:var(--tip-ink);}
+.tip .cl{border-bottom-color:var(--tip-ink);}
+.warn .cl,.warn .cl b{color:var(--warn-ink);}
+.warn .cl{border-bottom-color:var(--warn-ink);}
+@media (max-width:680px){table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%;}table.stk tr:first-child{display:none;}table.stk tr{border:1px solid var(--line);border-radius:9px;margin:10px 0;overflow:hidden;background:#fff;}table.stk td{border:none;border-top:1px solid var(--line);padding:8px 12px;}table.stk td:first-child{border-top:none;background:#f0ebe1;}table.stk td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px;}table.stk td:first-child::before{display:none;}}
+@media (max-width:520px){.secbody{padding:4px 10px 14px;}.fold-body{padding:10px 8px;}.form{padding:12px 10px;font-size:12.5px;}}
+.ct a,.wt a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+.lawbox .ll a.cl,.lawbox .ll a{color:#fff;text-decoration-color:rgba(255,255,255,.6);border-bottom:0;}
+.lawbox .ll a.cl:hover{color:#ffe9b8;background:none;}
+.fe-tb .fi.wl,.fe-tb .fi.w10,.fe-tb .fi.w14{max-width:100%;}
+.fe .fe-tb .fi.wl{width:100%;min-width:0;}
+@media(max-width:600px){.fe .fe-tb .fi.w10{width:calc(100% - 3.2em);}}
+.fe-tb.wide{min-width:480px;}
+@media print{.lawbox .ll a.cl,.lawbox .ll a{color:#000;}}
+@media screen{.term>.bub.fx{position:fixed;left:var(--bl);top:var(--bt);bottom:auto;z-index:9999;}.term>.bub.fx::after{left:var(--ba);}.term>.bub.fx.dn::after{display:none;}}
+</style>
+<link rel="canonical" href="https://sanlaw.co.kr/%EC%9D%B81-5_ISO45001_%EC%95%88%EC%A0%84%EB%B3%B4%EA%B1%B4%EC%9D%B8%EC%A6%9D">
+</head>
+<body>
+<script src="sanlaw-header.js"></script>
+<nav class="backbar" aria-label="페이지 이동" style="position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--paper,#fffdf9);border-bottom:1px solid var(--line,#e7e0d4);margin:-28px -18px 22px;padding:11px 18px">
+  <a href="index.html#practice" onclick="if(history.length>1){history.back();return false;}" style="display:inline-flex;align-items:center;gap:5px;background:var(--gold-d,#7a5230);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px">← 뒤로</a>
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">🏠 홈</a>
+  <a href="index.html#practice" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">📋 업무 분야</a>
+</nav>
+
+
+<h1>[회사 인증·공공입찰 1-5] ISO 45001 안전보건 인증을 받으려고 해요 — 위험성평가부터 하고, 인증으로 되는 것과 안 되는 것 가리기</h1>
+
+<div class="tnote">어려운 법률용어에는 <b>점선 밑줄</b>이 그어져 있습니다. <b>PC는 마우스를 올리면</b>, <b>휴대폰은 손가락으로 톡 터치하면</b> 쉬운 설명이 뜹니다. (인쇄하면 괄호로 함께 나옵니다.)</div>
+
+<div class="hire">
+<div class="ht">이 매뉴얼을 끝까지 읽으시는 분께</div>
+<p>직원이 다칠까 걱정되고, 사고가 나면 대표가 처벌받는다는 말에 잠을 설치는 분이 많습니다. 그 불안을 파고들어 「인증만 받으면 중대재해처벌법은 해결된다」고 권하는 곳도 있습니다. <b>그렇지 않습니다.</b> 법원은 인증서가 아니라 위험을 찾아 실제로 고쳤는지를 봅니다. 인증을 받더라도 순서는 위험성평가가 먼저입니다. 무엇부터 해야 하는지 차례대로 적었습니다. 이 매뉴얼은 이용자가 직접 준비하고 인증기관에 신청하실 수 있도록 서류 양식, 비용, 요건을 구체적으로 담았습니다. 하지만 관청의 일과 사람 사이의 약속은 뜻대로만 흘러가지 않습니다. 혼자 진행하시다가 막히는 부분이 생기거나 방어막이 필요할 때, 언제든 이 매뉴얼을 들고 사무실을 찾아주십시오. 혼자 짊어지신 무거운 짐, 제가 든든한 법률적 조타수가 되어 함께 헤쳐 나가겠습니다.</p>
+</div>
+
+<div class="tldr">
+<div class="tt">⭐ 30초 결론부터</div>
+<ul>
+<li>ISO 45001은 「이 회사는 일하는 사람이 다치거나 병들지 않게 관리하는 방식을 갖추었다」는 민간 인증입니다. 안전보건공단이 주는 <span class="term">KOSHA-MS<span class="bub">안전보건공단이 산업안전보건법의 요구와 ISO 45001의 내용을 함께 담은 기준으로 심사해 주는 안전보건경영시스템 인증</span></span>와는 주는 곳이 다릅니다. 둘 다 법으로 반드시 받아야 하는 것은 아닙니다.</li>
+<li>반드시 해야 하는 것은 <span class="term">위험성평가<span class="bub">일터의 위험을 직원과 함께 찾고, 얼마나 큰지 정하고, 줄이는 일</span></span>입니다(<a class="cl" href="https://www.law.go.kr/법령/산업안전보건법/제36조" target="_blank" rel="noopener">산업안전보건법 제36조</a>). 지금 시행 중인 조문(2026. 12. 8. 시행본)은 근로자 참여, 결과 알리기, 기록 보존까지 의무로 정합니다.</li>
+<li><b>위험성평가를 하지 않으면 1천만 원 이하 과태료</b>입니다. 상시근로자 50명 이상은 2027. 1. 1.부터, 50명 미만은 2028. 1. 1.부터 적용됩니다(<a class="cl" href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=20194" target="_blank" rel="noopener">고용노동부 보도자료 — 위험성평가 고시 개정과 과태료 적용 시기</a>).</li>
+<li>중대재해처벌법은 대표에게 <b>아홉 가지</b>를 요구합니다(<a class="cl" href="https://www.law.go.kr/법령/중대재해%20처벌%20등에%20관한%20법률%20시행령/제4조" target="_blank" rel="noopener">시행령 제4조</a>). 인증 준비 자료가 여러 칸을 채워 주지만, <b>인증받으면 책임을 면한다는 조문은 없습니다.</b></li>
+<li>대법원은 위험성평가 규정과 계획서가 있어도 사업장의 실제 위험이 담기지 않았고 평가를 하지도 않았다면 의무를 지킨 것이 아니라고 했습니다(대법원 2026도7102).</li>
+<li>ISO 45001은 지금 2018년판으로 받습니다. 개정판이 준비되고 있으니 계약할 때 전환심사 비용을 함께 물어 두십시오.</li>
+</ul>
+</div>
+
+<div class="toc">
+<div class="tct">이 카드에 담긴 것 — 필요한 곳만 펼쳐 보십시오</div>
+<ol>
+<li><a href="#s1">지금 어떤 상황인가요?</a></li>
+<li><a href="#s12" style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</a></li>
+<li><a href="#s2">위험 찾기부터 인증서까지 — 전체 길 한눈에 보기</a></li>
+<li><a href="#s3">핵심 정리 — 인증, 위험성평가, 중대재해처벌법을 한 장에</a></li>
+<li><a href="#s4">가상사례로 따라가기 — 준비한 공장과 인증서만 걸어 둔 공장</a></li>
+<li><a href="#s5">관련 법령 — 쉬운 풀이</a></li>
+<li><a href="#s6">판례로 보기 — 법원은 인증서가 아니라 현장을 봅니다</a></li>
+<li><a href="#s7">기한 — 놓치면 과태료나 처벌로 이어지는 날</a></li>
+<li><a href="#s8">하실 일 — 순서대로</a></li>
+<li><a href="#s9">이런 말을 들으면 다시 확인하십시오</a></li>
+<li><a href="#s10">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</a></li>
+<li><a href="#s11">고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</a></li>
+<li><a href="#s13">💰 비용 — 계산 과정 그대로</a></li>
+</ol>
+<span class="allbtn" id="allBtn" role="button" tabindex="0">전체 펼치기</span>
+</div>
+
+<h2 id="s1">지금 어떤 상황인가요?</h2>
+
+<div class="sit-wrap">
+<div class="sit"><span class="sl">상황 ① · 거래처가 「ISO 45001 또는 KOSHA-MS」를 요구한 경우</span>→ 「핵심 정리」 ①에서 두 인증을 견주고, 거래처가 둘 다 받아 주는지 글로 확인합니다.</div>
+<div class="sit"><span class="sl">상황 ② · 중대재해처벌법이 걱정되어 인증을 알아보는 경우</span>→ 인증보다 「핵심 정리」 ④의 아홉 칸을 먼저 채우십시오. 빈칸이 없으면 인증 준비도 절반이 끝납니다.</div>
+<div class="sit"><span class="sl">상황 ③ · 위험성평가를 한 번도 해 보지 않은 경우</span>→ <b><a class="go" href="#f2">작성례 ②</a></b>를 그대로 들고 공장을 돌면 됩니다. 셈하는 법은 「핵심 정리」 ③에 있습니다.</div>
+<div class="sit"><span class="sl">상황 ④ · 협력업체 직원이나 외국인 직원이 함께 일하는 경우</span>→ 「핵심 정리」 ⑤를 보십시오. 우리 직원이 아니어도 우리 공장에서 일하면 지켜야 할 것이 있습니다.</div>
+</div>
+
+<p>인증기관을 고르는 법은 <a class="cl" href="인1-2_ISO_인증기관_고르기.html">ISO 인증기관, 어떻게 고르나요 카드</a>에, 신청부터 인증서까지의 공통 순서는 <a class="cl" href="인1-3_ISO9001_첫인증.html">ISO 9001 품질 인증을 처음 받아요 카드</a>에 있습니다. 환경 인증도 함께 준비한다면 <a class="cl" href="인1-4_ISO14001_환경인증.html">ISO 14001 카드</a>의 점수표와 틀을 맞추면 일이 줄어듭니다.</p>
+
+<details class="sec" id="s12"><summary><span style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</span><span class="sub">회사 서류 · 위험 자료 · 교육 기록 · 협력업체 · 외국인</span></summary>
+<div class="secbody">
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>서류</th><th>어디서 · 찾아가기 경로</th><th>왜 필요한가</th></tr>
+<tr><td data-l="서류"><b>사업자등록증, 법인이면 등기사항전부증명서</b></td><td data-l="어디서 · 찾아가기 경로"><a class="cl" href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스 — 사업자등록증명</a> · <a class="cl" href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소 — 법인 등기사항증명서</a></td><td data-l="왜 필요한가">인증서에 적힐 상호, 주소, 하는 일을 맞춥니다. 한 글자라도 다르면 거래처에서 되돌아옵니다</td></tr>
+<tr><td data-l="서류"><b>직원 명부와 상시근로자 수 계산표</b></td><td data-l="어디서 · 찾아가기 경로">회사 급여대장, 4대보험 가입자 명부</td><td data-l="왜 필요한가">본사, 공장, 창고를 <b>합친 수</b>로 봅니다(판례 ②). 적용되는 의무와 과태료 시기가 달라집니다</td></tr>
+<tr><td data-l="서류"><b>위험성평가 실시규정과 지난 3년 평가표</b></td><td data-l="어디서 · 찾아가기 경로">회사 안. 규정은 상시근로자 5명 미만이면 생략할 수 있습니다(<a class="cl" href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000288038" target="_blank" rel="noopener">사업장 위험성평가에 관한 지침(고용노동부고시 제2026-73호)</a> 제19조)</td><td data-l="왜 필요한가">인증 심사와 노동청 감독이 모두 이 자료부터 봅니다</td></tr>
+<tr><td data-l="서류"><b>기계 목록과 방호장치·안전검사 기록</b></td><td data-l="어디서 · 찾아가기 경로">회사 안, 기계를 판 업체, 검사기관</td><td data-l="왜 필요한가">방호장치가 없는 기계는 인증보다 먼저 고칩니다</td></tr>
+<tr><td data-l="서류"><b>물질안전보건자료(MSDS)</b></td><td data-l="어디서 · 찾아가기 경로">약품을 판 업체에 요청</td><td data-l="왜 필요한가">마시거나 닿으면 위험한 물질과 보호구를 확인합니다</td></tr>
+<tr><td data-l="서류"><b>사고·아차사고 기록, 산업재해조사표 사본</b></td><td data-l="어디서 · 찾아가기 경로">회사 안, 관할 지방고용노동관서에 낸 서류</td><td data-l="왜 필요한가">아차사고는 위험성평가 대상에 <b>꼭 넣어야</b> 합니다(고시 제10조)</td></tr>
+<tr><td data-l="서류"><b>안전보건교육 일지</b></td><td data-l="어디서 · 찾아가기 경로">회사 안, 교육을 맡긴 기관</td><td data-l="왜 필요한가">교육한 날, 시간, 내용, 서명이 있어야 합니다</td></tr>
+<tr><td data-l="서류"><b>협력업체 계약서, 안전 평가 자료, 순회점검 기록</b></td><td data-l="어디서 · 찾아가기 경로">회사 안, 협력업체</td><td data-l="왜 필요한가">도급을 주는 회사의 의무를 보여 줍니다</td></tr>
+<tr><td data-l="서류"><b>규격 원문(KS Q ISO 45001)</b></td><td data-l="어디서 · 찾아가기 경로"><a class="cl" href="https://www.standard.go.kr" target="_blank" rel="noopener">e나라 표준인증</a>에서 열람하거나 삽니다</td><td data-l="왜 필요한가">규격은 저작물이라 이 카드에 옮겨 싣지 않았습니다</td></tr>
+<tr><td data-l="서류"><b>위험성평가 컨설팅 지원 신청서(근로자 50명 미만)</b></td><td data-l="어디서 · 찾아가기 경로"><a class="cl" href="https://www.law.go.kr/LSW/flDownload.do?flSeq=171447421" target="_blank" rel="noopener">고시 별지 제4호서식 받기</a>를 관할 안전보건공단 광역본부·지역본부·지사에</td><td data-l="왜 필요한가">공단이 위험성평가를 도와주는 제도입니다(고시 제31조). 예산과 조건은 공단에 확인합니다</td></tr>
+</table></div>
+<h3>외국인이거나 외국에 사는 분</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>내 사정</th><th>더 준비할 것</th><th>어디서 · 어떻게</th></tr>
+<tr><td data-l="내 사정"><b>대표가 외국인일 때</b></td><td data-l="더 준비할 것">외국인등록 사실증명, 통역할 사람</td><td data-l="어디서 · 어떻게"><a class="cl" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000027" target="_blank" rel="noopener">정부24 — 외국인등록 사실증명</a>. 심사 면담에 통역이 필요하다고 인증기관에 미리 알립니다. 여권, 외국인등록증, 사업자등록증의 이름 표기를 맞춥니다</td></tr>
+<tr><td data-l="내 사정"><b>외국인 직원이 일하는 현장</b></td><td data-l="더 준비할 것">모국어로 된 안전보건표지, 교육 자료, 교육받은 기록과 서명</td><td data-l="어디서 · 어떻게">외국인근로자를 쓰는 사업주는 안전보건표지를 그 모국어로 만들어야 합니다(<a class="cl" href="https://www.law.go.kr/법령/산업안전보건법/제37조" target="_blank" rel="noopener">산업안전보건법 제37조</a>). 위험성평가에도 국적과 관계없이 참여시킵니다(고시 제2조)</td></tr>
+<tr><td data-l="내 사정"><b>외국 회사의 국내 지점·영업소일 때</b></td><td data-l="더 준비할 것">국내 지점 등기사항증명서, 본사와 맡은 일을 나눈 문서</td><td data-l="어디서 · 어떻게"><a class="cl" href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소 — 법인 등기사항증명서</a>. 본사 인증서에 한국 사업장이 들어 있는지 먼저 확인합니다</td></tr>
+</table></div>
+<div class="tip"><span class="pt">💡 새로 만들지 말고 이미 있는 것부터 모으십시오</span>작업 전 회의 사진, 보호구 지급 대장, 기계 수리 영수증도 증거가 됩니다. 한 상자에 모은 뒤 아홉 칸 표에 하나씩 꽂아 보면 무엇이 비었는지 바로 보입니다.</div>
+</div></details>
+
+<details class="sec" id="s2"><summary>위험 찾기부터 인증서까지 — 전체 길 한눈에 보기<span class="sub">쉬운 말 풀이 · 8단계 순서도</span></summary>
+<div class="secbody">
+<h3>처음 보는 말, 쉬운 말로</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>이 말은</th><th>쉬운 말로 하면</th></tr>
+<tr><td data-l="이 말은"><b>ISO 45001</b></td><td data-l="쉬운 말로 하면">일하는 사람이 다치거나 병들지 않게 관리하는 방식에 대한 민간 인증</td></tr>
+<tr><td data-l="이 말은"><b>KOSHA-MS</b></td><td data-l="쉬운 말로 하면">안전보건공단이 주는 비슷한 인증. 주는 곳이 다릅니다</td></tr>
+<tr><td data-l="이 말은"><b>위험성평가</b></td><td data-l="쉬운 말로 하면">우리 일터에서 다칠 수 있는 곳을 찾아 얼마나 위험한지 매기고 고치는 일. <b>법으로 해야 합니다</b></td></tr>
+<tr><td data-l="이 말은"><b>중대재해처벌법</b></td><td data-l="쉬운 말로 하면">사람이 크게 다치거나 숨지면 대표의 책임을 묻는 법</td></tr>
+<tr><td data-l="이 말은"><b>경영책임자</b></td><td data-l="쉬운 말로 하면">회사를 대표해 마지막 결정을 하는 사람. 보통 대표이사입니다</td></tr>
+<tr><td data-l="이 말은"><b>근로자 참여</b></td><td data-l="쉬운 말로 하면">위험을 찾을 때 실제로 일하는 사람의 말을 듣는 것. 기록으로 남깁니다</td></tr>
+<tr><td data-l="이 말은"><b>1단계 · 2단계 심사</b></td><td data-l="쉬운 말로 하면">서류와 준비를 먼저 보는 심사와, 현장에서 실제로 하는지 보는 심사</td></tr>
+<tr><td data-l="이 말은"><b>시정조치</b></td><td data-l="쉬운 말로 하면">잘못된 것을 바로잡고, <b>원인을 찾아 다시 안 생기게</b> 바꾸는 일</td></tr>
+</table></div>
+<div class="flow">
+<div class="fl-t">안전보건 인증을 준비하는 길</div>
+<div class="node"><span class="num">1</span><b>어떤 인증인지 정하기</b> — 거래처가 원하는 것이 ISO 45001인지 KOSHA-MS인지 글로 확인합니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">2</span><b>대표의 방침과 예산</b> — <b><a class="go" href="#f1">작성례 ①</a></b>을 대표가 직접 쓰고 안전에 쓸 돈을 정합니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">3</span><b>직원과 함께 위험 찾기</b> — 일정을 미리 알리고 공장을 함께 돌며 <b><a class="go" href="#f2">작성례 ②</a></b>를 채웁니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">4</span><b>고치고 다시 매기기</b> — 점수가 높은 것부터 고치고, 고친 뒤 점수를 다시 매깁니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">5</span><b>의견 듣고 알리기</b> — <b><a class="go" href="#f3">작성례 ③</a></b>으로 듣고 답합니다. 평가 결과는 게시와 회의로 모두에게 알립니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">6</span><b>비상 훈련</b> — <b><a class="go" href="#f4">작성례 ④</a></b>대로 해 보고 모자란 것을 고칩니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">7</span><b>내부심사와 경영검토</b> — 다른 부서 사람이 점검하고 대표가 결과를 보고받습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">8</span><b>1단계·2단계 심사</b> — 심사원이 문서를 보고 현장에서 직원에게 직접 묻습니다. 지적을 고치면 인증기관이 결정합니다.</div>
+</div>
+</div></details>
+
+<details class="sec" id="s3"><summary>핵심 정리 — 인증, 위험성평가, 중대재해처벌법을 한 장에<span class="sub">두 인증 비교 · 의무와 과태료 · 점수 셈 · 아홉 칸 표 · 도급과 외국인</span></summary>
+<div class="secbody">
+<h3>① ISO 45001과 KOSHA-MS</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>견줄 것</th><th>ISO 45001</th><th>KOSHA-MS</th></tr>
+<tr><td data-l="견줄 것"><b>주는 곳</b></td><td data-l="ISO 45001">민간 인증기관(인정기구가 평가)</td><td data-l="KOSHA-MS">안전보건공단</td></tr>
+<tr><td data-l="견줄 것"><b>기준</b></td><td data-l="ISO 45001">국제표준화기구의 규격(2018년판, 2024년 추가판)</td><td data-l="KOSHA-MS">산업안전보건법의 요구와 ISO 45001의 내용을 함께 담은 공단 기준</td></tr>
+<tr><td data-l="견줄 것"><b>법에 적힌 바탕</b></td><td data-l="ISO 45001">없음(계약)</td><td data-l="KOSHA-MS">정부가 사업주의 자율적인 안전보건 경영체제를 돕는다는 <a class="cl" href="https://www.law.go.kr/법령/산업안전보건법/제4조" target="_blank" rel="noopener">산업안전보건법 제4조 제1항 제4호</a>, <a class="cl" href="https://www.law.go.kr/법령/산업안전보건법%20시행령/제4조" target="_blank" rel="noopener">시행령 제4조</a>. 인증을 받으라는 의무 조문은 아님</td></tr>
+<tr><td data-l="견줄 것"><b>기간</b></td><td data-l="ISO 45001">보통 3년, 해마다 사후심사</td><td data-l="KOSHA-MS">3년짜리 인증서가 공개된 예가 있음. 심사 주기와 비용은 공단에 확인</td></tr>
+<tr><td data-l="견줄 것"><b>외국 거래처</b></td><td data-l="ISO 45001">국제상호인정이 되는 인증기관의 것이면 설명하기 쉬움</td><td data-l="KOSHA-MS">받아 주는지 거래처에 먼저 물어야 함</td></tr>
+<tr><td data-l="견줄 것"><b>법 위반 책임</b></td><td data-l="ISO 45001">면해 주지 않음</td><td data-l="KOSHA-MS">면해 주지 않음</td></tr>
+</table></div>
+<p style="font-size:13.5px;color:var(--muted)">※ KOSHA-MS의 신청 자격, 업종·규모별 기준, 비용, 취소 사유는 공단의 내부 규칙으로 정합니다. 그 원문은 직접 확인하지 못했으니 <a class="cl" href="https://portal.kosha.or.kr/business-apply-search/etc-biz/mfg-system/info" target="_blank" rel="noopener">안전보건공단 산재예방 포털 — 안전보건경영시스템 구축 지원 안내</a>나 관할 지사에 물으십시오.</p>
+<h3>② 위험성평가 — 법이 정한 때와 어겼을 때</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>무엇을</th><th>언제</th><th>근거</th><th>하지 않으면(과태료 상한)</th></tr>
+<tr><td data-l="무엇을"><b>처음 하는 평가</b></td><td data-l="언제">그 사업장에서 <b>일을 시작하기 전</b></td><td data-l="근거">규칙 제37조 제2항</td><td data-l="하지 않으면(과태료 상한)">1천만 원 이하</td></tr>
+<tr><td data-l="무엇을"><b>정기평가</b></td><td data-l="언제">처음 평가한 해의 <b>다음 해부터 해마다 1번 이상</b></td><td data-l="근거"><a class="cl" href="https://www.law.go.kr/법령/산업안전보건법%20시행규칙/제37조" target="_blank" rel="noopener">시행규칙 제37조</a>, 고시 제14조</td><td data-l="하지 않으면(과태료 상한)">1천만 원 이하</td></tr>
+<tr><td data-l="무엇을"><b>수시평가</b></td><td data-l="언제">기계·원료·작업 방법이 바뀔 때, 산업재해가 났을 때. 그 일을 <b>다시 시작하기 전</b></td><td data-l="근거">규칙 제37조, 고시 제15조</td><td data-l="하지 않으면(과태료 상한)">1천만 원 이하</td></tr>
+<tr><td data-l="무엇을"><b>상시평가(골라 할 수 있음)</b></td><td data-l="언제">매월 평가 + 매주 점검 + 매일 작업 전 회의. 매월 평가를 하면 정기평가를 한 것으로 봄</td><td data-l="근거">고시 제16조</td><td data-l="하지 않으면(과태료 상한)">-</td></tr>
+<tr><td data-l="무엇을"><b>근로자 참여, 근로자대표 참여(요구할 때), 결과 알리기</b></td><td data-l="언제">평가의 모든 단계, 앞뒤로</td><td data-l="근거"><a class="cl" href="https://www.law.go.kr/법령/산업안전보건법/제36조" target="_blank" rel="noopener">법 제36조 제2항~제4항</a>, <a class="cl" href="https://www.law.go.kr/법령/산업안전보건법%20시행규칙/제37조의2" target="_blank" rel="noopener">규칙 제37조의2</a>·<a class="cl" href="https://www.law.go.kr/법령/산업안전보건법%20시행규칙/제37조의3" target="_blank" rel="noopener">제37조의3</a></td><td data-l="하지 않으면(과태료 상한)">500만 원 이하</td></tr>
+<tr><td data-l="무엇을"><b>기록과 보존</b></td><td data-l="언제">3년</td><td data-l="근거"><a class="cl" href="https://www.law.go.kr/법령/산업안전보건법%20시행규칙/제37조의4" target="_blank" rel="noopener">규칙 제37조의4</a></td><td data-l="하지 않으면(과태료 상한)">300만 원 이하</td></tr>
+</table></div>
+<p style="font-size:13.5px;color:var(--muted)">※ 과태료 조문(<a class="cl" href="https://www.law.go.kr/법령/산업안전보건법/제175조" target="_blank" rel="noopener">법 제175조</a>)의 위험성평가 부분은 <b>2027. 1. 1.</b> 시행됩니다. 고용노동부는 상시근로자 50명 이상(건설업은 공사금액 50억 원 이상)은 2027. 1. 1.부터, 그 미만은 2028. 1. 1.부터 적용한다고 알렸습니다. <b>과태료가 아직 적용되지 않는 회사도 평가할 의무는 지금 있습니다.</b></p>
+<h3>③ 점수 셈 — 고치기 전과 뒤</h3>
+<p>위험성 = 가능성(1~3) × 중대성(1~3), 3점 이하만 허용한다고 정한 예입니다. 이 밖에 점검표, 3단계 판단법 등 회사에 맞는 방법을 쓸 수 있습니다(고시 제9조).</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>위험</th><th>고치기 전</th><th>고친 것</th><th>고친 뒤</th><th>결론</th></tr>
+<tr><td data-l="위험"><b>지게차와 사람이 부딪힘</b></td><td data-l="고치기 전">3 × 3 = <b>9</b></td><td data-l="고친 것">사람 다니는 길을 울타리로 나눔, 후진 경보</td><td data-l="고친 뒤">1 × 3 = <b>3</b></td><td data-l="결론">허용. 1순위로 고침</td></tr>
+<tr><td data-l="위험"><b>프레스에 손이 끼임</b></td><td data-l="고치기 전">2 × 3 = <b>6</b></td><td data-l="고친 것">방호장치 설치, 작업 전 작동 확인</td><td data-l="고친 뒤">1 × 3 = <b>3</b></td><td data-l="결론">허용. 방호장치를 끄면 다시 6</td></tr>
+<tr><td data-l="위험"><b>25kg 상자를 들다 허리를 다침</b></td><td data-l="고치기 전">3 × 2 = <b>6</b></td><td data-l="고친 것">높낮이 조절 작업대, 두 사람이 듦</td><td data-l="고친 뒤">1 × 2 = <b>2</b></td><td data-l="결론">허용</td></tr>
+<tr><td data-l="위험"><b>세척제 증기</b></td><td data-l="고치기 전">2 × 2 = <b>4</b></td><td data-l="고친 것">국소배기장치, 방독마스크</td><td data-l="고친 뒤">1 × 2 = <b>2</b></td><td data-l="결론">허용</td></tr>
+<tr><td data-l="위험"><b>물기에 미끄러짐</b></td><td data-l="고치기 전">2 × 1 = <b>2</b></td><td data-l="고친 것">바로 닦기 유지</td><td data-l="고친 뒤">-</td><td data-l="결론">처음부터 허용</td></tr>
+</table></div>
+<div class="warn"><span class="wt">⚠ 점수가 낮아도 허용하면 안 되는 것이 있습니다</span>허용할 수 있는 수준은 <b>법령이 정한 기준 이상</b>이어야 합니다(고시 제11조). 법이 요구하는 방호장치나 안전난간이 없다면 「거의 안 다친다」고 1점을 주어도 허용되지 않습니다. 고치는 순서는 ① 위험한 작업을 없애거나 바꾸기 ② 기계·설비로 막기 ③ 작업 순서 정하기 ④ 보호구입니다(고시 제12조). 보호구만 적은 평가표는 지적받기 쉽습니다.</div>
+<h3>④ 중대재해처벌법의 아홉 칸 — 인증 준비 자료로 채워 보기</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>시행령 제4조</th><th>쉬운 말</th><th>짝지을 자료</th><th>인증만으로 모자란 점</th></tr>
+<tr><td data-l="시행령 제4조"><b>1호</b></td><td data-l="쉬운 말">안전 목표와 방침</td><td data-l="짝지을 자료"><b><a class="go" href="#f1">작성례 ①</a></b></td><td data-l="인증만으로 모자란 점">우리 회사의 위험이 담겨야 합니다</td></tr>
+<tr><td data-l="시행령 제4조"><b>2호</b></td><td data-l="쉬운 말">전담 조직. 안전 인력을 3명 이상 두어야 하고 500명 이상이거나 시공능력 200위 안 건설사</td><td data-l="짝지을 자료">조직도</td><td data-l="인증만으로 모자란 점">작은 회사는 대개 해당 없음</td></tr>
+<tr><td data-l="시행령 제4조"><b>3호</b></td><td data-l="쉬운 말">위험을 찾아 고치는 절차, <b>반기 1번 이상</b> 점검</td><td data-l="짝지을 자료"><b><a class="go" href="#f2">작성례 ②</a></b></td><td data-l="인증만으로 모자란 점">위험성평가를 하고 대표가 결과를 보고받으면 점검한 것으로 봅니다. 찾은 것을 <b>고치는 일은 따로</b> 해야 합니다</td></tr>
+<tr><td data-l="시행령 제4조"><b>4호</b></td><td data-l="쉬운 말">안전 예산을 짜고 그 용도로 쓰기</td><td data-l="짝지을 자료">예산표와 영수증</td><td data-l="인증만으로 모자란 점">인증 비용은 위험을 고치는 예산이 아닙니다</td></tr>
+<tr><td data-l="시행령 제4조"><b>5호</b></td><td data-l="쉬운 말">안전 책임자에게 권한과 예산을 주고 <b>반기 1번 이상</b> 평가</td><td data-l="짝지을 자료">임명장, 평가표</td><td data-l="인증만으로 모자란 점">이 칸이 비어 처벌로 이어진 사건이 있습니다(판례 ④)</td></tr>
+<tr><td data-l="시행령 제4조"><b>6호</b></td><td data-l="쉬운 말">법이 정한 수의 안전·보건 인력 배치</td><td data-l="짝지을 자료">선임 서류</td><td data-l="인증만으로 모자란 점">업종과 인원에 따라 달라 노동청에 확인</td></tr>
+<tr><td data-l="시행령 제4조"><b>7호</b></td><td data-l="쉬운 말">일하는 사람의 의견을 듣고 <b>반기 1번 이상</b> 점검</td><td data-l="짝지을 자료"><b><a class="go" href="#f3">작성례 ③</a></b></td><td data-l="인증만으로 모자란 점">답과 개선이 있어야 합니다</td></tr>
+<tr><td data-l="시행령 제4조"><b>8호</b></td><td data-l="쉬운 말">사고 때의 매뉴얼, <b>반기 1번 이상</b> 점검</td><td data-l="짝지을 자료"><b><a class="go" href="#f4">작성례 ④</a></b></td><td data-l="인증만으로 모자란 점">문서만 있고 훈련이 없으면 약합니다</td></tr>
+<tr><td data-l="시행령 제4조"><b>9호</b></td><td data-l="쉬운 말">도급 줄 때의 평가 기준과 안전 비용, <b>반기 1번 이상</b> 점검</td><td data-l="짝지을 자료">협력업체 평가표, 견적서의 안전 비용 줄</td><td data-l="인증만으로 모자란 점">가격만 보고 고른 기록이 가장 위험합니다</td></tr>
+</table></div>
+<p style="font-size:13.5px;color:var(--muted)">※ 상시 근로자 5명 미만인 사업 또는 사업장에는 중대산업재해 규정이 적용되지 않습니다(<a class="cl" href="https://www.law.go.kr/법령/중대재해%20처벌%20등에%20관한%20법률/제3조" target="_blank" rel="noopener">중대재해처벌법 제3조</a>). 그래도 산업안전보건법의 의무는 남습니다.</p>
+<h3>⑤ 협력업체와 외국인 직원</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>누구</th><th>법이 정한 일</th><th>심사 때 보여 줄 것</th></tr>
+<tr><td data-l="누구"><b>우리 공장에서 일하는 협력업체 직원</b></td><td data-l="법이 정한 일">함께하는 안전 협의체, 순회점검(<b>제조업·건설업 등은 이틀에 1번 이상</b>, 그 밖은 1주에 1번 이상), 교육 장소와 자료 지원, 대피 훈련(<a class="cl" href="https://www.law.go.kr/법령/산업안전보건법/제64조" target="_blank" rel="noopener">산업안전보건법 제64조</a>, <a class="cl" href="https://www.law.go.kr/법령/산업안전보건법%20시행규칙/제80조" target="_blank" rel="noopener">시행규칙 제80조</a>)</td><td data-l="심사 때 보여 줄 것">회의록, 순회점검표</td></tr>
+<tr><td data-l="누구"><b>협력업체가 따로 한 위험성평가</b></td><td data-l="법이 정한 일">결과를 검토하고 우리가 고칠 것이 있으면 고침(고시 제5조)</td><td data-l="심사 때 보여 줄 것">검토한 날과 고친 것</td></tr>
+<tr><td data-l="누구"><b>외국인 직원</b></td><td data-l="법이 정한 일">안전보건표지를 모국어로, 위험성평가 참여, 알아듣는 말로 교육</td><td data-l="심사 때 보여 줄 것">번역문, 통역 이름, 서명</td></tr>
+<tr><td data-l="누구"><b>새로 온 직원</b></td><td data-l="법이 정한 일">채용 때 교육 <b>8시간 이상</b>(1주 넘고 1개월 이하 계약은 4시간, 일용직과 1주 이하 계약은 1시간), 위험성평가 결과를 <b>일 시작 전</b>에 알림</td><td data-l="심사 때 보여 줄 것">교육 일지</td></tr>
+<tr><td data-l="누구"><b>현장 직원 정기교육</b></td><td data-l="법이 정한 일">사무직과 판매직 <b>매반기 6시간</b>, 그 밖의 근로자 <b>매반기 12시간</b> 이상. 관리감독자는 1년에 16시간 이상(시행규칙 별표 4)</td><td data-l="심사 때 보여 줄 것">셈 예: 현장 직원 1명이 1년에 12 × 2 = 24시간</td></tr>
+</table></div>
+<h3>⑥ ISO 45001 개정 — 지금 알 수 있는 것</h3>
+<p>지금 쓰는 것은 2018년판(2024년 추가판 포함)입니다. 개정안 투표가 2026. 9. 9. 끝났지만 아직 발행되지 않았습니다. 한국인정평가원은 2026. 11. 9. 전환지침을 의견을 들은 뒤 펴낼 예정이라고 알렸습니다(<a class="cl" href="https://www.kab.or.kr/kor/bbs/B0000096/view.do?nttId=8280&amp;menuNo=400016" target="_blank" rel="noopener">KAB — ISO 45001 개정 관련 알림(2026. 11. 9.)</a>). <b>새 판이 나오는 날과 바꾸는 기간은 정해지지 않았습니다.</b> 계약서에 「개정판이 나오면 전환심사 비용은 얼마를 어떻게 더하는지」 한 줄을 넣어 두십시오.</p>
+</div></details>
+
+<details class="sec" id="s4"><summary>가상사례로 따라가기 — 준비한 공장과 인증서만 걸어 둔 공장<span class="sub">날짜순 진행 · 사례 2개</span></summary>
+<div class="secbody">
+<h3>사례 1. 위험성평가부터 한 회사</h3>
+<p>직원 32명(베트남, 네팔 직원 5명 포함)의 금속 가공 회사를 운영하는 정하윤 씨는 거래처에서 2027년 안에 ISO 45001 인증서를 내라는 요청을 받았습니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>날짜</th><th>한 일</th><th>까닭</th></tr>
+<tr><td data-l="날짜"><b>2027. 3. 2.(화)</b></td><td data-l="한 일">거래처에 KOSHA-MS로도 되는지 물음. ISO 45001만 된다는 답을 글로 받음</td><td data-l="까닭">외국 본사에 내야 하는 서류였음</td></tr>
+<tr><td data-l="날짜"><b>2027. 3. 8.(월)</b></td><td data-l="한 일">위험성평가 일정을 게시판과 단체 대화방에 알림</td><td data-l="까닭">평가 전에 일정을 알려야 함(규칙 제37조의3)</td></tr>
+<tr><td data-l="날짜"><b>2027. 3. 15.(월)</b></td><td data-l="한 일">직원 4명, 통역과 함께 공장을 돌며 <b><a class="go" href="#f2">작성례 ②</a></b> 작성. 지게차 9점</td><td data-l="까닭">가장 높은 것부터 고침</td></tr>
+<tr><td data-l="날짜"><b>2027. 3. 22.(월)</b></td><td data-l="한 일">개선대책 확정. 이날의 다음 날부터 기록 보존 3년을 셈</td><td data-l="까닭">고시 제21조</td></tr>
+<tr><td data-l="날짜"><b>2027. 4. 12.(월)</b></td><td data-l="한 일">통로 울타리와 프레스 방호장치 설치 끝, 점수 다시 매김</td><td data-l="까닭">9점 → 3점, 6점 → 3점</td></tr>
+<tr><td data-l="날짜"><b>2027. 6. 21.(월)</b></td><td data-l="한 일">상반기 점검: 의견 5건, 훈련 1회, 협력업체 평가 1건을 대표가 확인</td><td data-l="까닭">반기 1번 이상 점검</td></tr>
+<tr><td data-l="날짜"><b>2027. 9. 13.(월)</b></td><td data-l="한 일">내부심사와 경영검토</td><td data-l="까닭">심사 전 기록 여섯 달 치</td></tr>
+<tr><td data-l="날짜"><b>2027. 10. 25.(월)</b></td><td data-l="한 일">2단계 심사. 외국인 직원이 비상정지 단추 위치를 정확히 답함</td><td data-l="까닭">문서보다 직원의 답이 힘이 셈</td></tr>
+<tr><td data-l="날짜"><b>2027. 11. 22.(월)</b></td><td data-l="한 일">인증 결정</td><td data-l="까닭">한 해 안에 거래처에 제출</td></tr>
+</table></div>
+<h3>사례 2. 인증서를 걸어 둔 회사</h3>
+<p>오승빈 씨의 회사는 2025년에 ISO 45001 인증을 받았습니다. 그 뒤 위험성평가를 작년 것에서 날짜만 바꾸어 썼습니다. 2027. 5. 6.(목) 협력업체 직원이 선반에서 떨어져 석 달을 쉬게 됐습니다. 평가표에는 「안전대 착용」이라고 적혀 있었지만 안전대를 걸 곳이 없었습니다. 그 직원을 고용한 협력업체는 <b>6. 7.(월)까지</b> 산업재해조사표를 내야 하고, 오승빈 씨의 회사도 그 작업을 다시 하기 전에 수시평가를 해야 합니다. 조사에서는 인증서가 아니라 <b>안전대를 걸 곳이 왜 없었는지</b>를 묻습니다.</p>
+<div class="tip"><span class="pt">💡 날짜만 바꾼 평가표는 없는 것보다 나쁠 수 있습니다</span>위험을 알고도 고치지 않았다는 자료가 되기 때문입니다. 작년과 같은 결과가 나왔더라도 직원과 다시 돌아본 날, 다시 잰 점수, 바뀐 점을 적으십시오.</div>
+</div></details>
+
+<details class="sec" id="s5"><summary>관련 법령 — 쉬운 풀이<span class="sub">산업안전보건법 · 고시 · 중대재해처벌법</span></summary>
+<div class="secbody">
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/산업안전보건법/제36조" target="_blank" rel="noopener">산업안전보건법 제36조</a> — 위험성평가</span>사업주는 위험 요인을 찾아 허용할 수 있는 수준인지 정하고 줄이는 대책을 세워 이행해야 합니다. 근로자를 참여시키고, 근로자대표가 요구하면 대표도 참여시키며, 결과를 알리고 기록해 보존해야 합니다.<br><b>쉽게</b>: 평가표를 쓰는 것이 끝이 아니라 <b>고치는 것까지</b>가 위험성평가입니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000288038" target="_blank" rel="noopener">사업장 위험성평가에 관한 지침(고용노동부고시 제2026-73호)</a> — 방법의 세부</span>모든 사업장에 적용됩니다. 참여는 공장을 함께 도는 방법이 원칙이고, 상시근로자 5명 이상이면 실시규정도 만들어야 합니다. 규정에는 목적과 방법, 담당자와 책임자의 역할, 시기, 근로자 참여 방법, 알리는 방법, 기록·보존 방법을 넣습니다.<br><b>쉽게</b>: 2026. 11. 4. 전부 바뀐 고시입니다. 그 전에 만든 규정은 이 여섯 가지가 있는지 다시 보십시오.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/중대재해%20처벌%20등에%20관한%20법률%20시행령/제4조" target="_blank" rel="noopener">중대재해처벌법 시행령 제4조</a> — 대표의 아홉 가지</span>목표와 방침, 위험을 고치는 절차, 예산, 책임자 평가, 인력, 의견 듣기, 비상 매뉴얼, 도급 기준 등을 갖추고 여러 항목을 반기 1번 이상 점검하도록 했습니다.<br><b>쉽게</b>: 「인증을 받으면 이행한 것으로 본다」는 말은 이 조문에 없습니다. 이행한 것으로 보아 주는 길로 적힌 것은 위험성평가를 하고 결과를 보고받은 때(3호)와 산업안전보건위원회 등에서 논의한 때(7호)입니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/중대재해%20처벌%20등에%20관한%20법률/제6조" target="_blank" rel="noopener">중대재해처벌법 제6조</a> — 어겨서 사람이 숨졌을 때</span>의무를 어겨 사망에 이르게 한 사업주나 경영책임자는 <b>1년 이상의 징역 또는 10억 원 이하의 벌금</b>에 처합니다. 징역과 벌금을 함께 받을 수도 있습니다.<br><b>쉽게</b>: 의무 위반과 사고 사이에 이어지는 까닭이 있어야 처벌됩니다. 그래서 평소의 개선 기록이 중요합니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/산업안전보건법/제64조" target="_blank" rel="noopener">산업안전보건법 제64조</a> — 우리 공장의 협력업체 직원</span>도급을 준 회사는 자기 사업장에서 협력업체 직원이 일하면 협의체, 순회점검, 교육 지원, 대피 훈련 등을 해야 합니다.<br><b>쉽게</b>: 「납품받는 것뿐이라 상관없다」는 말은 통하지 않은 사건이 있습니다(판례 ④).</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/산업안전보건법/제52조" target="_blank" rel="noopener">산업안전보건법 제52조</a> — 위험하면 멈출 권리</span>근로자는 급박한 위험이 있으면 일을 멈추고 대피할 수 있고, 그렇게 믿을 만한 까닭이 있었다면 회사는 불리하게 대할 수 없습니다.<br><b>쉽게</b>: 방침에 이 내용을 넣고 실제로 멈춘 사람을 칭찬한 기록이 있으면 직원 면담에서 좋은 답이 나옵니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/산업안전보건법/제54조" target="_blank" rel="noopener">산업안전보건법 제54조</a> — 중대재해가 났을 때</span>곧바로 작업을 멈추고 대피시키는 등 필요한 조치를 하고, 지체 없이 고용노동부에 보고해야 합니다.<br><b>쉽게</b>: 인증기관에 알리는 일보다 신고와 구호가 먼저입니다.</div>
+</div></details>
+
+<details class="sec" id="s6"><summary>판례로 보기 — 법원은 인증서가 아니라 현장을 봅니다<span class="sub">대법원 2026도7102 · 2025도15060 · 2023도12316 · 창원지법 2024노2513(하급심)</span></summary>
+<div class="secbody">
+<p style="font-size:13.5px;color:var(--muted)">ISO 45001이나 KOSHA-MS 인증을 받았다는 이유로 책임을 덜어 줄지를 정면으로 판단한 공개 판결은 찾지 못했습니다. 아래는 서류와 실제가 달랐던 사건들입니다. 사건마다 사정이 달라 같은 결과가 약속되지 않습니다.</p>
+<div class="case">
+<span class="ct">○ 판례 ① 위험성평가 규정이 있어도 우리 회사의 위험이 빠졌다면 소용없습니다 — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=630303" target="_blank" rel="noopener">대법원 2026. 10. 20. 선고 2026도7102 판결</a></span>
+<p><b>[사실관계]</b> 리튬전지 공장에서 2024. 6. 24. 연쇄 폭발로 23명이 숨졌습니다. 그 가운데 20명은 파견근로자였습니다. 회사에는 위험성평가 실시 규정과 계획서가 있었지만 폭발하기 쉬운 리튬을 다루는 공장의 특성이 구체적으로 들어 있지 않았고, 2023년쯤부터는 평가를 하지도 않았습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 위험성평가 절차를 만들고 <b>그에 따라 실시하고 결과까지 보고받아야</b> 절차를 마련하고 점검한 것으로 볼 수 있고, 찾은 문제를 고치는 의무는 그와 따로 남는다고 했습니다. 대표이사와 회사에 대한 유죄 판결이 확정됐습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 인터넷에서 받은 규정에 회사 이름만 넣지 마십시오. <b>우리 공장에서 사람이 크게 다칠 수 있는 일 세 가지</b>가 평가표 맨 위에 있어야 합니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ② 작은 공장이라도 회사 전체 직원 수로 봅니다 — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=616523" target="_blank" rel="noopener">대법원 2026. 1. 29. 선고 2025도15060 판결</a></span>
+<p><b>[사실관계]</b> 2022. 3. 자동차 부품을 에탄올로 씻은 뒤 배기 통로가 없는 건조 기계에 넣었다가 폭발해 직원이 숨졌습니다. 회사는 사고 난 공장의 직원이 50명 미만이어서 당시에는 중대재해처벌법이 적용되지 않는다고 다투었습니다. 항소심(대전지방법원 2025노860)은 그 공장에 안전관리 시스템이 전혀 없다고 봐도 될 정도라며 대표에게 징역 3년, 회사에 벌금 5억 원을 선고했습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 본사와 공장이 떨어져 있어도 인사·회계가 따로 운영되지 않고 하나로 움직인다면 <b>직원 수를 모두 합해</b> 적용 여부를 정한다며 상고를 기각했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 공장마다 「여기는 작으니 괜찮다」고 나누어 생각하지 마십시오. 인증 범위에서 뺀 공장이라도 법의 의무에서는 빠지지 않습니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ③ 평가표와 허가서에 적은 대책을 현장에서 하지 않았습니다(하급심) — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=606945" target="_blank" rel="noopener">창원지방법원 2025. 6. 13. 선고 2024노2513 판결</a></span>
+<p><b>[사실관계]</b> 조선소에서 선박 안전난간을 고치려던 협력업체 직원이 난간이 삭아 없어진 곳으로 떨어져 숨졌습니다. 작업 전 위험성평가에는 추락 위험이, 고소작업허가서에는 안전난간·생명줄·추락방지망 설치 칸에 확인 표시가 있었습니다. 그러나 현장에는 그 시설이 없었고, 작업자들이 안전대를 걸지 않고 다니는 것을 관리자들이 묵인했습니다.</p>
+<p><b>[법원의 판단]</b> 법원은 안전대를 걸라고 거듭 교육했더라도 충분한 조치가 아니라고 보았습니다. 대표가 책임자 평가, 의견 듣기, 도급 기준의 의무를 지켰다면 사고가 나지 않았을 수 있다고 보아 대표의 징역 2년을 그대로 두고, 회사에 벌금 20억 원을 선고했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> <b>확인 표시를 하기 전에 눈으로 보고 사진을 남기십시오.</b> 거짓 표시는 위험을 알고 있었다는 증거가 됩니다. 이 판결은 상고된 것으로 나와 있고 그 뒤의 결과는 확인하지 못했습니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ④ 「하청의 일」이라는 말은 통하지 않았습니다 — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=238861" target="_blank" rel="noopener">대법원 2023. 12. 28. 선고 2023도12316 판결</a></span>
+<p><b>[사실관계]</b> 제강 회사 안에서 물건을 고치던 협력업체 직원이 크레인 섬유벨트가 끊어지며 떨어진 방열판에 깔려 숨졌습니다. 대표는 안전 책임자를 평가하는 기준과 협력업체의 안전 능력을 평가하는 기준을 마련하지 않았습니다. 수사에서는 협력업체가 단순 납품업체라 관리할 권한이 없다고 생각했다고 말했습니다.</p>
+<p><b>[법원의 판단]</b> 항소심(부산고등법원 창원재판부 2023노167)은 준비 기간이 모자랐다는 주장을 받아들이지 않고 대표의 징역 1년과 회사의 벌금 1억 원을 유지했습니다. 대법원은 검사의 상고를 기각했고 그대로 확정됐습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 협력업체를 고를 때 가격표 옆에 <b>안전 평가표</b>를 한 장 붙이십시오. 중량물 작업에는 작업계획서를 받고 함께 확인합니다.</p>
+</div>
+</div></details>
+
+<details class="sec" id="s7"><summary>기한 — 놓치면 과태료나 처벌로 이어지는 날<span class="sub">정기평가 · 3년 보존 · 산업재해조사표 1개월 · 반기 점검</span></summary>
+<div class="secbody">
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>할 일</th><th>세기 시작하는 날</th><th>근거 조문</th><th>마지막 날이 쉬는 날이면</th><th>예로 셈한 마지막 날</th></tr>
+<tr><td data-l="할 일"><b>처음 하는 위험성평가</b></td><td data-l="세기 시작하는 날">사업장에서 일을 시작하는 날</td><td data-l="근거 조문">산업안전보건법 시행규칙 §37②1</td><td data-l="마지막 날이 쉬는 날이면">해당 없음</td><td data-l="예로 셈한 마지막 날">일을 시작하기 <b>전까지</b></td></tr>
+<tr><td data-l="할 일"><b>정기평가</b></td><td data-l="세기 시작하는 날">처음 평가한 해의 다음 해</td><td data-l="근거 조문">같은 규칙 §37②2(매년 1회 이상)</td><td data-l="마지막 날이 쉬는 날이면">그해 안에 끝냄</td><td data-l="예로 셈한 마지막 날">예: 2027. 3. 15.(월) 처음 평가 → <b>2028. 12. 31.(일)까지</b> 한 번 이상</td></tr>
+<tr><td data-l="할 일"><b>위험성평가 기록 보존</b></td><td data-l="세기 시작하는 날">개선대책을 다 세운 날의 다음 날</td><td data-l="근거 조문">같은 규칙 §37의4②(3년), 고시 §21①</td><td data-l="마지막 날이 쉬는 날이면">보관 기간이라 해당 없음</td><td data-l="예로 셈한 마지막 날">예: 2027. 3. 22.(월) 다 세움 → <b>2030. 3. 22.(금)까지</b> 보관</td></tr>
+<tr><td data-l="할 일"><b>반기 점검(3·5·7·8·9호)</b></td><td data-l="세기 시작하는 날">반기의 첫날</td><td data-l="근거 조문">중대재해처벌법 시행령 §4(반기 1회 이상)</td><td data-l="마지막 날이 쉬는 날이면">그 반기 안에 끝냄</td><td data-l="예로 셈한 마지막 날">상반기는 2027. 6. 30.(수), 하반기는 2027. 12. 31.(금)까지</td></tr>
+<tr><td data-l="할 일"><b>산업재해조사표(사망 또는 3일 이상 휴업)</b></td><td data-l="세기 시작하는 날">산업재해가 난 날의 다음 날</td><td data-l="근거 조문">산업안전보건법 시행규칙 §73①(1개월)</td><td data-l="마지막 날이 쉬는 날이면">그다음 평일(민법 §161)</td><td data-l="예로 셈한 마지막 날">예: 2027. 5. 6.(목) 다침 → <b>2027. 6. 7.(월)</b></td></tr>
+<tr><td data-l="할 일"><b>중대재해 보고</b></td><td data-l="세기 시작하는 날">안 때</td><td data-l="근거 조문">산업안전보건법 §54②</td><td data-l="마지막 날이 쉬는 날이면">미루지 않음</td><td data-l="예로 셈한 마지막 날"><b>지체 없이</b>. 쉬는 날에도 전화로 먼저 알립니다</td></tr>
+<tr><td data-l="할 일"><b>위험성평가 과태료가 적용되는 때</b></td><td data-l="세기 시작하는 날">2027. 1. 1. 시행</td><td data-l="근거 조문">산업안전보건법 §175와 부칙(고용노동부 안내)</td><td data-l="마지막 날이 쉬는 날이면">해당 없음</td><td data-l="예로 셈한 마지막 날">50명 이상 <b>2027. 1. 1.</b> / 50명 미만 <b>2028. 1. 1.</b></td></tr>
+<tr><td data-l="할 일"><b>사후심사, 지적사항 고치기</b></td><td data-l="세기 시작하는 날">인증기관이 정한 날</td><td data-l="근거 조문">법이 아니라 계약과 ISO/IEC 17021-1</td><td data-l="마지막 날이 쉬는 날이면">계약에 따름</td><td data-l="예로 셈한 마지막 날">계약서에서 날짜를 찾아 달력에 적기</td></tr>
+</table></div>
+<div class="warn"><span class="wt">⚠ 사고가 난 뒤의 서류는 그날의 사실대로</span>사고 뒤에 교육 일지나 평가표를 만들어 날짜를 앞당겨 적으면 더 큰 문제가 됩니다. 없으면 없다고 하고, 그날부터 한 일을 적으십시오.</div>
+</div></details>
+
+<details class="sec" id="s8"><summary>하실 일 — 순서대로<span class="sub">확인 · 위험성평가 · 아홉 칸 · 심사</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>회사 전체 직원 수 세기</b><br>본사, 공장, 창고를 합칩니다. 5명, 50명 선에 걸리는지 봅니다.</li>
+<li><b>실시규정 만들기</b><br>5명 이상이면 고시 제19조의 여섯 가지를 한두 장에 적습니다.</li>
+<li><b>일정 알리고 함께 돌기</b><br>평가 전에 날짜를 알리고, 그 일을 실제로 하는 직원과 함께 돕니다. 외국인 직원은 통역을 둡니다.</li>
+<li><b><b><a class="go" href="#f2">작성례 ②</a></b> 채우고 고치기</b><br>높은 점수부터 고치고 사진을 남깁니다. 시간이 걸리면 그동안의 임시 조치도 적습니다.</li>
+<li><b><b><a class="go" href="#f1">작성례 ①</a></b>과 예산 정하기</b><br>고칠 것의 값을 더해 예산을 짭니다. 순서를 거꾸로 하면 돈이 모자라 못 고칩니다.</li>
+<li><b><b><a class="go" href="#f3">작성례 ③</a></b>과 <b><a class="go" href="#f4">작성례 ④</a></b> 하기</b><br>반기에 한 번 이상 의견을 듣고 훈련합니다.</li>
+<li><b>아홉 칸 표로 빈칸 찾기</b><br>「핵심 정리」 ④를 인쇄해 자료를 하나씩 붙입니다. 빈칸이 인증 준비의 남은 일입니다.</li>
+<li><b>인증기관 고르기</b><br><a class="cl" href="https://www.kab.or.kr/kor/kcn/kcn/schSearchList.do?pSiteId=kor&amp;menuNo=400051" target="_blank" rel="noopener">KAB — 규격별 인증기관 찾기</a>에서 ISO 45001을 고르고 우리 업종을 확인합니다. 개정판 전환 비용도 견적에 넣어 달라고 합니다.</li>
+<li><b>심사 받고 유지하기</b><br>지적은 <a class="cl" href="인1-10_ISO_부적합_시정조치_이의제기.html">부적합·시정조치 카드</a>대로 고치고, 해마다의 심사는 <a class="cl" href="인1-11_ISO_사후심사_갱신심사.html">사후심사·갱신심사 카드</a>를 보십시오.</li>
+</ol>
+</div></details>
+
+<details class="sec" id="s9"><summary>이런 말을 들으면 다시 확인하십시오<span class="sub">인증이면 다 된다는 말 · 서류만 만들어 준다는 말</span></summary>
+<div class="secbody">
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>들은 말</th><th>사실은</th><th>확인할 것</th></tr>
+<tr><td data-l="들은 말"><b>「인증이 있으면 중대재해처벌법에서 처벌받지 않는다」</b></td><td data-l="사실은">그런 조문이 없습니다. 평소 한 일이 재판에서 참작될 수는 있어도 약속할 수 없습니다</td><td data-l="확인할 것"><a class="cl" href="https://www.law.go.kr/법령/중대재해%20처벌%20등에%20관한%20법률%20시행령/제4조" target="_blank" rel="noopener">시행령 제4조</a> 아홉 칸</td></tr>
+<tr><td data-l="들은 말"><b>「50명 미만은 위험성평가를 안 해도 된다」</b></td><td data-l="사실은">과태료 적용이 2028년일 뿐 의무는 모든 사업장에 있습니다</td><td data-l="확인할 것"><a class="cl" href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000288038" target="_blank" rel="noopener">사업장 위험성평가에 관한 지침(고용노동부고시 제2026-73호)</a> 제3조</td></tr>
+<tr><td data-l="들은 말"><b>「위험성평가표는 우리가 알아서 써 드린다」</b></td><td data-l="사실은">컨설팅은 받을 수 있지만 <b>근로자 참여</b>가 빠지면 법을 어긴 것입니다</td><td data-l="확인할 것"><a class="cl" href="https://www.law.go.kr/법령/산업안전보건법%20시행규칙/제37조의2" target="_blank" rel="noopener">시행규칙 제37조의2</a></td></tr>
+<tr><td data-l="들은 말"><b>「협력업체 사고는 협력업체 책임이다」</b></td><td data-l="사실은">우리 공장에서 일했다면 도급을 준 회사의 의무가 있습니다</td><td data-l="확인할 것"><a class="cl" href="https://www.law.go.kr/법령/산업안전보건법/제64조" target="_blank" rel="noopener">산업안전보건법 제64조</a></td></tr>
+<tr><td data-l="들은 말"><b>「KOSHA-MS 대신 아무 안전 인증이나 된다」</b></td><td data-l="사실은">거래처마다 받아 주는 인증이 다릅니다</td><td data-l="확인할 것">거래처의 글로 된 답</td></tr>
+</table></div>
+<div class="tip"><span class="pt">💡 작은 회사라면 이런 길도 있습니다</span>상시근로자 100명 미만 사업장은 안전보건공단에 <b>위험성평가 인정</b>을 신청할 수 있습니다. 인정되면 3년 동안 유효하고, 고용노동부가 정한 일부 감독을 미뤄 줄 수 있습니다(고시 제22조·제25조·제33조). 거래처가 인증서를 꼭 요구하지 않는다면 이쪽이 먼저일 수 있습니다. 신청서는 <a class="cl" href="https://www.law.go.kr/LSW/flDownload.do?flSeq=171447363" target="_blank" rel="noopener">고시 별지 제1호서식</a>입니다.</div>
+</div></details>
+
+<details class="sec" id="s10"><summary><span style="color:#0b3a8f;font-weight:800">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</span><span class="sub">안전보건방침과 목표 · 위험성평가표 · 종사자 의견 기록 · 비상대응 훈련 기록</span></summary>
+<div class="secbody">
+<div class="formbox" id="f1"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ① · 대표가 직접 정함</span>안전보건방침과 올해 목표<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_bang" data-file="안전보건방침_목표.docx">
+<div class="fe-title">안전보건방침&nbsp;및&nbsp;목표</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">회사&nbsp;이름</span><input class="fi wl" placeholder="○○(주)" aria-label="회사이름"></p>
+<p class="fe-p"><span class="fe-lb">적용되는&nbsp;곳</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○ 공장, 창고, 납품 현장" aria-label="적용되는곳"></p>
+<p class="fe-p"><span class="fe-lb">적용되는&nbsp;사람</span><input class="fi wl" placeholder="직원 32명(외국인 직원 5명 포함), 우리 공장에서 일하는 협력업체 직원 4명" aria-label="적용되는사람"></p>
+<div class="fe-gap"></div>
+<textarea class="fta" rows="29" aria-label="방침과 목표">[안전보건방침]
+우리 회사는 금속판을 자르고 눌러 부품을 만듭니다. 손 끼임, 지게차 부딪힘, 떨어짐이 우리에게 가장 큰 위험입니다. 대표인 저는 다음을 약속합니다.
+1. 납기보다 사람이 먼저입니다. 위험하면 누구나 일을 멈출 수 있고, 멈췄다는 이유로 불이익을 주지 않습니다.
+2. 위험을 직원과 함께 찾고, 찾은 위험은 고칠 사람과 날짜를 정해 고칩니다.
+3. 안전에 쓸 돈을 해마다 따로 정하고 그 용도로만 씁니다.
+4. 산업안전보건법과 우리가 정한 규칙을 지킵니다.
+5. 우리 공장에서 일하는 협력업체 직원도 같은 기준으로 보호합니다.
+
+[20○○년 목표]
+(목표 / 작년 / 올해 / 재는 방법 / 맡은 사람)
+가. 다쳐서 하루 이상 쉰 사람 / 2명 / 0명 / 사고 기록 / ○○○ 공장장
+나. 위험성평가에서 정한 개선을 날짜 안에 끝낸 비율 / 12건 중 7건 / 모두 / 매달 1일 확인 / ○○○ 과장
+다. 아차사고 신고 / 3건 / 24건(매달 2건) / 신고함과 단체 대화방 / ○○○ 과장
+라. 외국인 직원 모국어 안전교육 / 0시간 / 매반기 정기교육 모두 / 교육 일지 / ○○○ 과장
+
+[올해 안전 예산] 총 ○,○○○만 원
+방호장치 ○○○만 원 + 지게차 통로 ○○○만 원 + 보호구 ○○○만 원 + 교육·훈련 ○○○만 원
+
+[알리는 방법]
+공장 입구와 식당에 붙이고, 베트남어·네팔어로 옮긴 것을 나란히 붙입니다.</textarea>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">대표이사 <input class="fi" placeholder="○○○" aria-label="대표이사 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○(주)에서 일하는 모든 사람" aria-label="받는 기관">&nbsp;&nbsp;앞</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>예산 칸을 비우지 마십시오. 중대재해처벌법 시행령 제4조는 목표와 방침(1호)과 함께 <b>예산을 짜고 그 용도로 쓰는 것</b>(4호)도 요구합니다. 신고가 늘었다고 혼내면 신고가 끊기므로 「아차사고 신고」는 많을수록 좋은 목표로 둡니다.<br>개인사업자는 「대표이사」를 「대표」로 바꿉니다. 외국인 직원의 모국어는 회사 사정에 맞게 바꾸십시오.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_bang')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_bang')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_bang')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_bang')">↺ 지우기</button></div><div class="fe-meta">※ 정해진 공식 서식이 없는 서류입니다. 회사 사정에 맞게 고쳐 쓰십시오. 인증기관이 정한 서식이 있으면 그 서식에 옮겨 적습니다. </div>
+</div></div>
+<div class="formbox" id="f2"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ② · 법정 의무 · 해마다 1번 이상</span>위험성평가표<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_wi" data-file="위험성평가표.docx">
+<div class="fe-title">위험성평가&nbsp;실시&nbsp;결과</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">평가&nbsp;종류&nbsp;/&nbsp;실시한&nbsp;날</span><input class="fi wl" placeholder="정기평가 / 20○○. ○. ○." aria-label="평가종류/실시한날"></p>
+<p class="fe-p"><span class="fe-lb">총괄한&nbsp;사람&nbsp;/&nbsp;담당자</span><input class="fi wl" placeholder="○○○ 공장장 / ○○○ 과장" aria-label="총괄한사람/담당자"></p>
+<p class="fe-p"><span class="fe-lb">함께&nbsp;돌아본&nbsp;근로자</span><input class="fi wl" placeholder="프레스 ○○○, 지게차 ○○○, 포장 ○○○(베트남, 통역 ○○○)" aria-label="함께돌아본근로자"></p>
+<p class="fe-p"><span class="fe-lb">근로자대표</span><input class="fi wl" placeholder="○○○ (참여 요구: 있음 / 없음)" aria-label="근로자대표"></p>
+<p class="fe-p"><span class="fe-lb">미리&nbsp;알린&nbsp;날과&nbsp;방법</span><input class="fi wl" placeholder="20○○. ○. ○. 게시판, 작업 전 회의" aria-label="미리알린날과방법"></p>
+<div class="fe-gap"></div>
+<textarea class="fta" rows="36" aria-label="평가 기준과 결과">[기준] 위험성 = 가능성(1~3) × 중대성(1~3). 3점 이하만 허용합니다.
+가능성: 1 = 거의 없음 / 2 = 가끔 / 3 = 자주
+중대성: 1 = 약 바르면 되는 정도 / 2 = 병원 치료, 며칠 쉼 / 3 = 장해나 사망
+법이 정한 방호장치가 없으면 점수와 상관없이 허용하지 않습니다.
+
+[결과]
+(작업 / 위험 / 지금 점수 / 고칠 것 / 맡은 사람·끝낼 날 / 고친 뒤 점수 / 확인)
+1. 프레스 / 금형 사이에 손이 끼임 / 2×3=6 / 광전자식 방호장치 설치, 작업 전 작동 확인 / ○○○, ○월 ○일 / 1×3=3 / ○월 ○일 확인
+2. 지게차 / 걷는 사람과 부딪힘 / 3×3=9 / 사람 다니는 길을 울타리로 나눔, 뒤로 갈 때 경보 / ○○○, ○월 ○일 / 1×3=3 / ○월 ○일 확인
+3. 높은 선반 / 사다리에서 떨어짐 / 2×3=6 / 사다리 작업을 없애고 난간 있는 이동식 작업대 사용 / ○○○, ○월 ○일 / 1×3=3 / ○월 ○일 확인
+4. 부품 세척 / 세척제 증기를 마심 / 2×2=4 / 국소배기장치 설치, 방독마스크 / ○○○, ○월 ○일 / 1×2=2 / ○월 ○일 확인
+5. 포장 / 25kg 상자를 들다 허리를 다침 / 3×2=6 / 높낮이 조절 작업대, 두 사람이 듦 / ○○○, ○월 ○일 / 1×2=2 / ○월 ○일 확인
+6. 통로 / 물기에 미끄러짐 / 2×1=2 / 허용. 바로 닦기 유지 / - / - / -
+
+[아차사고에서 가져온 것] 2번: 20○○. ○. ○. 지게차가 뒤로 가다 ○○○ 앞에서 멈춘 일
+
+[직원에게 알린 날과 방법]
+20○○. ○. ○. 작업 전 회의에서 설명하고 게시함. 베트남어·네팔어 번역문 배부. 새로 온 ○○○에게는 일 시작 전 따로 설명함.
+
+[대표가 보고받은 날] 20○○. ○. ○. (서명)</textarea>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">작성자 <input class="fi" placeholder="○○○" aria-label="작성자 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○(주) 대표이사" aria-label="받는 기관">&nbsp;&nbsp;귀하</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>칸은 시행규칙 제37조의4가 기록하라고 한 것(시기와 담당자, 참여한 근로자와 근로자대표, 찾은 위험, 결정 결과, 개선대책과 이행 결과)에 맞추었습니다. <b>3년 동안 보관</b>합니다. 점수를 낮추려고 「가능성」을 줄여 적지 말고, 실제로 고친 뒤에 다시 매기십시오.<br>외국인 직원이 하는 작업은 그 직원과 함께 돌며 통역의 이름까지 적습니다. 다친 사람이 나오면 정기평가를 기다리지 않고 그 작업을 다시 하기 전에 수시평가를 합니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_wi')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_wi')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_wi')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_wi')">↺ 지우기</button></div><div class="fe-meta">※ 정해진 공식 서식이 없는 서류입니다. 회사 사정에 맞게 고쳐 쓰십시오. 인증기관이 정한 서식이 있으면 그 서식에 옮겨 적습니다. </div>
+</div></div>
+<div class="formbox" id="f3"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ③ · 반기마다 확인</span>종사자 의견 듣기와 처리 기록<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_ui" data-file="종사자의견_처리기록.docx">
+<div class="fe-title">종사자&nbsp;의견&nbsp;청취&nbsp;및&nbsp;처리&nbsp;기록</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">모인&nbsp;날과&nbsp;곳</span><input class="fi wl" placeholder="20○○. ○. ○. 08:20~08:50, 공장 휴게실" aria-label="모인날과곳"></p>
+<p class="fe-p"><span class="fe-lb">참석한&nbsp;사람</span><input class="fi wl" placeholder="직원 18명, 협력업체 ○○산업 3명(서명부 붙임)" aria-label="참석한사람"></p>
+<p class="fe-p"><span class="fe-lb">들은&nbsp;방법</span><input class="fi wl" placeholder="회의, 신고함 쪽지, 단체 대화방, 통역을 둔 면담 2명" aria-label="들은방법"></p>
+<div class="fe-gap"></div>
+<textarea class="fta" rows="22" aria-label="의견과 처리">(번호 / 누가 / 의견 / 회사의 답 / 할 일·맡은 사람·끝낼 날 / 결과)
+
+1. 프레스 ○○○ / 방호장치가 가끔 꺼진다 / 맞는 말임. 바로 점검 / 그날 수리업체 부름 / ○○○ / 20○○. ○. ○. 끝냄
+2. 협력업체 ○○○ / 우리 직원은 지게차 길을 모른다 / 첫날 안내에 넣음 / 통로 그림 배부 / ○○○ / 20○○. ○. ○. 끝냄
+3. 포장 ○○○(베트남) / 비상구 표지가 한국어뿐 / 바꿈 / 그림 + 베트남어·네팔어 표지 6개 / ○○○ / 20○○. ○. ○. 끝냄
+4. 지게차 ○○○ / 출고 시간에 몰려 급하게 몬다 / 출고를 두 번으로 나눔 / 영업부와 시간표 조정 / ○○○ / 진행 중(○월 ○일까지)
+5. 세척 ○○○ / 마스크 필터가 모자란다 / 이미 신청함 / 매달 1일 수량 확인 / ○○○ / 20○○. ○. ○. 끝냄
+
+[받아들이지 않은 의견과 까닭]
+작업복 색 변경 / 안전과 관계가 적어 다음 구매 때 다시 봄. ○○○에게 직접 설명함(20○○. ○. ○.)
+
+[상반기 이행 점검]
+20○○. 6. ○. 5건 중 4건 끝냄, 1건 진행 중. 4번은 7월 ○일까지 끝내도록 대표가 지시함.</textarea>
+<div class="fe-h">붙임</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 참석자 서명부 넣기">&nbsp;1. 참석자 서명부</span><span>1부</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 개선 전후 사진 넣기">&nbsp;2. 개선 전후 사진</span><span>각 1장</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">작성자 <input class="fi" placeholder="○○○" aria-label="작성자 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○(주) 대표이사" aria-label="받는 기관">&nbsp;&nbsp;귀하</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>의견을 <b>듣기만 하고 답이 없는 기록</b>이 가장 많은 지적 대상입니다. 받아들이지 않은 것도 까닭을 적으십시오. 협력업체 직원도 「종사자」이므로 함께 듣습니다. 산업안전보건위원회나 도급인·수급인 협의체에서 논의했다면 그 회의록으로 갈음할 수 있습니다(중대재해처벌법 시행령 제4조 제7호 단서).<br>이름을 밝히기 꺼리는 의견은 「익명」으로 적습니다. 외국인 직원은 통역을 두고 따로 묻습니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_ui')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_ui')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_ui')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_ui')">↺ 지우기</button></div><div class="fe-meta">※ 정해진 공식 서식이 없는 서류입니다. 회사 사정에 맞게 고쳐 쓰십시오. 인증기관이 정한 서식이 있으면 그 서식에 옮겨 적습니다. </div>
+</div></div>
+<div class="formbox" id="f4"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ④ · 반기마다 · 훈련한 날 바로</span>비상대응 훈련 기록<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_hun" data-file="안전_비상대응_훈련기록.docx">
+<div class="fe-title">비상대응&nbsp;훈련&nbsp;기록</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">훈련한&nbsp;날과&nbsp;시간</span><input class="fi wl" placeholder="20○○. ○. ○. 15:00~15:35" aria-label="훈련한날과시간"></p>
+<p class="fe-p"><span class="fe-lb">가정한&nbsp;상황</span><input class="fi wl" placeholder="프레스에 직원의 손이 끼여 크게 다침" aria-label="가정한상황"></p>
+<p class="fe-p"><span class="fe-lb">참가한&nbsp;사람</span><input class="fi wl" placeholder="직원 26명, 협력업체 3명(서명부 붙임). 빠진 사람 3명은 ○월 ○일 따로 훈련" aria-label="참가한사람"></p>
+<div class="fe-gap"></div>
+<textarea class="fta" rows="27" aria-label="훈련 내용">1. 작업 중지와 위험 제거
+   15:00 옆 직원이 비상정지 단추를 누르고 「정지」라고 외침. 공장장이 전원을 끄고 다시 켜지 못하게 잠금장치를 검.
+
+2. 구호
+   15:01 119 신고(공장 주소와 정문 위치를 적은 카드를 보고 말함). 15:02 구급함 도착, 지혈 연습. 15:04 한 사람이 정문에 나가 구급차를 안내함.
+
+3. 대피와 추가 피해 막기
+   15:03 나머지 직원은 주차장으로 이동. 부서별로 인원을 셈(26명 + 3명 = 29명 모두 확인). 사고 자리는 줄을 쳐서 막음.
+
+4. 알리기
+   대표와 근로자대표에게 전화. 사망 등 중대재해라면 지체 없이 관할 지방고용노동관서에 보고한다는 것과 전화번호를 확인함.
+
+5. 잘 안 된 것
+   가. 새로 온 직원 2명이 비상정지 단추의 위치를 몰랐음.
+   나. 119에 말할 문장을 외국인 직원이 읽기 어려워했음.
+
+6. 고칠 것 / 맡은 사람 / 끝낼 날 / 확인
+   가. 첫날 교육에서 비상정지 단추를 직접 눌러 보게 함 / ○○○ / 20○○. ○. ○. / 확인함
+   나. 신고 카드를 한국어 발음과 모국어로 함께 적어 기계마다 붙임 / ○○○ / 20○○. ○. ○. / 확인함</textarea>
+<div class="fe-h">붙임</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 참가자 서명부 넣기">&nbsp;1. 참가자 서명부</span><span>1부</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 훈련 사진 넣기">&nbsp;2. 훈련 사진</span><span>3장</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">작성자 <input class="fi" placeholder="○○○" aria-label="작성자 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○(주) 대표이사" aria-label="받는 기관">&nbsp;&nbsp;귀하</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>1~3번은 중대재해처벌법 시행령 제4조 제8호가 매뉴얼에 넣으라고 한 세 가지(대응조치, 구호조치, 추가 피해 방지)입니다. <b>실제로 걸린 시간</b>을 적으십시오. 훈련하지 않고 기록만 만들면 사고가 났을 때 바로 드러납니다.<br>화학물질을 쓰는 회사는 유출, 건설 현장은 떨어짐과 무너짐으로 상황을 바꿉니다. 외국인 직원에게는 맡은 역할을 모국어로 미리 알려 줍니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_hun')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_hun')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_hun')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_hun')">↺ 지우기</button></div><div class="fe-meta">※ 정해진 공식 서식이 없는 서류입니다. 회사 사정에 맞게 고쳐 쓰십시오. 인증기관이 정한 서식이 있으면 그 서식에 옮겨 적습니다. </div>
+</div></div>
+</div></details>
+
+<details class="sec" id="s11"><summary>고충은 덜어드리고, 끝까지 곁에서 돕겠습니다<span class="sub">이런 분께 이런 서류를 작성해 드립니다</span></summary>
+<div class="secbody">
+<div class="hire">
+<p>사고가 날까 두려운 마음과 서류에 치이는 현실 사이에서 힘들어하시는 대표가 많습니다. 공장에서 하는 일을 들려주시면 아홉 칸 가운데 무엇이 비었는지 함께 살피고, 급한 것부터 순서를 정하겠습니다. 인증이 꼭 필요하지 않다면 그렇게 말씀드리겠습니다. 절차를 마치실 때까지 성심껏 돕겠습니다.</p>
+<p style="margin-top:12px"><b>· 이렇게 도와드립니다</b><br>① 안전보건방침, 위험성평가 실시규정, 의견 처리 기록 같은 회사 문서 작성 지원(행정사), ② 인허가와 신고 서류 작성·제출 대행(행정사), ③ 과태료나 영업정지 등 행정처분을 받았을 때 의견제출서와 불복 서류 작성·제출 대행(행정사), ④ 협력업체와의 계약 분쟁에서 내용증명과 소장 작성 지원(본인소송, 법무사)을 합니다. <b>심사와 인증 결정은 인증기관이 하고, 기계와 설비의 안전 진단은 그 일을 맡은 기관이 합니다.</b></p>
+</div>
+</div></details>
+
+<details class="sec" id="s13"><summary>💰 비용 — 계산 과정 그대로<span class="sub">인증 비용보다 고치는 비용을 먼저</span></summary>
+<div class="secbody">
+<div class="cost">
+<span class="ct">💰 드는 돈 더하는 법(계산 과정)</span>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>항목</th><th>계산</th><th>금액</th></tr>
+<tr><td data-l="항목"><b>① 위험을 고치는 돈</b></td><td data-l="계산">평가표에서 허용되지 않는 것마다 (물건값 + 설치비)를 더함</td><td data-l="금액">업체 견적서. 중대재해처벌법의 안전 예산에 넣을 돈</td></tr>
+<tr><td data-l="항목"><b>② 교육과 훈련</b></td><td data-l="계산">강사·통역비 + 자료 번역비 + 훈련 물품</td><td data-l="금액">교육기관 견적</td></tr>
+<tr><td data-l="항목"><b>③ 첫해 심사</b></td><td data-l="계산">신청비 + 1단계 심사비 + 2단계 심사비 + 인증서 발급비</td><td data-l="금액">인증기관 견적서</td></tr>
+<tr><td data-l="항목"><b>④ 2·3년째</b></td><td data-l="계산">사후심사비 × 2회</td><td data-l="금액">같은 견적서</td></tr>
+<tr><td data-l="항목"><b>⑤ 개정판이 나왔을 때</b></td><td data-l="계산">전환심사로 더해지는 비용</td><td data-l="금액">발행 전이라 정해지지 않음. 계약서에 셈하는 법을 적어 둠</td></tr>
+<tr><td data-l="항목"><b>3년 합계</b></td><td data-l="계산">인증에 드는 돈 = ③ + ④ + (있으면) ⑤</td><td data-l="금액">①과 ②는 인증을 받지 않아도 필요한 돈</td></tr>
+</table></div>
+<span style="font-size:13px;color:var(--muted)">ISO 심사비에는 법으로 정한 요금표가 없어 금액을 적지 않았습니다. KOSHA-MS의 심사 비용은 공단에 확인하십시오. 돈이 모자라면 ①부터 쓰십시오.</span>
+</div>
+</div></details>
+
+<div class="cb-box" id="cbBox">
+<style>
+.cb-box{margin:20px auto;max-width:660px;background:#fbf6ec;border:1px solid #e3cfa8;border-radius:14px;padding:16px 16px 14px;box-sizing:border-box}
+.cb-box .cb-t{font-weight:800;font-size:16.5px;color:#5a3b1c;text-align:center;margin:0 0 10px}
+.cb-box .cb-l{display:block;font-size:13px;font-weight:700;color:#7a5230;margin:8px 0 4px}
+.cb-box .cb-l small{font-weight:400;color:#8a7a62}
+.cb-box textarea{width:100%;box-sizing:border-box;border:1px solid #d9c7a3;border-radius:10px;padding:9px 12px;font:14px/1.6 'Pretendard',-apple-system,'Malgun Gothic',sans-serif;color:#2a2118;background:#fff;resize:vertical}
+.cb-box #cbAuto{min-height:120px;background:#fffdf8}
+.cb-box #cbMsg{min-height:70px}
+.cb-box textarea:focus{outline:2px solid #c8862d;outline-offset:1px}
+.cb-box .cb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.cb-box .cb-row a{display:flex;align-items:center;justify-content:center;gap:6px;flex:1 1 150px;text-align:center;border-radius:999px;padding:12px 14px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.cb-box .cb-k{background:#FEE500;color:#3c1e1e}.cb-box .cb-p{background:#c8862d;color:#fff}.cb-box .cb-m{background:#3d5a80;color:#fff}
+.cb-box .cb-n{font-size:12px;color:#8a7a62;text-align:center;margin:8px 0 0;line-height:1.5}
+.cb-box .cb-row a{white-space:nowrap}
+@media(max-width:520px){.cb-box .cb-row a{flex-basis:100%;padding:11px 14px}.cb-box textarea{font-size:16px}}
+.cb-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,460px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media print{.cb-box{display:none}}
+</style>
+<div class="cb-t">💬 이 내용으로 상담하기</div>
+<label class="cb-l" for="cbAuto">① 보고 계신 내용 <small>(자동으로 옮겨집니다 · 고쳐 쓰셔도 됩니다)</small></label>
+<textarea id="cbAuto"></textarea>
+<label class="cb-l" for="cbMsg">② 덧붙일 말씀 <small>(내 상황·궁금한 점)</small></label>
+<textarea id="cbMsg" placeholder="예) 제 경우에도 해당하는지, 언제까지 해야 하는지 궁금합니다."></textarea>
+<div class="cb-row">
+<a class="cb-k" id="cbKakao" href="https://pf.kakao.com/_znJqX/chat" target="_blank" rel="noopener">💬 카카오톡으로 보내기</a>
+<a class="cb-m" id="cbMail" href="mailto:rokfbi01@gmail.com">✉️ 이메일로 보내기</a>
+<a class="cb-p" href="tel:01037480825">📞 전화 010-3748-0825</a>
+</div>
+<p class="cb-n">카카오톡은 대화창이 열리면 <b>붙여넣기</b>만 하시면 됩니다 (PC: Ctrl+V · 휴대폰: 입력칸을 길게 눌러 붙여넣기).</p>
+<script>
+(function(){
+  var box=document.getElementById('cbBox'); if(!box) return;
+  var au=document.getElementById('cbAuto'), ta=document.getElementById('cbMsg'), dirty=false, last='';
+  if(box.getAttribute('data-msg') && !ta.value) ta.value=box.getAttribute('data-msg');
+  function clean(el){ if(!el) return ''; var c=el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.bub,script,style,button,.cb-box,.tt'),function(x){x.parentNode.removeChild(x);});
+    [].forEach.call(c.querySelectorAll('br'),function(x){x.parentNode.replaceChild(document.createTextNode(' '),x);});
+    return (c.textContent||'').replace(/\s+/g,' ').trim(); }
+  function title(){ return clean(document.querySelector('h1'))||document.title; }
+  function generic(){
+    var s=clean(document.querySelector('.tldr')||document.querySelector('.lead')||document.querySelector('main p'));
+    s=s.replace(/^⭐?\s*30초 결론부터\s*/,'');
+    var parts=s.split(/(?<=[.?!])\s+/), sum='';
+    for(var i=0;i<parts.length && sum.length<170;i++){ sum+=(sum?' ':'')+parts[i]; }
+    if(sum.length>240) sum=sum.slice(0,238)+'…';
+    return '보신 페이지: '+title()+(sum?'\n요약: '+sum:'');
+  }
+  function build(){
+    var body=''; try{ body=(typeof window.cbSummary==='function')?window.cbSummary():generic(); }catch(e){ body=generic(); }
+    return '[홈페이지 상담 문의]\n'+body;
+  }
+  function refresh(){ if(dirty) return; var v=build(); if(v!==last){ au.value=v; last=v; } }
+  au.addEventListener('input',function(){ dirty=true; });
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(refresh,350); }
+  document.addEventListener('change',function(e){ if(!box.contains(e.target)) later(); });
+  document.addEventListener('click',function(e){ if(!box.contains(e.target)) later(); });
+  window.addEventListener('hashchange',later);
+  refresh(); setTimeout(refresh,1500);
+  function full(){ refresh(); var m=ta.value.trim(); return au.value+(m?'\n\n덧붙일 말씀: '+m:''); }
+  function toast(m){ var t=document.createElement('div'); t.className='cb-toast'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },6500); }
+  function copy(text){
+    var ok=false;
+    try{ var x=document.createElement('textarea'); x.value=text; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); ok=document.execCommand('copy'); document.body.removeChild(x); }catch(e){}
+    if(!ok && navigator.clipboard && window.isSecureContext){ ok=true; navigator.clipboard.writeText(text).catch(function(){}); }
+    return ok;
+  }
+  document.getElementById('cbKakao').addEventListener('click',function(){
+    var ok=copy(full());
+    toast(ok?'상담 내용을 복사했습니다. 카카오톡 대화창에 붙여넣기 하시면 됩니다.':'카카오톡 창이 열리면 위 상담 내용을 복사해 붙여넣어 주세요.');
+  });
+  document.getElementById('cbMail').addEventListener('click',function(){
+    this.href='mailto:rokfbi01@gmail.com?subject='+encodeURIComponent('[홈페이지] '+title()+' 상담 문의')+'&body='+encodeURIComponent(full());
+  });
+})();
+</script>
+</div>
+
+
+
+<div class="src">
+근거 — 산업안전보건법 제4조·제36조·제37조·제52조·제54조·제64조·제175조, 같은 법 시행령 제4조, 같은 법 시행규칙 제37조·제37조의2·제37조의3·제37조의4·제73조·제80조·별표 4 · 사업장 위험성평가에 관한 지침(고용노동부고시 제2026-73호) 제2조·제3조·제5조·제9조부터 제12조까지·제14조부터 제16조까지·제19조·제21조·제22조·제25조·제31조·제33조 · 중대재해 처벌 등에 관한 법률 제3조·제6조, 같은 법 시행령 제4조 · 민법 제161조 · 고용노동부 보도자료(위험성평가 고시 개정) · 한국인정평가원 2026. 11. 9. 알림 · 대법원 2026. 10. 20. 선고 2026도7102 판결 · 대법원 2026. 1. 29. 선고 2025도15060 판결(원심 대전지방법원 2025. 8. 27. 선고 2025노860 판결) · 대법원 2023. 12. 28. 선고 2023도12316 판결(원심 부산고등법원 창원재판부 2023. 8. 23. 선고 2023노167 판결) · 창원지방법원 2025. 6. 13. 선고 2024노2513 판결<br>
+※ 가상사례의 인명·날짜·금액은 설명을 위한 것입니다. 법령·대법원규칙·판례는 국가법령정보센터(법제처) 원문과 대조했습니다(작성일 2026. 12. 27.). 본 자료는 일반적인 법률정보로, 개별 사건의 법률자문이 아니며 결과를 보장하지 않습니다.
+</div>
+<style>
+/* ── 양식 작성기(Form Engine) 2026-12-06 — 공식 양식 모양 그대로 화면에서 빈칸 채우기 → Word(.docx)·인쇄 ── */
+.fe{background:#fff;border:1px solid #cdc3b1;border-radius:4px;padding:30px 30px 24px;margin:12px auto;max-width:660px;font-family:'Batang','바탕','Nanum Myeongjo','Noto Serif KR',serif;font-size:14.5px;line-height:1.95;color:#111;box-shadow:0 1px 5px rgba(60,40,10,.08);word-break:keep-all;overflow-wrap:anywhere;}
+.fe::after{content:"";display:block;clear:both;}
+.fe-stamp{float:right;border:1px solid #333;padding:3px 10px;font-size:12.5px;line-height:1.55;margin:0 0 8px 12px;text-align:center;white-space:nowrap;}
+.fe-title{text-align:center;font-size:21px;font-weight:700;letter-spacing:.1em;margin:2px 0 0;}
+.fe-sub{text-align:center;font-size:14px;margin:0 0 6px;}
+.fe-h{clear:both;text-align:center;font-weight:700;letter-spacing:.45em;margin:18px 0 6px;}
+.fe-p{margin:1px 0;}
+.fe-gap{height:.8em;}
+.fe-ind{padding-left:6.8em;}
+.fe-ind2{padding-left:1.6em;}
+.fe-lb{display:inline-block;min-width:6.8em;font-weight:700;}
+.fe-att{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:1px 0;}
+.fe-att>span:last-child{white-space:nowrap;}
+.fe .fx{width:15px;height:15px;margin:0 6px 0 0;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-off{color:#b3a993;text-decoration:line-through;}
+.fe select.fi{width:auto;padding:0 2px;}
+.fe-date{text-align:center;margin:18px 0 8px;}
+.fe-sign{text-align:right;margin:6px 0;}
+.fe-court{text-align:right;font-weight:700;margin:14px 0 8px;}
+.fe-note{border:1px solid #555;padding:8px 13px;font-size:13px;line-height:1.75;margin-top:14px;}
+.fe-pb{clear:both;border:0;border-top:2px dashed #b9ab92;margin:26px -30px 18px;height:0;position:relative;}
+.fe-pb::after{content:"여기서 다음 장(별지)으로 넘어갑니다";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:#fff;padding:0 8px;font-family:'Pretendard',sans-serif;font-size:11.5px;color:#8a7a5c;white-space:nowrap;}
+.fe .fi{font:inherit;line-height:1.5;border:0;border-bottom:1.5px solid #b08d57;background:#fff6df;color:#0b3d91;padding:0 4px;margin:0 1px;width:7.5em;max-width:100%;border-radius:3px 3px 0 0;box-sizing:border-box;vertical-align:baseline;}
+.fe .fi.w2{width:2.7em;}.fe .fi.w3{width:3.8em;}.fe .fi.w5{width:5.6em;}.fe .fi.w10{width:10.5em;}.fe .fi.w14{width:14.5em;}.fe .fi.wl{width:calc(100% - 7em);min-width:9em;}
+.fe .fi:focus{outline:2px solid #1d5aa6;outline-offset:1px;background:#fff;}
+.fe .fi::placeholder{color:#a8977a;opacity:1;}
+.fe .fta{display:block;width:100%;box-sizing:border-box;font:inherit;line-height:1.85;border:1px dashed #b08d57;border-radius:4px;background:#fffcf3;color:#0b3d91;padding:8px 10px;min-height:10em;resize:vertical;}
+.fe .fta:focus{outline:2px solid #1d5aa6;background:#fff;}
+.fe-meta{font-family:'Pretendard',sans-serif;font-size:12px;color:#7a6c55;line-height:1.6;margin:6px auto 0;max-width:660px;}
+.fe-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px auto 4px;max-width:660px;}
+.fe-tools button,.fe-tools a{font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:700;color:#7a5a1c;background:#fff;border:1px solid #b08d57;border-radius:8px;padding:8px 13px;cursor:pointer;text-decoration:none;line-height:1.4;}
+.fe-tools button:hover,.fe-tools a:hover{background:#b08d57;color:#fff;}
+.fe-tools .fe-main{background:#1d5aa6;border-color:#1d5aa6;color:#fff;}
+.fe-tools .fe-main:hover{background:#164a8c;}
+.fe-tbw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0;}
+.fe-tb{width:100%;min-width:480px;border-collapse:collapse;font-size:13.5px;line-height:1.6;table-layout:fixed;}
+.fe-tb th,.fe-tb td{border:1px solid #333;padding:4px 6px;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere;}
+.fe-tb th{background:#f3efe6;font-weight:700;text-align:center;}
+.fe-tb .fi{width:100%;margin:0;}
+.fe-tb .fi.w5{width:5.6em;}
+.fe .fck{width:15px;height:15px;margin:0 2px 0 4px;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-sm{font-size:12.5px;line-height:1.7;}
+.fe-help{font-family:'Pretendard',sans-serif;font-size:13px;color:#4a3f2e;background:#f3f7fd;border-left:4px solid #1d5aa6;border-radius:0 8px 8px 0;padding:9px 13px;margin:10px auto;max-width:660px;line-height:1.75;}
+@media (max-width:520px){
+  .fe{padding:20px 13px 16px;font-size:13.5px;line-height:1.9;}
+  .fe-title{font-size:18px;}
+  .fe-ind{padding-left:1.4em;}
+  .fe-lb{min-width:0;margin-right:.3em;}
+  .fe-pb{margin:22px -13px 16px;}
+  .fe-stamp{font-size:11.5px;padding:2px 7px;}
+  .fe .fi.wl{width:100%;}
+  .fe-tb{min-width:0;font-size:12.5px;}
+  .fe-tb th,.fe-tb td{padding:3px 4px;}
+  .fe-tb .fi.w5{width:100%;}
+}
+@media print{
+  .fe .fx,.fe-off{display:none !important;}
+  .fe-tools,.fe-help,.fe-meta{display:none !important;}
+  .fe{box-shadow:none;border:0;padding:0;}
+  .fe .fi,.fe .fta{border:0;background:none;color:#000;}
+}
+</style>
+<script>
+/* 양식 작성기 — 입력한 내용은 저장·전송하지 않고, 이 브라우저 안에서만 파일로 만듭니다. */
+(function(){
+  if(window.FE) return;
+  var W_TXT=9638, LB=1900; /* A4(11906) − 좌우 여백 20mm(1134×2), 단위 twip */
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function blank(el){var n=Math.max(3,Math.round((el.offsetWidth||80)/14));return new Array(n+1).join('　').slice(0,Math.min(n,10));}
+  function val(el){var v=(el.value||'').replace(/\s+$/,'');return v?v:blank(el);}
+  /* 화면의 한 줄(블록)을 [{t:글자,b:굵게,br:줄바꿈}] 조각으로 */
+  function segs(node,bold,out){
+    out=out||[];
+    node.childNodes.forEach(function(c){
+      if(c.nodeType===3){var t=c.nodeValue.replace(/[\t\r\n ]+/g,' ');if(t)out.push({t:t,b:bold});}
+      else if(c.nodeType===1){
+        var tg=c.tagName;
+        if(tg==='INPUT'){if(c.classList.contains('fck')){out.push({t:c.checked?'■':'□',b:bold});return;}if(c.type==='checkbox'||c.type==='radio')return;out.push({t:val(c),b:bold,f:!!c.value});}
+        else if(tg==='SELECT'){var o=c.options[c.selectedIndex];out.push({t:o?o.text:'',b:bold});}
+        else if(c.classList&&c.classList.contains('fe-lb')){out.push({t:c.textContent.replace(/\s+/g,' ').trim(),b:true,tab:1});}
+        else if(c.classList&&c.classList.contains('fe-no')){out.push({t:c.getAttribute('data-n')||c.textContent,b:bold});}
+        else if(tg==='BR'){out.push({br:1});}
+        else if(tg==='B'||tg==='STRONG'){segs(c,true,out);}
+        else if(tg==='TEXTAREA'){}
+        else segs(c,bold,out);
+      }
+    });
+    return out;
+  }
+  function trimSegs(a){
+    while(a.length&&a[0].t!==undefined&&!a[0].t.trim()){a.shift();}
+    if(a.length&&a[0].t!==undefined)a[0].t=a[0].t.replace(/^ +/,'');
+    var l=a.length-1; if(l>=0&&a[l].t!==undefined)a[l].t=a[l].t.replace(/ +$/,'');
+    return a;
+  }
+  /* ── 블록 목록(데이터) 만들기: 화면 모양과 출력 모양을 같은 자료에서 ── */
+  function blocks(fe){
+    var B=[],no=0;
+    Array.prototype.forEach.call(fe.children,function(el){
+      var c=el.classList;
+      if(c.contains('fe-h'))no=0;
+      var ck=el.querySelector('input.fx');
+      if(ck&&!ck.checked)return;
+      var nn=el.querySelector('.fe-no');
+      if(nn){no++;nn.setAttribute('data-n',no+'.');}
+      if(c.contains('fe-pb')){B.push({k:'pb'});return;}
+      var tb=el.tagName==='TABLE'?el:(c.contains('fe-tbw')?el.querySelector('table'):null);
+      if(tb){var cw=(tb.getAttribute('data-cols')||'').split(',').map(Number).filter(function(n){return n>0;});var R=[];
+        var cr=[];Array.prototype.forEach.call(tb.rows,function(tr){var row=[],col=0;function fill(){while(cr[col]&&cr[col].left>0){var q=cr[col];row.push({s:[],h:q.h,cs:q.cs,vm:2});q.left--;col+=q.cs;}}Array.prototype.forEach.call(tr.cells,function(td){fill();var cs=td.colSpan||1,rs=td.rowSpan||1,h=td.tagName==='TH';row.push({s:trimSegs(segs(td,h)),h:h,cs:cs,vm:rs>1?1:0});if(rs>1)cr[col]={left:rs-1,cs:cs,h:h};col+=cs;});fill();R.push(row);});
+        var n=0;if(R.length)R[0].forEach(function(x){n+=x.cs;});if(cw.length!==n){cw=[];for(var i=0;i<n;i++)cw.push(1);}
+        B.push({k:'tbl',cw:cw,R:R});return;}
+      if(el.tagName==='TEXTAREA'){(el.value||'').split('\n').forEach(function(line){B.push({k:'p',s:[{t:line}],pre:1});});return;}
+      if(c.contains('fe-gap')){B.push({k:'p',s:[]});return;}
+      if(c.contains('fe-att')){var sp=el.children;B.push({k:'att',s:trimSegs(segs(sp[0],false)),r:trimSegs(segs(sp[1],false))});return;}
+      if(c.contains('fe-note')){var lines=[[]];segs(el,false).forEach(function(x){if(x.br)lines.push([]);else lines[lines.length-1].push(x);});B.push({k:'note',L:lines.map(trimSegs).filter(function(l){return l.length;})});return;}
+      var k='p';
+      ['stamp','title','sub','h','date','sign','court'].forEach(function(n){if(c.contains('fe-'+n))k=n;});
+      B.push({k:k,s:trimSegs(segs(el,false)),ind:c.contains('fe-ind')?1:(c.contains('fe-ind2')?2:0)});
+    });
+    return B;
+  }
+  /* ── Word(.docx) 만들기 ── */
+  function run(x,o){
+    if(x.br)return '<w:r><w:br/></w:r>';
+    if(x.tab){return run({t:x.t,b:x.b},o)+'<w:r><w:tab/></w:r>';}
+    var rp='';if(x.b||o.b)rp+='<w:b/>';if(o.sz)rp+='<w:sz w:val="'+o.sz+'"/><w:szCs w:val="'+o.sz+'"/>';if(o.sp)rp+='<w:spacing w:val="'+o.sp+'"/>';
+    return '<w:r>'+(rp?'<w:rPr>'+rp+'</w:rPr>':'')+'<w:t xml:space="preserve">'+esc(x.t)+'</w:t></w:r>';
+  }
+  function para(s,o){
+    o=o||{};var pp='';
+    var lt=s.some(function(x){return x.tab;});
+    if(o.tab)pp+='<w:tabs><w:tab w:val="right" w:pos="'+(o.tabPos||W_TXT)+'"/></w:tabs>';
+    else if(lt)pp+='<w:tabs><w:tab w:val="left" w:pos="'+LB+'"/></w:tabs>';
+    if(o.bdr)pp+='<w:pBdr><w:top w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:left w:val="single" w:sz="6" w:space="4" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:right w:val="single" w:sz="6" w:space="4" w:color="000000"/></w:pBdr>';
+    pp+='<w:spacing w:before="'+(o.before||0)+'" w:after="'+(o.after||0)+'"/>';
+    if(o.indL||o.indR)pp+='<w:ind w:left="'+(o.indL||0)+'" w:right="'+(o.indR||0)+'"/>';
+    if(o.jc)pp+='<w:jc w:val="'+o.jc+'"/>';
+    if(o.keep)pp+='<w:keepNext/>';
+    var r=s.map(function(x){return run(x,o);}).join('');
+    if(o.tail)r+='<w:r><w:tab/></w:r>'+o.tail.map(function(x){return run(x,o);}).join('');
+    return '<w:p><w:pPr>'+pp+'</w:pPr>'+r+'</w:p>';
+  }
+  function docXml(B){
+    var b=[];
+    B.forEach(function(x){
+      switch(x.k){
+        case 'pb':b.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');break;
+        case 'tbl':(function(){var tot=x.cw.reduce(function(a,v){return a+v;},0);var gw=x.cw.map(function(v){return Math.round(W_TXT*v/tot);});
+          var t='<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:color="000000"/></w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+gw.map(function(v){return '<w:gridCol w:w="'+v+'"/>';}).join('')+'</w:tblGrid>';
+          x.R.forEach(function(row){t+='<w:tr>';var ci=0;row.forEach(function(cell){var w=0;for(var k=0;k<cell.cs;k++)w+=gw[ci+k]||0;ci+=cell.cs;
+            t+='<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(cell.cs>1?'<w:gridSpan w:val="'+cell.cs+'"/>':'')+(cell.vm===1?'<w:vMerge w:val="restart"/>':cell.vm===2?'<w:vMerge/>':'')+(cell.h?'<w:shd w:val="clear" w:color="auto" w:fill="F3EFE6"/>':'')+'<w:vAlign w:val="center"/></w:tcPr>'+para(cell.s,{sz:19,jc:cell.h?'center':null,b:cell.h?1:0,before:20,after:20})+'</w:tc>';});t+='</w:tr>';});
+          b.push(t+'</w:tbl>');b.push(para([],{after:40}));})();break;
+        case 'stamp':b.push(para(x.s,{jc:'center',indL:W_TXT-2600,bdr:1,sz:20,after:60}));break;
+        case 'title':b.push(para(x.s,{jc:'center',b:1,sz:32,sp:30,before:120,after:40}));break;
+        case 'sub':b.push(para(x.s,{jc:'center',sz:22,after:160}));break;
+        case 'h':b.push(para(x.s,{jc:'center',b:1,sz:24,before:240,after:100,keep:1}));break;
+        case 'date':b.push(para(x.s,{jc:'center',before:280,after:120}));break;
+        case 'sign':b.push(para(x.s,{jc:'right',indR:200,after:40}));break;
+        case 'court':b.push(para(x.s,{jc:'right',b:1,sz:24,before:200,after:160}));break;
+        case 'att':b.push(para(x.s,{tab:1,tail:x.r}));break;
+        case 'note':
+          b.push('<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/></w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="'+W_TXT+'"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="'+W_TXT+'" w:type="dxa"/></w:tcPr>'+x.L.map(function(l){return para(l,{sz:20});}).join('')+'</w:tc></w:tr></w:tbl>');
+          b.push(para([],{}));break;
+        default:b.push(para(x.s,{indL:x.ind===1?LB:(x.ind===2?320:0)}));
+      }
+    });
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+b.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  }
+  var STY='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="바탕" w:eastAsia="바탕" w:hAnsi="바탕" w:cs="바탕"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="312" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="a"><w:name w:val="Normal"/></w:style></w:styles>';
+  var CT='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  var RELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  var DRELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  /* 압축하지 않는(store) zip — 외부 라이브러리 없이 */
+  var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+  function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+  function u8(s){return new TextEncoder().encode(s);}
+  function zip(files){
+    var parts=[],central=[],off=0;
+    function h16(v){return [v&255,(v>>>8)&255];}function h32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+    files.forEach(function(f){
+      var name=u8(f[0]),data=u8(f[1]),crc=crc32(data);
+      var loc=[].concat(h32(0x04034b50),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0));
+      parts.push(new Uint8Array(loc),name,data);
+      central.push([].concat(h32(0x02014b50),h16(20),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0),h16(0),h16(0),h16(0),h32(0),h32(off)),name);
+      off+=loc.length+name.length+data.length;
+    });
+    var cdSize=0,cd=[];central.forEach(function(x){var a=Array.isArray(x)?new Uint8Array(x):x;cd.push(a);cdSize+=a.length;});
+    var end=new Uint8Array([].concat(h32(0x06054b50),h16(0),h16(0),h16(files.length),h16(files.length),h32(cdSize),h32(off),h16(0)));
+    return new Blob(parts.concat(cd,[end]),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  }
+  function fe(id){return document.getElementById(id);}
+  function toast(m){if(window._toast){_toast(m);return;}alert(m);}
+  function save(blob,fn){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+  /* ── 인쇄용 A4 문서 ── */
+  function printHtml(B,title){
+    function s2h(s){return s.map(function(x){return x.br?'<br>':(x.tab?'<b class="lb">'+esc(x.t)+'</b>':(x.b?'<b>'+esc(x.t)+'</b>':esc(x.t)));}).join('');}
+    var h=B.map(function(x){
+      switch(x.k){
+        case 'pb':return '<div class="pb"></div>';
+        case 'tbl':var tot=x.cw.reduce(function(a,v){return a+v;},0);return '<table class="tb"><colgroup>'+x.cw.map(function(v){return '<col style="width:'+(100*v/tot).toFixed(2)+'%">';}).join('')+'</colgroup>'+x.R.map(function(r){return '<tr>'+r.map(function(c){var tg=c.h?'th':'td';return '<'+tg+(c.cs>1?' colspan="'+c.cs+'"':'')+'>'+(s2h(c.s)||'&nbsp;')+'</'+tg+'>';}).join('')+'</tr>';}).join('')+'</table>';
+        case 'att':return '<div class="att"><span>'+s2h(x.s)+'</span><span>'+s2h(x.r)+'</span></div>';
+        case 'note':return '<div class="note">'+x.L.map(s2h).join('<br>')+'</div>';
+        default:return '<div class="'+x.k+(x.ind?' ind'+x.ind:'')+(x.pre?' pre':'')+'">'+(s2h(x.s)||'&nbsp;')+'</div>';
+      }
+    }).join('');
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4;margin:20mm;}body{margin:0;font-family:"Batang","바탕","Nanum Myeongjo",serif;font-size:11pt;line-height:1.6;color:#000;word-break:keep-all;}.stamp{float:right;border:1px solid #000;padding:2pt 8pt;font-size:10pt;}.title{text-align:center;font-size:16pt;font-weight:700;letter-spacing:1.5pt;margin-top:6pt;}.sub{text-align:center;margin-bottom:8pt;}.h{clear:both;text-align:center;font-weight:700;font-size:12pt;margin:12pt 0 5pt;page-break-after:avoid;}.ind1{padding-left:33.5mm;}.lb{display:inline-block;min-width:33.5mm;}.ind2{padding-left:5.6mm;}.pre{white-space:pre-wrap;}.att{display:flex;justify-content:space-between;gap:10pt;}.date{text-align:center;margin:14pt 0 6pt;}.sign{text-align:right;margin-right:4mm;}.court{text-align:right;font-weight:700;font-size:12pt;margin:10pt 0 8pt;}.note{border:1px solid #000;padding:5pt 8pt;font-size:10pt;margin-top:10pt;}.pb{page-break-after:always;height:0;}.tb{width:100%;border-collapse:collapse;table-layout:fixed;margin:4pt 0 6pt;}.tb th,.tb td{border:1px solid #000;padding:2pt 4pt;font-size:9.5pt;line-height:1.45;vertical-align:middle;}.tb th{background:#eee;}</style></head><body>'+h+'</body></html>';
+  }
+  function renum(f){var no=0;Array.prototype.forEach.call(f.children,function(el){if(el.classList.contains('fe-h'))no=0;var ck=el.querySelector('input.fx');var nn=el.querySelector('.fe-no');if(!nn)return;if(ck&&!ck.checked){el.classList.add('fe-off');nn.textContent='–';return;}el.classList.remove('fe-off');no++;nn.textContent=no+'.';});}
+  document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('fx')){var f=t.closest('.fe');if(f)renum(f);}});
+  document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.fe').forEach(renum);});
+  window.FE={
+    docx:function(id){var f=fe(id);if(!f)return;var B=blocks(f);var blob=zip([['[Content_Types].xml',CT],['_rels/.rels',RELS],['word/document.xml',docXml(B)],['word/_rels/document.xml.rels',DRELS],['word/styles.xml',STY]]);save(blob,f.getAttribute('data-file')||'서류.docx');toast('Word 파일을 내려받았습니다 — 한글·워드에서 열어 확인하세요');},
+    print:function(id){var f=fe(id);if(!f)return;var doc=printHtml(blocks(f),f.getAttribute('data-file')||'서류');var w=window.open('','_blank');if(w){w.document.open();w.document.write(doc);w.document.close();w.focus();setTimeout(function(){w.print();},350);return;}var fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);fr.contentDocument.open();fr.contentDocument.write(doc);fr.contentDocument.close();setTimeout(function(){fr.contentWindow.focus();fr.contentWindow.print();setTimeout(function(){fr.remove();},2000);},350);},
+    text:function(id){var f=fe(id);if(!f)return '';return blocks(f).map(function(x){if(x.k==='pb')return '\n──────── (다음 장) ────────\n';if(x.k==='tbl')return x.R.map(function(r){return r.map(function(c){return c.s.map(function(y){return y.br?' ':y.t;}).join('');}).join(' | ');}).join('\n');if(x.k==='att')return x.s.map(function(y){return y.t;}).join('')+'    '+x.r.map(function(y){return y.t;}).join('');if(x.k==='note')return x.L.map(function(l){return l.map(function(y){return y.t;}).join('');}).join('\n');var t=(x.s||[]).map(function(y){return y.br?'\n':(y.tab?y.t+'  ':y.t);}).join('');if(x.k==='title'||x.k==='sub'||x.k==='h'||x.k==='date')t='          '+t;return t;}).join('\n');},
+    copy:function(id){var t=FE.text(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('서류 내용을 복사했습니다');},function(){toast('복사하지 못했습니다');});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('서류 내용을 복사했습니다');}catch(e){}a.remove();}},
+    reset:function(id){var f=fe(id);if(!f)return;if(!confirm('이 서류에 적은 내용을 모두 지울까요?'))return;f.querySelectorAll('input.fi').forEach(function(i){i.value='';});f.querySelectorAll('textarea.fta').forEach(function(t){t.value=t.defaultValue;});}
+  };
+})();
+</script>
+<script>
+(function(){
+  var terms=document.querySelectorAll('.term');
+  terms.forEach(function(t){
+    t.setAttribute('tabindex','0');
+    t.addEventListener('click',function(e){e.stopPropagation();var w=t.classList.contains('on');terms.forEach(function(x){x.classList.remove('on');});if(!w)t.classList.add('on');});
+  });
+  document.addEventListener('click',function(){terms.forEach(function(x){x.classList.remove('on');});});
+})();
+
+(function(){
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var el=document.querySelector(a.getAttribute('href'));
+      if(el&&el.tagName==='DETAILS')el.open=true;
+    });
+  });
+  var btn=document.getElementById('allBtn');
+  if(!btn)return;
+  function toggleAll(){
+    var opening=btn.textContent.indexOf('펼치기')>-1;
+    document.querySelectorAll('details.sec').forEach(function(d){d.open=opening;});
+    document.querySelectorAll('.formbox').forEach(function(fb){
+      fb.classList.toggle('open',opening);
+      var body=fb.querySelector('.fold-body');
+      if(body)body.style.display=opening?'block':'none';
+    });
+    btn.textContent=opening?'전체 접기':'전체 펼치기';
+  }
+  btn.addEventListener('click',toggleAll);
+  btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAll();}});
+})();
+(function(){
+  /* 인쇄할 때 접힌 섹션도 함께 나오도록 — 인쇄 전 모두 펼치고, 인쇄 후 원래대로 */
+  var secs=document.querySelectorAll('details.sec');
+  var btn=document.getElementById('allBtn');
+  var saved=null;
+  function sync(){
+    if(!btn||saved)return;
+    var all=secs.length>0;
+    secs.forEach(function(d){if(!d.open)all=false;});
+    btn.textContent=all?'전체 접기':'전체 펼치기';
+  }
+  secs.forEach(function(d){d.addEventListener('toggle',sync);});
+  window.addEventListener('beforeprint',function(){
+    if(saved)return;
+    saved=[];
+    secs.forEach(function(d){saved.push(d.open);d.open=true;});
+  });
+  window.addEventListener('afterprint',function(){
+    if(!saved)return;
+    var s=saved;
+    secs.forEach(function(d,i){d.open=s[i];});
+    saved=null;
+    setTimeout(sync,0);
+  });
+})();
+function toggleFold(b){var fb=b.parentElement;var body=b.nextElementSibling;var open=fb.classList.toggle('open');if(body){body.style.display=open?'block':'none';}}
+(function(){
+  /* 같은 카드 안 링크(작성례 ①·💰 비용·목차) — 접힌 섹션과 작성례를 펼친 뒤 그 자리로 이동 */
+  function openTo(el){
+    for(var p=el;p;p=p.parentElement){
+      if(p.tagName==='DETAILS')p.open=true;
+      if(p.classList&&p.classList.contains('formbox')&&!p.classList.contains('open')){p.classList.add('open');var fb=p.querySelector('.fold-body');if(fb)fb.style.display='block';}
+    }
+  }
+  function go(id,smooth){
+    var el=id&&document.getElementById(id); if(!el)return false;
+    openTo(el);
+    var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({behavior:(smooth&&!rm)?'smooth':'auto',block:'start'});
+    return true;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null; if(!a)return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1));
+    if(go(id,true)){e.preventDefault();if(history.replaceState)history.replaceState(null,'','#'+id);}
+  });
+  if(location.hash){var h=decodeURIComponent(location.hash.slice(1));setTimeout(function(){go(h,false);},60);}
+})();
+function _ft(id){var e=document.getElementById(id);return e?e.innerText.replace(/\n{3,}/g,'\n\n').trim():'';}
+function _toast(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#241a10;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:200;opacity:0;transition:.2s';document.body.appendChild(d);requestAnimationFrame(function(){d.style.opacity='1';});setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove();},200);},1600);}
+function copyForm(id){var t=_ft(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){_toast('작성례가 복사되었습니다');},function(){_fb(t);});}else{_fb(t);}}
+function _fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');_toast('작성례가 복사되었습니다');}catch(e){_toast('복사 실패 — 직접 선택해 주세요');}document.body.removeChild(a);}
+function printForm(id){var t=_ft(id).replace(/</g,'&lt;');var w=window.open('','_blank');w.document.write('<pre style="font-family:Nanum Myeongjo,serif;font-size:14px;white-space:pre-wrap;padding:24px;line-height:1.6">'+t+'</pre>');w.document.close();w.focus();w.print();}
+function downloadForm(id,fn){var t=_ft(id);var b=new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a);},120);_toast('작성례를 내려받았습니다');}
+</script>
+<script>
+/* 2026-11-16 메일 단추 — PC에 메일 프로그램이 연결되어 있지 않으면 mailto 링크가 크롬 첫 화면만 여는 일이 많다.
+   그래서 PC에서는 Gmail 편지쓰기 화면을 받는 사람·제목·본문을 채워 새 탭으로 바로 열고, 내용은 복사해 둔다(네이버·다음 메일용).
+   휴대폰은 메일 앱이 그대로 열리므로 손대지 않는다. */
+(function(){
+  if(window.__sanMailFix) return; window.__sanMailFix=1;
+  if(/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)) return;
+  function qp(s,k){ var m=s.match(new RegExp('(?:^|&)'+k+'=([^&]*)','i')); if(!m) return ''; try{ return decodeURIComponent(m[1]); }catch(e){ return m[1]; } }
+  function copy(t){ try{ var x=document.createElement('textarea'); x.value=t; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); var ok=document.execCommand('copy'); document.body.removeChild(x); return ok; }catch(e){ return false; } }
+  function toast(m){ var t=document.createElement('div'); t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100001;max-width:min(92vw,480px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },8000); }
+  document.addEventListener('click',function(e){
+    var a=(e.target&&e.target.closest)?e.target.closest('a[href^="mailto:"]'):null; if(!a||e.defaultPrevented) return;
+    var h=a.getAttribute('href').slice(7), i=h.indexOf('?'), to, q=i<0?'':h.slice(i+1);
+    try{ to=decodeURIComponent(i<0?h:h.slice(0,i)); }catch(x){ to=i<0?h:h.slice(0,i); }
+    var su=qp(q,'subject'), body=qp(q,'body'), keep=body.length, b, u, note='\n\n…(내용이 길어 일부만 담았습니다. 전체 내용은 복사되어 있으니 붙여넣어 주세요.)';
+    for(;;){ b=keep<body.length?body.slice(0,keep)+note:body;
+      u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+(su?'&su='+encodeURIComponent(su):'')+(b?'&body='+encodeURIComponent(b):'');
+      if(u.length<7500||keep<300) break; keep=Math.floor(keep*0.75); }
+    e.preventDefault();
+    var copied=body?copy(body):false;
+    var w=window.open(u,'_blank'); if(w){ try{ w.opener=null; }catch(x){} } else { location.href=u; return; }
+    toast('Gmail 편지쓰기 창을 열었습니다. 받는 사람·제목·내용이 채워져 있으니 확인하고 보내기만 누르시면 됩니다.'+(copied?' 네이버·다음 메일을 쓰시면 내용이 복사되어 있으니 그 메일 본문에 붙여넣기(Ctrl+V) 하세요.':' 다른 메일을 쓰시면 받는 사람을 '+to+' 로 적어 보내 주세요.'));
+  });
+})();
+</script>
+<script>
+(function(){
+  function headBottom(){var y=0,W=innerWidth;document.querySelectorAll('body>*,body>*>*').forEach(function(e){var p=getComputedStyle(e).position;if(p!=='sticky'&&p!=='fixed')return;var r=e.getBoundingClientRect();if(r.height&&r.top<=y+2&&r.width>W*.8&&r.bottom<innerHeight*.5)y=Math.max(y,r.bottom);});return y;}
+  function place(t){var b=t.querySelector('.bub');if(!b)return;b.classList.add('fx');b.classList.remove('dn');function v(k,n){b.style.setProperty(k,n+'px');}
+    /* 화면 확대(zoom)가 걸려 있어도 맞도록 실제 놓인 자리를 재서 환산한다 */
+    v('--bl',0);v('--bt',0);var a=b.getBoundingClientRect();if(!a.width)return;v('--bl',100);var z=(b.getBoundingClientRect().left-a.left)/100||1;
+    var c=t.getClientRects()[0]||t.getBoundingClientRect(),w=a.width,h=a.height,W=document.documentElement.getBoundingClientRect().width;W=Math.min(W,innerWidth);
+    var l=Math.max(8,Math.min(c.left,W-w-8)),y=c.top-h-12*z;if(y<headBottom()+4){y=c.bottom+10;b.classList.add('dn');}
+    v('--bl',(l-a.left)/z);v('--bt',(y-a.top)/z);v('--ba',Math.max(10,Math.min((c.left-l)/z+12,w/z-26)));}
+  var T=document.querySelectorAll('.term');
+  T.forEach(function(t){['mouseenter','focus','click'].forEach(function(k){t.addEventListener(k,function(){place(t);requestAnimationFrame(function(){place(t);});});});});
+  addEventListener('scroll',function(){T.forEach(function(t){if(t.matches(':hover,:focus,.on'))place(t);});},{passive:true});
+  addEventListener('keydown',function(e){if(e.key==='Escape'){T.forEach(function(t){t.classList.remove('on');});if(document.activeElement&&document.activeElement.classList.contains('term'))document.activeElement.blur();}});
+})();
+</script>
+</body>
+</html>
