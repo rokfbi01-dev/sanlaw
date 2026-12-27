@@ -18784,6 +18784,8 @@ body.sx-simple .sx-feeNote{display:block;}   /* 수임 범위·협의조정·당
     location.href=(PAGE[o.p]||PAGE['상업등기'])+'#c='+encodeURIComponent(o.c||'')+'&n='+encodeURIComponent(o.n||'')+'&k='+encodeURIComponent(o.c||''); }
   function run(){ var o=parse(); if(!o) return;
     try{ if(o.t){ var s=document.getElementById('cv_type'); if(s&&[].some.call(s.options,function(x){return x.value===o.t;})){ s.value=o.t; if(typeof cvTypeChange==='function') cvTypeChange(); } } }catch(e){}
+    /* 2026-12-27 합자조합·개인사업자 등기 — y=구분|등기 종류|등기원인 을 골라 둔다 */
+    try{ if(o.y&&typeof TYS!=='undefined'){ var q=o.y.split('|'),ix=TY.CORP.findIndex(function(r){return r[0]===q[0]&&r[1]===q[1];}); if(ix>=0&&TYS.cat==='corp'&&(TYS.i!==ix||TYS.cause!==q[2])){ TYS.cls=q[0]; TYS.i=ix; TYS.cause=TY.CORP[ix][3].indexOf(q[2])>=0?q[2]:''; TYS.opt=0; TYS.sub=''; tyRender(); } } }catch(e){}
     var d=document.querySelector('.dl-note'); if(!d||d.querySelector('[data-cd]')) return;
     if(o.t) d.insertAdjacentHTML('afterbegin','<span data-cd> 변경 종류는 <b>「'+o.t.replace(/[<>&"]/g,'')+'」</b>(으)로 골라 두었습니다. </span>');
     var b=document.createElement('button'); b.type='button'; b.setAttribute('data-cd','back'); b.textContent='◂ 준비서류 화면으로'; b.onclick=function(){ back(o); }; d.appendChild(b); }
