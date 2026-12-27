@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>회사를 정리해야 합니다 — 법인파산 신청, 직원 임금부터 대표의 책임까지 | 산 법무사 김재섭</title>
+<meta name="description" content="법인파산을 신청하는 요건(지급불능·부채초과)과 순서, 이사회 결의, 예납금 500만 원과 송달료 계산, 직원 임금·퇴직금과 대지급금, 대표이사에게 남는 책임, 거래처의 파산채권 신고를 쉽게 풀이. 파산신청서·목록·이사회 의사록·파산채권신고서 작성례와 대법원 판례.">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#2b2b2b; --muted:#6b6b6b; --line:#e7e0d4;
+  --gold:#a47148; --gold-d:#7a5230; --paper:#fffdf9; --box:#f8f5ee;
+  --warn-bg:#fdf2ee; --warn-line:#d9694a; --warn-ink:#9c3a22;
+  --tip-bg:#eef4f8; --tip-line:#5a8db0; --tip-ink:#2f5b78;
+  --ok-bg:#eef6f0; --ok-line:#5a9a72; --ok-ink:#2f6a47;
+}
+*{box-sizing:border-box}
+body{font-family:'Pretendard',sans-serif; color:var(--ink); line-height:1.85; max-width:820px; margin:0 auto; padding:28px 18px 80px; background:var(--paper); font-size:16px; word-break:keep-all;}
+h1{font-family:'Nanum Myeongjo',serif; font-size:25px; font-weight:800; line-height:1.65; color:#241a10; margin:6px 0 20px; padding-bottom:14px; border-bottom:2px solid var(--gold);}
+h2{font-family:'Nanum Myeongjo',serif; font-size:20px; font-weight:700; color:var(--gold-d); margin:34px 0 12px; padding-left:11px; border-left:4px solid var(--gold);}
+h3{font-size:16.5px; font-weight:700; color:#241a10; margin:20px 0 8px;}
+p{margin:9px 0;}
+b,strong{font-weight:700;}
+.term{position:relative; color:var(--gold-d); font-weight:600; border-bottom:1px dotted var(--gold-d); cursor:help; outline:none;}
+.term>.bub{display:none; position:absolute; left:0; bottom:155%; z-index:30; width:min(280px,82vw); background:#241a10; color:#fff; font-weight:400; font-size:13px; line-height:1.6; text-align:left; padding:10px 13px; border-radius:9px; box-shadow:0 8px 22px rgba(0,0,0,.28); white-space:normal;}
+.term>.bub::after{content:""; position:absolute; left:18px; top:100%; border:7px solid transparent; border-top-color:#241a10;}
+.term:hover>.bub, .term:focus>.bub, .term.on>.bub{display:block;}
+.tnote{font-size:12.5px; color:var(--tip-ink); background:#eef4f8; border-radius:7px; padding:8px 12px; margin:10px 0 16px;}
+.tnote::before{content:"👆 안내  "; font-weight:700;}
+.tldr{background:linear-gradient(180deg,#fcf6ea,#faf0dc); border:1.5px solid var(--gold); border-radius:14px; padding:18px 20px; margin:8px 0 26px;}
+.tldr .tt{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:17px; margin-bottom:8px;}
+.tldr ul{margin:8px 0 0; padding-left:4px; list-style:none;}
+.tldr li{margin:7px 0; padding-left:22px; position:relative;}
+.tldr li::before{content:"\25B8"; color:var(--gold); position:absolute; left:4px; font-weight:700;}
+.case{background:var(--box); border-radius:10px; padding:14px 16px; margin:14px 0; border-left:4px solid #b9a98c;}
+.case .ct{font-weight:700; color:var(--gold-d); display:block; margin-bottom:5px;}
+.warn{background:var(--warn-bg); border:1px solid #f0c9bd; border-left:4px solid var(--warn-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.warn .wt{font-weight:700; color:var(--warn-ink); display:block; margin-bottom:4px;}
+.tip{background:var(--tip-bg); border:1px solid #cfe0ea; border-left:4px solid var(--tip-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.tip .pt{font-weight:700; color:var(--tip-ink); display:block; margin-bottom:4px;}
+.cost{background:var(--ok-bg); border:1px solid #cfe6d6; border-left:4px solid var(--ok-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.cost .ct{font-weight:700; color:var(--ok-ink); display:block; margin-bottom:4px;}
+.steps{counter-reset:st; margin:14px 0; padding:0; list-style:none;}
+.steps li{position:relative; padding:10px 12px 10px 46px; margin:8px 0; background:#faf7f0; border:1px solid var(--line); border-radius:9px;}
+.steps li::before{counter-increment:st; content:counter(st); position:absolute; left:12px; top:12px; width:24px; height:24px; line-height:24px; text-align:center; background:var(--gold); color:#fff; border-radius:50%; font-weight:700; font-size:13px;}
+.sit-wrap{display:flex; gap:12px; margin:14px 0;}
+.sit{flex:1; background:#f8f5ee; border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:10px; padding:13px 15px; font-size:14.5px; line-height:1.75;}
+.sit .sl{display:block; font-weight:700; color:var(--gold-d); margin-bottom:6px; font-size:14px;}
+@media (max-width:680px){ .sit-wrap{flex-direction:column;} }
+/* 전체 길 흐름도 (A-1 추가 — 기존 톤 재활용) */
+.flow{background:linear-gradient(180deg,#faf7f0,#f6f1e6); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin:16px 0;}
+.flow .fl-t{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:18px; text-align:center; letter-spacing:.3px;}
+.flow .node{position:relative; background:#fff; border:1px solid #e3d8c4; border-radius:11px; padding:15px 18px 15px 56px; font-size:14.5px; line-height:1.72; box-shadow:0 2px 6px rgba(122,82,48,.07);}
+.flow .node .num{position:absolute; left:15px; top:14px; width:30px; height:30px; line-height:30px; text-align:center; background:linear-gradient(145deg,#a47148,#7a5230); color:#fff; border-radius:50%; font-weight:800; font-size:15px; font-family:'Nanum Myeongjo',serif; box-shadow:0 2px 5px rgba(122,82,48,.3);}
+.flow .node b{color:#241a10;}
+.flow .down{display:flex; justify-content:center; align-items:center; padding:7px 0;}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px;}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top;}
+th{background:#f0ebe1; font-weight:700; color:#241a10;}
+td a{color:var(--gold-d); word-break:break-all;}
+.src{font-size:12.5px; color:#9a8f7d; margin-top:30px; border-top:1px solid var(--line); padding-top:12px;}
+/* 작성례 박스 */
+.formbox{border:1px solid var(--line);border-radius:11px;margin:14px 0;overflow:hidden;background:#fff;}
+details.sec{border:1px solid var(--line); border-radius:11px; margin:18px 0; background:#fff; overflow:hidden;}
+details.sec>summary{cursor:pointer; list-style:none; padding:14px 17px 14px 15px; background:var(--box); border-left:4px solid var(--gold); font-family:'Nanum Myeongjo',serif; font-size:18px; font-weight:700; color:var(--gold-d); line-height:1.55;}
+details.sec>summary::-webkit-details-marker{display:none;}
+details.sec>summary .sub{display:block; font-family:'Pretendard',sans-serif; font-size:13.5px; font-weight:400; color:var(--muted); margin-top:3px;}
+details.sec>summary::after{content:"펼치기 ▾"; float:right; font-family:'Pretendard',sans-serif; font-size:12.5px; font-weight:700; color:#1d5aa6; background:#fff; border:1px solid var(--line); border-radius:20px; padding:2px 10px; margin-left:8px;}
+details.sec[open]>summary::after{content:"접기 ▴";}
+details.sec>summary:hover{background:#f2ede3;}
+.secbody{padding:4px 17px 16px;}
+.secbody>h3:first-of-type{margin-top:14px;}
+.toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 17px; margin:8px 0 22px;}
+.toc .tct{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:9px;}
+.toc ol{margin:0; padding-left:20px;}
+.toc li{margin:5px 0; font-size:14.5px;}
+a.cl,td a.cl,a.go,td a.go{color:#1d5aa6;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;word-break:keep-all;}
+a.cl:hover,a.go:hover{color:#123f78;}
+.toc a{text-decoration:none; border-bottom:1px dotted var(--gold);}
+.allbtn{display:inline-block; margin-top:11px; font-size:13.5px; font-weight:700; color:#1d5aa6; background:var(--box); border:1px solid var(--line); border-radius:8px; padding:7px 14px; cursor:pointer;}
+.allbtn:hover{background:#f2ede3;}
+.fold-btn{width:100%;text-align:left;background:#f0ebe1;border:none;border-bottom:1px solid var(--line);padding:13px 15px;font-family:'Pretendard',sans-serif;font-size:15px;font-weight:700;color:#241a10;cursor:pointer;display:flex;align-items:center;gap:9px;}
+.fold-btn:hover{background:#ebe4d6;}
+.fold-btn .tag{margin-bottom:0;}
+.fold-btn .chev{margin-left:auto;color:var(--gold-d);transition:.2s;}
+.formbox.open .fold-btn .chev{transform:rotate(180deg);}
+.fold-body{display:none;padding:13px 15px;}
+.formbox.open .fold-body{display:block;}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold);border-radius:5px;padding:2px 9px;}
+.tag.cred{background:#5a9a72;}
+.tag.debt{background:#d9694a;}
+.form{background:#fff;border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:12px 0;font-family:'D2Coding','Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;color:#1a1a1a;overflow-x:auto;}
+.ft{display:block;text-align:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:16px;letter-spacing:2px;margin-bottom:12px;color:#241a10;}
+.howto{font-size:14px;color:#4a5b66;background:#f3f6f8;border-radius:7px;padding:9px 13px;margin:6px 0 4px;}
+.form-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px;}
+.form-tools button{font-family:'Pretendard',sans-serif;font-size:13px;font-weight:700;color:var(--gold-d);background:#fff;border:1px solid var(--gold);border-radius:8px;padding:7px 13px;cursor:pointer;transition:.15s;}
+.form-tools button:hover{background:var(--gold);color:#fff;}
+.lawbox{background:#f0ebe1;border-radius:9px;padding:13px 16px;margin:14px 0;font-size:14.5px;line-height:1.75;}
+.lawbox .ll{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold-d);border-radius:5px;padding:2px 9px;margin-right:7px;}
+.hire{background:linear-gradient(180deg,#fcf6ea,#f6ecd8); border:1.5px solid var(--gold); border-radius:13px; padding:17px 20px; margin:22px 0;}
+.hire .ht{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:7px;}
+.hire p{margin:7px 0; font-size:15px; line-height:1.8;}
+.cta{display:block;text-align:center;background:var(--gold-d);color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:15px;border-radius:11px;margin:18px 0;font-family:'Nanum Myeongjo',serif;letter-spacing:1px;}
+.cta:hover{background:#5e3f24;}
+@media print{
+  .backbar{display:none !important;}
+  body{background:#fff; max-width:100%;}
+  .tldr,.case,.warn,.tip,.cost,.steps li,.tnote,.sit,.flow,.flow li,.lawbox,.hire{background:#fff !important; border-color:#ccc !important;}
+  .tnote{display:none;}
+  .term{border:none; color:inherit; font-weight:inherit;}
+  .term>.bub{display:inline !important; position:static; width:auto; background:none; color:inherit; box-shadow:none; padding:0; font-size:inherit; line-height:inherit;}
+  .term>.bub::before{content:" ("; }
+  .term>.bub::after{content:")"; border:none; position:static;}
+  .fold-body{display:block !important;}.fold-btn .chev{display:none;}.form-tools{display:none;}
+  details.sec:not([open])>*{display:block !important;}
+  details.sec>summary::after{display:none;} .allbtn,.toc{display:none !important;}
+  .cta{background:#fff !important; color:#241a10 !important; border:1px solid #ccc;}
+}
+.cl{color:var(--gold-d);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold-d);}
+.cl:hover{background:#fbf5e8;}
+.tip .cl,.tip .cl b{color:var(--tip-ink);}
+.tip .cl{border-bottom-color:var(--tip-ink);}
+.warn .cl,.warn .cl b{color:var(--warn-ink);}
+.warn .cl{border-bottom-color:var(--warn-ink);}
+@media (max-width:680px){table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%;}table.stk tr:first-child{display:none;}table.stk tr{border:1px solid var(--line);border-radius:9px;margin:10px 0;overflow:hidden;background:#fff;}table.stk td{border:none;border-top:1px solid var(--line);padding:8px 12px;}table.stk td:first-child{border-top:none;background:#f0ebe1;}table.stk td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px;}table.stk td:first-child::before{display:none;}}
+@media (max-width:520px){.secbody{padding:4px 10px 14px;}.fold-body{padding:10px 8px;}.form{padding:12px 10px;font-size:12.5px;}}
+.ct a,.wt a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+.lawbox .ll a.cl,.lawbox .ll a{color:#fff;text-decoration-color:rgba(255,255,255,.6);border-bottom:0;}
+.lawbox .ll a.cl:hover{color:#ffe9b8;background:none;}
+.fe-tb .fi.wl,.fe-tb .fi.w10,.fe-tb .fi.w14{max-width:100%;}
+.fe .fe-tb .fi.wl{width:100%;min-width:0;}
+@media(max-width:600px){.fe .fe-tb .fi.w10{width:calc(100% - 3.2em);}}
+.fe-tb.wide{min-width:480px;}
+@media print{.lawbox .ll a.cl,.lawbox .ll a{color:#000;}}
+@media screen and (min-width:761px){.sit-wrap{flex-wrap:wrap}.sit{flex:1 1 30%}}
+@media screen{.term>.bub.fx{position:fixed;left:var(--bl);top:var(--bt);bottom:auto;z-index:9999;}.term>.bub.fx::after{left:var(--ba);}.term>.bub.fx.dn::after{display:none;}}
+</style>
+<link rel="canonical" href="https://sanlaw.co.kr/E-11_%EB%B2%95%EC%9D%B8%ED%8C%8C%EC%82%B0_%EC%8B%A0%EC%B2%AD">
+</head>
+<body>
+<script src="sanlaw-header.js"></script>
+<nav class="backbar" aria-label="페이지 이동" style="position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--paper,#fffdf9);border-bottom:1px solid var(--line,#e7e0d4);margin:-28px -18px 22px;padding:11px 18px">
+  <a href="index.html#practice" onclick="if(history.length>1){history.back();return false;}" style="display:inline-flex;align-items:center;gap:5px;background:var(--gold-d,#7a5230);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px">← 뒤로</a>
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">🏠 홈</a>
+  <a href="index.html#practice" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">📋 업무 분야</a>
+</nav>
+
+
+<h1>[파산 E-11] 회사를 정리해야 합니다 — 법인파산 신청, 직원 임금부터 대표의 책임까지</h1>
+
+<div class="tnote">어려운 법률용어에는 <b>점선 밑줄</b>이 그어져 있습니다. <b>PC는 마우스를 올리면</b>, <b>휴대폰은 손가락으로 톡 터치하면</b> 쉬운 설명이 뜹니다. (인쇄하면 괄호로 함께 나옵니다.)</div>
+
+<div class="hire">
+<div class="ht">이 매뉴얼을 끝까지 읽으시는 분께</div>
+<p>문을 닫는 결정은 여는 결정보다 훨씬 무겁습니다. 직원들 얼굴이 먼저 떠오르고, 거래처에 뭐라고 해야 할지 막막하실 것입니다. 그렇다고 전화를 끄고 사라지면 남은 사람이 더 다치고 대표의 책임만 커집니다. 파산은 도망치는 길이 아니라 <b>남은 것을 공평하게 나누고 끝맺는 길</b>입니다. 그 순서를 처음부터 끝까지 적었습니다. 이 매뉴얼은 의뢰인이 직접 법원에 신청할 수 있도록 모든 서류 양식, 비용, 요건을 구체적으로 담았습니다. 하지만 소송은 살아있는 생물과 같아 상대방의 격렬한 저항이 뒤따릅니다. 혼자 진행하시다가 막히는 부분이 생기거나 방어막이 필요할 때, 언제든 이 매뉴얼을 들고 사무실을 찾아주십시오. 혼자 짊어지신 무거운 짐, 제가 든든한 법률적 조타수가 되어 함께 헤쳐 나가겠습니다.</p>
+</div>
+
+<div class="tldr">
+<div class="tt">⭐ 30초 결론부터</div>
+<ul>
+<li>회사는 <b>빚이 재산보다 많거나</b>(<span class="term">부채초과<span class="bub">가진 재산을 모두 팔아도 빚이 더 많은 상태입니다.</span></span>) 갚을 때가 된 빚을 계속 못 갚으면(<span class="term">지급불능<span class="bub">갚을 때가 된 빚을 일반적으로, 계속해서 갚을 수 없는 상태입니다.</span></span>) 파산을 신청할 수 있습니다.</li>
+<li>「폐업신고」만으로는 빚이 정리되지 않습니다. 회사도 빚도 그대로 남습니다.</li>
+<li>파산이 선고되면 <span class="term">파산관재인<span class="bub">파산한 사람의 재산을 모으고 나누는 일을 하도록 법원이 정한 사람.</span></span>이 남은 재산을 팔아 <b>임금·퇴직금과 세금부터</b> 갚고 나머지를 채권자에게 나눕니다.</li>
+<li>직원은 나라에서 먼저 주는 <span class="term">대지급금<span class="bub">회사가 못 준 임금·퇴직금의 일부를 나라(근로복지공단)가 대신 먼저 주는 돈. 예전 이름은 체당금입니다</span></span>을 받을 수 있습니다. 파산선고일부터 <b>2년 안에</b> 청구합니다.</li>
+<li>회사가 없어져도 <b>대표의 보증, 체불임금의 형사책임, 과점주주의 세금</b>은 남을 수 있습니다. <a class="cl" href="E-12_대표이사_보증채무.html">대표이사 보증 카드</a>를 함께 보십시오.</li>
+<li>예납금은 서울회생법원 기준으로 빚 100억 원 미만이면 <b>500만 원</b>입니다. 통장이 완전히 비기 전에 결정하십시오.</li>
+</ul>
+</div>
+
+<div class="toc">
+<div class="tct">이 카드에 담긴 것 — 필요한 곳만 펼쳐 보십시오</div>
+<ol>
+<li><a href="#s1">지금 어떤 상황인가요?</a></li>
+<li><a href="#s12" style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</a></li>
+<li><a href="#s2">결심한 날부터 절차가 끝날 때까지 — 전체 길 한눈에 보기</a></li>
+<li><a href="#s3">핵심 정리 — 요건, 갚는 순서, 대표에게 남는 책임</a></li>
+<li><a href="#s4">가상사례로 따라가기 — 문을 닫기로 한 인테리어 자재 회사</a></li>
+<li><a href="#s5">관련 법령 — 쉬운 풀이</a></li>
+<li><a href="#s6">판례로 보기 — 결의, 실제 가치, 신청의 남용, 임금, 직전에 갚은 돈</a></li>
+<li><a href="#s7">기한 — 회사, 채권자, 직원의 날짜</a></li>
+<li><a href="#s8">회사가 순서대로 하실 일</a></li>
+<li><a href="#s9">돈을 받을 분 — 거래처와 직원의 순서</a></li>
+<li><a href="#s10">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</a></li>
+<li><a href="#s11">고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</a></li>
+<li><a href="#s13">💰 비용 — 계산 과정 그대로</a></li>
+</ol>
+<span class="allbtn" id="allBtn" role="button" tabindex="0">전체 펼치기</span>
+</div>
+
+<h2 id="s1">지금 어떤 상황인가요?</h2>
+
+<div class="sit-wrap">
+<div class="sit"><span class="sl">상황 ① · 영업을 멈췄고 빚이 훨씬 많은 회사</span>→ <b><a class="go" href="#f3">작성례 ③</a></b>으로 결의하고 <b><a class="go" href="#f1">작성례 ①</a></b>과 <b><a class="go" href="#f2">작성례 ②</a></b>를 냅니다.</div>
+<div class="sit"><span class="sl">상황 ② · 본업에서는 아직 돈이 남는 회사</span>→ 파산보다 회생이 먼저입니다. <a class="cl" href="E-10_법인회생_절차.html">법인회생 카드</a>를 보십시오.</div>
+<div class="sit"><span class="sl">상황 ③ · 이미 폐업신고를 했거나 오래 쉬는 회사</span>→ 등기가 살아 있으면 파산을 신청할 수 있습니다. 해산한 회사도 남은 재산을 다 나누기 전이면 됩니다.</div>
+<div class="sit"><span class="sl">상황 ④ · 임금을 못 받은 직원</span>→ 「돈을 받을 분」 칸에서 대지급금부터 확인하십시오.</div>
+<div class="sit"><span class="sl">상황 ⑤ · 거래처가 파산선고를 받은 분</span>→ 신고기간 안에 <b><a class="go" href="#f4">작성례 ④</a></b>를 냅니다.</div>
+</div>
+
+<p>개인사업자는 회사와 사업주가 한 사람이라 회사 파산이 아니라 <b>개인파산</b>을 신청합니다. <a class="cl" href="E-6_파산_면책_신청서류.html">파산·면책 신청서류 카드</a>를 보십시오. 회사에는 <span class="term">면책<span class="bub">남은 빚을 갚을 책임을 법원이 없애 주는 것.</span></span>이 없습니다. 절차가 끝나면 회사가 없어지는 것으로 정리됩니다.</p>
+
+<details class="sec" id="s12"><summary><span style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</span><span class="sub">회사 서류 · 재산과 빚 · 직원 서류 · 외국인</span></summary>
+<div class="secbody">
+<p style="font-size:13.5px;color:var(--muted)">'바로가기'를 누르면 발급·조회 화면으로 이동합니다. 로그인(공동인증서·간편인증) 화면이 먼저 뜰 수 있습니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>서류</th><th>어디서 · 찾아가기 경로</th><th>왜 필요한가</th></tr>
+<tr><td data-l="서류"><b>법인등기사항증명서(전부, 말소사항 포함)</b></td><td data-l="어디서 · 찾아가기 경로"><a class="cl" href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a> → 법인 → 열람·발급. 발급 1,000원</td><td data-l="왜 필요한가">대표자와 이사 수, 자본금을 봅니다. 이사회가 필요한 회사인지 여기서 갈립니다</td></tr>
+<tr><td data-l="서류"><b>정관, 주주명부, 조직일람표</b></td><td data-l="어디서 · 찾아가기 경로">회사 보관</td><td data-l="왜 필요한가">규칙이 정한 첨부서류입니다(<a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20규칙/제72조" target="_blank" rel="noopener">채무자회생규칙 제72조</a>)</td></tr>
+<tr><td data-l="서류"><b>이사회 회의록</b></td><td data-l="어디서 · 찾아가기 경로"><b><a class="go" href="#f3">작성례 ③</a></b>으로 작성</td><td data-l="왜 필요한가">회사의 뜻으로 신청한다는 증거입니다</td></tr>
+<tr><td data-l="서류"><b>최근 3년 이상의 결산보고서</b></td><td data-l="어디서 · 찾아가기 경로">세무사 사무실, <a class="cl" href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a>의 표준재무제표증명</td><td data-l="왜 필요한가">빚이 재산보다 많다는 것을 보입니다</td></tr>
+<tr><td data-l="서류"><b>통장 거래내역 전부</b></td><td data-l="어디서 · 찾아가기 경로">거래 은행. 해지한 통장도 포함</td><td data-l="왜 필요한가">돈이 어디로 갔는지를 관재인이 확인합니다</td></tr>
+<tr><td data-l="서류"><b>임대차계약서, 차량등록원부, 기계 목록과 사진</b></td><td data-l="어디서 · 찾아가기 경로">회사 보관, 차량등록사업소</td><td data-l="왜 필요한가">팔아서 나눌 재산입니다</td></tr>
+<tr><td data-l="서류"><b>받을 외상값 자료</b></td><td data-l="어디서 · 찾아가기 경로">거래명세서, 세금계산서, 잔액확인서</td><td data-l="왜 필요한가">관재인이 받아 내어 채권자에게 나눕니다</td></tr>
+<tr><td data-l="서류"><b>직원 명부, 급여대장, 취업규칙, 퇴직금 규정</b></td><td data-l="어디서 · 찾아가기 경로">회사 보관</td><td data-l="왜 필요한가">임금과 퇴직금을 셈하고 대지급금 확인에 씁니다</td></tr>
+<tr><td data-l="서류"><b>국세·지방세·4대보험 체납 내역</b></td><td data-l="어디서 · 찾아가기 경로"><a class="cl" href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a>, <a class="cl" href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>, <a class="cl" href="https://si4n.nhis.or.kr" target="_blank" rel="noopener">사회보험통합징수포털</a></td><td data-l="왜 필요한가">먼저 갚을 빚의 금액입니다</td></tr>
+<tr><td data-l="서류"><b>대출·보증 계약서</b></td><td data-l="어디서 · 찾아가기 경로">은행과 보증기금</td><td data-l="왜 필요한가">대표의 보증이 얼마인지 확인합니다</td></tr>
+</table></div>
+<h3>외국인이거나 외국에 사는 분</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>내 사정</th><th>더 준비할 것</th><th>어디서 · 어떻게</th></tr>
+<tr><td data-l="내 사정"><b>회사 대표나 임원이 외국인</b></td><td data-l="더 준비할 것">외국인등록 사실증명, 여권 사본, 서명인증서(인감이 없을 때). 외국어 서류에는 한글 번역문</td><td data-l="어디서 · 어떻게"><a class="cl" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000027" target="_blank" rel="noopener">정부24 — 외국인등록 사실증명</a>. 본국 서류에는 <span class="term">아포스티유<span class="bub">외국 관공서 문서를 우리나라에서 쓸 수 있도록 그 나라가 확인해 붙여 주는 증명.</span></span>나 <span class="term">영사확인<span class="bub">외국 문서가 진짜인지 그 나라에 있는 우리 공관이 확인해 주는 것입니다.</span></span>을 받습니다</td></tr>
+<tr><td data-l="내 사정"><b>외국인 직원</b></td><td data-l="더 준비할 것">외국인등록번호, 근로계약서, 한국 계좌 또는 본국 계좌</td><td data-l="어디서 · 어떻게">대지급금도 우리 직원과 같은 기준으로 청구합니다. 출국 전에 근로복지공단에 청구 방법을 확인하십시오</td></tr>
+<tr><td data-l="내 사정"><b>외국 채권자</b></td><td data-l="더 준비할 것">외국 주소와 전자우편, 계약서 번역문</td><td data-l="어디서 · 어떻게">채권자목록에 외국 주소를 영문 그대로 적습니다. 신고서를 낼 때 서류를 받을 국내 주소를 정하면 편합니다</td></tr>
+<tr><td data-l="내 사정"><b>외국에 있는 재산</b></td><td data-l="더 준비할 것">현지 등기나 계좌 자료와 번역문</td><td data-l="어디서 · 어떻게">외국 재산도 재산목록에 적어야 합니다</td></tr>
+</table></div>
+<div class="warn"><span class="wt">⚠ 장부와 서버를 지우지 마십시오</span>회계장부를 없애거나 숨기면 사기파산죄가 될 수 있습니다. 사무실을 비우기 전에 장부, 컴퓨터, 세금 자료를 따로 옮겨 두고 어디에 있는지 적어 두십시오.</div>
+</div></details>
+
+<details class="sec" id="s2"><summary>결심한 날부터 절차가 끝날 때까지 — 전체 길 한눈에 보기<span class="sub">쉬운 말 풀이 · 8단계 순서도</span></summary>
+<div class="secbody">
+<h3>처음 보는 말, 쉬운 말로</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>이 말은</th><th>쉬운 말로 하면</th></tr>
+<tr><td data-l="이 말은"><b>법인파산</b></td><td data-l="쉬운 말로 하면">회사의 남은 재산을 법원의 감독 아래 모두 팔아 공평하게 나누고 회사를 끝내는 절차</td></tr>
+<tr><td data-l="이 말은"><b>파산선고</b></td><td data-l="쉬운 말로 하면">법원이 「이 회사는 파산했다」고 정하는 결정. 이날부터 대표는 회사 재산을 만질 수 없습니다</td></tr>
+<tr><td data-l="이 말은"><b>파산관재인</b></td><td data-l="쉬운 말로 하면">회사 재산을 넘겨받아 팔고 나누어 주는 사람. 법원이 변호사를 고릅니다</td></tr>
+<tr><td data-l="이 말은"><b>파산재단</b></td><td data-l="쉬운 말로 하면">나누어 줄 회사 재산을 한데 모은 것. 단체 이름이 아닙니다</td></tr>
+<tr><td data-l="이 말은"><b>재단채권</b></td><td data-l="쉬운 말로 하면">먼저 갚을 돈. 절차 비용, 임금과 퇴직금, 세금 등</td></tr>
+<tr><td data-l="이 말은"><b>파산채권</b></td><td data-l="쉬운 말로 하면">재단채권을 갚고 남은 돈에서 비율대로 나누어 받는 빚. 외상값, 대출금 등</td></tr>
+<tr><td data-l="이 말은"><b>배당</b></td><td data-l="쉬운 말로 하면">남은 돈을 받을 금액의 비율대로 나누어 주는 일</td></tr>
+<tr><td data-l="이 말은"><b>부인권</b></td><td data-l="쉬운 말로 하면">한쪽만 챙겨 준 돈이나 재산을 관재인이 도로 찾아오는 권리</td></tr>
+<tr><td data-l="이 말은"><b>폐지</b></td><td data-l="쉬운 말로 하면">나눌 돈이 없어 배당 없이 절차를 끝내는 것</td></tr>
+</table></div>
+<div class="flow">
+<div class="fl-t">회사 파산의 길</div>
+<div class="node"><span class="num">1</span><b>회생이 가능한지 먼저 확인</b> — 본업에서 남는 돈이 있으면 회생을 먼저 생각합니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">2</span><b>이사회 결의</b> — <b><a class="go" href="#f3">작성례 ③</a></b>을 만듭니다. 직원에게도 미리 알립니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">3</span><b>신청</b> — <b><a class="go" href="#f1">작성례 ①</a></b>과 <b><a class="go" href="#f2">작성례 ②</a></b>를 회생법원에 냅니다. 회사는 신청 단계에서 압류가 저절로 멈추지 않습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">4</span><b>대표자 심문과 예납</b> — 대표이사가 나가 설명하고, 예납명령이 오면 예납금을 냅니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">5</span><b>파산선고</b> — 서울회생법원은 회사가 신청하면 보통 1~2개월이 걸린다고 안내합니다. 이날부터 재산은 관재인이 관리합니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">6</span><b>재산을 팔고 받을 돈 받기</b> — 관재인이 외상값을 받아 내고 비품을 팝니다. 대표는 설명하고 협조할 의무가 있습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">7</span><b>채권신고와 조사</b> — 채권자가 <b><a class="go" href="#f4">작성례 ④</a></b>로 신고하고 집회에서 금액을 확인합니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">8</span><b>갚고 나누고 종결</b> — 임금과 세금 같은 재단채권을 먼저 갚고 남은 돈을 배당합니다. 나눌 돈이 없으면 폐지로 끝납니다.</div>
+</div>
+</div></details>
+
+<details class="sec" id="s3"><summary>핵심 정리 — 요건, 갚는 순서, 대표에게 남는 책임<span class="sub">비교표 · 배당 셈 · 책임표</span></summary>
+<div class="secbody">
+<h3>① 폐업, 청산, 파산은 다릅니다</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>방법</th><th>무엇을 하나</th><th>빚은 어떻게 되나</th></tr>
+<tr><td data-l="방법"><b>폐업신고</b></td><td data-l="무엇을 하나">세무서에 사업을 그만둔다고 알림</td><td data-l="빚은 어떻게 되나"><b>그대로 남음.</b> 회사도 등기부에 그대로 있음</td></tr>
+<tr><td data-l="방법"><b>해산과 청산</b></td><td data-l="무엇을 하나">빚을 모두 갚고 남은 재산을 주주에게 나눔</td><td data-l="빚은 어떻게 되나">모두 갚을 수 있을 때만 가능. 모자라는 것이 분명해지면 청산인은 <b>지체 없이 파산을 신청</b>해야 함(<a class="cl" href="https://www.law.go.kr/법령/민법/제93조" target="_blank" rel="noopener">민법 제93조</a>)</td></tr>
+<tr><td data-l="방법"><b>파산</b></td><td data-l="무엇을 하나">법원과 관재인이 남은 재산을 공평하게 나눔</td><td data-l="빚은 어떻게 되나">나누고 끝남. 회사가 없어짐</td></tr>
+</table></div>
+<h3>② 어떤 상태면 신청할 수 있나</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>요건</th><th>뜻</th><th>보여 주는 자료</th></tr>
+<tr><td data-l="요건"><b>지급불능(<a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제305조" target="_blank" rel="noopener">제305조</a>)</b></td><td data-l="뜻">갚을 때가 된 빚을 일반적으로, 계속해서 못 갚음. 지급을 멈추면 지급불능으로 추정</td><td data-l="보여 주는 자료">부도 통보, 연체 안내, 독촉장</td></tr>
+<tr><td data-l="요건"><b>부채초과(<a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제306조" target="_blank" rel="noopener">제306조</a>)</b></td><td data-l="뜻">빚이 재산보다 많음. <b>둘 중 하나만</b> 있으면 됨</td><td data-l="보여 주는 자료">재산목록과 채권자목록. 실제 가치로 셈함</td></tr>
+</table></div>
+<h3>③ 남은 6,500만 원은 이렇게 나뉩니다</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>순서</th><th>셈</th><th>금액</th></tr>
+<tr><td data-l="순서"><b>① 재산을 팔고 받은 돈</b></td><td data-l="셈">예금 500만 + 보증금 2,000만 + 외상값 2,500만 + 차량·비품 1,500만</td><td data-l="금액">6,500만 원</td></tr>
+<tr><td data-l="순서"><b>② 절차 비용</b></td><td data-l="셈">관재인 보수와 매각 비용</td><td data-l="금액">700만 원</td></tr>
+<tr><td data-l="순서"><b>③ 임금과 퇴직금</b></td><td data-l="셈">직원 4명 × 900만</td><td data-l="금액">3,600만 원</td></tr>
+<tr><td data-l="순서"><b>④ 세금</b></td><td data-l="셈">밀린 부가가치세와 근로소득세</td><td data-l="금액">1,200만 원</td></tr>
+<tr><td data-l="순서"><b>⑤ 배당할 돈</b></td><td data-l="셈">① 6,500만 - ② 700만 - ③ 3,600만 - ④ 1,200만</td><td data-l="금액">1,000만 원</td></tr>
+<tr><td data-l="순서"><b>⑥ 일반 채권자의 배당률</b></td><td data-l="셈">⑤ 1,000만 ÷ 일반 빚 7억 5,000만(금융기관 5억 2,000만 + 거래처 2억 3,000만)</td><td data-l="금액">약 1.33%</td></tr>
+<tr><td data-l="순서"><b>⑦ 외상값 3,000만 원인 거래처가 받는 돈</b></td><td data-l="셈">3,000만 × 1.33%</td><td data-l="금액">약 40만 원</td></tr>
+</table></div>
+<p style="font-size:13.5px;color:var(--muted)">※ ②~④는 <span class="term">재단채권<span class="bub">파산절차에서 다른 빚보다 먼저, 배당을 기다리지 않고 갚아 주는 빚입니다. 임금과 퇴직금, 절차 비용, 세금 가운데 일부가 들어갑니다.</span></span>이라 배당을 기다리지 않고 먼저 갚습니다(<a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제473조" target="_blank" rel="noopener">제473조</a>). 재단채권을 다 갚기에도 모자라면 일반 채권자는 받을 돈이 없습니다.</p>
+<h3>④ 회사가 없어져도 대표에게 남을 수 있는 것</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>책임</th><th>언제 남나</th><th>어떻게 준비하나</th></tr>
+<tr><td data-l="책임"><b>연대보증</b></td><td data-l="언제 남나">대표가 보증서에 서명한 빚 전부</td><td data-l="어떻게 준비하나">보증기금의 빚은 회사 파산만으로는 줄지 않습니다. <a class="cl" href="E-12_대표이사_보증채무.html">대표이사 보증 카드</a></td></tr>
+<tr><td data-l="책임"><b>체불임금</b></td><td data-l="언제 남나">퇴직한 직원에게 14일 안에 임금과 퇴직금을 주지 않으면 형사처벌 대상(<a class="cl" href="https://www.law.go.kr/법령/근로기준법/제107조" target="_blank" rel="noopener">근로기준법 제107조</a>: 5년 이하 징역 또는 5,000만 원 이하 벌금). 직원이 처벌을 원하지 않으면 처벌하지 않는 것이 원칙. 퇴직한 날부터 14일이 되기 전에 파산선고가 난 부분은 대표의 책임이 아니라고 본 판례가 있습니다(판례 ④)</td><td data-l="어떻게 준비하나">대지급금을 빨리 받도록 서류를 돕고, 못 주게 된 사정을 자료로 남깁니다</td></tr>
+<tr><td data-l="책임"><b>세금(제2차 납세의무)</b></td><td data-l="언제 남나">친족 등과 합쳐 주식의 절반을 넘게 가지고 경영을 지배한 비상장회사 주주(<a class="cl" href="https://www.law.go.kr/법령/국세기본법/제39조" target="_blank" rel="noopener">국세기본법 제39조</a>)</td><td data-l="어떻게 준비하나">모자란 세금 × 내 주식 비율이 한도입니다. 예: 1,000만 × 70% = 700만 원</td></tr>
+<tr><td data-l="책임"><b>손해배상</b></td><td data-l="언제 남나">회사 돈을 개인적으로 썼거나 재산을 빼돌린 때</td><td data-l="어떻게 준비하나">관재인이 책임을 묻는 재판을 신청할 수 있습니다(<a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제352조" target="_blank" rel="noopener">제352조</a>)</td></tr>
+<tr><td data-l="책임"><b>형사책임</b></td><td data-l="언제 남나">재산을 숨기거나 장부를 없앤 때</td><td data-l="어떻게 준비하나">사기파산은 10년 이하 징역 또는 1억 원 이하 벌금입니다(<a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제650조" target="_blank" rel="noopener">제650조</a>)</td></tr>
+</table></div>
+<div class="tip"><span class="pt">💡 책임이 남는다고 파산이 소용없는 것은 아닙니다</span>회사를 정리해 두면 빚의 전체 금액이 확정되고, 대표는 자기 이름의 빚만 따로 정리하면 됩니다. 방치하면 회사 빚의 이자와 세금 가산금, 소송이 계속 쌓입니다.</div>
+</div></details>
+
+<details class="sec" id="s4"><summary>가상사례로 따라가기 — 문을 닫기로 한 인테리어 자재 회사<span class="sub">날짜순 진행</span></summary>
+<div class="secbody">
+<p>주식회사 온결자재의 대표 배시온 씨는 이사 3명, 직원 4명과 함께 매장을 꾸려 왔습니다. 거래처가 잇달아 무너지면서 빚은 7억 9,800만 원, 남은 재산은 6,500만 원이 되었습니다. 어음 3,000만 원이 부도난 뒤 파산을 결심했습니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>날짜</th><th>한 일</th><th>셈과 까닭</th></tr>
+<tr><td data-l="날짜"><b>2027. 2. 22.(월)</b></td><td data-l="한 일">이사회에서 파산신청을 결의. 직원들에게 사정을 알림</td><td data-l="셈과 까닭">이사가 3명이라 이사회 결의가 필요함(판례 ①)</td></tr>
+<tr><td data-l="날짜"><b>2027. 2. 26.(금)</b></td><td data-l="한 일">직원 4명 퇴직. 급여대장과 퇴직금 계산서를 정리해 나누어 줌</td><td data-l="셈과 까닭">대지급금 청구에 쓸 자료. 14일째인 3. 12.(금)까지 임금과 퇴직금을 주지 못하면 대표의 형사책임이 생길 수 있음(판례 ④)</td></tr>
+<tr><td data-l="날짜"><b>2027. 3. 2.(화)</b></td><td data-l="한 일"><b><a class="go" href="#f1">작성례 ①</a></b>과 <b><a class="go" href="#f2">작성례 ②</a></b>, <b><a class="go" href="#f3">작성례 ③</a></b>을 회생법원에 냄</td><td data-l="셈과 까닭">인지 1,000원, 송달료 648,600원. 채권자 25명</td></tr>
+<tr><td data-l="날짜"><b>2027. 3. 17.(수)</b></td><td data-l="한 일">예납명령을 받고 500만 원을 냄. 대표자 심문에 나감</td><td data-l="셈과 까닭">안 내면 신청이 기각됨</td></tr>
+<tr><td data-l="날짜"><b>2027. 4. 14.(수)</b></td><td data-l="한 일">파산선고. 파산관재인이 정해지고 통장과 매장 열쇠를 넘김</td><td data-l="셈과 까닭">회사 재산에 걸려 있던 압류는 효력을 잃음</td></tr>
+<tr><td data-l="날짜"><b>2027. 4. 20.(화)</b></td><td data-l="한 일">직원들이 근로복지공단에 도산대지급금을 청구할 준비</td><td data-l="셈과 까닭">선고일부터 2년, 2029. 4. 16.(월)까지</td></tr>
+<tr><td data-l="날짜"><b>2027. 5. 12.(수)</b></td><td data-l="한 일">채권신고 마감. 목재 회사가 3,000만 원과 손해금을 신고</td><td data-l="셈과 까닭">신고해야 배당을 받음</td></tr>
+<tr><td data-l="날짜"><b>2027. 6. 2.(수)</b></td><td data-l="한 일">채권자집회와 채권조사. 배시온 씨가 나가 설명</td><td data-l="셈과 까닭">이의가 나온 채권은 1개월 안에 조사확정재판 신청</td></tr>
+<tr><td data-l="날짜"><b>그 뒤</b></td><td data-l="한 일">관재인이 외상값을 받아 내고 배당</td><td data-l="셈과 까닭">일반 채권자는 약 1.33%를 받음. 배시온 씨는 자기 보증 빚을 따로 정리</td></tr>
+</table></div>
+</div></details>
+
+<details class="sec" id="s5"><summary>관련 법령 — 쉬운 풀이<span class="sub">신청권 · 요건 · 선고의 효과 · 임금</span></summary>
+<div class="secbody">
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제294조" target="_blank" rel="noopener">채무자회생법 제294조</a>·<a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제295조" target="_blank" rel="noopener">제295조</a> — 누가 신청하나</span>회사 자신과 채권자가 신청할 수 있고, 주식회사는 이사도 신청할 수 있습니다. 청산 중이면 청산인도 할 수 있습니다. 채권자가 신청할 때는 받을 돈이 있다는 점과 파산의 원인을 자료로 보여야 합니다.<br><b>쉽게</b>: 대표이사가 연락을 끊었어도 <b>다른 이사가</b> 신청할 수 있습니다. 이사 전원이 하는 신청이 아니면 파산의 원인을 자료로 보여야 합니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제328조" target="_blank" rel="noopener">채무자회생법 제328조</a> — 이미 해산한 회사</span>해산한 법인은 파산의 목적 범위 안에서는 아직 있는 것으로 봅니다.<br><b>쉽게</b>: 문을 닫은 지 오래된 회사도 정리할 재산과 빚이 있으면 파산절차를 밟을 수 있습니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제384조" target="_blank" rel="noopener">채무자회생법 제384조</a> — 재산은 관재인에게</span>파산선고가 나면 회사 재산을 관리하고 처분하는 권한은 파산관재인에게만 있습니다.<br><b>쉽게</b>: 선고 뒤에 대표가 외상값을 받아 쓰거나 비품을 팔면 안 됩니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제348조" target="_blank" rel="noopener">채무자회생법 제348조</a> — 압류의 효력</span>파산채권을 받으려고 회사 재산에 한 강제집행, 가압류, 가처분은 파산재단에 대하여 효력을 잃습니다.<br><b>쉽게</b>: 압류한 채권자도 신고하고 똑같이 나누어 받습니다. 압류가 풀리는 때는 <b>신청한 날이 아니라 선고가 난 날</b>입니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제321조" target="_blank" rel="noopener">채무자회생법 제321조</a> — 대표의 설명의무</span>이사와 전에 이사였던 사람은 파산관재인이나 채권자집회의 요청이 있으면 파산에 관하여 필요한 설명을 하여야 합니다.<br><b>쉽게</b>: 사임했어도 부르면 나가야 합니다. 까닭 없이 거부하거나 거짓으로 설명하면 1년 이하의 징역 또는 1,000만 원 이하의 벌금에 처해질 수 있습니다(<a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제658조" target="_blank" rel="noopener">제658조</a>).</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제391조" target="_blank" rel="noopener">채무자회생법 제391조</a> — 한쪽만 챙긴 일은 되돌립니다</span>관재인은 채권자를 해치는 줄 알면서 한 재산 처분, 지급을 멈춘 뒤에 특정한 사람에게만 갚은 일 등을 부인하고 재산을 되찾아 올 수 있습니다.<br><b>쉽게</b>: 「형님 돈부터 갚고 신청하자」는 생각은 결국 형님을 소송에 끌어들입니다. 받은 돈에 이자까지 붙여 돌려주어야 합니다(판례 ⑤).</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/임금채권보장법/제7조" target="_blank" rel="noopener">임금채권보장법 제7조</a> — 대지급금</span>사업주가 파산선고나 회생절차개시결정을 받으면, 나라가 퇴직한 직원에게 <b>마지막 6개월분의 임금</b>과 <b>마지막 3년간의 퇴직급여</b> 등을 대신 줍니다. 나이 등에 따른 상한액이 있습니다. 회사가 신청한 날의 1년 전부터 3년 안에 퇴직한 사람이 대상입니다(<a class="cl" href="https://www.law.go.kr/법령/임금채권보장법%20시행령/제7조" target="_blank" rel="noopener">시행령 제7조</a>).<br><b>쉽게</b>: 회사 통장이 비어 있어도 직원은 받을 길이 있습니다. 회사는 <b>임금과 퇴직금을 확인해 주는 서류</b>를 빨리 만들어 주어야 합니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/상법/제517조" target="_blank" rel="noopener">상법 제517조</a> — 해산</span>주식회사는 파산으로 해산합니다.<br><b>쉽게</b>: 파산선고 등기는 법원이 등기소에 맡기므로 회사가 따로 신청하지 않습니다.</div>
+</div></details>
+
+<details class="sec" id="s6"><summary>판례로 보기 — 결의, 실제 가치, 신청의 남용, 임금, 직전에 갚은 돈<span class="sub">대법원 2020마5520 · 2007마887 · 2017마5687 · 2009도7722 · 2022다294084</span></summary>
+<div class="secbody">
+<div class="case">
+<span class="ct">○ 판례 ① 파산신청에는 이사회 결의가 필요하지만 작은 회사는 예외가 있습니다 — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=217453" target="_blank" rel="noopener">대법원 2021. 8. 26.자 2020마5520 결정</a></span>
+<p><b>[사실관계]</b> 철물공사를 하던 회사의 대표이사가 이사회 결의 없이 회사 이름으로 파산을 신청했습니다. 자본금은 7억 2,000만 원, 이사는 두 명이었습니다. 파산이 선고되자 채권자들이 결의가 없어 무효라며 다투었습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 파산신청은 회사의 존립에 큰 영향을 주는 일이라 <b>원칙적으로 이사회 결의가 필요하다</b>고 했습니다. 다만 자본금 10억 원 미만에 이사가 한 명이나 두 명인 회사는 대표이사가 이사회의 역할을 맡으므로 결의 없이 신청할 수 있다며 파산선고를 유지했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 등기부에서 <b>자본금과 이사 수</b>를 먼저 확인하십시오. 이사가 세 명 이상이면 <b><a class="go" href="#f3">작성례 ③</a></b>을 꼭 만듭니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ② 장부에 적힌 금액이 아니라 실제 가치로 따집니다 — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=85532" target="_blank" rel="noopener">대법원 2007. 11. 15.자 2007마887 결정</a></span>
+<p><b>[사실관계]</b> 빚이 재산을 크게 넘은 주식회사에 감독기관의 신청으로 파산이 선고되었습니다. 회사 쪽은 회계 규정에 따르면 아직 자본이 줄지 않았고, 회생할 가능성도 있다며 다투었습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 회사는 빚이 재산보다 많다는 것만으로 파산할 수 있고 지급불능까지 필요하지는 않다고 했습니다. 그 판단은 재무제표의 숫자가 아니라 <b>실제 부담하는 빚과 실제 가치로 평가한 재산</b>을 견주어 한다고 했습니다. 회생할 가능성이 있다는 사정만으로 파산선고를 막을 수도 없다고 했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> <b><a class="go" href="#f2">작성례 ②</a></b>의 재산목록에 「실제로 받을 수 있는 금액」을 따로 적으십시오. 받을 수 없는 외상값과 팔리지 않는 재고를 장부 금액 그대로 적으면 빚이 더 많다는 점이 드러나지 않습니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ③ 채권자도 신청할 수 있지만 압박용이면 남용입니다 — <a class="cl" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=186269" target="_blank" rel="noopener">대법원 2017. 12. 5.자 2017마5687 결정</a></span>
+<p><b>[사실관계]</b> 토지구획정리조합에 약 3억 8,800만 원을 받을 사람들이 조합의 파산을 신청했습니다. 원심은 나눌 재산이 없고 돈을 받아 내려는 압박 수단이라며 신청을 물리쳤습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 배당받을 가능성이 전혀 없거나 아주 적은데도 <b>부당한 이익을 얻으려고 위협하는 수단</b>으로 신청하면 남용이라고 했습니다. 다만 이 사건은 나누어 받을 재산이 있을 수 있고 관재인이 재산을 더 찾아낼 수도 있는데 이를 살피지 않았다며 원심을 깨뜨렸습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 돈을 받을 분이 상대 회사의 파산을 신청하려면 <b>받아 낼 재산이 있다는 자료</b>를 붙이십시오. 신청을 당한 회사는 실제 재산과 갚을 계획을 숫자로 내십시오.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ④ 퇴직한 날부터 14일이 되기 전에 파산선고가 나면 그 뒤의 지급은 관재인 몫입니다 — <a class="cl" href="https://www.law.go.kr/%ED%8C%90%EB%A1%80/(2009%EB%8F%847722)" target="_blank" rel="noopener">대법원 2010. 5. 27. 선고 2009도7722 판결</a></span>
+<p><b>[사실관계]</b> 직원들이 2008년 4월 5일, 6일, 9일에 회사를 그만두었습니다. 회사는 그달 18일 파산선고를 받았습니다. 검사는 퇴직금을 14일 안에 주지 않았다며 대표이사를 재판에 넘겼습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 퇴직금을 주지 않은 죄는 <b>퇴직한 날부터 14일이 지난 때</b> 그 돈을 줄 권한이 있던 사람이 지는데, 파산선고가 나면 그 권한은 관재인에게 넘어간다고 했습니다. 14일이 되기 전에 파산선고를 받은 대표이사는 그 부분에서 무죄였습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 거꾸로 말하면 <b>14일이 지난 뒤에 선고가 나면 대표의 책임은 그대로</b>입니다. 이 카드의 사례도 그렇습니다. 직원을 먼저 내보내고 신청을 몇 달 미루는 것이 가장 나쁜 순서입니다. 퇴직하는 날과 신청하는 날을 함께 정하고, 남은 예금이 있으면 임금부터 줍니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ⑤ 문 닫기 직전에 외상값을 넘겨받은 거래처는 되돌려 주어야 합니다 — <a class="cl" href="https://www.law.go.kr/%ED%8C%90%EB%A1%80/(2022%EB%8B%A4294084)" target="_blank" rel="noopener">대법원 2024. 9. 12. 선고 2022다294084 판결</a></span>
+<p><b>[사실관계]</b> 자동차 부품을 대 주던 회사가 거래처에 물건값과 빌려준 돈 4억 8,000만 원을 받지 못하고 있었습니다. 2018년 11월 29일 거래처가 여러 업체에서 받을 외상값 5억 9,692만 원을 통째로 넘겨받아 496,188,542원을 거두었습니다. 거래처는 석 달 뒤인 2019년 2월 27일 파산을 신청해 4월 3일 파산선고를 받았고, 관재인이 돈을 돌려 달라는 소송을 냈습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 다른 채권자를 제쳐 두고 한 사람에게만 재산을 넘긴 일이므로 <b>관재인이 되돌릴 수 있다</b>고 했습니다. 「모르고 받았다」는 것은 받은 쪽이 증명해야 합니다. 물건을 댄 회사가 졌습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 회사 쪽은 「평소 고마운 거래처」에게만 외상값을 넘겨주지 마십시오. 받는 쪽은 받은 돈뿐 아니라 <b>받은 날부터의 이자</b>까지 물 수 있습니다(대법원 2014다214885). 무너지는 회사에서 급히 받은 돈은 쓰지 말고 따로 두는 것이 안전합니다.</p>
+</div>
+</div></details>
+
+<details class="sec" id="s7"><summary>기한 — 회사, 채권자, 직원의 날짜<span class="sub">신고 · 불복 · 대지급금</span></summary>
+<div class="secbody">
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>할 일</th><th>세기 시작하는 날</th><th>근거 조문</th><th>마지막 날이 쉬는 날이면</th><th>예로 셈한 마지막 날</th></tr>
+<tr><td data-l="할 일"><b>퇴직한 직원의 임금·퇴직금 지급</b></td><td data-l="세기 시작하는 날">퇴직한 날의 다음 날</td><td data-l="근거 조문">근로기준법 §36(14일), 민법 §157</td><td data-l="마지막 날이 쉬는 날이면">그다음 평일(민법 §161)</td><td data-l="예로 셈한 마지막 날">예: 2027. 2. 26.(금) 퇴직 → <b>2027. 3. 12.(금)</b></td></tr>
+<tr><td data-l="할 일"><b>파산채권 신고</b></td><td data-l="세기 시작하는 날">법원이 선고 때 정한 날짜</td><td data-l="근거 조문">법 §312①1호(선고일부터 2주~3개월 안)</td><td data-l="마지막 날이 쉬는 날이면">정해진 날짜를 그대로 지킴</td><td data-l="예로 셈한 마지막 날">예: 2027. 4. 14.(수) 선고 → <b>2027. 5. 12.(수)</b>까지</td></tr>
+<tr><td data-l="할 일"><b>파산선고에 불복(즉시항고)</b></td><td data-l="세기 시작하는 날">공고가 있은 날의 다음 날</td><td data-l="근거 조문">법 §13②·§316(14일)</td><td data-l="마지막 날이 쉬는 날이면">그다음 평일(민법 §161)</td><td data-l="예로 셈한 마지막 날">예: 2027. 4. 15.(목) 공고 → <b>2027. 4. 29.(목)</b></td></tr>
+<tr><td data-l="할 일"><b>이의가 나온 채권의 조사확정재판</b></td><td data-l="세기 시작하는 날">조사기일의 다음 날</td><td data-l="근거 조문">법 §462(1개월)</td><td data-l="마지막 날이 쉬는 날이면">그다음 평일(민법 §161)</td><td data-l="예로 셈한 마지막 날">예: 2027. 6. 2.(수) 조사 → <b>2027. 7. 2.(금)</b></td></tr>
+<tr><td data-l="할 일"><b>도산대지급금 청구</b></td><td data-l="세기 시작하는 날">파산선고일의 다음 날</td><td data-l="근거 조문">임금채권보장법 시행령 §9①1호(2년)</td><td data-l="마지막 날이 쉬는 날이면">그다음 평일(민법 §161)</td><td data-l="예로 셈한 마지막 날">예: 2027. 4. 14.(수) 선고 → <b>2029. 4. 16.(월)</b></td></tr>
+</table></div>
+<div class="tip"><span class="pt">💡 예납금을 남겨 두고 결정하십시오</span>마지막 남은 돈을 모두 거래처에 나누어 주고 나면 신청할 비용이 없습니다. 예납금 500만 원과 송달료, 서류 비용을 먼저 떼어 두고 움직이십시오.</div>
+</div></details>
+
+<details class="sec" id="s8"><summary>회사가 순서대로 하실 일<span class="sub">멈추기 · 챙기기 · 알리기 · 신청하기</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>새 빚 만들기를 멈추기</b><br>갚을 수 없는 줄 알면서 물건을 외상으로 받거나 돈을 빌리면 사기가 될 수 있습니다.</li>
+<li><b>특정한 사람에게 갚기를 멈추기</b><br>가족, 친한 거래처, 대표가 보증한 빚만 골라 갚지 않습니다.</li>
+<li><b>장부와 자료 챙기기</b><br>통장, 세금 자료, 거래명세서, 컴퓨터를 한곳에 모읍니다.</li>
+<li><b>직원에게 알리기</b><br>퇴직일을 정하고 급여와 퇴직금을 셈해 서면으로 줍니다. 대지급금을 안내합니다.</li>
+<li><b>결의하고 신청하기</b><br><b><a class="go" href="#f3">작성례 ③</a></b>, <b><a class="go" href="#f1">작성례 ①</a></b>, <b><a class="go" href="#f2">작성례 ②</a></b>를 차례로 만들어 냅니다. 관할은 회사의 주된 사무소가 있는 곳을 맡는 회생법원입니다(<a class="cl" href="https://www.scourt.go.kr/region/location/RegionSearchListAction.work" target="_blank" rel="noopener">대법원 관할 찾기</a>).</li>
+<li><b>법원과 관재인에게 협조하기</b><br>심문기일에는 대표이사가 직접 나갑니다. 까닭 없이 거듭 나가지 않으면 신청이 기각될 수 있습니다(제309조). 물어보면 아는 대로 설명하고 열쇠, 통장, 장부를 넘깁니다.</li>
+<li><b>내 보증 정리하기</b><br>회사 신청과 때를 맞추어 대표 본인의 절차를 준비합니다. 회사 사건이 걸려 있는 회생법원에 함께 낼 수 있습니다(<a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제3조" target="_blank" rel="noopener">제3조 제3항</a>).</li>
+</ol>
+</div></details>
+
+<details class="sec" id="s9"><summary>돈을 받을 분 — 거래처와 직원의 순서<span class="sub">신고 · 배당 · 대지급금</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>선고 사실과 날짜 확인</b><br><a class="cl" href="https://www.scourt.go.kr/portal/information/events/search/search.jsp" target="_blank" rel="noopener">나의 사건검색</a>이나 통지서에서 사건번호(하합), 신고기간, 채권자집회 날짜를 적습니다.</li>
+<li><b>거래처는 신고하기</b><br><b><a class="go" href="#f4">작성례 ④</a></b>를 신고기간 안에 냅니다. 압류를 해 두었어도 신고해야 합니다.</li>
+<li><b>이의가 나오면</b><br>조사기일부터 1개월 안에 <a class="cl" href="forms/%28%EC%84%9C%EC%9A%B8%ED%9A%8C%EC%83%9D%29%ED%8C%8C%EC%82%B0%EC%B1%84%EA%B6%8C%EC%A1%B0%EC%82%AC%ED%99%95%EC%A0%95%EC%9E%AC%ED%8C%90%20%EC%95%88%EB%82%B4%20%EB%B0%8F%20%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp" download>파산채권조사확정재판</a>을 신청합니다. 인지는 1,000원, 송달료는 당사자 1명에 5회분입니다.</li>
+<li><b>채권을 넘겼으면</b><br><a class="cl" href="forms/%EB%AA%85%EC%9D%98%EB%B3%80%EA%B2%BD%EC%8B%A0%EA%B3%A0%EC%84%9C.hwp" download>명의변경신고서</a>를 냅니다. 통지는 파산관재인에게 해야 합니다.</li>
+<li><b>직원은 대지급금부터</b><br>임금과 퇴직금은 배당을 기다리지 않고 먼저 받는 재단채권입니다. 그래도 재산을 파는 데 시간이 걸리니 <a class="cl" href="https://www.comwel.or.kr" target="_blank" rel="noopener">근로복지공단</a>의 대지급금을 먼저 알아보십시오. 상담은 고용노동부 1350입니다.<br>대표가 연락을 끊고 회사가 신청도 하지 않으면, 임금을 못 받은 <b>직원이 직접 파산을 신청</b>할 수 있도록 서울회생법원은 받아 주고 있습니다(「도산실무」). 밀린 임금 자료와 회사가 문을 닫은 자료를 붙입니다.</li>
+<li><b>보증인에게 청구하기</b><br>회사가 파산해도 보증인에게는 청구할 수 있습니다.</li>
+<li><b>부가가치세 살피기</b><br>못 받은 외상값에 대한 세금을 돌려받는 제도(대손세액공제)가 있으니 세무사에게 요건과 때를 확인하십시오.</li>
+</ol>
+</div></details>
+
+<details class="sec" id="s10"><summary><span style="color:#0b3a8f;font-weight:800">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</span><span class="sub">파산신청서 · 첨부 목록 · 이사회 의사록 · 파산채권신고서</span></summary>
+<div class="secbody">
+<div class="formbox" id="f1"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ① · 회사가 법원에 처음 내는 서류</span>파산신청서(회사)<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_ps" data-file="파산신청서_법인.docx">
+<div class="fe-title">파&nbsp;산&nbsp;신&nbsp;청&nbsp;서</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">신청인&nbsp;겸&nbsp;채무자</span><input class="fi wl" placeholder="주식회사 ○○" aria-label="채무자 회사 상호"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;본&nbsp;&nbsp;점</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○" aria-label="채무자 회사 본점 소재지"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;법인등록번호</span><input class="fi w14" placeholder="○○○○○○-○○○○○○○" aria-label="채무자 회사 법인등록번호">&nbsp;<span class="fe-lb">사업자등록번호</span><input class="fi w14" placeholder="○○○-○○-○○○○○" aria-label="채무자 회사 사업자등록번호"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;대&nbsp;표&nbsp;자</span><input class="fi wl" placeholder="대표이사 ○○○" aria-label="채무자 회사 대표자"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연&nbsp;락&nbsp;처</span><input class="fi wl" placeholder="02-○○○○-○○○○ / 010-○○○○-○○○○ / ○○○@○○○" aria-label="채무자 회사 연락처"></p>
+<div class="fe-gap"></div>
+<div class="fe-h">신 청 취 지</div>
+<textarea class="fta" rows="3" aria-label="신청취지">채무자 주식회사 ○○에 대하여 파산을 선고한다.
+라는 결정을 구합니다.</textarea>
+<div class="fe-h">신 청 원 인</div>
+<textarea class="fta" rows="43" aria-label="신청원인">1. 채무자의 개요
+   가. 설립: 20○○. ○. ○.   나. 사업목적: 인테리어 자재 도매업
+   다. 발행주식 총수 ○○,○○○주, 자본금 100,000,000원
+   라. 임원: 대표이사 ○○○, 사내이사 ○○○
+   마. 직원: 20○○. ○. ○. 현재 4명(모두 퇴직 예정)
+
+2. 업무의 상황
+   채무자는 20○○. ○.경부터 주된 거래처의 주문이 끊겨 20○○. ○. ○. 영업을 멈추었습니다. 매장은 20○○. ○. ○.까지 비워 주기로 하였습니다.
+
+3. 재산상태(20○○. ○. ○. 기준, 별지 재산목록·채권자목록)
+   가. 재산 합계 65,000,000원 (예금 5,000,000원, 돌려받을 임차보증금 20,000,000원, 받을 수 있는 외상값 25,000,000원, 차량과 비품 15,000,000원)
+   나. 빚 합계 798,000,000원 (금융기관 520,000,000원, 거래처 230,000,000원, 임금·퇴직금 36,000,000원, 세금 12,000,000원)
+
+4. 파산의 원인
+   가. 부채초과: 빚 798,000,000원이 재산 65,000,000원보다 733,000,000원 많습니다(채무자 회생 및 파산에 관한 법률 제306조 제1항).
+   나. 지급불능: 20○○. ○. ○. 만기인 어음 30,000,000원을 결제하지 못했고, 같은 달부터 대출 이자와 급여를 주지 못하고 있습니다(같은 법 제305조).
+
+5. 영업을 계속할 수 없는 까닭
+   매출이 20○○년 ○억 원에서 20○○년 ○,○○○만 원으로 줄었고 새 주문이 없습니다. 영업을 계속하면 빚만 늘어납니다.
+
+6. 재산에 관한 다른 절차
+   ○○지방법원 20○○타채○○○○ 채권압류 및 추심명령, ○○지방법원 20○○가소○○○○ 물품대금 소송이 있습니다. 회생절차를 신청한 적은 없습니다.
+
+7. 최근 2년 안의 재산 처분과 변제
+   가. 20○○. ○. ○. 화물차 1대를 ○○○에게 7,000,000원에 팔아 급여로 썼습니다.
+   나. 20○○. ○. ○. 대표이사의 형 ○○○에게 빌린 돈 10,000,000원을 갚았습니다.</textarea>
+<div class="fe-h">첨 부 서 류</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 채권자목록, 재산목록, 수입 및 지출에 관한 목록 넣기">&nbsp;1. 채권자목록, 재산목록, 수입 및 지출에 관한 목록</span><span>각 1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 법인등기사항증명서, 정관, 주주명부 넣기">&nbsp;2. 법인등기사항증명서, 정관, 주주명부</span><span>각 1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="3. 파산신청에 관한 이사회 회의록 넣기">&nbsp;3. 파산신청에 관한 이사회 회의록</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="4. 최근 3년의 재무상태표와 손익계산서 넣기">&nbsp;4. 최근 3년의 재무상태표와 손익계산서</span><span>각 1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="5. 통장 거래내역(최근 1년 이상) 넣기">&nbsp;5. 통장 거래내역(최근 1년 이상)</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="6. 임대차계약서, 차량등록원부, 매출채권 자료 넣기">&nbsp;6. 임대차계약서, 차량등록원부, 매출채권 자료</span><span>각 1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="7. 직원 명부와 급여대장, 취업규칙, 퇴직금 규정 넣기">&nbsp;7. 직원 명부와 급여대장, 취업규칙, 퇴직금 규정</span><span>각 1통</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign"><input class="fi wl" placeholder="신청인(채무자) 주식회사 ○○" aria-label="신청인 회사"></p>
+<p class="fe-sign">대표이사 <input class="fi" placeholder="○○○" aria-label="대표이사 성명(서명란)"> (법인인감 날인)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○회생법원" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>1번부터 6번은 <a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제302조" target="_blank" rel="noopener">제302조 제1항</a>이 적으라고 한 내용의 순서입니다.<br><b>7번을 숨기지 마십시오.</b> 신청 무렵 가족에게 갚은 돈이나 싸게 판 재산은 <span class="term">파산관재인<span class="bub">파산한 사람의 재산을 모으고 나누는 일을 하도록 법원이 정한 사람.</span></span>이 통장을 보고 찾아냅니다. 먼저 밝히면 설명으로 끝날 일이, 숨기면 형사 문제가 됩니다(<a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제650조" target="_blank" rel="noopener">제650조</a>).<br>목록을 한꺼번에 내기 어려우면 까닭을 적고 나중에 낼 수 있습니다(같은 조 제2항).<br>전자소송포털의 「파산신청서(채무자)」는 <b>개인이 쓰는 양식</b>입니다. 면책을 적는 칸이 있어 회사에는 맞지 않습니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_ps')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_ps')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_ps')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_ps')">↺ 지우기</button></div><div class="fe-meta">※ 전자소송포털과 서울회생법원 양식모음에 회사가 쓰는 이 서류의 공식 양식은 없습니다. 법이 적으라고 한 내용을 순서대로 담은 작성례입니다. 📎 근거: 채무자회생법 제294조·제302조·제305조·제306조, 채무자회생규칙 제72조</div>
+</div></div>
+<div class="formbox" id="f2"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ② · 신청서에 붙이는 목록 세 가지</span>채권자목록 · 재산목록 · 수입 및 지출에 관한 목록<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_ml" data-file="법인파산_첨부목록.docx">
+<div class="fe-title">채권자목록&nbsp;·&nbsp;재산목록&nbsp;·&nbsp;수입지출목록</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">채&nbsp;무&nbsp;자</span><input class="fi wl" placeholder="주식회사 ○○" aria-label="채무자 회사"></p>
+<p class="fe-p"><span class="fe-lb">기&nbsp;준&nbsp;일</span><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="기준일"></p>
+<div class="fe-gap"></div>
+<div class="fe-h">1. 채 권 자 목 록</div>
+<textarea class="fta" rows="9" aria-label="채권자목록">번호 / 채권자 / 주소·연락처 / 생긴 때와 원인 / 금액 / 담보·보증 / 소송·압류
+1 / ○○은행 ○○지점 / ○○시 ○○구 … / 20○○. ○. ○. 운전자금 대출 / 200,000,000원 / 신용보증기금 보증, 대표이사 연대보증 / 없음
+2 / ○○캐피탈㈜ / ○○시 ○○구 … / 20○○. ○. ○. 대출 / 320,000,000원 / 대표이사 연대보증 / 채권압류 20○○타채○○○○
+3 / ㈜○○목재 / ○○시 ○○구 … / 20○○. ○.~○. 자재 대금 / 30,000,000원 / 없음 / 20○○가소○○○○
+(중간 채권자도 모두 적습니다)
+합계 798,000,000원</textarea>
+<div class="fe-h">2. 재 산 목 록</div>
+<textarea class="fta" rows="12" aria-label="재산목록">종류 / 내용 / 장부에 적힌 금액 / 실제로 받을 수 있는 금액 / 자료
+예금 / ○○은행 ○○○-○○○ / 5,000,000원 / 5,000,000원 / 잔액증명
+임차보증금 / ○○시 ○○구 매장, 보증금 30,000,000원 / 30,000,000원 / 20,000,000원(밀린 차임 10,000,000원을 뺀 금액) / 임대차계약서
+외상값 / ㈜○○ 등 6곳 / 40,000,000원 / 25,000,000원(1곳은 폐업) / 거래명세서
+차량과 비품 / 1톤 화물차 1대, 진열대 / 28,000,000원 / 15,000,000원 / 등록원부, 사진
+합계 / / 103,000,000원 / 65,000,000원 /</textarea>
+<div class="fe-h">3. 수입 및 지출에 관한 목록(최근 3개월)</div>
+<textarea class="fta" rows="9" aria-label="수입지출목록">20○○. ○월  수입 12,000,000원 / 지출 21,000,000원(급여 9,000,000원, 차임 5,000,000원, 자재 7,000,000원) / 차이 -9,000,000원
+20○○. ○월  수입 7,000,000원 / 지출 14,000,000원(급여 9,000,000원, 차임 5,000,000원) / 차이 -7,000,000원
+20○○. ○월  수입 2,000,000원 / 지출 5,000,000원(차임) / 차이 -3,000,000원</textarea>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign"><input class="fi wl" placeholder="주식회사 ○○" aria-label="신청인 회사"></p>
+<p class="fe-sign">대표이사 <input class="fi" placeholder="○○○" aria-label="대표이사 성명(서명란)"> (법인인감 날인)</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>채권자목록에는 <b>다투는 빚, 가족에게 진 빚, 보증기금, 세무서, 직원</b>도 모두 넣습니다.<br>재산목록의 핵심은 「실제로 받을 수 있는 금액」입니다. 장부 금액이 아니라 실제 가치로 따집니다(판례 ②).<br>보증이 붙은 빚은 누가 보증했는지 적으십시오. 대표의 보증을 정리할 때 그대로 쓰입니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_ml')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_ml')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_ml')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_ml')">↺ 지우기</button></div><div class="fe-meta">※ 전자소송포털과 서울회생법원 양식모음에 회사가 쓰는 이 서류의 공식 양식은 없습니다. 법이 적으라고 한 내용을 순서대로 담은 작성례입니다. 📎 근거: 채무자회생법 제302조 제2항</div>
+</div></div>
+<div class="formbox" id="f3"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ③ · 신청 전에 회사가 만들어 두는 서류</span>이사회 의사록(파산신청 결의)<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_is" data-file="이사회의사록_파산신청.docx">
+<div class="fe-title">이&nbsp;사&nbsp;회&nbsp;의&nbsp;사&nbsp;록</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">회사&nbsp;이름</span><input class="fi wl" placeholder="주식회사 ○○" aria-label="회사 이름"></p>
+<p class="fe-p"><span class="fe-lb">일&nbsp;&nbsp;시</span><input class="fi wl" placeholder="20○○. ○○. ○○. 10:00" aria-label="일시"></p>
+<p class="fe-p"><span class="fe-lb">장&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○ 본점 회의실" aria-label="장소"></p>
+<p class="fe-p"><span class="fe-lb">이사&nbsp;총수</span><input class="fi w10" placeholder="3명" aria-label="이사 총수">&nbsp;<span class="fe-lb">출석&nbsp;이사</span><input class="fi w10" placeholder="3명" aria-label="출석 이사 수"></p>
+<div class="fe-gap"></div>
+<textarea class="fta" rows="21" aria-label="의사록 내용">의장인 대표이사 ○○○은 정관의 규정에 따라 의장석에 앉아 위와 같이 이사가 출석하여 회의가 적법하게 성립되었음을 알리고 개회를 선언한 후 다음 의안을 부의하다.
+
+제1호 의안: 파산신청의 건
+의장은 당 회사가 20○○. ○. ○. 현재 빚 798,000,000원, 재산 65,000,000원으로 빚이 재산보다 많고, 20○○. ○. ○.부터 변제기가 된 채무를 갚지 못하고 있어 영업을 계속할 수 없음을 설명하고, 관할 회생법원에 파산을 신청할 것을 제안하다.
+이에 이사들이 재무 자료를 확인하고 의논한 끝에 출석이사 전원의 찬성으로 이를 승인 가결하다.
+
+제2호 의안: 신청 절차의 위임
+파산신청에 필요한 서류의 작성과 제출, 예납금의 납부를 대표이사 ○○○에게 맡기기로 출석이사 전원의 찬성으로 가결하다.
+
+의장은 이상으로 회의의 목적사항을 모두 마쳤으므로 폐회를 선언하다(폐회시각 ○○:○○).
+위 의사의 경과와 결과를 명확히 하기 위하여 이 의사록을 작성하고 의장과 출석한 이사가 기명날인 또는 서명하다.</textarea>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">의장 대표이사 <input class="fi" placeholder="○○○" aria-label="의장 대표이사 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-sign">사내이사 <input class="fi" placeholder="○○○" aria-label="사내이사 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-sign">사내이사(2) <input class="fi" placeholder="○○○" aria-label="사내이사(2) 성명(서명란)"> (서명 또는 날인)</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>주식회사가 파산을 신청하려면 원칙적으로 이사회 결의가 필요합니다(판례 ①).<br>자본금이 10억 원 미만이고 이사가 한 명이나 두 명이면 이사회가 없는 회사입니다. 이때는 제목을 「이사 결정서」로 바꾸고 이사 전원이 서명하는 것이 안전합니다.<br>반대하는 이사가 있으면 반대한 사람과 까닭을 적습니다. 이사 전원이 하는 신청이 아니면 파산의 원인을 자료로 보여야 합니다(<a class="cl" href="https://www.law.go.kr/법령/채무자%20회생%20및%20파산에%20관한%20법률/제296조" target="_blank" rel="noopener">제296조</a>).<br>감사가 출석했으면 감사도 서명합니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_is')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_is')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_is')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_is')">↺ 지우기</button></div><div class="fe-meta">※ 공식 양식이 있는 서류가 아니라 회사가 스스로 만드는 회의록의 작성례입니다. 📎 근거: 채무자회생규칙 제72조, 상법 제391조의3·제393조</div>
+</div></div>
+<div class="formbox" id="f4"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ④ · 돈을 받을 분(채권자) · 거래하던 회사가 파산선고를 받았을 때</span>파산채권 신고서<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_sg" data-file="파산채권신고서.docx">
+<div class="fe-title">파&nbsp;산&nbsp;채&nbsp;권&nbsp;신&nbsp;고&nbsp;서</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">신고연월일</span><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="신고연월일"></p>
+<p class="fe-p">채무자 <input class="fi w14" placeholder="주식회사 ○○" aria-label="채무자 회사">에 대한 <input class="fi w14" placeholder="20○○하합○○○○" aria-label="사건번호">호 파산사건에 관하여 다음과 같이 채권을 신고합니다(증거서류 첨부).</p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">채권자&nbsp;성명(상호,&nbsp;대표자)</span><input class="fi wl" placeholder="㈜○○목재 대표이사 ○○○" aria-label="채권자성명(상호,대표자)"></p>
+<p class="fe-p"><span class="fe-lb">주소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○" aria-label="주소"></p>
+<p class="fe-p"><span class="fe-lb">통지·송달받을&nbsp;주소</span><input class="fi wl" placeholder="주소와 같으면 「위와 같음」" aria-label="통지·송달받을주소"></p>
+<p class="fe-p"><span class="fe-lb">전화번호&nbsp;/&nbsp;팩스번호</span><input class="fi wl" placeholder="02-○○○○-○○○○ / 02-○○○○-○○○○" aria-label="전화번호/팩스번호"></p>
+<p class="fe-p"><span class="fe-lb">전자우편&nbsp;주소</span><input class="fi wl" placeholder="○○○@○○○" aria-label="전자우편주소"></p>
+<div class="fe-gap"></div>
+<div class="fe-h">신 고 내 역 서</div>
+<p class="fe-p"><span class="fe-lb">채권액:&nbsp;원금</span><input class="fi wl" placeholder="30,000,000원" aria-label="채권액:원금"></p>
+<p class="fe-p"><span class="fe-lb">채권액:&nbsp;이자·손해금</span><input class="fi wl" placeholder="448,767원(파산선고 전날까지)" aria-label="채권액:이자·손해금"></p>
+<p class="fe-p"><span class="fe-lb">채권액:&nbsp;합계</span><input class="fi wl" placeholder="30,448,767원" aria-label="채권액:합계"></p>
+<p class="fe-p"><span class="fe-lb">채권의&nbsp;종류</span><input class="fi wl" placeholder="매매대금" aria-label="채권의종류"></p>
+<textarea class="fta" rows="6" aria-label="채권의 내용 및 원인">20○○. ○. ○.부터 20○○. ○. ○.까지 공급한 목재 대금 30,000,000원(세금계산서 4장). 20○○. ○. ○. 갚기로 했으나 받지 못함.
+손해금: 30,000,000원 × 연 6% × 91일 ÷ 365일 = 448,767원(갚기로 한 다음 날부터 파산선고 전날까지 91일로 셈한 예)</textarea>
+<p class="fe-p"><span class="fe-lb">우선권이&nbsp;있는&nbsp;경우&nbsp;그&nbsp;권리</span><input class="fi wl" placeholder="해당 없음" aria-label="우선권이있는경우그권리"></p>
+<p class="fe-p"><span class="fe-lb">별제권의&nbsp;목적</span><input class="fi wl" placeholder="해당 없음(담보가 있으면 담보물을 적습니다)" aria-label="별제권의목적"></p>
+<p class="fe-p"><span class="fe-lb">별제권&nbsp;행사로&nbsp;변제받을&nbsp;수&nbsp;없는&nbsp;부족채권액</span><input class="fi wl" placeholder="해당 없음" aria-label="별제권행사로변제받을수없는부족채권액"></p>
+<p class="fe-p"><span class="fe-lb">채무자와&nbsp;소송계속&nbsp;중인&nbsp;경우(법원/사건명/사건번호)</span><input class="fi wl" placeholder="○○지방법원 / 물품대금 / 20○○가소○○○○" aria-label="채무자와소송계속중인경우(법원/사건명/사건번호)"></p>
+<p class="fe-p"><span class="fe-lb">집행권원(판결&nbsp;등)&nbsp;있는&nbsp;경우&nbsp;그&nbsp;내용</span><input class="fi wl" placeholder="해당 없음" aria-label="집행권원(판결등)있는경우그내용"></p>
+<div class="fe-h">별  첨</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 신고 내역서 넣기">&nbsp;1. 신고 내역서</span><span>1부</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 증빙서류(거래명세서, 세금계산서, 입금내역) 넣기">&nbsp;2. 증빙서류(거래명세서, 세금계산서, 입금내역)</span><span>1부</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="3. 법인등기사항증명서 또는 사업자등록증(개인은 주민등록등본) 넣기">&nbsp;3. 법인등기사항증명서 또는 사업자등록증(개인은 주민등록등본)</span><span>1부</span></div>
+<p class="fe-court"><input class="fi w14" placeholder="○○회생법원" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>법원이 정한 <b>신고기간 안에</b> 냅니다. 종이로 내면 원본 1부와 관재인용 사본 1부, 모두 2부입니다. 전자소송으로 내면 1부면 됩니다. <b>팩스로는 받지 않습니다.</b><br>이자와 손해금은 <b>파산선고 전날까지</b>만 셈합니다.<br>채권이 여러 건이어도 신고서는 한 장으로 하고, 하나하나는 채권목록에 적습니다.<br>담보가 있는 채권자(<span class="term">별제권<span class="bub">파산한 회사의 재산에 담보를 잡아 둔 사람이 파산절차 밖에서 그 담보를 팔아 먼저 받아 갈 수 있는 권리입니다.</span></span>자)는 담보로 다 받을 수 있으면 신고하지 않아도 됩니다. 모자랄 것 같으면 모자란 금액을 적어 신고합니다.<br>신고기간이 지났으면 제목에 「추완」이라고 표시합니다. 신고하지 않으면 배당을 받지 못합니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_sg')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_sg')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_sg')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_sg')">↺ 지우기</button><a href="forms/%ED%8C%8C%EC%82%B0%EC%B1%84%EA%B6%8C%EC%8B%A0%EA%B3%A0%EC%84%9C%20%EC%96%91%EC%8B%9D.hwp" download>⬇ 공식 원본 양식(파산채권신고서 hwp)</a></div><div class="fe-meta">※ 전자소송포털 공식 양식 「파산채권신고서」의 칸과 순서에 맞춘 작성례입니다. 아래 단추로 공식 양식 파일도 바로 받을 수 있습니다. 📎 근거: 채무자회생법 제447조</div>
+</div></div>
+</div></details>
+
+<details class="sec" id="s11"><summary>고충은 덜어드리고, 끝까지 곁에서 돕겠습니다<span class="sub">이런 분께 이런 서류를 작성해 드립니다</span></summary>
+<div class="secbody">
+<div class="hire">
+<p>회사를 닫는 일에도 순서가 있습니다. 직원, 거래처, 가족 가운데 누구도 뒤에서 놀라지 않도록 서류로 정리해 드리겠습니다. 남은 재산이 적어 절차를 밟을 실익이 있는지부터 함께 따져 보겠습니다. 절차를 마치실 때까지 성심껏 돕겠습니다.</p>
+<p style="margin-top:12px"><b>· 이렇게 도와드립니다</b><br>① 회사 파산신청서와 채권자목록·재산목록·수입지출목록 작성, ② 이사회 의사록과 이사 결정서 작성, ③ 거래처를 위한 파산채권신고서와 조사확정재판 신청서 작성, ④ 대표 개인의 개인회생·파산 신청을 지원합니다. 회사의 심문기일에는 대표이사께서 직접 나가셔야 합니다.</p>
+</div>
+</div></details>
+
+<details class="sec" id="s13"><summary>💰 비용 — 계산 과정 그대로<span class="sub">빚 100억 원 미만, 채권자 25명이면 5,649,600원</span></summary>
+<div class="secbody">
+<div class="cost">
+<span class="ct">💰 회사가 파산을 신청할 때(서울회생법원, 채권자 25명)</span>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>항목</th><th>계산</th><th>금액</th></tr>
+<tr><td data-l="항목"><b>① 인지</b></td><td data-l="계산">채무자가 스스로 하는 신청</td><td data-l="금액">1,000원</td></tr>
+<tr><td data-l="항목"><b>② 송달료</b></td><td data-l="계산">(40회 + 채권자 25명 × 3회) = 115회 × 5,640원</td><td data-l="금액">648,600원</td></tr>
+<tr><td data-l="항목"><b>③ 예납금</b></td><td data-l="계산">빚 100억 원 미만</td><td data-l="금액">5,000,000원</td></tr>
+<tr><td data-l="항목"><b>합계</b></td><td data-l="계산">① + ② + ③</td><td data-l="금액"><b>5,649,600원</b></td></tr>
+</table></div>
+<span style="font-size:13px;color:var(--muted)">인지와 송달료 셈은 <a class="cl" href="https://slb.scourt.go.kr/rel/guide/corporation_b/index.jsp" target="_blank" rel="noopener">서울회생법원 법인파산 안내</a>와 <a class="cl" href="https://portal.scourt.go.kr/pgp/main.on?w2xPath=PGP1051M04&amp;c=900&amp;jisCntntsSrno=2026000031884" target="_blank" rel="noopener">재판예규 제1950호</a> 별표 1을 따랐습니다. 안내 화면의 송달료 1회 금액(5,100원)은 예전 우편요금이라 지금 금액으로 셈했습니다. 예납금은 신청할 때 바로 내는 것이 아니라 <b>예납명령을 받은 뒤</b> 냅니다.</span>
+<div style="margin-top:11px; padding-top:10px; border-top:1px dashed #cfe6d6; color:#c0392b; font-weight:600; line-height:1.8;">※ 인지, 송달료, 예납금은 위 표와 같습니다. 서류 작성 보수의 예상 금액을 <a href="https://sanlaw.co.kr/tools-calculator.html#s=%ED%9A%8C%EC%82%AC%20%ED%9A%8C%EC%83%9D%C2%B7%ED%8C%8C%EC%82%B0%20%EC%84%9C%EB%A5%98&amp;d=pagae&amp;p=sn_q_n:25" style="color:#c0392b; text-decoration:underline; font-weight:700;">🧮 비용 계산기</a>에서 미리 확인할 수 있습니다.<span class="calc-by-doc" style="display:block;margin-top:6px;line-height:1.9;">🧮 서류별로 바로 계산 ▸ <a href="https://sanlaw.co.kr/tools-calculator.html#s=%ED%9A%8C%EC%82%AC%20%ED%9A%8C%EC%83%9D%C2%B7%ED%8C%8C%EC%82%B0%20%EC%84%9C%EB%A5%98&amp;d=pagae" style="color:#c0392b;font-weight:700;text-decoration:underline;word-break:keep-all;">파산신청서(회사)</a> · <a href="https://sanlaw.co.kr/tools-calculator.html#s=%ED%9A%8C%EC%82%AC%20%ED%9A%8C%EC%83%9D%C2%B7%ED%8C%8C%EC%82%B0%20%EC%84%9C%EB%A5%98&amp;d=hssin" style="color:#c0392b;font-weight:700;text-decoration:underline;word-break:keep-all;">파산채권 신고서</a> · <a href="https://sanlaw.co.kr/tools-calculator.html#s=%ED%9A%8C%EC%82%AC%20%ED%9A%8C%EC%83%9D%C2%B7%ED%8C%8C%EC%82%B0%20%EC%84%9C%EB%A5%98&amp;d=hshwak" style="color:#c0392b;font-weight:700;text-decoration:underline;word-break:keep-all;">파산채권조사확정재판 신청서</a> · <a href="https://sanlaw.co.kr/tools-calculator.html#s=%EA%B0%9C%EC%9D%B8%ED%9A%8C%EC%83%9D(%EA%B0%9C%EC%8B%9C%EC%8B%A0%EC%B2%AD)" style="color:#c0392b;font-weight:700;text-decoration:underline;word-break:keep-all;">대표 개인의 개인회생</a> · <a href="https://sanlaw.co.kr/tools-calculator.html#s=%EA%B0%9C%EC%9D%B8%ED%8C%8C%EC%82%B0%C2%B7%EB%A9%B4%EC%B1%85" style="color:#c0392b;font-weight:700;text-decoration:underline;word-break:keep-all;">대표 개인의 파산·면책</a></span></div>
+</div>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>빚의 합계</th><th>파산 예납금 기준(서울회생법원 실무준칙 제321호)</th></tr>
+<tr><td data-l="빚의 합계"><b>100억 원 미만</b></td><td data-l="파산 예납금 기준(서울회생법원 실무준칙 제321호)">500만 원</td></tr>
+<tr><td data-l="빚의 합계"><b>100억 이상 300억 원 미만</b></td><td data-l="파산 예납금 기준(서울회생법원 실무준칙 제321호)">1,000만 원</td></tr>
+<tr><td data-l="빚의 합계"><b>300억 원 이상</b></td><td data-l="파산 예납금 기준(서울회생법원 실무준칙 제321호)">1,500만 원 이상</td></tr>
+<tr><td data-l="빚의 합계"><b>남은 재산이 절차 비용도 안 되는 사건(동시폐지)</b></td><td data-l="파산 예납금 기준(서울회생법원 실무준칙 제321호)">필요 없음(인터넷으로 공고할 때). 파산선고와 함께 절차가 끝나는 사건으로, 그렇게 할지는 법원이 정합니다(제317조)</td></tr>
+</table></div>
+<p style="font-size:13.5px;color:var(--muted)">※ 사건 사정에 따라 더하거나 줄일 수 있고, 다른 회생법원은 금액이 다를 수 있습니다(<a class="cl" href="https://slb.scourt.go.kr/rel/information/qna/index.jsp" target="_blank" rel="noopener">실무준칙 보기</a>). 채권자가 신청하면 인지가 30,000원입니다(<a class="cl" href="https://www.law.go.kr/법령/민사소송%20등%20인지법/제9조" target="_blank" rel="noopener">민사소송 등 인지법 제9조</a>).</p>
+</div></details>
+
+<a href="https://sanlaw.co.kr/tools-calculator.html#s=%ED%9A%8C%EC%82%AC%20%ED%9A%8C%EC%83%9D%C2%B7%ED%8C%8C%EC%82%B0%20%EC%84%9C%EB%A5%98&amp;d=pagae&amp;p=sn_q_n:25" class="cta">🧮 내 회사의 채권자 수로 파산 비용 계산하기</a>
+<div class="cb-box" id="cbBox">
+<style>
+.cb-box{margin:20px auto;max-width:660px;background:#fbf6ec;border:1px solid #e3cfa8;border-radius:14px;padding:16px 16px 14px;box-sizing:border-box}
+.cb-box .cb-t{font-weight:800;font-size:16.5px;color:#5a3b1c;text-align:center;margin:0 0 10px}
+.cb-box .cb-l{display:block;font-size:13px;font-weight:700;color:#7a5230;margin:8px 0 4px}
+.cb-box .cb-l small{font-weight:400;color:#8a7a62}
+.cb-box textarea{width:100%;box-sizing:border-box;border:1px solid #d9c7a3;border-radius:10px;padding:9px 12px;font:14px/1.6 'Pretendard',-apple-system,'Malgun Gothic',sans-serif;color:#2a2118;background:#fff;resize:vertical}
+.cb-box #cbAuto{min-height:120px;background:#fffdf8}
+.cb-box #cbMsg{min-height:70px}
+.cb-box textarea:focus{outline:2px solid #c8862d;outline-offset:1px}
+.cb-box .cb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.cb-box .cb-row a{display:flex;align-items:center;justify-content:center;gap:6px;flex:1 1 150px;text-align:center;border-radius:999px;padding:12px 14px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.cb-box .cb-k{background:#FEE500;color:#3c1e1e}.cb-box .cb-p{background:#c8862d;color:#fff}.cb-box .cb-m{background:#3d5a80;color:#fff}
+.cb-box .cb-n{font-size:12px;color:#8a7a62;text-align:center;margin:8px 0 0;line-height:1.5}
+.cb-box .cb-row a{white-space:nowrap}
+@media(max-width:520px){.cb-box .cb-row a{flex-basis:100%;padding:11px 14px}.cb-box textarea{font-size:16px}}
+.cb-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,460px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media print{.cb-box{display:none}}
+</style>
+<div class="cb-t">💬 이 내용으로 상담하기</div>
+<label class="cb-l" for="cbAuto">① 보고 계신 내용 <small>(자동으로 옮겨집니다 · 고쳐 쓰셔도 됩니다)</small></label>
+<textarea id="cbAuto"></textarea>
+<label class="cb-l" for="cbMsg">② 덧붙일 말씀 <small>(내 상황·궁금한 점)</small></label>
+<textarea id="cbMsg" placeholder="예) 제 경우에도 해당하는지, 언제까지 해야 하는지 궁금합니다."></textarea>
+<div class="cb-row">
+<a class="cb-k" id="cbKakao" href="https://pf.kakao.com/_znJqX/chat" target="_blank" rel="noopener">💬 카카오톡으로 보내기</a>
+<a class="cb-m" id="cbMail" href="mailto:rokfbi01@gmail.com">✉️ 이메일로 보내기</a>
+<a class="cb-p" href="tel:01037480825">📞 전화 010-3748-0825</a>
+</div>
+<p class="cb-n">카카오톡은 대화창이 열리면 <b>붙여넣기</b>만 하시면 됩니다 (PC: Ctrl+V · 휴대폰: 입력칸을 길게 눌러 붙여넣기).</p>
+<script>
+(function(){
+  var box=document.getElementById('cbBox'); if(!box) return;
+  var au=document.getElementById('cbAuto'), ta=document.getElementById('cbMsg'), dirty=false, last='';
+  if(box.getAttribute('data-msg') && !ta.value) ta.value=box.getAttribute('data-msg');
+  function clean(el){ if(!el) return ''; var c=el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.bub,script,style,button,.cb-box,.tt'),function(x){x.parentNode.removeChild(x);});
+    [].forEach.call(c.querySelectorAll('br'),function(x){x.parentNode.replaceChild(document.createTextNode(' '),x);});
+    return (c.textContent||'').replace(/\s+/g,' ').trim(); }
+  function title(){ return clean(document.querySelector('h1'))||document.title; }
+  function generic(){
+    var s=clean(document.querySelector('.tldr')||document.querySelector('.lead')||document.querySelector('main p'));
+    s=s.replace(/^⭐?\s*30초 결론부터\s*/,'');
+    var parts=s.split(/(?<=[.?!])\s+/), sum='';
+    for(var i=0;i<parts.length && sum.length<170;i++){ sum+=(sum?' ':'')+parts[i]; }
+    if(sum.length>240) sum=sum.slice(0,238)+'…';
+    return '보신 페이지: '+title()+(sum?'\n요약: '+sum:'');
+  }
+  function build(){
+    var body=''; try{ body=(typeof window.cbSummary==='function')?window.cbSummary():generic(); }catch(e){ body=generic(); }
+    return '[홈페이지 상담 문의]\n'+body;
+  }
+  function refresh(){ if(dirty) return; var v=build(); if(v!==last){ au.value=v; last=v; } }
+  au.addEventListener('input',function(){ dirty=true; });
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(refresh,350); }
+  document.addEventListener('change',function(e){ if(!box.contains(e.target)) later(); });
+  document.addEventListener('click',function(e){ if(!box.contains(e.target)) later(); });
+  window.addEventListener('hashchange',later);
+  refresh(); setTimeout(refresh,1500);
+  function full(){ refresh(); var m=ta.value.trim(); return au.value+(m?'\n\n덧붙일 말씀: '+m:''); }
+  function toast(m){ var t=document.createElement('div'); t.className='cb-toast'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },6500); }
+  function copy(text){
+    var ok=false;
+    try{ var x=document.createElement('textarea'); x.value=text; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); ok=document.execCommand('copy'); document.body.removeChild(x); }catch(e){}
+    if(!ok && navigator.clipboard && window.isSecureContext){ ok=true; navigator.clipboard.writeText(text).catch(function(){}); }
+    return ok;
+  }
+  document.getElementById('cbKakao').addEventListener('click',function(){
+    var ok=copy(full());
+    toast(ok?'상담 내용을 복사했습니다. 카카오톡 대화창에 붙여넣기 하시면 됩니다.':'카카오톡 창이 열리면 위 상담 내용을 복사해 붙여넣어 주세요.');
+  });
+  document.getElementById('cbMail').addEventListener('click',function(){
+    this.href='mailto:rokfbi01@gmail.com?subject='+encodeURIComponent('[홈페이지] '+title()+' 상담 문의')+'&body='+encodeURIComponent(full());
+  });
+})();
+</script>
+</div>
+
+
+
+<div class="src">
+근거 — 채무자 회생 및 파산에 관한 법률 제3조·제13조·제294조·제295조·제296조·제302조·제305조·제306조·제309조·제312조·제316조·제317조·제321조·제328조·제348조·제352조·제384조·제391조·제397조·제447조·제462조·제473조·제650조·제658조 · 채무자 회생 및 파산에 관한 규칙 제72조 · 민법 제93조·제157조·제161조 · 상법 제254조·제383조·제391조의3·제393조·제517조·제542조 · 근로기준법 제36조·제107조 · 임금채권보장법 제7조와 같은 법 시행령 제7조·제9조 · 국세기본법 제39조 · 민사소송 등 인지법 제9조 · 송달료규칙의 시행에 따른 업무처리요령(재일 87-4) 별표 1 · 서울회생법원 실무준칙 제321호 · 대법원 2021. 8. 26.자 2020마5520 결정 · 대법원 2007. 11. 15.자 2007마887 결정 · 대법원 2017. 12. 5.자 2017마5687 결정 · 대법원 2010. 5. 27. 선고 2009도7722 판결 · 대법원 2024. 9. 12. 선고 2022다294084 판결 · 대법원 2014. 9. 25. 선고 2014다214885 판결 · 「도산실무」(교재) 대조<br>
+※ 가상사례의 인명·날짜·금액은 설명을 위한 것입니다. 법령·대법원규칙·판례는 국가법령정보센터(법제처) 원문과 대조했습니다(작성일 2026. 12. 27.). 본 자료는 일반적인 법률정보로, 개별 사건의 법률자문이 아니며 결과를 보장하지 않습니다.
+</div>
+<style>
+/* ── 양식 작성기(Form Engine) 2026-12-06 — 공식 양식 모양 그대로 화면에서 빈칸 채우기 → Word(.docx)·인쇄 ── */
+.fe{background:#fff;border:1px solid #cdc3b1;border-radius:4px;padding:30px 30px 24px;margin:12px auto;max-width:660px;font-family:'Batang','바탕','Nanum Myeongjo','Noto Serif KR',serif;font-size:14.5px;line-height:1.95;color:#111;box-shadow:0 1px 5px rgba(60,40,10,.08);word-break:keep-all;overflow-wrap:anywhere;}
+.fe::after{content:"";display:block;clear:both;}
+.fe-stamp{float:right;border:1px solid #333;padding:3px 10px;font-size:12.5px;line-height:1.55;margin:0 0 8px 12px;text-align:center;white-space:nowrap;}
+.fe-title{text-align:center;font-size:21px;font-weight:700;letter-spacing:.1em;margin:2px 0 0;}
+.fe-sub{text-align:center;font-size:14px;margin:0 0 6px;}
+.fe-h{clear:both;text-align:center;font-weight:700;letter-spacing:.45em;margin:18px 0 6px;}
+.fe-p{margin:1px 0;}
+.fe-gap{height:.8em;}
+.fe-ind{padding-left:6.8em;}
+.fe-ind2{padding-left:1.6em;}
+.fe-lb{display:inline-block;min-width:6.8em;font-weight:700;}
+.fe-att{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:1px 0;}
+.fe-att>span:last-child{white-space:nowrap;}
+.fe .fx{width:15px;height:15px;margin:0 6px 0 0;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-off{color:#b3a993;text-decoration:line-through;}
+.fe select.fi{width:auto;padding:0 2px;}
+.fe-date{text-align:center;margin:18px 0 8px;}
+.fe-sign{text-align:right;margin:6px 0;}
+.fe-court{text-align:right;font-weight:700;margin:14px 0 8px;}
+.fe-note{border:1px solid #555;padding:8px 13px;font-size:13px;line-height:1.75;margin-top:14px;}
+.fe-pb{clear:both;border:0;border-top:2px dashed #b9ab92;margin:26px -30px 18px;height:0;position:relative;}
+.fe-pb::after{content:"여기서 다음 장(별지)으로 넘어갑니다";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:#fff;padding:0 8px;font-family:'Pretendard',sans-serif;font-size:11.5px;color:#8a7a5c;white-space:nowrap;}
+.fe .fi{font:inherit;line-height:1.5;border:0;border-bottom:1.5px solid #b08d57;background:#fff6df;color:#0b3d91;padding:0 4px;margin:0 1px;width:7.5em;max-width:100%;border-radius:3px 3px 0 0;box-sizing:border-box;vertical-align:baseline;}
+.fe .fi.w2{width:2.7em;}.fe .fi.w3{width:3.8em;}.fe .fi.w5{width:5.6em;}.fe .fi.w10{width:10.5em;}.fe .fi.w14{width:14.5em;}.fe .fi.wl{width:calc(100% - 7em);min-width:9em;}
+.fe .fi:focus{outline:2px solid #1d5aa6;outline-offset:1px;background:#fff;}
+.fe .fi::placeholder{color:#a8977a;opacity:1;}
+.fe .fta{display:block;width:100%;box-sizing:border-box;font:inherit;line-height:1.85;border:1px dashed #b08d57;border-radius:4px;background:#fffcf3;color:#0b3d91;padding:8px 10px;min-height:10em;resize:vertical;}
+.fe .fta:focus{outline:2px solid #1d5aa6;background:#fff;}
+.fe-meta{font-family:'Pretendard',sans-serif;font-size:12px;color:#7a6c55;line-height:1.6;margin:6px auto 0;max-width:660px;}
+.fe-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px auto 4px;max-width:660px;}
+.fe-tools button,.fe-tools a{font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:700;color:#7a5a1c;background:#fff;border:1px solid #b08d57;border-radius:8px;padding:8px 13px;cursor:pointer;text-decoration:none;line-height:1.4;}
+.fe-tools button:hover,.fe-tools a:hover{background:#b08d57;color:#fff;}
+.fe-tools .fe-main{background:#1d5aa6;border-color:#1d5aa6;color:#fff;}
+.fe-tools .fe-main:hover{background:#164a8c;}
+.fe-tbw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0;}
+.fe-tb{width:100%;min-width:480px;border-collapse:collapse;font-size:13.5px;line-height:1.6;table-layout:fixed;}
+.fe-tb th,.fe-tb td{border:1px solid #333;padding:4px 6px;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere;}
+.fe-tb th{background:#f3efe6;font-weight:700;text-align:center;}
+.fe-tb .fi{width:100%;margin:0;}
+.fe-tb .fi.w5{width:5.6em;}
+.fe .fck{width:15px;height:15px;margin:0 2px 0 4px;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-sm{font-size:12.5px;line-height:1.7;}
+.fe-help{font-family:'Pretendard',sans-serif;font-size:13px;color:#4a3f2e;background:#f3f7fd;border-left:4px solid #1d5aa6;border-radius:0 8px 8px 0;padding:9px 13px;margin:10px auto;max-width:660px;line-height:1.75;}
+@media (max-width:520px){
+  .fe{padding:20px 13px 16px;font-size:13.5px;line-height:1.9;}
+  .fe-title{font-size:18px;}
+  .fe-ind{padding-left:1.4em;}
+  .fe-lb{min-width:0;margin-right:.3em;}
+  .fe-pb{margin:22px -13px 16px;}
+  .fe-stamp{font-size:11.5px;padding:2px 7px;}
+  .fe .fi.wl{width:100%;}
+  .fe-tb{min-width:0;font-size:12.5px;}
+  .fe-tb th,.fe-tb td{padding:3px 4px;}
+  .fe-tb .fi.w5{width:100%;}
+}
+@media print{
+  .fe .fx,.fe-off{display:none !important;}
+  .fe-tools,.fe-help,.fe-meta{display:none !important;}
+  .fe{box-shadow:none;border:0;padding:0;}
+  .fe .fi,.fe .fta{border:0;background:none;color:#000;}
+}
+</style>
+<script>
+/* 양식 작성기 — 입력한 내용은 저장·전송하지 않고, 이 브라우저 안에서만 파일로 만듭니다. */
+(function(){
+  if(window.FE) return;
+  var W_TXT=9638, LB=1900; /* A4(11906) − 좌우 여백 20mm(1134×2), 단위 twip */
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function blank(el){var n=Math.max(3,Math.round((el.offsetWidth||80)/14));return new Array(n+1).join('　').slice(0,Math.min(n,10));}
+  function val(el){var v=(el.value||'').replace(/\s+$/,'');return v?v:blank(el);}
+  /* 화면의 한 줄(블록)을 [{t:글자,b:굵게,br:줄바꿈}] 조각으로 */
+  function segs(node,bold,out){
+    out=out||[];
+    node.childNodes.forEach(function(c){
+      if(c.nodeType===3){var t=c.nodeValue.replace(/[\t\r\n ]+/g,' ');if(t)out.push({t:t,b:bold});}
+      else if(c.nodeType===1){
+        var tg=c.tagName;
+        if(tg==='INPUT'){if(c.classList.contains('fck')){out.push({t:c.checked?'■':'□',b:bold});return;}if(c.type==='checkbox'||c.type==='radio')return;out.push({t:val(c),b:bold,f:!!c.value});}
+        else if(tg==='SELECT'){var o=c.options[c.selectedIndex];out.push({t:o?o.text:'',b:bold});}
+        else if(c.classList&&c.classList.contains('fe-lb')){out.push({t:c.textContent.replace(/\s+/g,' ').trim(),b:true,tab:1});}
+        else if(c.classList&&c.classList.contains('fe-no')){out.push({t:c.getAttribute('data-n')||c.textContent,b:bold});}
+        else if(tg==='BR'){out.push({br:1});}
+        else if(tg==='B'||tg==='STRONG'){segs(c,true,out);}
+        else if(tg==='TEXTAREA'){}
+        else segs(c,bold,out);
+      }
+    });
+    return out;
+  }
+  function trimSegs(a){
+    while(a.length&&a[0].t!==undefined&&!a[0].t.trim()){a.shift();}
+    if(a.length&&a[0].t!==undefined)a[0].t=a[0].t.replace(/^ +/,'');
+    var l=a.length-1; if(l>=0&&a[l].t!==undefined)a[l].t=a[l].t.replace(/ +$/,'');
+    return a;
+  }
+  /* ── 블록 목록(데이터) 만들기: 화면 모양과 출력 모양을 같은 자료에서 ── */
+  function blocks(fe){
+    var B=[],no=0;
+    Array.prototype.forEach.call(fe.children,function(el){
+      var c=el.classList;
+      if(c.contains('fe-h'))no=0;
+      var ck=el.querySelector('input.fx');
+      if(ck&&!ck.checked)return;
+      var nn=el.querySelector('.fe-no');
+      if(nn){no++;nn.setAttribute('data-n',no+'.');}
+      if(c.contains('fe-pb')){B.push({k:'pb'});return;}
+      var tb=el.tagName==='TABLE'?el:(c.contains('fe-tbw')?el.querySelector('table'):null);
+      if(tb){var cw=(tb.getAttribute('data-cols')||'').split(',').map(Number).filter(function(n){return n>0;});var R=[];
+        var cr=[];Array.prototype.forEach.call(tb.rows,function(tr){var row=[],col=0;function fill(){while(cr[col]&&cr[col].left>0){var q=cr[col];row.push({s:[],h:q.h,cs:q.cs,vm:2});q.left--;col+=q.cs;}}Array.prototype.forEach.call(tr.cells,function(td){fill();var cs=td.colSpan||1,rs=td.rowSpan||1,h=td.tagName==='TH';row.push({s:trimSegs(segs(td,h)),h:h,cs:cs,vm:rs>1?1:0});if(rs>1)cr[col]={left:rs-1,cs:cs,h:h};col+=cs;});fill();R.push(row);});
+        var n=0;if(R.length)R[0].forEach(function(x){n+=x.cs;});if(cw.length!==n){cw=[];for(var i=0;i<n;i++)cw.push(1);}
+        B.push({k:'tbl',cw:cw,R:R});return;}
+      if(el.tagName==='TEXTAREA'){(el.value||'').split('\n').forEach(function(line){B.push({k:'p',s:[{t:line}],pre:1});});return;}
+      if(c.contains('fe-gap')){B.push({k:'p',s:[]});return;}
+      if(c.contains('fe-att')){var sp=el.children;B.push({k:'att',s:trimSegs(segs(sp[0],false)),r:trimSegs(segs(sp[1],false))});return;}
+      if(c.contains('fe-note')){var lines=[[]];segs(el,false).forEach(function(x){if(x.br)lines.push([]);else lines[lines.length-1].push(x);});B.push({k:'note',L:lines.map(trimSegs).filter(function(l){return l.length;})});return;}
+      var k='p';
+      ['stamp','title','sub','h','date','sign','court'].forEach(function(n){if(c.contains('fe-'+n))k=n;});
+      B.push({k:k,s:trimSegs(segs(el,false)),ind:c.contains('fe-ind')?1:(c.contains('fe-ind2')?2:0)});
+    });
+    return B;
+  }
+  /* ── Word(.docx) 만들기 ── */
+  function run(x,o){
+    if(x.br)return '<w:r><w:br/></w:r>';
+    if(x.tab){return run({t:x.t,b:x.b},o)+'<w:r><w:tab/></w:r>';}
+    var rp='';if(x.b||o.b)rp+='<w:b/>';if(o.sz)rp+='<w:sz w:val="'+o.sz+'"/><w:szCs w:val="'+o.sz+'"/>';if(o.sp)rp+='<w:spacing w:val="'+o.sp+'"/>';
+    return '<w:r>'+(rp?'<w:rPr>'+rp+'</w:rPr>':'')+'<w:t xml:space="preserve">'+esc(x.t)+'</w:t></w:r>';
+  }
+  function para(s,o){
+    o=o||{};var pp='';
+    var lt=s.some(function(x){return x.tab;});
+    if(o.tab)pp+='<w:tabs><w:tab w:val="right" w:pos="'+(o.tabPos||W_TXT)+'"/></w:tabs>';
+    else if(lt)pp+='<w:tabs><w:tab w:val="left" w:pos="'+LB+'"/></w:tabs>';
+    if(o.bdr)pp+='<w:pBdr><w:top w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:left w:val="single" w:sz="6" w:space="4" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:right w:val="single" w:sz="6" w:space="4" w:color="000000"/></w:pBdr>';
+    pp+='<w:spacing w:before="'+(o.before||0)+'" w:after="'+(o.after||0)+'"/>';
+    if(o.indL||o.indR)pp+='<w:ind w:left="'+(o.indL||0)+'" w:right="'+(o.indR||0)+'"/>';
+    if(o.jc)pp+='<w:jc w:val="'+o.jc+'"/>';
+    if(o.keep)pp+='<w:keepNext/>';
+    var r=s.map(function(x){return run(x,o);}).join('');
+    if(o.tail)r+='<w:r><w:tab/></w:r>'+o.tail.map(function(x){return run(x,o);}).join('');
+    return '<w:p><w:pPr>'+pp+'</w:pPr>'+r+'</w:p>';
+  }
+  function docXml(B){
+    var b=[];
+    B.forEach(function(x){
+      switch(x.k){
+        case 'pb':b.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');break;
+        case 'tbl':(function(){var tot=x.cw.reduce(function(a,v){return a+v;},0);var gw=x.cw.map(function(v){return Math.round(W_TXT*v/tot);});
+          var t='<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:color="000000"/></w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+gw.map(function(v){return '<w:gridCol w:w="'+v+'"/>';}).join('')+'</w:tblGrid>';
+          x.R.forEach(function(row){t+='<w:tr>';var ci=0;row.forEach(function(cell){var w=0;for(var k=0;k<cell.cs;k++)w+=gw[ci+k]||0;ci+=cell.cs;
+            t+='<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(cell.cs>1?'<w:gridSpan w:val="'+cell.cs+'"/>':'')+(cell.vm===1?'<w:vMerge w:val="restart"/>':cell.vm===2?'<w:vMerge/>':'')+(cell.h?'<w:shd w:val="clear" w:color="auto" w:fill="F3EFE6"/>':'')+'<w:vAlign w:val="center"/></w:tcPr>'+para(cell.s,{sz:19,jc:cell.h?'center':null,b:cell.h?1:0,before:20,after:20})+'</w:tc>';});t+='</w:tr>';});
+          b.push(t+'</w:tbl>');b.push(para([],{after:40}));})();break;
+        case 'stamp':b.push(para(x.s,{jc:'center',indL:W_TXT-2600,bdr:1,sz:20,after:60}));break;
+        case 'title':b.push(para(x.s,{jc:'center',b:1,sz:32,sp:30,before:120,after:40}));break;
+        case 'sub':b.push(para(x.s,{jc:'center',sz:22,after:160}));break;
+        case 'h':b.push(para(x.s,{jc:'center',b:1,sz:24,before:240,after:100,keep:1}));break;
+        case 'date':b.push(para(x.s,{jc:'center',before:280,after:120}));break;
+        case 'sign':b.push(para(x.s,{jc:'right',indR:200,after:40}));break;
+        case 'court':b.push(para(x.s,{jc:'right',b:1,sz:24,before:200,after:160}));break;
+        case 'att':b.push(para(x.s,{tab:1,tail:x.r}));break;
+        case 'note':
+          b.push('<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/></w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="'+W_TXT+'"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="'+W_TXT+'" w:type="dxa"/></w:tcPr>'+x.L.map(function(l){return para(l,{sz:20});}).join('')+'</w:tc></w:tr></w:tbl>');
+          b.push(para([],{}));break;
+        default:b.push(para(x.s,{indL:x.ind===1?LB:(x.ind===2?320:0)}));
+      }
+    });
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+b.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  }
+  var STY='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="바탕" w:eastAsia="바탕" w:hAnsi="바탕" w:cs="바탕"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="312" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="a"><w:name w:val="Normal"/></w:style></w:styles>';
+  var CT='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  var RELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  var DRELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  /* 압축하지 않는(store) zip — 외부 라이브러리 없이 */
+  var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+  function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+  function u8(s){return new TextEncoder().encode(s);}
+  function zip(files){
+    var parts=[],central=[],off=0;
+    function h16(v){return [v&255,(v>>>8)&255];}function h32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+    files.forEach(function(f){
+      var name=u8(f[0]),data=u8(f[1]),crc=crc32(data);
+      var loc=[].concat(h32(0x04034b50),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0));
+      parts.push(new Uint8Array(loc),name,data);
+      central.push([].concat(h32(0x02014b50),h16(20),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0),h16(0),h16(0),h16(0),h32(0),h32(off)),name);
+      off+=loc.length+name.length+data.length;
+    });
+    var cdSize=0,cd=[];central.forEach(function(x){var a=Array.isArray(x)?new Uint8Array(x):x;cd.push(a);cdSize+=a.length;});
+    var end=new Uint8Array([].concat(h32(0x06054b50),h16(0),h16(0),h16(files.length),h16(files.length),h32(cdSize),h32(off),h16(0)));
+    return new Blob(parts.concat(cd,[end]),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  }
+  function fe(id){return document.getElementById(id);}
+  function toast(m){if(window._toast){_toast(m);return;}alert(m);}
+  function save(blob,fn){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+  /* ── 인쇄용 A4 문서 ── */
+  function printHtml(B,title){
+    function s2h(s){return s.map(function(x){return x.br?'<br>':(x.tab?'<b class="lb">'+esc(x.t)+'</b>':(x.b?'<b>'+esc(x.t)+'</b>':esc(x.t)));}).join('');}
+    var h=B.map(function(x){
+      switch(x.k){
+        case 'pb':return '<div class="pb"></div>';
+        case 'tbl':var tot=x.cw.reduce(function(a,v){return a+v;},0);return '<table class="tb"><colgroup>'+x.cw.map(function(v){return '<col style="width:'+(100*v/tot).toFixed(2)+'%">';}).join('')+'</colgroup>'+x.R.map(function(r){return '<tr>'+r.map(function(c){var tg=c.h?'th':'td';return '<'+tg+(c.cs>1?' colspan="'+c.cs+'"':'')+'>'+(s2h(c.s)||'&nbsp;')+'</'+tg+'>';}).join('')+'</tr>';}).join('')+'</table>';
+        case 'att':return '<div class="att"><span>'+s2h(x.s)+'</span><span>'+s2h(x.r)+'</span></div>';
+        case 'note':return '<div class="note">'+x.L.map(s2h).join('<br>')+'</div>';
+        default:return '<div class="'+x.k+(x.ind?' ind'+x.ind:'')+(x.pre?' pre':'')+'">'+(s2h(x.s)||'&nbsp;')+'</div>';
+      }
+    }).join('');
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4;margin:20mm;}body{margin:0;font-family:"Batang","바탕","Nanum Myeongjo",serif;font-size:11pt;line-height:1.6;color:#000;word-break:keep-all;}.stamp{float:right;border:1px solid #000;padding:2pt 8pt;font-size:10pt;}.title{text-align:center;font-size:16pt;font-weight:700;letter-spacing:1.5pt;margin-top:6pt;}.sub{text-align:center;margin-bottom:8pt;}.h{clear:both;text-align:center;font-weight:700;font-size:12pt;margin:12pt 0 5pt;page-break-after:avoid;}.ind1{padding-left:33.5mm;}.lb{display:inline-block;min-width:33.5mm;}.ind2{padding-left:5.6mm;}.pre{white-space:pre-wrap;}.att{display:flex;justify-content:space-between;gap:10pt;}.date{text-align:center;margin:14pt 0 6pt;}.sign{text-align:right;margin-right:4mm;}.court{text-align:right;font-weight:700;font-size:12pt;margin:10pt 0 8pt;}.note{border:1px solid #000;padding:5pt 8pt;font-size:10pt;margin-top:10pt;}.pb{page-break-after:always;height:0;}.tb{width:100%;border-collapse:collapse;table-layout:fixed;margin:4pt 0 6pt;}.tb th,.tb td{border:1px solid #000;padding:2pt 4pt;font-size:9.5pt;line-height:1.45;vertical-align:middle;}.tb th{background:#eee;}</style></head><body>'+h+'</body></html>';
+  }
+  function renum(f){var no=0;Array.prototype.forEach.call(f.children,function(el){if(el.classList.contains('fe-h'))no=0;var ck=el.querySelector('input.fx');var nn=el.querySelector('.fe-no');if(!nn)return;if(ck&&!ck.checked){el.classList.add('fe-off');nn.textContent='–';return;}el.classList.remove('fe-off');no++;nn.textContent=no+'.';});}
+  document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('fx')){var f=t.closest('.fe');if(f)renum(f);}});
+  document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.fe').forEach(renum);});
+  window.FE={
+    docx:function(id){var f=fe(id);if(!f)return;var B=blocks(f);var blob=zip([['[Content_Types].xml',CT],['_rels/.rels',RELS],['word/document.xml',docXml(B)],['word/_rels/document.xml.rels',DRELS],['word/styles.xml',STY]]);save(blob,f.getAttribute('data-file')||'서류.docx');toast('Word 파일을 내려받았습니다 — 한글·워드에서 열어 확인하세요');},
+    print:function(id){var f=fe(id);if(!f)return;var doc=printHtml(blocks(f),f.getAttribute('data-file')||'서류');var w=window.open('','_blank');if(w){w.document.open();w.document.write(doc);w.document.close();w.focus();setTimeout(function(){w.print();},350);return;}var fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);fr.contentDocument.open();fr.contentDocument.write(doc);fr.contentDocument.close();setTimeout(function(){fr.contentWindow.focus();fr.contentWindow.print();setTimeout(function(){fr.remove();},2000);},350);},
+    text:function(id){var f=fe(id);if(!f)return '';return blocks(f).map(function(x){if(x.k==='pb')return '\n──────── (다음 장) ────────\n';if(x.k==='tbl')return x.R.map(function(r){return r.map(function(c){return c.s.map(function(y){return y.br?' ':y.t;}).join('');}).join(' | ');}).join('\n');if(x.k==='att')return x.s.map(function(y){return y.t;}).join('')+'    '+x.r.map(function(y){return y.t;}).join('');if(x.k==='note')return x.L.map(function(l){return l.map(function(y){return y.t;}).join('');}).join('\n');var t=(x.s||[]).map(function(y){return y.br?'\n':(y.tab?y.t+'  ':y.t);}).join('');if(x.k==='title'||x.k==='sub'||x.k==='h'||x.k==='date')t='          '+t;return t;}).join('\n');},
+    copy:function(id){var t=FE.text(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('서류 내용을 복사했습니다');},function(){toast('복사하지 못했습니다');});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('서류 내용을 복사했습니다');}catch(e){}a.remove();}},
+    reset:function(id){var f=fe(id);if(!f)return;if(!confirm('이 서류에 적은 내용을 모두 지울까요?'))return;f.querySelectorAll('input.fi').forEach(function(i){i.value='';});f.querySelectorAll('textarea.fta').forEach(function(t){t.value=t.defaultValue;});}
+  };
+})();
+</script>
+<script>
+(function(){
+  var terms=document.querySelectorAll('.term');
+  terms.forEach(function(t){
+    t.setAttribute('tabindex','0');
+    t.addEventListener('click',function(e){e.stopPropagation();var w=t.classList.contains('on');terms.forEach(function(x){x.classList.remove('on');});if(!w)t.classList.add('on');});
+  });
+  document.addEventListener('click',function(){terms.forEach(function(x){x.classList.remove('on');});});
+})();
+
+(function(){
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var el=document.querySelector(a.getAttribute('href'));
+      if(el&&el.tagName==='DETAILS')el.open=true;
+    });
+  });
+  var btn=document.getElementById('allBtn');
+  if(!btn)return;
+  function toggleAll(){
+    var opening=btn.textContent.indexOf('펼치기')>-1;
+    document.querySelectorAll('details.sec').forEach(function(d){d.open=opening;});
+    document.querySelectorAll('.formbox').forEach(function(fb){
+      fb.classList.toggle('open',opening);
+      var body=fb.querySelector('.fold-body');
+      if(body)body.style.display=opening?'block':'none';
+    });
+    btn.textContent=opening?'전체 접기':'전체 펼치기';
+  }
+  btn.addEventListener('click',toggleAll);
+  btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAll();}});
+})();
+(function(){
+  /* 인쇄할 때 접힌 섹션도 함께 나오도록 — 인쇄 전 모두 펼치고, 인쇄 후 원래대로 */
+  var secs=document.querySelectorAll('details.sec');
+  var btn=document.getElementById('allBtn');
+  var saved=null;
+  function sync(){
+    if(!btn||saved)return;
+    var all=secs.length>0;
+    secs.forEach(function(d){if(!d.open)all=false;});
+    btn.textContent=all?'전체 접기':'전체 펼치기';
+  }
+  secs.forEach(function(d){d.addEventListener('toggle',sync);});
+  window.addEventListener('beforeprint',function(){
+    if(saved)return;
+    saved=[];
+    secs.forEach(function(d){saved.push(d.open);d.open=true;});
+  });
+  window.addEventListener('afterprint',function(){
+    if(!saved)return;
+    var s=saved;
+    secs.forEach(function(d,i){d.open=s[i];});
+    saved=null;
+    setTimeout(sync,0);
+  });
+})();
+function toggleFold(b){var fb=b.parentElement;var body=b.nextElementSibling;var open=fb.classList.toggle('open');if(body){body.style.display=open?'block':'none';}}
+(function(){
+  /* 같은 카드 안 링크(작성례 ①·💰 비용·목차) — 접힌 섹션과 작성례를 펼친 뒤 그 자리로 이동 */
+  function openTo(el){
+    for(var p=el;p;p=p.parentElement){
+      if(p.tagName==='DETAILS')p.open=true;
+      if(p.classList&&p.classList.contains('formbox')&&!p.classList.contains('open')){p.classList.add('open');var fb=p.querySelector('.fold-body');if(fb)fb.style.display='block';}
+    }
+  }
+  function go(id,smooth){
+    var el=id&&document.getElementById(id); if(!el)return false;
+    openTo(el);
+    var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({behavior:(smooth&&!rm)?'smooth':'auto',block:'start'});
+    return true;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null; if(!a)return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1));
+    if(go(id,true)){e.preventDefault();if(history.replaceState)history.replaceState(null,'','#'+id);}
+  });
+  if(location.hash){var h=decodeURIComponent(location.hash.slice(1));setTimeout(function(){go(h,false);},60);}
+})();
+function _ft(id){var e=document.getElementById(id);return e?e.innerText.replace(/\n{3,}/g,'\n\n').trim():'';}
+function _toast(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#241a10;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:200;opacity:0;transition:.2s';document.body.appendChild(d);requestAnimationFrame(function(){d.style.opacity='1';});setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove();},200);},1600);}
+function copyForm(id){var t=_ft(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){_toast('작성례가 복사되었습니다');},function(){_fb(t);});}else{_fb(t);}}
+function _fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');_toast('작성례가 복사되었습니다');}catch(e){_toast('복사 실패 — 직접 선택해 주세요');}document.body.removeChild(a);}
+function printForm(id){var t=_ft(id).replace(/</g,'&lt;');var w=window.open('','_blank');w.document.write('<pre style="font-family:Nanum Myeongjo,serif;font-size:14px;white-space:pre-wrap;padding:24px;line-height:1.6">'+t+'</pre>');w.document.close();w.focus();w.print();}
+function downloadForm(id,fn){var t=_ft(id);var b=new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a);},120);_toast('작성례를 내려받았습니다');}
+</script>
+<script>
+/* 2026-11-16 메일 단추 — PC에 메일 프로그램이 연결되어 있지 않으면 mailto 링크가 크롬 첫 화면만 여는 일이 많다.
+   그래서 PC에서는 Gmail 편지쓰기 화면을 받는 사람·제목·본문을 채워 새 탭으로 바로 열고, 내용은 복사해 둔다(네이버·다음 메일용).
+   휴대폰은 메일 앱이 그대로 열리므로 손대지 않는다. */
+(function(){
+  if(window.__sanMailFix) return; window.__sanMailFix=1;
+  if(/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)) return;
+  function qp(s,k){ var m=s.match(new RegExp('(?:^|&)'+k+'=([^&]*)','i')); if(!m) return ''; try{ return decodeURIComponent(m[1]); }catch(e){ return m[1]; } }
+  function copy(t){ try{ var x=document.createElement('textarea'); x.value=t; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); var ok=document.execCommand('copy'); document.body.removeChild(x); return ok; }catch(e){ return false; } }
+  function toast(m){ var t=document.createElement('div'); t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100001;max-width:min(92vw,480px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },8000); }
+  document.addEventListener('click',function(e){
+    var a=(e.target&&e.target.closest)?e.target.closest('a[href^="mailto:"]'):null; if(!a||e.defaultPrevented) return;
+    var h=a.getAttribute('href').slice(7), i=h.indexOf('?'), to, q=i<0?'':h.slice(i+1);
+    try{ to=decodeURIComponent(i<0?h:h.slice(0,i)); }catch(x){ to=i<0?h:h.slice(0,i); }
+    var su=qp(q,'subject'), body=qp(q,'body'), keep=body.length, b, u, note='\n\n…(내용이 길어 일부만 담았습니다. 전체 내용은 복사되어 있으니 붙여넣어 주세요.)';
+    for(;;){ b=keep<body.length?body.slice(0,keep)+note:body;
+      u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+(su?'&su='+encodeURIComponent(su):'')+(b?'&body='+encodeURIComponent(b):'');
+      if(u.length<7500||keep<300) break; keep=Math.floor(keep*0.75); }
+    e.preventDefault();
+    var copied=body?copy(body):false;
+    var w=window.open(u,'_blank'); if(w){ try{ w.opener=null; }catch(x){} } else { location.href=u; return; }
+    toast('Gmail 편지쓰기 창을 열었습니다. 받는 사람·제목·내용이 채워져 있으니 확인하고 보내기만 누르시면 됩니다.'+(copied?' 네이버·다음 메일을 쓰시면 내용이 복사되어 있으니 그 메일 본문에 붙여넣기(Ctrl+V) 하세요.':' 다른 메일을 쓰시면 받는 사람을 '+to+' 로 적어 보내 주세요.'));
+  });
+})();
+</script>
+<script>
+(function(){
+  function headBottom(){var y=0,W=innerWidth;document.querySelectorAll('body>*,body>*>*').forEach(function(e){var p=getComputedStyle(e).position;if(p!=='sticky'&&p!=='fixed')return;var r=e.getBoundingClientRect();if(r.height&&r.top<=y+2&&r.width>W*.8&&r.bottom<innerHeight*.5)y=Math.max(y,r.bottom);});return y;}
+  function place(t){var b=t.querySelector('.bub');if(!b)return;b.classList.add('fx');b.classList.remove('dn');function v(k,n){b.style.setProperty(k,n+'px');}
+    /* 화면 확대(zoom)가 걸려 있어도 맞도록 실제 놓인 자리를 재서 환산한다 */
+    v('--bl',0);v('--bt',0);var a=b.getBoundingClientRect();if(!a.width)return;v('--bl',100);var z=(b.getBoundingClientRect().left-a.left)/100||1;
+    var c=t.getClientRects()[0]||t.getBoundingClientRect(),w=a.width,h=a.height,W=document.documentElement.getBoundingClientRect().width;W=Math.min(W,innerWidth);
+    var l=Math.max(8,Math.min(c.left,W-w-8)),y=c.top-h-12*z;if(y<headBottom()+4){y=c.bottom+10;b.classList.add('dn');}
+    v('--bl',(l-a.left)/z);v('--bt',(y-a.top)/z);v('--ba',Math.max(10,Math.min((c.left-l)/z+12,w/z-26)));}
+  var T=document.querySelectorAll('.term');
+  T.forEach(function(t){['mouseenter','focus','click'].forEach(function(k){t.addEventListener(k,function(){place(t);requestAnimationFrame(function(){place(t);});});});});
+  addEventListener('scroll',function(){T.forEach(function(t){if(t.matches(':hover,:focus,.on'))place(t);});},{passive:true});
+  addEventListener('keydown',function(e){if(e.key==='Escape'){T.forEach(function(t){t.classList.remove('on');});if(document.activeElement&&document.activeElement.classList.contains('term'))document.activeElement.blur();}});
+})();
+</script>
+</body>
+</html>
