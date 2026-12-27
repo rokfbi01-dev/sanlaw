@@ -2289,7 +2289,7 @@ window.SANLAW_BIZ=BIZ;window.SANLAW_CATMAP=CATMAP;
   var mount = ui.getElementById('sanSearch');
   if (!mount || mount.getAttribute('data-ready')) return;
   mount.setAttribute('data-ready', '1');
-  var VER = '2026122724';
+  var VER = '2026122801';
   var GATE = mount.getAttribute('data-gate');
 
   /* ── 모양 (페이지에 한 번만) ── */
@@ -2385,7 +2385,7 @@ window.SANLAW_BIZ=BIZ;window.SANLAW_CATMAP=CATMAP;
     loading = fetch('site-search-index.json?v=' + VER).then(function (r) { return r.json(); }).then(function (d) {
       d.forEach(function (x) {
         x._f = {
-          t: nz(x.t), a: nz(x.a), h: nz(x.h), c: nz(x.c), s: nz(x.s), w: nz(x.w), x: nz(x.x), b: nz(x.b)
+          t: nz(x.t), a: nz(x.a), h: nz(x.h), c: nz(x.c), s: nz(x.s), w: nz(x.w), x: nz((x.x || '').replace(/[(&].*$/, '')), b: nz(x.b)
         };
       });
       DOCS = d; return d;
