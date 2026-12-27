@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>집행비용도 상대에게 받을 수 있나요 — 집행비용액 확정 | 산 법무사 김재섭</title>
+<meta name="description" content="강제집행에 쓴 돈을 채무자에게 돌려받는 방법을 설명합니다. 배당에서 먼저 받는 경우, 집행비용액 확정을 신청해야 하는 경우, 취하로 끝난 경우의 차이, 비용계산서 쓰는 법, 대법원 2022마5860·2008마1778·2011다105195 판례 풀이와 서류 작성례.">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#2b2b2b; --muted:#6b6b6b; --line:#e7e0d4;
+  --gold:#a47148; --gold-d:#7a5230; --paper:#fffdf9; --box:#f8f5ee;
+  --warn-bg:#fdf2ee; --warn-line:#d9694a; --warn-ink:#9c3a22;
+  --tip-bg:#eef4f8; --tip-line:#5a8db0; --tip-ink:#2f5b78;
+  --ok-bg:#eef6f0; --ok-line:#5a9a72; --ok-ink:#2f6a47;
+}
+*{box-sizing:border-box}
+body{font-family:'Pretendard',sans-serif; color:var(--ink); line-height:1.85; max-width:820px; margin:0 auto; padding:28px 18px 80px; background:var(--paper); font-size:16px; word-break:keep-all;}
+h1{font-family:'Nanum Myeongjo',serif; font-size:25px; font-weight:800; line-height:1.65; color:#241a10; margin:6px 0 20px; padding-bottom:14px; border-bottom:2px solid var(--gold);}
+h2{font-family:'Nanum Myeongjo',serif; font-size:20px; font-weight:700; color:var(--gold-d); margin:34px 0 12px; padding-left:11px; border-left:4px solid var(--gold);}
+h3{font-size:16.5px; font-weight:700; color:#241a10; margin:20px 0 8px;}
+p{margin:9px 0;}
+b,strong{font-weight:700;}
+.term{position:relative; color:var(--gold-d); font-weight:600; border-bottom:1px dotted var(--gold-d); cursor:help; outline:none;}
+.term>.bub{display:none; position:absolute; left:0; bottom:155%; z-index:30; width:min(280px,82vw); background:#241a10; color:#fff; font-weight:400; font-size:13px; line-height:1.6; text-align:left; padding:10px 13px; border-radius:9px; box-shadow:0 8px 22px rgba(0,0,0,.28); white-space:normal;}
+.term>.bub::after{content:""; position:absolute; left:18px; top:100%; border:7px solid transparent; border-top-color:#241a10;}
+.term:hover>.bub, .term:focus>.bub, .term.on>.bub{display:block;}
+.tnote{font-size:12.5px; color:var(--tip-ink); background:#eef4f8; border-radius:7px; padding:8px 12px; margin:10px 0 16px;}
+.tnote::before{content:"👆 안내  "; font-weight:700;}
+.tldr{background:linear-gradient(180deg,#fcf6ea,#faf0dc); border:1.5px solid var(--gold); border-radius:14px; padding:18px 20px; margin:8px 0 26px;}
+.tldr .tt{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:17px; margin-bottom:8px;}
+.tldr ul{margin:8px 0 0; padding-left:4px; list-style:none;}
+.tldr li{margin:7px 0; padding-left:22px; position:relative;}
+.tldr li::before{content:"\25B8"; color:var(--gold); position:absolute; left:4px; font-weight:700;}
+.case{background:var(--box); border-radius:10px; padding:14px 16px; margin:14px 0; border-left:4px solid #b9a98c;}
+.case .ct{font-weight:700; color:var(--gold-d); display:block; margin-bottom:5px;}
+.warn{background:var(--warn-bg); border:1px solid #f0c9bd; border-left:4px solid var(--warn-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.warn .wt{font-weight:700; color:var(--warn-ink); display:block; margin-bottom:4px;}
+.tip{background:var(--tip-bg); border:1px solid #cfe0ea; border-left:4px solid var(--tip-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.tip .pt{font-weight:700; color:var(--tip-ink); display:block; margin-bottom:4px;}
+.cost{background:var(--ok-bg); border:1px solid #cfe6d6; border-left:4px solid var(--ok-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.cost .ct{font-weight:700; color:var(--ok-ink); display:block; margin-bottom:4px;}
+.steps{counter-reset:st; margin:14px 0; padding:0; list-style:none;}
+.steps li{position:relative; padding:10px 12px 10px 46px; margin:8px 0; background:#faf7f0; border:1px solid var(--line); border-radius:9px;}
+.steps li::before{counter-increment:st; content:counter(st); position:absolute; left:12px; top:12px; width:24px; height:24px; line-height:24px; text-align:center; background:var(--gold); color:#fff; border-radius:50%; font-weight:700; font-size:13px;}
+.sit-wrap{display:flex; gap:12px; margin:14px 0;}
+.sit{flex:1; background:#f8f5ee; border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:10px; padding:13px 15px; font-size:14.5px; line-height:1.75;}
+.sit .sl{display:block; font-weight:700; color:var(--gold-d); margin-bottom:6px; font-size:14px;}
+@media (max-width:680px){ .sit-wrap{flex-direction:column;} }
+/* 전체 길 흐름도 (A-1 추가 — 기존 톤 재활용) */
+.flow{background:linear-gradient(180deg,#faf7f0,#f6f1e6); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin:16px 0;}
+.flow .fl-t{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:18px; text-align:center; letter-spacing:.3px;}
+.flow .node{position:relative; background:#fff; border:1px solid #e3d8c4; border-radius:11px; padding:15px 18px 15px 56px; font-size:14.5px; line-height:1.72; box-shadow:0 2px 6px rgba(122,82,48,.07);}
+.flow .node .num{position:absolute; left:15px; top:14px; width:30px; height:30px; line-height:30px; text-align:center; background:linear-gradient(145deg,#a47148,#7a5230); color:#fff; border-radius:50%; font-weight:800; font-size:15px; font-family:'Nanum Myeongjo',serif; box-shadow:0 2px 5px rgba(122,82,48,.3);}
+.flow .node b{color:#241a10;}
+.flow .down{display:flex; justify-content:center; align-items:center; padding:7px 0;}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px;}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top;}
+th{background:#f0ebe1; font-weight:700; color:#241a10;}
+td a{color:var(--gold-d); word-break:break-all;}
+.src{font-size:12.5px; color:#9a8f7d; margin-top:30px; border-top:1px solid var(--line); padding-top:12px;}
+/* 작성례 박스 */
+.formbox{border:1px solid var(--line);border-radius:11px;margin:14px 0;overflow:hidden;background:#fff;}
+details.sec{border:1px solid var(--line); border-radius:11px; margin:18px 0; background:#fff; overflow:hidden;}
+details.sec>summary{cursor:pointer; list-style:none; padding:14px 17px 14px 15px; background:var(--box); border-left:4px solid var(--gold); font-family:'Nanum Myeongjo',serif; font-size:18px; font-weight:700; color:var(--gold-d); line-height:1.55;}
+details.sec>summary::-webkit-details-marker{display:none;}
+details.sec>summary .sub{display:block; font-family:'Pretendard',sans-serif; font-size:13.5px; font-weight:400; color:var(--muted); margin-top:3px;}
+details.sec>summary::after{content:"펼치기 ▾"; float:right; font-family:'Pretendard',sans-serif; font-size:12.5px; font-weight:700; color:#1d5aa6; background:#fff; border:1px solid var(--line); border-radius:20px; padding:2px 10px; margin-left:8px;}
+details.sec[open]>summary::after{content:"접기 ▴";}
+details.sec>summary:hover{background:#f2ede3;}
+.secbody{padding:4px 17px 16px;}
+.secbody>h3:first-of-type{margin-top:14px;}
+.toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 17px; margin:8px 0 22px;}
+.toc .tct{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:9px;}
+.toc ol{margin:0; padding-left:20px;}
+.toc li{margin:5px 0; font-size:14.5px;}
+a.cl,td a.cl,a.go,td a.go{color:#1d5aa6;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;word-break:keep-all;}
+a.cl:hover,a.go:hover{color:#123f78;}
+.toc a{text-decoration:none; border-bottom:1px dotted var(--gold);}
+.allbtn{display:inline-block; margin-top:11px; font-size:13.5px; font-weight:700; color:#1d5aa6; background:var(--box); border:1px solid var(--line); border-radius:8px; padding:7px 14px; cursor:pointer;}
+.allbtn:hover{background:#f2ede3;}
+.fold-btn{width:100%;text-align:left;background:#f0ebe1;border:none;border-bottom:1px solid var(--line);padding:13px 15px;font-family:'Pretendard',sans-serif;font-size:15px;font-weight:700;color:#241a10;cursor:pointer;display:flex;align-items:center;gap:9px;}
+.fold-btn:hover{background:#ebe4d6;}
+.fold-btn .tag{margin-bottom:0;}
+.fold-btn .chev{margin-left:auto;color:var(--gold-d);transition:.2s;}
+.formbox.open .fold-btn .chev{transform:rotate(180deg);}
+.fold-body{display:none;padding:13px 15px;}
+.formbox.open .fold-body{display:block;}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold);border-radius:5px;padding:2px 9px;}
+.tag.cred{background:#5a9a72;}
+.tag.debt{background:#d9694a;}
+.form{background:#fff;border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:12px 0;font-family:'D2Coding','Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;color:#1a1a1a;overflow-x:auto;}
+.ft{display:block;text-align:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:16px;letter-spacing:2px;margin-bottom:12px;color:#241a10;}
+.howto{font-size:14px;color:#4a5b66;background:#f3f6f8;border-radius:7px;padding:9px 13px;margin:6px 0 4px;}
+.form-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px;}
+.form-tools button{font-family:'Pretendard',sans-serif;font-size:13px;font-weight:700;color:var(--gold-d);background:#fff;border:1px solid var(--gold);border-radius:8px;padding:7px 13px;cursor:pointer;transition:.15s;}
+.form-tools button:hover{background:var(--gold);color:#fff;}
+.lawbox{background:#f0ebe1;border-radius:9px;padding:13px 16px;margin:14px 0;font-size:14.5px;line-height:1.75;}
+.lawbox .ll{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold-d);border-radius:5px;padding:2px 9px;margin-right:7px;}
+.hire{background:linear-gradient(180deg,#fcf6ea,#f6ecd8); border:1.5px solid var(--gold); border-radius:13px; padding:17px 20px; margin:22px 0;}
+.hire .ht{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:7px;}
+.hire p{margin:7px 0; font-size:15px; line-height:1.8;}
+.cta{display:block;text-align:center;background:var(--gold-d);color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:15px;border-radius:11px;margin:18px 0;font-family:'Nanum Myeongjo',serif;letter-spacing:1px;}
+.cta:hover{background:#5e3f24;}
+@media print{
+  .backbar{display:none !important;}
+  body{background:#fff; max-width:100%;}
+  .tldr,.case,.warn,.tip,.cost,.steps li,.tnote,.sit,.flow,.flow li,.lawbox,.hire{background:#fff !important; border-color:#ccc !important;}
+  .tnote{display:none;}
+  .term{border:none; color:inherit; font-weight:inherit;}
+  .term>.bub{display:inline !important; position:static; width:auto; background:none; color:inherit; box-shadow:none; padding:0; font-size:inherit; line-height:inherit;}
+  .term>.bub::before{content:" ("; }
+  .term>.bub::after{content:")"; border:none; position:static;}
+  .fold-body{display:block !important;}.fold-btn .chev{display:none;}.form-tools{display:none;}
+  details.sec:not([open])>*{display:block !important;}
+  details.sec>summary::after{display:none;} .allbtn,.toc{display:none !important;}
+  .cta{background:#fff !important; color:#241a10 !important; border:1px solid #ccc;}
+}
+.cl{color:var(--gold-d);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold-d);}
+.cl:hover{background:#fbf5e8;}
+.tip .cl,.tip .cl b{color:var(--tip-ink);}
+.tip .cl{border-bottom-color:var(--tip-ink);}
+.warn .cl,.warn .cl b{color:var(--warn-ink);}
+.warn .cl{border-bottom-color:var(--warn-ink);}
+@media (max-width:680px){table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%;}table.stk tr:first-child{display:none;}table.stk tr{border:1px solid var(--line);border-radius:9px;margin:10px 0;overflow:hidden;background:#fff;}table.stk td{border:none;border-top:1px solid var(--line);padding:8px 12px;}table.stk td:first-child{border-top:none;background:#f0ebe1;}table.stk td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px;}table.stk td:first-child::before{display:none;}}
+@media (max-width:520px){.secbody{padding:4px 10px 14px;}.fold-body{padding:10px 8px;}.form{padding:12px 10px;font-size:12.5px;}}
+.ct a,.wt a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+.lawbox .ll a.cl,.lawbox .ll a{color:#fff;text-decoration-color:rgba(255,255,255,.6);border-bottom:0;}
+.lawbox .ll a.cl:hover{color:#ffe9b8;background:none;}
+.fe-tb .fi.wl,.fe-tb .fi.w10,.fe-tb .fi.w14{max-width:100%;}
+.fe .fe-tb .fi.wl{width:100%;min-width:0;}
+@media(max-width:600px){.fe .fe-tb .fi.w10{width:calc(100% - 3.2em);}}
+.fe-tb.wide{min-width:480px;}
+@media print{.lawbox .ll a.cl,.lawbox .ll a{color:#000;}}
+</style>
+<link rel="canonical" href="https://sanlaw.co.kr/%EC%A7%918-3_%EC%A7%91%ED%96%89%EB%B9%84%EC%9A%A9%EC%95%A1%ED%99%95%EC%A0%95">
+</head>
+<body>
+<script src="sanlaw-header.js"></script>
+<nav class="backbar" aria-label="페이지 이동" style="position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--paper,#fffdf9);border-bottom:1px solid var(--line,#e7e0d4);margin:-28px -18px 22px;padding:11px 18px">
+  <a href="index.html#practice" onclick="if(history.length>1){history.back();return false;}" style="display:inline-flex;align-items:center;gap:5px;background:var(--gold-d,#7a5230);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px">← 뒤로</a>
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">🏠 홈</a>
+  <a href="index.html#practice" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">📋 업무 분야</a>
+</nav>
+
+
+<h1>[민사집행 8-3] 집행비용도 상대에게 받을 수 있나요 — 집행비용액 확정</h1>
+
+<div class="tnote">어려운 법률용어에는 <b>점선 밑줄</b>이 그어져 있습니다. <b>PC는 마우스를 올리면</b>, <b>휴대폰은 손가락으로 톡 터치하면</b> 쉬운 설명이 뜹니다. (인쇄하면 괄호로 함께 나옵니다.)</div>
+
+<div class="hire">
+<div class="ht">이 매뉴얼을 끝까지 읽으시는 분께</div>
+<p>판결로 이겼는데 집을 비우게 하느라 또 몇백만원이 들었다면 억울한 마음이 드실 것입니다. 법은 <b>강제집행에 필요한 비용은 채무자가 부담한다</b>고 정해 두었습니다. 다만 저절로 돌아오지 않고, 어떤 집행이었는지에 따라 받는 길이 다릅니다. 영수증 한 장부터 차근차근 정리해 드리겠습니다. 이 매뉴얼은 의뢰인이 직접 법원에 신청할 수 있도록 모든 서류 양식, 비용, 요건을 구체적으로 담았습니다. 하지만 소송은 살아있는 생물과 같아 상대방의 격렬한 저항이 뒤따릅니다. 혼자 진행하시다가 막히는 부분이 생기거나 방어막이 필요할 때, 언제든 이 매뉴얼을 들고 사무실을 찾아주십시오. 혼자 짊어지신 무거운 짐, 제가 든든한 법률적 조타수가 되어 함께 헤쳐 나가겠습니다.</p>
+</div>
+
+<div class="tldr">
+<div class="tt">⭐ 30초 결론부터</div>
+<ul>
+<li>강제집행에 필요한 비용은 <b>채무자가 부담</b>합니다(민사집행법 §53①).</li>
+<li>경매나 압류로 돈을 거두었다면 <b>그 절차에서 먼저</b> 받습니다. 따로 재판을 받을 필요가 없습니다.</li>
+<li>집을 비우게 하거나 건물을 철거하는 집행은 거둔 돈이 없으므로 <b><a class="go" href="#f1">작성례 ①</a></b>로 <b>집행비용액 확정</b>을 신청합니다.</li>
+<li>상대가 스스로 이행해 집행을 <b>취하</b>했더라도 비용을 청구할 수 있습니다. 누가 부담할지는 법원이 사정을 보고 정합니다(판례 ①).</li>
+<li>확정결정은 판결처럼 집행할 수 있는 서류입니다. 7일 안에 이의가 없어 확정되면 <b>집행문을 받아</b> 압류할 수 있습니다.</li>
+</ul>
+</div>
+
+<div class="toc">
+<div class="tct">이 카드에 담긴 것 — 필요한 곳만 펼쳐 보십시오</div>
+<ol>
+<li><a href="#s1">지금 어떤 상황인가요?</a></li>
+<li><a href="#s12" style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</a></li>
+<li><a href="#s2">영수증을 모은 날부터 돈을 받는 날까지</a></li>
+<li><a href="#s3">어느 길로 받나 — 갈림표와 비용계산서 셈하기</a></li>
+<li><a href="#s4">가상사례로 따라가기 — 집행비용 316만 7,000원 가운데 받은 돈</a></li>
+<li><a href="#s5">관련 법령 — 쉬운 풀이</a></li>
+<li><a href="#s6">판례로 보기 — 취하한 집행, 따질 수 있는 것, 비용만 남은 판결</a></li>
+<li><a href="#s7">⏰ 기한 정리 — 신청에는 정한 날이 없지만 이의는 7일</a></li>
+<li><a href="#s8">비용을 받으려는 분 — 순서대로</a></li>
+<li><a href="#s9">비용을 물게 된 분 — 줄이는 방법</a></li>
+<li><a href="#s10">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</a></li>
+<li><a href="#s11">고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</a></li>
+<li><a href="#s13">💰 비용 — 계산 과정 그대로</a></li>
+</ol>
+<span class="allbtn" id="allBtn" role="button" tabindex="0">전체 펼치기</span>
+</div>
+
+<h2 id="s1">지금 어떤 상황인가요?</h2>
+
+<div class="sit-wrap">
+<div class="sit"><span class="sl">상황 ① · 건물 인도집행이나 철거를 마친 경우</span>→ 영수증을 모아 <b><a class="go" href="#f1">작성례 ①</a></b>과 <b><a class="go" href="#f2">작성례 ②</a></b>를 집행한 법원에 냅니다.</div>
+<div class="sit"><span class="sl">상황 ② · 경매로 배당을 받게 된 경우</span>→ 확정 신청이 필요 없습니다. <a class="cl" href="집3-2_경매예납금.html">집행비용 계산서</a>를 채권계산서에 붙여 배당에서 먼저 받습니다.</div>
+<div class="sit"><span class="sl">상황 ③ · 상대가 집행 직전에 이행해서 취하한 경우</span>→ 집행이 끝날 때 맡고 있던 법원에 <b>부담과 액수</b>를 함께 정해 달라고 신청합니다.</div>
+<div class="sit"><span class="sl">상황 ④ · 원금과 이자는 다 받았는데 집행비용만 남은 경우</span>→ 그 판결로 집행비용까지 계속 거둘 수 있습니다. 판례 ③을 보십시오.</div>
+<div class="sit"><span class="sl">상황 ⑤ · 집행비용을 물어내라는 서류를 받은 경우</span>→ 항목과 금액이 맞는지 보고 정해진 기간 안에 <b><a class="go" href="#f3">작성례 ③</a></b>을 냅니다.</div>
+</div>
+
+<p><b>소송비용</b>과 <b>집행비용</b>은 다릅니다. 소장 인지, 감정료, 변호사보수처럼 판결을 받기까지 쓴 돈은 <a class="cl" href="신6-2_소송비용액확정.html">소송비용액확정</a> 카드의 방법으로 1심 법원에 신청합니다. 판결을 받은 뒤 집행하느라 쓴 돈이 이 카드의 내용입니다. 두 가지를 한 신청서에 섞어 쓰면 되돌아올 수 있습니다. 집행비용을 달라고 지급명령이나 소송을 내는 것도 안 됩니다. 이 확정 신청으로만 받을 수 있습니다(<a class="cl" href="https://www.law.go.kr/%ED%8C%90%EB%A1%80/(96%EA%B7%B88)" target="_blank" rel="noopener">대법원 1996. 8. 21. 자 96그8 결정</a>).</p>
+
+<details class="sec" id="s12"><summary><span style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</span><span class="sub">영수증 · 집행이 끝난 자료 · 외국인</span></summary>
+<div class="secbody">
+<p style="font-size:13.5px;color:var(--muted)">'바로가기'를 누르면 발급·조회 화면으로 이동합니다. 로그인(공동인증서·간편인증) 화면이 먼저 뜰 수 있습니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>서류</th><th>어디서 · 찾아가기 경로</th><th>왜 필요한가</th></tr>
+<tr><td data-l="서류"><b>집행관 수수료·여비 영수증</b></td><td data-l="어디서 · 찾아가기 경로">집행관 사무소. 예납금 정산서를 함께 달라고 합니다</td><td data-l="왜 필요한가">가장 기본이 되는 비용입니다</td></tr>
+<tr><td data-l="서류"><b>노무비·운반비·잠금장치 비용 영수증</b></td><td data-l="어디서 · 찾아가기 경로">현장에서 돈을 받은 업체. 날짜, 인원, 금액이 적힌 것으로 받습니다</td><td data-l="왜 필요한가">현금만 주고 영수증이 없으면 인정받기 어렵습니다</td></tr>
+<tr><td data-l="서류"><b>집행조서 등본</b></td><td data-l="어디서 · 찾아가기 경로">집행관 사무소에 신청</td><td data-l="왜 필요한가">언제 어떤 집행을 했고 몇 명이 일했는지 나옵니다</td></tr>
+<tr><td data-l="서류"><b>집행문·송달증명원 수수료 영수증</b></td><td data-l="어디서 · 찾아가기 경로">판결을 한 법원. 영수증이 없으면 발급일과 통수를 적습니다</td><td data-l="왜 필요한가"><a class="cl" href="민9-2_확정증명_송달증명.html">증명서 떼는 방법</a>의 수수료를 봅니다</td></tr>
+<tr><td data-l="서류"><b>집행권원(판결 등) 사본</b></td><td data-l="어디서 · 찾아가기 경로">보관 중인 정본. 집행관에게 냈다면 돌려받습니다</td><td data-l="왜 필요한가">어떤 판결로 집행했는지 보여 줍니다</td></tr>
+<tr><td data-l="서류"><b>상대방 주민등록초본</b></td><td data-l="어디서 · 찾아가기 경로"><a class="cl" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000015" target="_blank" rel="noopener">정부24 — 주민등록초본</a>. 판결문을 보여 주면 채권자도 뗄 수 있습니다</td><td data-l="왜 필요한가">집을 비운 뒤 이사한 새 주소로 서류가 가야 합니다</td></tr>
+<tr><td data-l="서류"><b>(취하로 끝났을 때) 취하서 접수증명, 상대의 이행 약속 문자</b></td><td data-l="어디서 · 찾아가기 경로">법원 민원실, 휴대전화 기록</td><td data-l="왜 필요한가">끝난 이유가 상대에게 있음을 보여 줍니다</td></tr>
+</table></div>
+<h3>외국인이거나 외국에 사는 분</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>내 사정</th><th>더 준비할 것</th><th>어디서 · 어떻게</th></tr>
+<tr><td data-l="내 사정"><b>외국인 신청인(국내 거주)</b></td><td data-l="더 준비할 것">외국인등록 사실증명, 여권 사본</td><td data-l="어디서 · 어떻게"><a class="cl" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000027" target="_blank" rel="noopener">정부24 — 외국인등록 사실증명</a>. 판결문에 적힌 이름과 글자까지 같게 적습니다</td></tr>
+<tr><td data-l="내 사정"><b>외국에 사는 신청인</b></td><td data-l="더 준비할 것">국내에서 서류를 받을 사람(<span class="term">송달영수인<span class="bub">당사자 대신 법원 서류를 받아 줄 사람. 국내의 송달받을 장소를 신고하면서 함께 정해 신고할 수 있습니다(민사소송법 §184).</span></span>) 신고(<a class="cl" href="forms/33_A1414%20%EC%86%A1%EB%8B%AC%EC%9E%A5%EC%86%8C%20%EB%B0%8F%20%EC%86%A1%EB%8B%AC%EC%98%81%EC%88%98%EC%9D%B8%20%EC%8B%A0%EA%B3%A0%EC%84%9C.hwp" download>신고서 양식</a>)</td><td data-l="어디서 · 어떻게"><a class="cl" href="민1-6_전자소송.html">전자소송</a>으로 신청하고 결정문도 받을 수 있습니다</td></tr>
+<tr><td data-l="내 사정"><b>상대방이 외국인이고 이미 출국한 경우</b></td><td data-l="더 준비할 것">외국인등록번호나 여권번호, 본국 주소</td><td data-l="어디서 · 어떻게">외국 송달은 여러 달이 걸립니다. 출국 전에 보증금 등 국내에 남은 재산이 있는지 먼저 확인합니다</td></tr>
+<tr><td data-l="내 사정"><b>외국 업체의 영수증</b></td><td data-l="더 준비할 것">한글 번역문, 돈을 낸 날의 환율 자료</td><td data-l="어디서 · 어떻게">원화로 바꾼 계산을 비용계산서에 적습니다</td></tr>
+</table></div>
+</div></details>
+
+<details class="sec" id="s2"><summary>영수증을 모은 날부터 돈을 받는 날까지<span class="sub">6단계 순서도</span></summary>
+<div class="secbody">
+<div class="flow">
+<div class="fl-t">집행비용을 돌려받는 순서</div>
+<div class="node"><span class="num">1</span><b>어느 길인지 정하기</b> — 배당에서 받을지, 확정을 신청할지, 부담까지 정해 달라고 할지 다음 칸의 표에서 고릅니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">2</span><b>영수증 정리</b> — 쓴 날, 항목, 금액을 표로 만듭니다. <b><a class="go" href="#f2">작성례 ②</a></b>를 씁니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">3</span><b>신청</b> — <b><a class="go" href="#f1">작성례 ①</a></b>을 집행을 맡았던 법원에 냅니다. 비용계산서 등본을 상대방 수만큼 붙입니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">4</span><b>상대방의 의견</b> — 법원이 상대에게 계산서를 보내 의견을 묻습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">5</span><b>결정</b> — <span class="term">사법보좌관<span class="bub">소송비용액확정·공시최고 허가 등 법이 정한 재판 사무를 판사 대신 처리하는 법원공무원입니다. 그 처분에는 이의신청할 수 있습니다.</span></span>이 항목마다 살펴 금액을 정합니다. 7일 안에 이의할 수 있습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">6</span><b>집행</b> — 결정이 확정되면 <a class="cl" href="민9-2_확정증명_송달증명.html">집행문</a>을 받아 <a class="cl" href="D-1_채권압류추심전부명령.html">예금·급여 압류</a> 등을 합니다.</div>
+</div>
+</div></details>
+
+<details class="sec" id="s3"><summary>어느 길로 받나 — 갈림표와 비용계산서 셈하기<span class="sub">네 가지 경우 · 들어가는 비용과 빠지는 비용</span></summary>
+<div class="secbody">
+<h3>① 집행이 어떻게 끝났는지에 따라</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>집행이 끝난 모습</th><th>받는 방법</th><th>근거</th></tr>
+<tr><td data-l="집행이 끝난 모습"><b>경매·압류로 돈을 거둠</b></td><td data-l="받는 방법">그 절차에서 <b>가장 먼저</b> 받음. 계산서만 냄</td><td data-l="근거">민사집행법 §53①</td></tr>
+<tr><td data-l="집행이 끝난 모습"><b>인도·철거처럼 거둔 돈이 없음</b></td><td data-l="받는 방법"><b>집행비용액 확정</b> 신청 <b><a class="go" href="#f1">작성례 ①</a></b></td><td data-l="근거">민사집행규칙 §24①</td></tr>
+<tr><td data-l="집행이 끝난 모습"><b>상대가 이행해 취하하거나 집행이 취소됨</b></td><td data-l="받는 방법"><b>부담과 액수</b>를 함께 정해 달라고 신청</td><td data-l="근거">민사소송법 §114 준용, 판례 ①</td></tr>
+<tr><td data-l="집행이 끝난 모습"><b>집행의 바탕이 된 판결이 나중에 뒤집힘</b></td><td data-l="받는 방법">거꾸로 <b>채무자가</b> 채권자에게 비용을 돌려받음</td><td data-l="근거">민사집행법 §53②</td></tr>
+</table></div>
+<h3>② 인도집행 비용을 셈해 보면</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>항목</th><th>계산</th><th>금액</th><th>인정될까</th></tr>
+<tr><td data-l="항목"><b>집행문·송달증명원</b></td><td data-l="계산">500원 × 2통</td><td data-l="금액">1,000원</td><td data-l="인정될까">집행에 꼭 필요한 서류</td></tr>
+<tr><td data-l="항목"><b>집행관 수수료와 여비</b></td><td data-l="계산">집행관 사무소 정산서</td><td data-l="금액">186,000원</td><td data-l="인정될까">예</td></tr>
+<tr><td data-l="항목"><b>노무비</b></td><td data-l="계산">18명 × 130,000원(영수증 금액)</td><td data-l="금액">2,340,000원</td><td data-l="인정될까">집행조서의 인원과 맞아야 함</td></tr>
+<tr><td data-l="항목"><b>잠금장치 비용</b></td><td data-l="계산">영수증 금액</td><td data-l="금액">90,000원</td><td data-l="인정될까">문을 열어야 했다면 예</td></tr>
+<tr><td data-l="항목"><b>운반 차량비</b></td><td data-l="계산">영수증 금액</td><td data-l="금액">550,000원</td><td data-l="인정될까">집행한 날의 것이면 예</td></tr>
+<tr><td data-l="항목"><b><b>신청할 금액</b></b></td><td data-l="계산">1,000 + 186,000 + 2,340,000 + 90,000 + 550,000</td><td data-l="금액"><b>3,167,000원</b></td><td data-l="인정될까"></td></tr>
+</table></div>
+<h3>③ 넣지 않는 것</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>항목</th><th>까닭</th><th>대신 할 일</th></tr>
+<tr><td data-l="항목"><b>소장 인지, 감정료, 변호사보수</b></td><td data-l="까닭">소송비용이라 절차가 다름</td><td data-l="대신 할 일"><a class="cl" href="신6-2_소송비용액확정.html">소송비용액확정</a>을 1심 법원에 신청</td></tr>
+<tr><td data-l="항목"><b>내 일당과 교통비, 도배·수리비</b></td><td data-l="까닭">집행에 필요한 비용으로 보기 어려움</td><td data-l="대신 할 일">집을 망가뜨린 손해는 <a class="cl" href="민3-1_손해배상.html">손해배상</a>으로 따로 청구</td></tr>
+<tr><td data-l="항목"><b>집을 비울 때까지의 월세</b></td><td data-l="까닭">비용이 아니라 받을 돈</td><td data-l="대신 할 일"><a class="cl" href="민3-4_부당이득_차임상당액.html">차임 상당 부당이득</a>으로 청구</td></tr>
+</table></div>
+</div></details>
+
+<details class="sec" id="s4"><summary>가상사례로 따라가기 — 집행비용 316만 7,000원 가운데 받은 돈<span class="sub">날짜순 진행 · 줄어든 항목</span></summary>
+<div class="secbody">
+<p>문정아 씨는 월세를 여덟 달 내지 않은 세입자를 상대로 건물인도 판결을 받고 강제집행까지 마쳤습니다. 집은 비웠지만 집행에 쓴 돈이 316만 7,000원이었습니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>날짜</th><th>있었던 일</th><th>금액·결과</th></tr>
+<tr><td data-l="날짜"><b>2027. 3. 9.(화)</b></td><td data-l="있었던 일">부동산 인도집행을 마침</td><td data-l="금액·결과">영수증 5장을 봉투에 모아 둠</td></tr>
+<tr><td data-l="날짜"><b>3. 26.(금)</b></td><td data-l="있었던 일"><b><a class="go" href="#f1">작성례 ①</a></b>과 <b><a class="go" href="#f2">작성례 ②</a></b> 제출</td><td data-l="금액·결과">신청 비용 34,840원</td></tr>
+<tr><td data-l="날짜"><b>4. 12.(월)</b></td><td data-l="있었던 일">상대가 <b><a class="go" href="#f3">작성례 ③</a></b> 제출</td><td data-l="금액·결과">노무자가 12명이었다고 다툼</td></tr>
+<tr><td data-l="날짜"><b>4. 20.(화)</b></td><td data-l="있었던 일">문정아 씨가 집행조서를 다시 확인</td><td data-l="금액·결과">조서의 인원은 실제로 12명. 영수증이 잘못 끊긴 것을 알게 됨</td></tr>
+<tr><td data-l="날짜"><b>5. 20.(목)</b></td><td data-l="있었던 일">사법보좌관의 확정결정</td><td data-l="금액·결과">3,167,000원 − 780,000원(6명 × 130,000원) = <b>2,387,000원</b></td></tr>
+<tr><td data-l="날짜"><b>5. 27.(목)</b></td><td data-l="있었던 일">이의신청 기간의 마지막 날이 지나감</td><td data-l="금액·결과">다음 날 확정</td></tr>
+<tr><td data-l="날짜"><b>6. 15.(화)</b></td><td data-l="있었던 일">상대의 예금을 압류</td><td data-l="금액·결과">2,387,000원과 새로 쓴 압류 비용까지 받음</td></tr>
+</table></div>
+<div class="tip"><span class="pt">💡 이 사례의 핵심</span>영수증을 받을 때 <b>집행조서의 인원·날짜와 같은지</b> 그 자리에서 맞추어 보십시오. 한 줄이 틀리면 나머지 영수증까지 의심을 받습니다.</div>
+</div></details>
+
+<details class="sec" id="s5"><summary>관련 법령 — 쉬운 풀이<span class="sub">부담하는 사람 · 신청 · 의견 · 취하</span></summary>
+<div class="secbody">
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사집행법/제53조" target="_blank" rel="noopener">민사집행법 제53조</a> — 집행비용의 부담</span>① 강제집행에 필요한 비용은 채무자가 부담하고 그 집행에 의하여 우선적으로 변상을 받습니다. ② 강제집행의 기초가 된 판결이 파기된 때에는 채권자는 제1항의 비용을 채무자에게 변상하여야 합니다.<br><b>쉽게</b>: 집행하게 만든 사람이 비용을 냅니다. 판결이 뒤집히면 거꾸로 돌려줍니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사집행규칙/제24조" target="_blank" rel="noopener">민사집행규칙 제24조</a> — 집행비용 등의 변상</span>채무자가 부담하여야 할 집행비용으로서 그 집행절차에서 변상받지 못한 비용과 판결이 파기되어 채권자가 변상하여야 할 금액은 당사자의 신청을 받아 집행법원이 결정으로 정합니다.<br><b>쉽게</b>: 집행하면서 못 받은 비용은 법원에 금액을 정해 달라고 신청합니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사소송법/제110조" target="_blank" rel="noopener">민사소송법 제110조</a>·<a class="cl" href="https://www.law.go.kr/법령/민사소송법/제111조" target="_blank" rel="noopener">제111조</a> — 비용계산서와 상대방의 의견(준용)</span>신청할 때에는 비용계산서, 그 등본과 비용액을 소명하는 서면을 내야 하고, 결정에는 즉시항고할 수 있습니다. 법원은 결정 전에 상대방에게 비용계산서 등본을 보내 의견을 내도록 최고합니다.<br><b>쉽게</b>: 계산서와 영수증을 내고, 상대에게도 말할 기회를 줍니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사소송법/제114조" target="_blank" rel="noopener">민사소송법 제114조</a> — 재판 없이 끝난 경우(준용)</span>소송이 재판에 의하지 아니하고 끝난 경우 법원은 당사자의 신청에 따라 결정으로 비용의 액수를 정하고 부담하도록 명하여야 합니다.<br><b>쉽게</b>: 대법원은 이 조문을 집행이 취하로 끝난 경우에도 쓰게 했습니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/사법보좌관규칙/제2조" target="_blank" rel="noopener">사법보좌관규칙 제2조</a>·<a class="cl" href="https://www.law.go.kr/법령/사법보좌관규칙/제4조" target="_blank" rel="noopener">제4조</a> — 누가 정하고 어떻게 다투나</span>집행비용액의 확정은 사법보좌관이 할 수 있는 일이고, 그 처분에는 고지받은 날부터 7일 안에 이의신청을 할 수 있습니다.<br><b>쉽게</b>: 결정문에 적힌 직함을 보고 이의신청서를 씁니다.</div>
+</div></details>
+
+<details class="sec" id="s6"><summary>판례로 보기 — 취하한 집행, 따질 수 있는 것, 비용만 남은 판결<span class="sub">대법원 2022마5860 · 2008마1778 · 2011다105195</span></summary>
+<div class="secbody">
+<div class="case">
+<span class="ct">○ 판례 ① 상대가 스스로 철거해 취하했어도 비용을 청구할 수 있습니다 — <a class="cl" href="https://www.law.go.kr/%ED%8C%90%EB%A1%80/(2022%EB%A7%885860)" target="_blank" rel="noopener">대법원 2023. 9. 1. 자 2022마5860 결정</a></span>
+<p><b>[사실관계]</b> 건물을 철거하기로 조정한 사람이 약속을 지키지 않아 땅주인이 철거집행을 맡겼습니다. 상대는 여러 번 스스로 철거하겠다며 미루었고, 그사이 땅주인은 집행관의 요구로 안전진단을 받았습니다. 안전진단이 끝난 뒤 상대가 스스로 철거하자 땅주인은 집행을 취하하고 안전진단비 35,817,219원과 예납금 330,100원, 모두 36,147,319원을 청구했습니다. 원심은 취하로 끝났으니 받을 수 없다고 했습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 집행이 목적을 이루지 못하고 끝났더라도 그 비용을 <b>무조건 채권자에게 떠안기는 것은 형평에 어긋난다</b>며, 신청이 있으면 법원이 비용을 쓴 때, 필요했는지, 끝난 까닭을 살펴 부담할 사람과 금액을 정해야 한다고 했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 취하서를 내기 전에 비용까지 받는 것이 가장 좋습니다. 받지 못했다면 상대가 미루었던 문자와 영수증을 모아 신청하십시오.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ② 이 절차에서는 금액만 정합니다 — <a class="cl" href="https://www.law.go.kr/%ED%8C%90%EB%A1%80/(2008%EB%A7%881778)" target="_blank" rel="noopener">대법원 2009. 3. 2. 자 2008마1778 결정</a></span>
+<p><b>[사실관계]</b> 집주인이 1심의 가집행 판결로 아파트 인도집행을 마쳤습니다. 항소심은 집주인이 7,536,041원을 주는 것과 동시에 비우라고 바꾸었고 그대로 확정되었습니다. 원심은 잘못된 집행이 되었으니 세입자가 비용을 낼 이유가 없다며 확정 신청을 받아 주지 않았습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 집행비용액 확정절차에서는 <b>변상할 금액만</b> 정할 수 있고, 물어 줄 의무가 있는지나 이미 갚았는지, 상계했는지는 판단할 수 없다며 다시 심리하게 했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 의견서에는 항목과 금액만 다투십시오. 갚았다는 사정은 나중에 상대가 집행할 때 청구이의의 소로 다툽니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ③ 원금을 다 갚아도 집행비용이 남으면 판결은 살아 있습니다 — <a class="cl" href="https://www.law.go.kr/%ED%8C%90%EB%A1%80/(2011%EB%8B%A4105195)" target="_blank" rel="noopener">대법원 2012. 5. 24. 선고 2011다105195 판결</a></span>
+<p><b>[사실관계]</b> 빚진 사람이 판결의 원금과 이자를 공탁과 상계로 모두 갚았다며 강제집행을 막아 달라고 소송했습니다. 채권자는 집행비용을 아직 받지 못했다고 주장했습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 집행비용은 <b>별도의 집행권원 없이 그 집행절차에서 함께 추심할 수 있는 것</b>이므로, 집행비용이 남아 있는 이상 판결의 집행력을 전부 없앨 수는 없다고 했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 채무자는 갚을 때 집행비용이 얼마인지 물어 함께 갚으십시오. 채권자는 집행비용까지 적은 계산서를 보내 두면 다툼이 줄어듭니다.</p>
+</div>
+</div></details>
+
+<details class="sec" id="s7"><summary>⏰ 기한 정리 — 신청에는 정한 날이 없지만 이의는 7일<span class="sub">신청 · 의견 · 이의 · 항고</span></summary>
+<div class="secbody">
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>구분</th><th>① 언제부터 (기산일)</th><th>② 근거</th><th>③ 말일이 휴일이면</th><th>④ 최종 만료일</th></tr>
+<tr><td data-l="구분"><b>배당에서 비용 받기</b></td><td data-l="① 언제부터 (기산일)">배당기일 통지를 받은 날</td><td data-l="② 근거">민사집행규칙 §81(1주)</td><td data-l="③ 말일이 휴일이면">그다음 평일</td><td data-l="④ 최종 만료일">계산서를 내는 1주 안. 늦으면 배당표에서 빠질 수 있음</td></tr>
+<tr><td data-l="구분"><b>집행비용액 확정 신청</b></td><td data-l="① 언제부터 (기산일)">집행이 끝난 날</td><td data-l="② 근거">정해진 기한 없음(민사집행규칙 §24)</td><td data-l="③ 말일이 휴일이면">—</td><td data-l="④ 최종 만료일">영수증이 남아 있을 때 바로. 사례: 2027. 3. 9.(화) 종료 → 3. 26.(금) 신청</td></tr>
+<tr><td data-l="구분"><b>상대방의 의견서</b></td><td data-l="① 언제부터 (기산일)">최고서를 받은 날</td><td data-l="② 근거">민사소송법 §111① 준용</td><td data-l="③ 말일이 휴일이면">법원이 정한 날짜대로</td><td data-l="④ 최종 만료일">서류에 적힌 기간</td></tr>
+<tr><td data-l="구분"><b>사법보좌관 결정에 대한 이의</b></td><td data-l="① 언제부터 (기산일)">결정을 고지받은 날의 다음 날</td><td data-l="② 근거">사법보좌관규칙 §4③(7일)</td><td data-l="③ 말일이 휴일이면">그다음 평일</td><td data-l="④ 최종 만료일">사례: 5. 20.(목) 받음 → <b>5. 27.(목)</b></td></tr>
+<tr><td data-l="구분"><b>판사 결정에 대한 즉시항고</b></td><td data-l="① 언제부터 (기산일)">결정을 고지받은 날의 다음 날</td><td data-l="② 근거">민사소송법 §444①(1주)</td><td data-l="③ 말일이 휴일이면">그다음 평일</td><td data-l="④ 최종 만료일">항고이유서를 10일 안에 내라는 규칙은 적용되지 않음(대법원 2010마1586). 그래도 이유는 함께 적음</td></tr>
+</table></div>
+</div></details>
+
+<details class="sec" id="s8"><summary>비용을 받으려는 분 — 순서대로<span class="sub">집행 전 · 집행하는 날 · 끝난 뒤</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>집행 전에</b><br>견적서를 받아 두고, 큰 비용이 드는 일은 집행관의 요구를 문자나 서면으로 남깁니다.</li>
+<li><b>집행하는 날</b><br>인원과 시간을 사진과 메모로 남기고, 영수증의 인원이 집행조서와 같은지 봅니다.</li>
+<li><b>상대가 갑자기 이행하겠다고 하면</b><br>「비용 ○○원을 함께 내면 취하한다」고 문자로 답합니다. 비용을 받기 전에 취하하지 않습니다.</li>
+<li><b>끝난 뒤</b><br>집행조서 등본을 받고 <b><a class="go" href="#f2">작성례 ②</a></b>를 만듭니다.</li>
+<li><b>신청</b><br><b><a class="go" href="#f1">작성례 ①</a></b>을 냅니다. 상대의 새 주소를 초본으로 확인합니다.</li>
+<li><b>확정 뒤</b><br>결정정본에 집행문을 받고 확정증명·송달증명을 떼어 압류합니다. 법원 실무서는 소송비용액확정결정과 똑같이 집행문이 필요하다고 설명합니다. 압류하면서 드는 비용은 그 절차에서 또 먼저 받습니다.</li>
+</ol>
+</div></details>
+
+<details class="sec" id="s9"><summary>비용을 물게 된 분 — 줄이는 방법<span class="sub">집행 전 · 계산서를 받은 뒤</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>집행 전이라면</b><br>스스로 비우거나 갚는 것이 가장 쌉니다. 약속한 날을 지키지 않고 미루면 그사이 든 비용까지 떠안을 수 있습니다(판례 ①).</li>
+<li><b>계산서를 받았다면</b><br>집행조서 등본을 떼어 인원, 날짜, 항목을 하나씩 맞추어 봅니다.</li>
+<li><b>의견서</b><br><b><a class="go" href="#f3">작성례 ③</a></b>으로 인정할 것과 다툴 것을 나누어 적습니다. 모두 부인하기보다 틀린 줄만 짚는 편이 낫습니다.</li>
+<li><b>결정을 받은 뒤</b><br>틀린 부분이 남았다면 7일 안에 <b><a class="go" href="#f4">작성례 ④</a></b>를 냅니다.</li>
+<li><b>갚을 때</b><br>원금·이자·집행비용을 나누어 적은 영수증을 받아 둡니다.</li>
+<li><b>판결이 뒤집혔다면</b><br>내가 물었던 집행비용을 거꾸로 청구합니다. <b><a class="go" href="#f1">작성례 ①</a></b>의 두 번째 묶음을 씁니다. 빼앗긴 돈 자체는 <a class="cl" href="민9-17_가지급물반환.html">가지급물 반환</a> 카드를 보십시오.</li>
+</ol>
+</div></details>
+
+<details class="sec" id="s10"><summary><span style="color:#0b3a8f;font-weight:800">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</span><span class="sub">확정 신청서 · 비용계산서 · 의견서 · 이의신청서</span></summary>
+<div class="secbody">
+<div class="formbox" id="f1"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ① · 집행을 마친 채권자 · 집행을 한 법원에</span>집행비용액 확정 신청서<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_hj" data-file="집행비용액확정신청서.docx">
+<div class="fe-title">집행비용액&nbsp;확정&nbsp;신청서</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">사&nbsp;&nbsp;건</span><input class="fi wl" placeholder="20○○본○○○○ 부동산인도집행 (집행권원: ○○지방법원 20○○가단○○○○○ 판결)" aria-label="집행사건 번호와 집행권원"></p>
+<p class="fe-p"><span class="fe-lb">신&nbsp;청&nbsp;인</span><input class="fi" placeholder="○○○" aria-label="신청인 성명(법인·단체면 명칭)"> (주민등록번호 <input class="fi w14" placeholder="○○○○○○-○○○○○○○" aria-label="신청인 주민등록번호(법인은 법인등록번호)">)</p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="신청인 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="휴대전화 010-○○○○-○○○○ / 전자우편 ○○○@○○○" aria-label="신청인 연락처"></p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">피신청인</span><input class="fi" placeholder="○○○" aria-label="피신청인 성명(법인·단체면 명칭)"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="피신청인 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="알면 적고, 모르면 비워 둡니다" aria-label="피신청인 연락처"></p>
+<div class="fe-gap"></div>
+<div class="fe-h">신 청 취 지</div>
+<textarea class="fta" rows="5" aria-label="신청취지">위 당사자 사이의 ○○지방법원 20○○본○○○○호 부동산인도집행 사건에 관하여 피신청인이 신청인에게 상환하여야 할 집행비용액은 금 3,167,000원임을 확정한다.
+라는 결정을 구합니다.</textarea>
+<div class="fe-h">신 청 이 유</div>
+<textarea class="fta" rows="16" aria-label="신청이유">1. 신청인은 피신청인에 대한 ○○지방법원 20○○가단○○○○○ 건물인도 사건의 집행력 있는 판결정본에 따라 집행관에게 강제집행을 위임하였고, 20○○. ○○. ○○. 부동산 인도집행을 마쳤습니다.
+2. 신청인은 별지 비용계산서와 같이 집행에 필요한 비용 3,167,000원을 지출하였으나, 이 집행은 돈을 거두는 절차가 아니어서 비용을 변상받지 못하였습니다.
+3. 민사집행법 제53조 제1항과 민사집행규칙 제24조 제1항에 따라 집행비용액을 정하여 주시기 바랍니다.
+
+[판결이 뒤집혀 채무자가 돌려받을 때]
+1. 피신청인은 가집행이 붙은 1심 판결로 신청인의 재산을 집행하면서 그 비용 ○○○원을 신청인에게서 거두었습니다.
+2. 위 1심 판결은 항소심에서 취소되어 20○○. ○○. ○○. 확정되었으므로, 민사집행법 제53조 제2항에 따라 변상할 금액을 정하여 주시기 바랍니다.</textarea>
+<div class="fe-h">첨 부 서 류</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 비용계산서와 그 등본 넣기">&nbsp;1. 비용계산서와 그 등본</span><span>신청서용 1통, 상대방 수만큼</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 영수증 등 소명자료 넣기">&nbsp;2. 영수증 등 소명자료</span><span>각 1부</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="3. 집행조서 등본(집행이 끝났다는 자료) 넣기">&nbsp;3. 집행조서 등본(집행이 끝났다는 자료)</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="4. 집행권원 사본 넣기">&nbsp;4. 집행권원 사본</span><span>1통</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">신청인 <input class="fi" placeholder="○○○" aria-label="신청인 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-sign">연락 가능한 전화번호 <input class="fi w10" placeholder="010-○○○○-○○○○" aria-label="연락 가능한 전화번호"></p>
+<p class="fe-court"><input class="fi w14" placeholder="○○지방법원 (○○지원)" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>소송을 한 법원이 아니라 <b>집행을 맡았던 법원</b>에 냅니다. 집행관이 집행했다면 그 집행관이 있는 지방법원입니다.<br>경매나 압류를 <b>취하해서</b> 끝난 경우에는 이 서류가 아니라 <b>누가 부담할지까지</b> 정해 달라고 하는 신청서를 씁니다. 작성례는 <a class="cl" href="집3-2_경매예납금.html">경매 예납금</a> 카드에 있습니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_hj')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_hj')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_hj')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_hj')">↺ 지우기</button><a href="forms/MS_%EB%AF%BC%EC%82%AC_%EC%86%8C%EC%86%A1%EB%B9%84%EC%9A%A9%EC%95%A1%ED%99%95%EC%A0%95%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp" download>⬇ 공식 원본 양식(소송비용액확정신청서 hwp)</a></div><div class="fe-meta">※ 전자소송포털에 집행비용만을 위한 양식이 따로 없어, 공식 양식 「소송비용액확정신청서」의 칸(신청인·피신청인·신청취지·신청이유·소명방법)에 맞추고 사건과 근거를 집행비용으로 바꾼 작성례입니다. 📎 근거: 민사집행법 제53조, 민사집행규칙 제24조</div>
+</div></div>
+<div class="formbox" id="f2"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ② · 신청서에 붙이는 표</span>집행비용 계산서<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_gs" data-file="집행비용계산서.docx">
+<div class="fe-title">집행비용&nbsp;계산서</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">사&nbsp;&nbsp;건</span><input class="fi wl" placeholder="20○○본○○○○ 부동산인도집행" aria-label="집행사건 번호"></p>
+<div class="fe-gap"></div>
+<textarea class="fta" rows="14" aria-label="비용 항목">번호 / 쓴 날 / 항목 / 금액 / 영수증
+1 / 20○○. ○○. ○○. / 집행문·송달증명원 발급 수수료 / 1,000원 / 소명자료 1
+2 / 20○○. ○○. ○○. / 집행관 수수료와 여비 / 186,000원 / 소명자료 2
+3 / 20○○. ○○. ○○. / 노무비(집행관이 정한 인원) / 2,340,000원 / 소명자료 3
+4 / 20○○. ○○. ○○. / 잠금장치를 여는 비용 / 90,000원 / 소명자료 4
+5 / 20○○. ○○. ○○. / 짐을 나르는 차량비 / 550,000원 / 소명자료 5
+
+합계  3,167,000원</textarea>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">신청인 <input class="fi" placeholder="○○○" aria-label="신청인 성명(서명란)"> (서명 또는 날인)</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>한 줄에 한 항목씩, <b>영수증 번호를 붙여</b> 적습니다. 법원은 항목마다 집행에 필요했는지를 봅니다.<br>내 일당, 교통비, 정신적 손해는 적어도 받아들여지기 어렵습니다. 소송하면서 쓴 돈은 <a class="cl" href="신6-2_소송비용액확정.html">소송비용액확정</a>에서 따로 받습니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_gs')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_gs')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_gs')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_gs')">↺ 지우기</button></div><div class="fe-meta">※ 전자소송포털 양식모음에 따로 정해진 양식이 없어, 법이 적으라고 한 내용에 맞춰 만든 작성례입니다. 📎 근거: 민사집행규칙 제24조 제2항, 민사소송법 제110조 제2항</div>
+</div></div>
+<div class="formbox" id="f3"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ③ · 비용계산서를 받은 상대방 · 법원이 정한 기간 안에</span>집행비용에 대한 의견서<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_ug" data-file="집행비용_의견서.docx">
+<div class="fe-title">의&nbsp;&nbsp;견&nbsp;&nbsp;서</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">사&nbsp;&nbsp;건</span><input class="fi wl" placeholder="20○○타기○○○○ 집행비용액확정" aria-label="사건번호와 사건명"></p>
+<p class="fe-p"><span class="fe-lb">신&nbsp;청&nbsp;인</span><input class="fi" placeholder="○○○" aria-label="신청인 이름"></p>
+<p class="fe-p"><span class="fe-lb">피신청인</span><input class="fi" placeholder="○○○" aria-label="피신청인 성명(법인·단체면 명칭)"> (주민등록번호 <input class="fi w14" placeholder="○○○○○○-○○○○○○○" aria-label="피신청인 주민등록번호(법인은 법인등록번호)">)</p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="피신청인 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="휴대전화 010-○○○○-○○○○ / 전자우편 ○○○@○○○" aria-label="피신청인 연락처"></p>
+<div class="fe-gap"></div>
+<textarea class="fta" rows="15" aria-label="의견">위 사건에 관하여 피신청인은 다음과 같이 의견을 제출합니다.
+
+1. 인정하는 항목
+   비용계산서 1번, 2번, 4번은 인정합니다.
+
+2. 다투는 항목
+   가. 3번 노무비 2,340,000원: 집행조서에는 노무자 12명으로 적혀 있는데 18명분을 청구하였습니다. 영수증의 금액을 12명으로 셈하면 1,560,000원입니다(소명자료 1 집행조서).
+   나. 5번 차량비 550,000원: 이 영수증은 집행일보다 20일 뒤의 것으로 이 집행에 쓰인 비용이 아닙니다(소명자료 2).
+
+3. 결론
+   집행비용액은 1,837,000원을 넘지 않습니다.</textarea>
+<div class="fe-h">소 명 방 법</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 집행조서 등본 넣기">&nbsp;1. 집행조서 등본</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 영수증 사본 넣기">&nbsp;2. 영수증 사본</span><span>1부</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">피신청인 <input class="fi" placeholder="○○○" aria-label="피신청인 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○지방법원 (○○지원)" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>이 절차에서는 <b>어떤 항목이 집행비용에 들어가는지와 금액</b>만 다툽니다. 「이미 갚았다」, 「내가 받을 돈과 상계한다」는 이야기는 여기서 판단하지 않습니다(판례 ②).<br>이미 갚았다면 영수증을 상대에게 보여 신청을 거두게 하고, 그래도 집행하면 <a class="cl" href="집7-1_청구이의의소.html">청구이의의 소</a>로 다툽니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_ug')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_ug')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_ug')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_ug')">↺ 지우기</button></div><div class="fe-meta">※ 전자소송포털 양식모음에 따로 정해진 양식이 없어, 법이 적으라고 한 내용에 맞춰 만든 작성례입니다. 📎 근거: 민사집행규칙 제24조 제2항, 민사소송법 제111조</div>
+</div></div>
+<div class="formbox" id="f4"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ④ · 결정에 불복하는 쪽 · 받은 날부터 7일 안에</span>사법보좌관 처분에 대한 이의신청서<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_sb" data-file="집행비용액확정_이의신청서.docx">
+<div class="fe-title">사법보좌관&nbsp;처분에&nbsp;대한&nbsp;이의신청서</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">사&nbsp;&nbsp;건</span><input class="fi wl" placeholder="20○○타기○○○○ 집행비용액확정" aria-label="사건번호와 사건명"></p>
+<p class="fe-p"><span class="fe-lb">신&nbsp;청&nbsp;인</span><input class="fi" placeholder="○○○" aria-label="신청인 성명(법인·단체면 명칭)"> (주민등록번호 <input class="fi w14" placeholder="○○○○○○-○○○○○○○" aria-label="신청인 주민등록번호(법인은 법인등록번호)">)</p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="신청인 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="휴대전화 010-○○○○-○○○○ / 전자우편 ○○○@○○○" aria-label="신청인 연락처"></p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">상&nbsp;대&nbsp;방</span><input class="fi" placeholder="○○○" aria-label="상대방 성명(법인·단체면 명칭)"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="상대방 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="알면 적고, 모르면 비워 둡니다" aria-label="상대방 연락처"></p>
+<div class="fe-gap"></div>
+<div class="fe-h">신 청 취 지</div>
+<textarea class="fta" rows="6" aria-label="신청취지">1. 위 사건에 관하여 이 법원 사법보좌관이 20○○. ○○. ○○. 한 집행비용액 확정결정을 취소한다.
+2. 피신청인이 신청인에게 상환하여야 할 집행비용액은 1,837,000원임을 확정한다.
+라는 결정을 구합니다.</textarea>
+<div class="fe-h">신 청 이 유</div>
+<textarea class="fta" rows="6" aria-label="신청이유">1. 이의신청인은 20○○. ○○. ○○. 위 결정을 송달받았습니다.
+2. 사법보좌관은 노무비 18명분 2,340,000원을 모두 인정하였으나, 집행조서에는 노무자가 12명으로 적혀 있습니다.
+3. 차량비 550,000원은 집행이 끝난 뒤의 비용입니다.
+4. 따라서 위 결정을 고쳐 주시기 바랍니다.</textarea>
+<div class="fe-h">첨 부 서 류</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 결정문 사본 넣기">&nbsp;1. 결정문 사본</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 집행조서 등본 넣기">&nbsp;2. 집행조서 등본</span><span>1통</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">이의신청인 <input class="fi" placeholder="○○○" aria-label="이의신청인 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-sign">연락 가능한 전화번호 <input class="fi w10" placeholder="010-○○○○-○○○○" aria-label="연락 가능한 전화번호"></p>
+<p class="fe-court"><input class="fi w14" placeholder="○○지방법원 (○○지원)" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>결정문에 <b>사법보좌관</b>이라고 적혀 있으면 이 서류를 냅니다. 이의신청에는 인지를 붙이지 않습니다.<br>기간은 7일이고 늘려 주지 않습니다. 「항고장」이라고 적어 냈더라도 이의신청으로 다루어진 예가 있지만(대법원 2010마1586), 처음부터 이름을 맞추는 것이 빠릅니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_sb')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_sb')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_sb')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_sb')">↺ 지우기</button><a href="forms/MS_%EB%AF%BC%EC%82%AC_%EC%82%AC%EB%B2%95%EB%B3%B4%EC%A2%8C%EA%B4%80%EC%B2%98%EB%B6%84%EC%9D%B4%EC%9D%98%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp" download>⬇ 공식 원본 양식(사법보좌관 처분에 대한 이의신청서 A5100 hwp)</a></div><div class="fe-meta">※ 전자소송포털 공식 양식 「사법보좌관의 처분에 대한 이의신청서」의 칸과 순서에 맞춘 작성례입니다. 📎 근거: 사법보좌관규칙 제4조</div>
+</div></div>
+</div></details>
+
+<details class="sec" id="s11"><summary>고충은 덜어드리고, 끝까지 곁에서 돕겠습니다<span class="sub">이런 분께 이런 서류를 작성해 드립니다</span></summary>
+<div class="secbody">
+<div class="hire">
+<p>집행비용은 영수증이 전부입니다. 본 사무소에서는 봉투째 가져오신 영수증을 항목별로 나누고, 배당에서 받을 돈과 따로 신청할 돈을 가려 계산서 한 장으로 만들어 드립니다. 본인소송을 마치실 때까지 성심껏 돕겠습니다.</p>
+<p style="margin-top:12px"><b>· 이렇게 도와드립니다</b><br>① 집행비용액 확정 신청서 작성, ② 집행비용 계산서 작성, ③ 취하로 끝난 집행의 비용 부담 신청서 작성, ④ 의견서와 이의신청서 작성, ⑤ 확정결정에 따른 압류신청서 작성을 지원합니다.</p>
+</div>
+</div></details>
+
+<details class="sec" id="s13"><summary>💰 비용 — 계산 과정 그대로<span class="sub">집행비용액 확정 신청 — 34,840원</span></summary>
+<div class="secbody">
+<div class="cost">
+<span class="ct">💰 신청인과 상대방이 한 명씩일 때</span>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>항목</th><th>계산</th><th>금액</th></tr>
+<tr><td data-l="항목"><b>① 인지</b></td><td data-l="계산">신청서 1통(재판예규 제1916호 별표)</td><td data-l="금액">1,000원</td></tr>
+<tr><td data-l="항목"><b>② 송달료</b></td><td data-l="계산">2명(신청인·상대방) × 3회 × 5,640원</td><td data-l="금액">33,840원</td></tr>
+<tr><td data-l="항목"><b>합계</b></td><td data-l="계산">① + ②</td><td data-l="금액"><b>34,840원</b></td></tr>
+</table></div>
+<span style="font-size:13px;color:var(--muted)">인지 1,000원은 재판예규 제1916호 별표의 금액입니다. 송달료는 소송비용액확정과 같은 3회분으로 셈했으니 접수할 때 확인하십시오. 전자소송으로 내면 인지가 900원입니다.</span>
+<div style="margin-top:11px; padding-top:10px; border-top:1px dashed #cfe6d6; color:#c0392b; font-weight:600; line-height:1.8;">※ 비용액 확정을 신청할 때의 인지대·송달료는 <a href="https://sanlaw.co.kr/tools-calculator.html#s=%EA%B0%95%EC%A0%9C%EC%A7%91%ED%96%89%20%EC%84%9C%EB%A5%98(%EC%A7%91%ED%96%89%EC%A0%95%EC%A7%80%C2%B7%EB%B2%94%EC%9C%84%EB%B3%80%EA%B2%BD%C2%B7%EB%B0%B0%EB%8B%B9%EC%9A%94%EA%B5%AC%20%EB%93%B1)&amp;d=biyong" style="color:#c0392b; text-decoration:underline; font-weight:700;">🧮 비용 계산기</a>에서 미리 확인할 수 있습니다.<span class="calc-by-doc" style="display:block;margin-top:6px;line-height:1.9;">🧮 서류별로 바로 계산 ▸ <a href="https://sanlaw.co.kr/tools-calculator.html#s=%EA%B0%95%EC%A0%9C%EC%A7%91%ED%96%89%20%EC%84%9C%EB%A5%98(%EC%A7%91%ED%96%89%EC%A0%95%EC%A7%80%C2%B7%EB%B2%94%EC%9C%84%EB%B3%80%EA%B2%BD%C2%B7%EB%B0%B0%EB%8B%B9%EC%9A%94%EA%B5%AC%20%EB%93%B1)&amp;d=biyong" style="color:#c0392b;font-weight:700;text-decoration:underline;word-break:keep-all;">집행비용액 확정신청서</a> · <a href="https://sanlaw.co.kr/tools-calculator.html#s=%EA%B0%95%EC%A0%9C%EC%A7%91%ED%96%89%20%EC%84%9C%EB%A5%98(%EC%A7%91%ED%96%89%EC%A0%95%EC%A7%80%C2%B7%EB%B2%94%EC%9C%84%EB%B3%80%EA%B2%BD%C2%B7%EB%B0%B0%EB%8B%B9%EC%9A%94%EA%B5%AC%20%EB%93%B1)&amp;d=sabo" style="color:#c0392b;font-weight:700;text-decoration:underline;word-break:keep-all;">사법보좌관 처분 이의신청서</a> · <a href="https://sanlaw.co.kr/tools-calculator.html#s=%EC%95%95%EB%A5%98%C2%B7%EC%B6%94%EC%8B%AC%EB%AA%85%EB%A0%B9" style="color:#c0392b;font-weight:700;text-decoration:underline;word-break:keep-all;">채권압류·추심명령</a></span></div>
+</div>
+</div></details>
+
+<a href="https://sanlaw.co.kr/tools-calculator.html#s=%EA%B0%95%EC%A0%9C%EC%A7%91%ED%96%89%20%EC%84%9C%EB%A5%98(%EC%A7%91%ED%96%89%EC%A0%95%EC%A7%80%C2%B7%EB%B2%94%EC%9C%84%EB%B3%80%EA%B2%BD%C2%B7%EB%B0%B0%EB%8B%B9%EC%9A%94%EA%B5%AC%20%EB%93%B1)&amp;d=biyong" class="cta">🧮 비용액 확정 신청 비용 계산하기</a>
+<div class="cb-box" id="cbBox">
+<style>
+.cb-box{margin:20px auto;max-width:660px;background:#fbf6ec;border:1px solid #e3cfa8;border-radius:14px;padding:16px 16px 14px;box-sizing:border-box}
+.cb-box .cb-t{font-weight:800;font-size:16.5px;color:#5a3b1c;text-align:center;margin:0 0 10px}
+.cb-box .cb-l{display:block;font-size:13px;font-weight:700;color:#7a5230;margin:8px 0 4px}
+.cb-box .cb-l small{font-weight:400;color:#8a7a62}
+.cb-box textarea{width:100%;box-sizing:border-box;border:1px solid #d9c7a3;border-radius:10px;padding:9px 12px;font:14px/1.6 'Pretendard',-apple-system,'Malgun Gothic',sans-serif;color:#2a2118;background:#fff;resize:vertical}
+.cb-box #cbAuto{min-height:120px;background:#fffdf8}
+.cb-box #cbMsg{min-height:70px}
+.cb-box textarea:focus{outline:2px solid #c8862d;outline-offset:1px}
+.cb-box .cb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.cb-box .cb-row a{display:flex;align-items:center;justify-content:center;gap:6px;flex:1 1 150px;text-align:center;border-radius:999px;padding:12px 14px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.cb-box .cb-k{background:#FEE500;color:#3c1e1e}.cb-box .cb-p{background:#c8862d;color:#fff}.cb-box .cb-m{background:#3d5a80;color:#fff}
+.cb-box .cb-n{font-size:12px;color:#8a7a62;text-align:center;margin:8px 0 0;line-height:1.5}
+.cb-box .cb-row a{white-space:nowrap}
+@media(max-width:520px){.cb-box .cb-row a{flex-basis:100%;padding:11px 14px}.cb-box textarea{font-size:16px}}
+.cb-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,460px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media print{.cb-box{display:none}}
+</style>
+<div class="cb-t">💬 이 내용으로 상담하기</div>
+<label class="cb-l" for="cbAuto">① 보고 계신 내용 <small>(자동으로 옮겨집니다 · 고쳐 쓰셔도 됩니다)</small></label>
+<textarea id="cbAuto"></textarea>
+<label class="cb-l" for="cbMsg">② 덧붙일 말씀 <small>(내 상황·궁금한 점)</small></label>
+<textarea id="cbMsg" placeholder="예) 제 경우에도 해당하는지, 언제까지 해야 하는지 궁금합니다."></textarea>
+<div class="cb-row">
+<a class="cb-k" id="cbKakao" href="https://pf.kakao.com/_znJqX/chat" target="_blank" rel="noopener">💬 카카오톡으로 보내기</a>
+<a class="cb-m" id="cbMail" href="mailto:rokfbi01@gmail.com">✉️ 이메일로 보내기</a>
+<a class="cb-p" href="tel:01037480825">📞 전화 010-3748-0825</a>
+</div>
+<p class="cb-n">카카오톡은 대화창이 열리면 <b>붙여넣기</b>만 하시면 됩니다 (PC: Ctrl+V · 휴대폰: 입력칸을 길게 눌러 붙여넣기).</p>
+<script>
+(function(){
+  var box=document.getElementById('cbBox'); if(!box) return;
+  var au=document.getElementById('cbAuto'), ta=document.getElementById('cbMsg'), dirty=false, last='';
+  if(box.getAttribute('data-msg') && !ta.value) ta.value=box.getAttribute('data-msg');
+  function clean(el){ if(!el) return ''; var c=el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.bub,script,style,button,.cb-box,.tt'),function(x){x.parentNode.removeChild(x);});
+    [].forEach.call(c.querySelectorAll('br'),function(x){x.parentNode.replaceChild(document.createTextNode(' '),x);});
+    return (c.textContent||'').replace(/\s+/g,' ').trim(); }
+  function title(){ return clean(document.querySelector('h1'))||document.title; }
+  function generic(){
+    var s=clean(document.querySelector('.tldr')||document.querySelector('.lead')||document.querySelector('main p'));
+    s=s.replace(/^⭐?\s*30초 결론부터\s*/,'');
+    var parts=s.split(/(?<=[.?!])\s+/), sum='';
+    for(var i=0;i<parts.length && sum.length<170;i++){ sum+=(sum?' ':'')+parts[i]; }
+    if(sum.length>240) sum=sum.slice(0,238)+'…';
+    return '보신 페이지: '+title()+(sum?'\n요약: '+sum:'');
+  }
+  function build(){
+    var body=''; try{ body=(typeof window.cbSummary==='function')?window.cbSummary():generic(); }catch(e){ body=generic(); }
+    return '[홈페이지 상담 문의]\n'+body;
+  }
+  function refresh(){ if(dirty) return; var v=build(); if(v!==last){ au.value=v; last=v; } }
+  au.addEventListener('input',function(){ dirty=true; });
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(refresh,350); }
+  document.addEventListener('change',function(e){ if(!box.contains(e.target)) later(); });
+  document.addEventListener('click',function(e){ if(!box.contains(e.target)) later(); });
+  window.addEventListener('hashchange',later);
+  refresh(); setTimeout(refresh,1500);
+  function full(){ refresh(); var m=ta.value.trim(); return au.value+(m?'\n\n덧붙일 말씀: '+m:''); }
+  function toast(m){ var t=document.createElement('div'); t.className='cb-toast'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },6500); }
+  function copy(text){
+    var ok=false;
+    try{ var x=document.createElement('textarea'); x.value=text; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); ok=document.execCommand('copy'); document.body.removeChild(x); }catch(e){}
+    if(!ok && navigator.clipboard && window.isSecureContext){ ok=true; navigator.clipboard.writeText(text).catch(function(){}); }
+    return ok;
+  }
+  document.getElementById('cbKakao').addEventListener('click',function(){
+    var ok=copy(full());
+    toast(ok?'상담 내용을 복사했습니다. 카카오톡 대화창에 붙여넣기 하시면 됩니다.':'카카오톡 창이 열리면 위 상담 내용을 복사해 붙여넣어 주세요.');
+  });
+  document.getElementById('cbMail').addEventListener('click',function(){
+    this.href='mailto:rokfbi01@gmail.com?subject='+encodeURIComponent('[홈페이지] '+title()+' 상담 문의')+'&body='+encodeURIComponent(full());
+  });
+})();
+</script>
+</div>
+
+
+
+<div class="src">
+근거 — 민사집행법 제15조·제23조·제53조 · 민사집행규칙 제24조·제81조 · 민사소송법 제110조·제111조·제114조·제115조·제444조 · 사법보좌관규칙 제2조·제4조 · 민사소송 등 인지법 제9조 · 대법원 2023. 9. 1. 자 2022마5860 결정 · 대법원 2009. 3. 2. 자 2008마1778 결정 · 대법원 2012. 5. 24. 선고 2011다105195 판결 · 대법원 2011. 10. 13. 자 2010마1586 결정 · 대법원 1996. 8. 21. 자 96그8 결정<br>
+※ 가상사례의 인명·날짜·금액은 설명을 위한 것입니다. 법령·대법원규칙·판례는 국가법령정보센터(법제처) 원문과 대조했습니다(작성일 2026. 12. 27.). 본 자료는 일반적인 법률정보로, 개별 사건의 법률자문이 아니며 결과를 보장하지 않습니다.
+</div>
+<style>
+/* ── 양식 작성기(Form Engine) 2026-12-06 — 공식 양식 모양 그대로 화면에서 빈칸 채우기 → Word(.docx)·인쇄 ── */
+.fe{background:#fff;border:1px solid #cdc3b1;border-radius:4px;padding:30px 30px 24px;margin:12px auto;max-width:660px;font-family:'Batang','바탕','Nanum Myeongjo','Noto Serif KR',serif;font-size:14.5px;line-height:1.95;color:#111;box-shadow:0 1px 5px rgba(60,40,10,.08);word-break:keep-all;overflow-wrap:anywhere;}
+.fe::after{content:"";display:block;clear:both;}
+.fe-stamp{float:right;border:1px solid #333;padding:3px 10px;font-size:12.5px;line-height:1.55;margin:0 0 8px 12px;text-align:center;white-space:nowrap;}
+.fe-title{text-align:center;font-size:21px;font-weight:700;letter-spacing:.1em;margin:2px 0 0;}
+.fe-sub{text-align:center;font-size:14px;margin:0 0 6px;}
+.fe-h{clear:both;text-align:center;font-weight:700;letter-spacing:.45em;margin:18px 0 6px;}
+.fe-p{margin:1px 0;}
+.fe-gap{height:.8em;}
+.fe-ind{padding-left:6.8em;}
+.fe-ind2{padding-left:1.6em;}
+.fe-lb{display:inline-block;min-width:6.8em;font-weight:700;}
+.fe-att{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:1px 0;}
+.fe-att>span:last-child{white-space:nowrap;}
+.fe .fx{width:15px;height:15px;margin:0 6px 0 0;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-off{color:#b3a993;text-decoration:line-through;}
+.fe select.fi{width:auto;padding:0 2px;}
+.fe-date{text-align:center;margin:18px 0 8px;}
+.fe-sign{text-align:right;margin:6px 0;}
+.fe-court{text-align:right;font-weight:700;margin:14px 0 8px;}
+.fe-note{border:1px solid #555;padding:8px 13px;font-size:13px;line-height:1.75;margin-top:14px;}
+.fe-pb{clear:both;border:0;border-top:2px dashed #b9ab92;margin:26px -30px 18px;height:0;position:relative;}
+.fe-pb::after{content:"여기서 다음 장(별지)으로 넘어갑니다";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:#fff;padding:0 8px;font-family:'Pretendard',sans-serif;font-size:11.5px;color:#8a7a5c;white-space:nowrap;}
+.fe .fi{font:inherit;line-height:1.5;border:0;border-bottom:1.5px solid #b08d57;background:#fff6df;color:#0b3d91;padding:0 4px;margin:0 1px;width:7.5em;max-width:100%;border-radius:3px 3px 0 0;box-sizing:border-box;vertical-align:baseline;}
+.fe .fi.w2{width:2.7em;}.fe .fi.w3{width:3.8em;}.fe .fi.w5{width:5.6em;}.fe .fi.w10{width:10.5em;}.fe .fi.w14{width:14.5em;}.fe .fi.wl{width:calc(100% - 7em);min-width:9em;}
+.fe .fi:focus{outline:2px solid #1d5aa6;outline-offset:1px;background:#fff;}
+.fe .fi::placeholder{color:#a8977a;opacity:1;}
+.fe .fta{display:block;width:100%;box-sizing:border-box;font:inherit;line-height:1.85;border:1px dashed #b08d57;border-radius:4px;background:#fffcf3;color:#0b3d91;padding:8px 10px;min-height:10em;resize:vertical;}
+.fe .fta:focus{outline:2px solid #1d5aa6;background:#fff;}
+.fe-meta{font-family:'Pretendard',sans-serif;font-size:12px;color:#7a6c55;line-height:1.6;margin:6px auto 0;max-width:660px;}
+.fe-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px auto 4px;max-width:660px;}
+.fe-tools button,.fe-tools a{font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:700;color:#7a5a1c;background:#fff;border:1px solid #b08d57;border-radius:8px;padding:8px 13px;cursor:pointer;text-decoration:none;line-height:1.4;}
+.fe-tools button:hover,.fe-tools a:hover{background:#b08d57;color:#fff;}
+.fe-tools .fe-main{background:#1d5aa6;border-color:#1d5aa6;color:#fff;}
+.fe-tools .fe-main:hover{background:#164a8c;}
+.fe-tbw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0;}
+.fe-tb{width:100%;min-width:480px;border-collapse:collapse;font-size:13.5px;line-height:1.6;table-layout:fixed;}
+.fe-tb th,.fe-tb td{border:1px solid #333;padding:4px 6px;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere;}
+.fe-tb th{background:#f3efe6;font-weight:700;text-align:center;}
+.fe-tb .fi{width:100%;margin:0;}
+.fe-tb .fi.w5{width:5.6em;}
+.fe .fck{width:15px;height:15px;margin:0 2px 0 4px;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-sm{font-size:12.5px;line-height:1.7;}
+.fe-help{font-family:'Pretendard',sans-serif;font-size:13px;color:#4a3f2e;background:#f3f7fd;border-left:4px solid #1d5aa6;border-radius:0 8px 8px 0;padding:9px 13px;margin:10px auto;max-width:660px;line-height:1.75;}
+@media (max-width:520px){
+  .fe{padding:20px 13px 16px;font-size:13.5px;line-height:1.9;}
+  .fe-title{font-size:18px;}
+  .fe-ind{padding-left:1.4em;}
+  .fe-lb{min-width:0;margin-right:.3em;}
+  .fe-pb{margin:22px -13px 16px;}
+  .fe-stamp{font-size:11.5px;padding:2px 7px;}
+  .fe .fi.wl{width:100%;}
+  .fe-tb{min-width:0;font-size:12.5px;}
+  .fe-tb th,.fe-tb td{padding:3px 4px;}
+  .fe-tb .fi.w5{width:100%;}
+}
+@media print{
+  .fe .fx,.fe-off{display:none !important;}
+  .fe-tools,.fe-help,.fe-meta{display:none !important;}
+  .fe{box-shadow:none;border:0;padding:0;}
+  .fe .fi,.fe .fta{border:0;background:none;color:#000;}
+}
+</style>
+<script>
+/* 양식 작성기 — 입력한 내용은 저장·전송하지 않고, 이 브라우저 안에서만 파일로 만듭니다. */
+(function(){
+  if(window.FE) return;
+  var W_TXT=9638, LB=1900; /* A4(11906) − 좌우 여백 20mm(1134×2), 단위 twip */
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function blank(el){var n=Math.max(3,Math.round((el.offsetWidth||80)/14));return new Array(n+1).join('　').slice(0,Math.min(n,10));}
+  function val(el){var v=(el.value||'').replace(/\s+$/,'');return v?v:blank(el);}
+  /* 화면의 한 줄(블록)을 [{t:글자,b:굵게,br:줄바꿈}] 조각으로 */
+  function segs(node,bold,out){
+    out=out||[];
+    node.childNodes.forEach(function(c){
+      if(c.nodeType===3){var t=c.nodeValue.replace(/[\t\r\n ]+/g,' ');if(t)out.push({t:t,b:bold});}
+      else if(c.nodeType===1){
+        var tg=c.tagName;
+        if(tg==='INPUT'){if(c.classList.contains('fck')){out.push({t:c.checked?'■':'□',b:bold});return;}if(c.type==='checkbox'||c.type==='radio')return;out.push({t:val(c),b:bold,f:!!c.value});}
+        else if(tg==='SELECT'){var o=c.options[c.selectedIndex];out.push({t:o?o.text:'',b:bold});}
+        else if(c.classList&&c.classList.contains('fe-lb')){out.push({t:c.textContent.replace(/\s+/g,' ').trim(),b:true,tab:1});}
+        else if(c.classList&&c.classList.contains('fe-no')){out.push({t:c.getAttribute('data-n')||c.textContent,b:bold});}
+        else if(tg==='BR'){out.push({br:1});}
+        else if(tg==='B'||tg==='STRONG'){segs(c,true,out);}
+        else if(tg==='TEXTAREA'){}
+        else segs(c,bold,out);
+      }
+    });
+    return out;
+  }
+  function trimSegs(a){
+    while(a.length&&a[0].t!==undefined&&!a[0].t.trim()){a.shift();}
+    if(a.length&&a[0].t!==undefined)a[0].t=a[0].t.replace(/^ +/,'');
+    var l=a.length-1; if(l>=0&&a[l].t!==undefined)a[l].t=a[l].t.replace(/ +$/,'');
+    return a;
+  }
+  /* ── 블록 목록(데이터) 만들기: 화면 모양과 출력 모양을 같은 자료에서 ── */
+  function blocks(fe){
+    var B=[],no=0;
+    Array.prototype.forEach.call(fe.children,function(el){
+      var c=el.classList;
+      if(c.contains('fe-h'))no=0;
+      var ck=el.querySelector('input.fx');
+      if(ck&&!ck.checked)return;
+      var nn=el.querySelector('.fe-no');
+      if(nn){no++;nn.setAttribute('data-n',no+'.');}
+      if(c.contains('fe-pb')){B.push({k:'pb'});return;}
+      var tb=el.tagName==='TABLE'?el:(c.contains('fe-tbw')?el.querySelector('table'):null);
+      if(tb){var cw=(tb.getAttribute('data-cols')||'').split(',').map(Number).filter(function(n){return n>0;});var R=[];
+        var cr=[];Array.prototype.forEach.call(tb.rows,function(tr){var row=[],col=0;function fill(){while(cr[col]&&cr[col].left>0){var q=cr[col];row.push({s:[],h:q.h,cs:q.cs,vm:2});q.left--;col+=q.cs;}}Array.prototype.forEach.call(tr.cells,function(td){fill();var cs=td.colSpan||1,rs=td.rowSpan||1,h=td.tagName==='TH';row.push({s:trimSegs(segs(td,h)),h:h,cs:cs,vm:rs>1?1:0});if(rs>1)cr[col]={left:rs-1,cs:cs,h:h};col+=cs;});fill();R.push(row);});
+        var n=0;if(R.length)R[0].forEach(function(x){n+=x.cs;});if(cw.length!==n){cw=[];for(var i=0;i<n;i++)cw.push(1);}
+        B.push({k:'tbl',cw:cw,R:R});return;}
+      if(el.tagName==='TEXTAREA'){(el.value||'').split('\n').forEach(function(line){B.push({k:'p',s:[{t:line}],pre:1});});return;}
+      if(c.contains('fe-gap')){B.push({k:'p',s:[]});return;}
+      if(c.contains('fe-att')){var sp=el.children;B.push({k:'att',s:trimSegs(segs(sp[0],false)),r:trimSegs(segs(sp[1],false))});return;}
+      if(c.contains('fe-note')){var lines=[[]];segs(el,false).forEach(function(x){if(x.br)lines.push([]);else lines[lines.length-1].push(x);});B.push({k:'note',L:lines.map(trimSegs).filter(function(l){return l.length;})});return;}
+      var k='p';
+      ['stamp','title','sub','h','date','sign','court'].forEach(function(n){if(c.contains('fe-'+n))k=n;});
+      B.push({k:k,s:trimSegs(segs(el,false)),ind:c.contains('fe-ind')?1:(c.contains('fe-ind2')?2:0)});
+    });
+    return B;
+  }
+  /* ── Word(.docx) 만들기 ── */
+  function run(x,o){
+    if(x.br)return '<w:r><w:br/></w:r>';
+    if(x.tab){return run({t:x.t,b:x.b},o)+'<w:r><w:tab/></w:r>';}
+    var rp='';if(x.b||o.b)rp+='<w:b/>';if(o.sz)rp+='<w:sz w:val="'+o.sz+'"/><w:szCs w:val="'+o.sz+'"/>';if(o.sp)rp+='<w:spacing w:val="'+o.sp+'"/>';
+    return '<w:r>'+(rp?'<w:rPr>'+rp+'</w:rPr>':'')+'<w:t xml:space="preserve">'+esc(x.t)+'</w:t></w:r>';
+  }
+  function para(s,o){
+    o=o||{};var pp='';
+    var lt=s.some(function(x){return x.tab;});
+    if(o.tab)pp+='<w:tabs><w:tab w:val="right" w:pos="'+(o.tabPos||W_TXT)+'"/></w:tabs>';
+    else if(lt)pp+='<w:tabs><w:tab w:val="left" w:pos="'+LB+'"/></w:tabs>';
+    if(o.bdr)pp+='<w:pBdr><w:top w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:left w:val="single" w:sz="6" w:space="4" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:right w:val="single" w:sz="6" w:space="4" w:color="000000"/></w:pBdr>';
+    pp+='<w:spacing w:before="'+(o.before||0)+'" w:after="'+(o.after||0)+'"/>';
+    if(o.indL||o.indR)pp+='<w:ind w:left="'+(o.indL||0)+'" w:right="'+(o.indR||0)+'"/>';
+    if(o.jc)pp+='<w:jc w:val="'+o.jc+'"/>';
+    if(o.keep)pp+='<w:keepNext/>';
+    var r=s.map(function(x){return run(x,o);}).join('');
+    if(o.tail)r+='<w:r><w:tab/></w:r>'+o.tail.map(function(x){return run(x,o);}).join('');
+    return '<w:p><w:pPr>'+pp+'</w:pPr>'+r+'</w:p>';
+  }
+  function docXml(B){
+    var b=[];
+    B.forEach(function(x){
+      switch(x.k){
+        case 'pb':b.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');break;
+        case 'tbl':(function(){var tot=x.cw.reduce(function(a,v){return a+v;},0);var gw=x.cw.map(function(v){return Math.round(W_TXT*v/tot);});
+          var t='<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:color="000000"/></w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+gw.map(function(v){return '<w:gridCol w:w="'+v+'"/>';}).join('')+'</w:tblGrid>';
+          x.R.forEach(function(row){t+='<w:tr>';var ci=0;row.forEach(function(cell){var w=0;for(var k=0;k<cell.cs;k++)w+=gw[ci+k]||0;ci+=cell.cs;
+            t+='<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(cell.cs>1?'<w:gridSpan w:val="'+cell.cs+'"/>':'')+(cell.vm===1?'<w:vMerge w:val="restart"/>':cell.vm===2?'<w:vMerge/>':'')+(cell.h?'<w:shd w:val="clear" w:color="auto" w:fill="F3EFE6"/>':'')+'<w:vAlign w:val="center"/></w:tcPr>'+para(cell.s,{sz:19,jc:cell.h?'center':null,b:cell.h?1:0,before:20,after:20})+'</w:tc>';});t+='</w:tr>';});
+          b.push(t+'</w:tbl>');b.push(para([],{after:40}));})();break;
+        case 'stamp':b.push(para(x.s,{jc:'center',indL:W_TXT-2600,bdr:1,sz:20,after:60}));break;
+        case 'title':b.push(para(x.s,{jc:'center',b:1,sz:32,sp:30,before:120,after:40}));break;
+        case 'sub':b.push(para(x.s,{jc:'center',sz:22,after:160}));break;
+        case 'h':b.push(para(x.s,{jc:'center',b:1,sz:24,before:240,after:100,keep:1}));break;
+        case 'date':b.push(para(x.s,{jc:'center',before:280,after:120}));break;
+        case 'sign':b.push(para(x.s,{jc:'right',indR:200,after:40}));break;
+        case 'court':b.push(para(x.s,{jc:'right',b:1,sz:24,before:200,after:160}));break;
+        case 'att':b.push(para(x.s,{tab:1,tail:x.r}));break;
+        case 'note':
+          b.push('<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/></w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="'+W_TXT+'"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="'+W_TXT+'" w:type="dxa"/></w:tcPr>'+x.L.map(function(l){return para(l,{sz:20});}).join('')+'</w:tc></w:tr></w:tbl>');
+          b.push(para([],{}));break;
+        default:b.push(para(x.s,{indL:x.ind===1?LB:(x.ind===2?320:0)}));
+      }
+    });
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+b.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  }
+  var STY='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="바탕" w:eastAsia="바탕" w:hAnsi="바탕" w:cs="바탕"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="312" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="a"><w:name w:val="Normal"/></w:style></w:styles>';
+  var CT='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  var RELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  var DRELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  /* 압축하지 않는(store) zip — 외부 라이브러리 없이 */
+  var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+  function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+  function u8(s){return new TextEncoder().encode(s);}
+  function zip(files){
+    var parts=[],central=[],off=0;
+    function h16(v){return [v&255,(v>>>8)&255];}function h32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+    files.forEach(function(f){
+      var name=u8(f[0]),data=u8(f[1]),crc=crc32(data);
+      var loc=[].concat(h32(0x04034b50),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0));
+      parts.push(new Uint8Array(loc),name,data);
+      central.push([].concat(h32(0x02014b50),h16(20),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0),h16(0),h16(0),h16(0),h32(0),h32(off)),name);
+      off+=loc.length+name.length+data.length;
+    });
+    var cdSize=0,cd=[];central.forEach(function(x){var a=Array.isArray(x)?new Uint8Array(x):x;cd.push(a);cdSize+=a.length;});
+    var end=new Uint8Array([].concat(h32(0x06054b50),h16(0),h16(0),h16(files.length),h16(files.length),h32(cdSize),h32(off),h16(0)));
+    return new Blob(parts.concat(cd,[end]),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  }
+  function fe(id){return document.getElementById(id);}
+  function toast(m){if(window._toast){_toast(m);return;}alert(m);}
+  function save(blob,fn){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+  /* ── 인쇄용 A4 문서 ── */
+  function printHtml(B,title){
+    function s2h(s){return s.map(function(x){return x.br?'<br>':(x.tab?'<b class="lb">'+esc(x.t)+'</b>':(x.b?'<b>'+esc(x.t)+'</b>':esc(x.t)));}).join('');}
+    var h=B.map(function(x){
+      switch(x.k){
+        case 'pb':return '<div class="pb"></div>';
+        case 'tbl':var tot=x.cw.reduce(function(a,v){return a+v;},0);return '<table class="tb"><colgroup>'+x.cw.map(function(v){return '<col style="width:'+(100*v/tot).toFixed(2)+'%">';}).join('')+'</colgroup>'+x.R.map(function(r){return '<tr>'+r.map(function(c){var tg=c.h?'th':'td';return '<'+tg+(c.cs>1?' colspan="'+c.cs+'"':'')+'>'+(s2h(c.s)||'&nbsp;')+'</'+tg+'>';}).join('')+'</tr>';}).join('')+'</table>';
+        case 'att':return '<div class="att"><span>'+s2h(x.s)+'</span><span>'+s2h(x.r)+'</span></div>';
+        case 'note':return '<div class="note">'+x.L.map(s2h).join('<br>')+'</div>';
+        default:return '<div class="'+x.k+(x.ind?' ind'+x.ind:'')+(x.pre?' pre':'')+'">'+(s2h(x.s)||'&nbsp;')+'</div>';
+      }
+    }).join('');
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4;margin:20mm;}body{margin:0;font-family:"Batang","바탕","Nanum Myeongjo",serif;font-size:11pt;line-height:1.6;color:#000;word-break:keep-all;}.stamp{float:right;border:1px solid #000;padding:2pt 8pt;font-size:10pt;}.title{text-align:center;font-size:16pt;font-weight:700;letter-spacing:1.5pt;margin-top:6pt;}.sub{text-align:center;margin-bottom:8pt;}.h{clear:both;text-align:center;font-weight:700;font-size:12pt;margin:12pt 0 5pt;page-break-after:avoid;}.ind1{padding-left:33.5mm;}.lb{display:inline-block;min-width:33.5mm;}.ind2{padding-left:5.6mm;}.pre{white-space:pre-wrap;}.att{display:flex;justify-content:space-between;gap:10pt;}.date{text-align:center;margin:14pt 0 6pt;}.sign{text-align:right;margin-right:4mm;}.court{text-align:right;font-weight:700;font-size:12pt;margin:10pt 0 8pt;}.note{border:1px solid #000;padding:5pt 8pt;font-size:10pt;margin-top:10pt;}.pb{page-break-after:always;height:0;}.tb{width:100%;border-collapse:collapse;table-layout:fixed;margin:4pt 0 6pt;}.tb th,.tb td{border:1px solid #000;padding:2pt 4pt;font-size:9.5pt;line-height:1.45;vertical-align:middle;}.tb th{background:#eee;}</style></head><body>'+h+'</body></html>';
+  }
+  function renum(f){var no=0;Array.prototype.forEach.call(f.children,function(el){if(el.classList.contains('fe-h'))no=0;var ck=el.querySelector('input.fx');var nn=el.querySelector('.fe-no');if(!nn)return;if(ck&&!ck.checked){el.classList.add('fe-off');nn.textContent='–';return;}el.classList.remove('fe-off');no++;nn.textContent=no+'.';});}
+  document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('fx')){var f=t.closest('.fe');if(f)renum(f);}});
+  document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.fe').forEach(renum);});
+  window.FE={
+    docx:function(id){var f=fe(id);if(!f)return;var B=blocks(f);var blob=zip([['[Content_Types].xml',CT],['_rels/.rels',RELS],['word/document.xml',docXml(B)],['word/_rels/document.xml.rels',DRELS],['word/styles.xml',STY]]);save(blob,f.getAttribute('data-file')||'서류.docx');toast('Word 파일을 내려받았습니다 — 한글·워드에서 열어 확인하세요');},
+    print:function(id){var f=fe(id);if(!f)return;var doc=printHtml(blocks(f),f.getAttribute('data-file')||'서류');var w=window.open('','_blank');if(w){w.document.open();w.document.write(doc);w.document.close();w.focus();setTimeout(function(){w.print();},350);return;}var fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);fr.contentDocument.open();fr.contentDocument.write(doc);fr.contentDocument.close();setTimeout(function(){fr.contentWindow.focus();fr.contentWindow.print();setTimeout(function(){fr.remove();},2000);},350);},
+    text:function(id){var f=fe(id);if(!f)return '';return blocks(f).map(function(x){if(x.k==='pb')return '\n──────── (다음 장) ────────\n';if(x.k==='tbl')return x.R.map(function(r){return r.map(function(c){return c.s.map(function(y){return y.br?' ':y.t;}).join('');}).join(' | ');}).join('\n');if(x.k==='att')return x.s.map(function(y){return y.t;}).join('')+'    '+x.r.map(function(y){return y.t;}).join('');if(x.k==='note')return x.L.map(function(l){return l.map(function(y){return y.t;}).join('');}).join('\n');var t=(x.s||[]).map(function(y){return y.br?'\n':(y.tab?y.t+'  ':y.t);}).join('');if(x.k==='title'||x.k==='sub'||x.k==='h'||x.k==='date')t='          '+t;return t;}).join('\n');},
+    copy:function(id){var t=FE.text(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('서류 내용을 복사했습니다');},function(){toast('복사하지 못했습니다');});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('서류 내용을 복사했습니다');}catch(e){}a.remove();}},
+    reset:function(id){var f=fe(id);if(!f)return;if(!confirm('이 서류에 적은 내용을 모두 지울까요?'))return;f.querySelectorAll('input.fi').forEach(function(i){i.value='';});f.querySelectorAll('textarea.fta').forEach(function(t){t.value=t.defaultValue;});}
+  };
+})();
+</script>
+<script>
+(function(){
+  var terms=document.querySelectorAll('.term');
+  terms.forEach(function(t){
+    t.setAttribute('tabindex','0');
+    t.addEventListener('click',function(e){e.stopPropagation();var w=t.classList.contains('on');terms.forEach(function(x){x.classList.remove('on');});if(!w)t.classList.add('on');});
+  });
+  document.addEventListener('click',function(){terms.forEach(function(x){x.classList.remove('on');});});
+})();
+
+(function(){
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var el=document.querySelector(a.getAttribute('href'));
+      if(el&&el.tagName==='DETAILS')el.open=true;
+    });
+  });
+  var btn=document.getElementById('allBtn');
+  if(!btn)return;
+  function toggleAll(){
+    var opening=btn.textContent.indexOf('펼치기')>-1;
+    document.querySelectorAll('details.sec').forEach(function(d){d.open=opening;});
+    document.querySelectorAll('.formbox').forEach(function(fb){
+      fb.classList.toggle('open',opening);
+      var body=fb.querySelector('.fold-body');
+      if(body)body.style.display=opening?'block':'none';
+    });
+    btn.textContent=opening?'전체 접기':'전체 펼치기';
+  }
+  btn.addEventListener('click',toggleAll);
+  btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAll();}});
+})();
+(function(){
+  /* 인쇄할 때 접힌 섹션도 함께 나오도록 — 인쇄 전 모두 펼치고, 인쇄 후 원래대로 */
+  var secs=document.querySelectorAll('details.sec');
+  var btn=document.getElementById('allBtn');
+  var saved=null;
+  function sync(){
+    if(!btn||saved)return;
+    var all=secs.length>0;
+    secs.forEach(function(d){if(!d.open)all=false;});
+    btn.textContent=all?'전체 접기':'전체 펼치기';
+  }
+  secs.forEach(function(d){d.addEventListener('toggle',sync);});
+  window.addEventListener('beforeprint',function(){
+    if(saved)return;
+    saved=[];
+    secs.forEach(function(d){saved.push(d.open);d.open=true;});
+  });
+  window.addEventListener('afterprint',function(){
+    if(!saved)return;
+    var s=saved;
+    secs.forEach(function(d,i){d.open=s[i];});
+    saved=null;
+    setTimeout(sync,0);
+  });
+})();
+function toggleFold(b){var fb=b.parentElement;var body=b.nextElementSibling;var open=fb.classList.toggle('open');if(body){body.style.display=open?'block':'none';}}
+(function(){
+  /* 같은 카드 안 링크(작성례 ①·💰 비용·목차) — 접힌 섹션과 작성례를 펼친 뒤 그 자리로 이동 */
+  function openTo(el){
+    for(var p=el;p;p=p.parentElement){
+      if(p.tagName==='DETAILS')p.open=true;
+      if(p.classList&&p.classList.contains('formbox')&&!p.classList.contains('open')){p.classList.add('open');var fb=p.querySelector('.fold-body');if(fb)fb.style.display='block';}
+    }
+  }
+  function go(id,smooth){
+    var el=id&&document.getElementById(id); if(!el)return false;
+    openTo(el);
+    var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({behavior:(smooth&&!rm)?'smooth':'auto',block:'start'});
+    return true;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null; if(!a)return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1));
+    if(go(id,true)){e.preventDefault();if(history.replaceState)history.replaceState(null,'','#'+id);}
+  });
+  if(location.hash){var h=decodeURIComponent(location.hash.slice(1));setTimeout(function(){go(h,false);},60);}
+})();
+function _ft(id){var e=document.getElementById(id);return e?e.innerText.replace(/\n{3,}/g,'\n\n').trim():'';}
+function _toast(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#241a10;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:200;opacity:0;transition:.2s';document.body.appendChild(d);requestAnimationFrame(function(){d.style.opacity='1';});setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove();},200);},1600);}
+function copyForm(id){var t=_ft(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){_toast('작성례가 복사되었습니다');},function(){_fb(t);});}else{_fb(t);}}
+function _fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');_toast('작성례가 복사되었습니다');}catch(e){_toast('복사 실패 — 직접 선택해 주세요');}document.body.removeChild(a);}
+function printForm(id){var t=_ft(id).replace(/</g,'&lt;');var w=window.open('','_blank');w.document.write('<pre style="font-family:Nanum Myeongjo,serif;font-size:14px;white-space:pre-wrap;padding:24px;line-height:1.6">'+t+'</pre>');w.document.close();w.focus();w.print();}
+function downloadForm(id,fn){var t=_ft(id);var b=new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a);},120);_toast('작성례를 내려받았습니다');}
+</script>
+<script>
+/* 2026-11-16 메일 단추 — PC에 메일 프로그램이 연결되어 있지 않으면 mailto 링크가 크롬 첫 화면만 여는 일이 많다.
+   그래서 PC에서는 Gmail 편지쓰기 화면을 받는 사람·제목·본문을 채워 새 탭으로 바로 열고, 내용은 복사해 둔다(네이버·다음 메일용).
+   휴대폰은 메일 앱이 그대로 열리므로 손대지 않는다. */
+(function(){
+  if(window.__sanMailFix) return; window.__sanMailFix=1;
+  if(/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)) return;
+  function qp(s,k){ var m=s.match(new RegExp('(?:^|&)'+k+'=([^&]*)','i')); if(!m) return ''; try{ return decodeURIComponent(m[1]); }catch(e){ return m[1]; } }
+  function copy(t){ try{ var x=document.createElement('textarea'); x.value=t; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); var ok=document.execCommand('copy'); document.body.removeChild(x); return ok; }catch(e){ return false; } }
+  function toast(m){ var t=document.createElement('div'); t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100001;max-width:min(92vw,480px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },8000); }
+  document.addEventListener('click',function(e){
+    var a=(e.target&&e.target.closest)?e.target.closest('a[href^="mailto:"]'):null; if(!a||e.defaultPrevented) return;
+    var h=a.getAttribute('href').slice(7), i=h.indexOf('?'), to, q=i<0?'':h.slice(i+1);
+    try{ to=decodeURIComponent(i<0?h:h.slice(0,i)); }catch(x){ to=i<0?h:h.slice(0,i); }
+    var su=qp(q,'subject'), body=qp(q,'body'), keep=body.length, b, u, note='\n\n…(내용이 길어 일부만 담았습니다. 전체 내용은 복사되어 있으니 붙여넣어 주세요.)';
+    for(;;){ b=keep<body.length?body.slice(0,keep)+note:body;
+      u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+(su?'&su='+encodeURIComponent(su):'')+(b?'&body='+encodeURIComponent(b):'');
+      if(u.length<7500||keep<300) break; keep=Math.floor(keep*0.75); }
+    e.preventDefault();
+    var copied=body?copy(body):false;
+    var w=window.open(u,'_blank'); if(w){ try{ w.opener=null; }catch(x){} } else { location.href=u; return; }
+    toast('Gmail 편지쓰기 창을 열었습니다. 받는 사람·제목·내용이 채워져 있으니 확인하고 보내기만 누르시면 됩니다.'+(copied?' 네이버·다음 메일을 쓰시면 내용이 복사되어 있으니 그 메일 본문에 붙여넣기(Ctrl+V) 하세요.':' 다른 메일을 쓰시면 받는 사람을 '+to+' 로 적어 보내 주세요.'));
+  });
+})();
+</script>
+</body>
+</html>

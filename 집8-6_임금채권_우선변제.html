@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>밀린 월급, 회사 재산 경매에서 먼저 받을 수 있나요 — 임금채권 우선변제 | 산 법무사 김재섭</title>
+<meta name="description" content="회사 건물이 경매에 넘어갔을 때 밀린 임금과 퇴직금을 근저당보다 먼저 받는 방법을 설명합니다. 최종 3개월분 임금과 최종 3년간 퇴직금의 계산, 배당요구의 종기, 대지급금과의 관계, 대법원 2006다1930·2002다52312·2008다13623 판례 풀이와 서류 작성례.">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#2b2b2b; --muted:#6b6b6b; --line:#e7e0d4;
+  --gold:#a47148; --gold-d:#7a5230; --paper:#fffdf9; --box:#f8f5ee;
+  --warn-bg:#fdf2ee; --warn-line:#d9694a; --warn-ink:#9c3a22;
+  --tip-bg:#eef4f8; --tip-line:#5a8db0; --tip-ink:#2f5b78;
+  --ok-bg:#eef6f0; --ok-line:#5a9a72; --ok-ink:#2f6a47;
+}
+*{box-sizing:border-box}
+body{font-family:'Pretendard',sans-serif; color:var(--ink); line-height:1.85; max-width:820px; margin:0 auto; padding:28px 18px 80px; background:var(--paper); font-size:16px; word-break:keep-all;}
+h1{font-family:'Nanum Myeongjo',serif; font-size:25px; font-weight:800; line-height:1.65; color:#241a10; margin:6px 0 20px; padding-bottom:14px; border-bottom:2px solid var(--gold);}
+h2{font-family:'Nanum Myeongjo',serif; font-size:20px; font-weight:700; color:var(--gold-d); margin:34px 0 12px; padding-left:11px; border-left:4px solid var(--gold);}
+h3{font-size:16.5px; font-weight:700; color:#241a10; margin:20px 0 8px;}
+p{margin:9px 0;}
+b,strong{font-weight:700;}
+.term{position:relative; color:var(--gold-d); font-weight:600; border-bottom:1px dotted var(--gold-d); cursor:help; outline:none;}
+.term>.bub{display:none; position:absolute; left:0; bottom:155%; z-index:30; width:min(280px,82vw); background:#241a10; color:#fff; font-weight:400; font-size:13px; line-height:1.6; text-align:left; padding:10px 13px; border-radius:9px; box-shadow:0 8px 22px rgba(0,0,0,.28); white-space:normal;}
+.term>.bub::after{content:""; position:absolute; left:18px; top:100%; border:7px solid transparent; border-top-color:#241a10;}
+.term:hover>.bub, .term:focus>.bub, .term.on>.bub{display:block;}
+.tnote{font-size:12.5px; color:var(--tip-ink); background:#eef4f8; border-radius:7px; padding:8px 12px; margin:10px 0 16px;}
+.tnote::before{content:"👆 안내  "; font-weight:700;}
+.tldr{background:linear-gradient(180deg,#fcf6ea,#faf0dc); border:1.5px solid var(--gold); border-radius:14px; padding:18px 20px; margin:8px 0 26px;}
+.tldr .tt{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:17px; margin-bottom:8px;}
+.tldr ul{margin:8px 0 0; padding-left:4px; list-style:none;}
+.tldr li{margin:7px 0; padding-left:22px; position:relative;}
+.tldr li::before{content:"\25B8"; color:var(--gold); position:absolute; left:4px; font-weight:700;}
+.case{background:var(--box); border-radius:10px; padding:14px 16px; margin:14px 0; border-left:4px solid #b9a98c;}
+.case .ct{font-weight:700; color:var(--gold-d); display:block; margin-bottom:5px;}
+.warn{background:var(--warn-bg); border:1px solid #f0c9bd; border-left:4px solid var(--warn-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.warn .wt{font-weight:700; color:var(--warn-ink); display:block; margin-bottom:4px;}
+.tip{background:var(--tip-bg); border:1px solid #cfe0ea; border-left:4px solid var(--tip-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.tip .pt{font-weight:700; color:var(--tip-ink); display:block; margin-bottom:4px;}
+.cost{background:var(--ok-bg); border:1px solid #cfe6d6; border-left:4px solid var(--ok-line); border-radius:8px; padding:13px 16px; margin:14px 0;}
+.cost .ct{font-weight:700; color:var(--ok-ink); display:block; margin-bottom:4px;}
+.steps{counter-reset:st; margin:14px 0; padding:0; list-style:none;}
+.steps li{position:relative; padding:10px 12px 10px 46px; margin:8px 0; background:#faf7f0; border:1px solid var(--line); border-radius:9px;}
+.steps li::before{counter-increment:st; content:counter(st); position:absolute; left:12px; top:12px; width:24px; height:24px; line-height:24px; text-align:center; background:var(--gold); color:#fff; border-radius:50%; font-weight:700; font-size:13px;}
+.sit-wrap{display:flex; gap:12px; margin:14px 0;}
+.sit{flex:1; background:#f8f5ee; border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:10px; padding:13px 15px; font-size:14.5px; line-height:1.75;}
+.sit .sl{display:block; font-weight:700; color:var(--gold-d); margin-bottom:6px; font-size:14px;}
+@media (max-width:680px){ .sit-wrap{flex-direction:column;} }
+/* 전체 길 흐름도 (A-1 추가 — 기존 톤 재활용) */
+.flow{background:linear-gradient(180deg,#faf7f0,#f6f1e6); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin:16px 0;}
+.flow .fl-t{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:18px; text-align:center; letter-spacing:.3px;}
+.flow .node{position:relative; background:#fff; border:1px solid #e3d8c4; border-radius:11px; padding:15px 18px 15px 56px; font-size:14.5px; line-height:1.72; box-shadow:0 2px 6px rgba(122,82,48,.07);}
+.flow .node .num{position:absolute; left:15px; top:14px; width:30px; height:30px; line-height:30px; text-align:center; background:linear-gradient(145deg,#a47148,#7a5230); color:#fff; border-radius:50%; font-weight:800; font-size:15px; font-family:'Nanum Myeongjo',serif; box-shadow:0 2px 5px rgba(122,82,48,.3);}
+.flow .node b{color:#241a10;}
+.flow .down{display:flex; justify-content:center; align-items:center; padding:7px 0;}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px;}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top;}
+th{background:#f0ebe1; font-weight:700; color:#241a10;}
+td a{color:var(--gold-d); word-break:break-all;}
+.src{font-size:12.5px; color:#9a8f7d; margin-top:30px; border-top:1px solid var(--line); padding-top:12px;}
+/* 작성례 박스 */
+.formbox{border:1px solid var(--line);border-radius:11px;margin:14px 0;overflow:hidden;background:#fff;}
+details.sec{border:1px solid var(--line); border-radius:11px; margin:18px 0; background:#fff; overflow:hidden;}
+details.sec>summary{cursor:pointer; list-style:none; padding:14px 17px 14px 15px; background:var(--box); border-left:4px solid var(--gold); font-family:'Nanum Myeongjo',serif; font-size:18px; font-weight:700; color:var(--gold-d); line-height:1.55;}
+details.sec>summary::-webkit-details-marker{display:none;}
+details.sec>summary .sub{display:block; font-family:'Pretendard',sans-serif; font-size:13.5px; font-weight:400; color:var(--muted); margin-top:3px;}
+details.sec>summary::after{content:"펼치기 ▾"; float:right; font-family:'Pretendard',sans-serif; font-size:12.5px; font-weight:700; color:#1d5aa6; background:#fff; border:1px solid var(--line); border-radius:20px; padding:2px 10px; margin-left:8px;}
+details.sec[open]>summary::after{content:"접기 ▴";}
+details.sec>summary:hover{background:#f2ede3;}
+.secbody{padding:4px 17px 16px;}
+.secbody>h3:first-of-type{margin-top:14px;}
+.toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 17px; margin:8px 0 22px;}
+.toc .tct{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:9px;}
+.toc ol{margin:0; padding-left:20px;}
+.toc li{margin:5px 0; font-size:14.5px;}
+a.cl,td a.cl,a.go,td a.go{color:#1d5aa6;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;word-break:keep-all;}
+a.cl:hover,a.go:hover{color:#123f78;}
+.toc a{text-decoration:none; border-bottom:1px dotted var(--gold);}
+.allbtn{display:inline-block; margin-top:11px; font-size:13.5px; font-weight:700; color:#1d5aa6; background:var(--box); border:1px solid var(--line); border-radius:8px; padding:7px 14px; cursor:pointer;}
+.allbtn:hover{background:#f2ede3;}
+.fold-btn{width:100%;text-align:left;background:#f0ebe1;border:none;border-bottom:1px solid var(--line);padding:13px 15px;font-family:'Pretendard',sans-serif;font-size:15px;font-weight:700;color:#241a10;cursor:pointer;display:flex;align-items:center;gap:9px;}
+.fold-btn:hover{background:#ebe4d6;}
+.fold-btn .tag{margin-bottom:0;}
+.fold-btn .chev{margin-left:auto;color:var(--gold-d);transition:.2s;}
+.formbox.open .fold-btn .chev{transform:rotate(180deg);}
+.fold-body{display:none;padding:13px 15px;}
+.formbox.open .fold-body{display:block;}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold);border-radius:5px;padding:2px 9px;}
+.tag.cred{background:#5a9a72;}
+.tag.debt{background:#d9694a;}
+.form{background:#fff;border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:12px 0;font-family:'D2Coding','Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;color:#1a1a1a;overflow-x:auto;}
+.ft{display:block;text-align:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:16px;letter-spacing:2px;margin-bottom:12px;color:#241a10;}
+.howto{font-size:14px;color:#4a5b66;background:#f3f6f8;border-radius:7px;padding:9px 13px;margin:6px 0 4px;}
+.form-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px;}
+.form-tools button{font-family:'Pretendard',sans-serif;font-size:13px;font-weight:700;color:var(--gold-d);background:#fff;border:1px solid var(--gold);border-radius:8px;padding:7px 13px;cursor:pointer;transition:.15s;}
+.form-tools button:hover{background:var(--gold);color:#fff;}
+.lawbox{background:#f0ebe1;border-radius:9px;padding:13px 16px;margin:14px 0;font-size:14.5px;line-height:1.75;}
+.lawbox .ll{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--gold-d);border-radius:5px;padding:2px 9px;margin-right:7px;}
+.hire{background:linear-gradient(180deg,#fcf6ea,#f6ecd8); border:1.5px solid var(--gold); border-radius:13px; padding:17px 20px; margin:22px 0;}
+.hire .ht{font-family:'Nanum Myeongjo',serif; font-weight:800; color:var(--gold-d); font-size:16px; margin-bottom:7px;}
+.hire p{margin:7px 0; font-size:15px; line-height:1.8;}
+.cta{display:block;text-align:center;background:var(--gold-d);color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:15px;border-radius:11px;margin:18px 0;font-family:'Nanum Myeongjo',serif;letter-spacing:1px;}
+.cta:hover{background:#5e3f24;}
+@media print{
+  .backbar{display:none !important;}
+  body{background:#fff; max-width:100%;}
+  .tldr,.case,.warn,.tip,.cost,.steps li,.tnote,.sit,.flow,.flow li,.lawbox,.hire{background:#fff !important; border-color:#ccc !important;}
+  .tnote{display:none;}
+  .term{border:none; color:inherit; font-weight:inherit;}
+  .term>.bub{display:inline !important; position:static; width:auto; background:none; color:inherit; box-shadow:none; padding:0; font-size:inherit; line-height:inherit;}
+  .term>.bub::before{content:" ("; }
+  .term>.bub::after{content:")"; border:none; position:static;}
+  .fold-body{display:block !important;}.fold-btn .chev{display:none;}.form-tools{display:none;}
+  details.sec:not([open])>*{display:block !important;}
+  details.sec>summary::after{display:none;} .allbtn,.toc{display:none !important;}
+  .cta{background:#fff !important; color:#241a10 !important; border:1px solid #ccc;}
+}
+.cl{color:var(--gold-d);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold-d);}
+.cl:hover{background:#fbf5e8;}
+.tip .cl,.tip .cl b{color:var(--tip-ink);}
+.tip .cl{border-bottom-color:var(--tip-ink);}
+.warn .cl,.warn .cl b{color:var(--warn-ink);}
+.warn .cl{border-bottom-color:var(--warn-ink);}
+@media (max-width:680px){table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%;}table.stk tr:first-child{display:none;}table.stk tr{border:1px solid var(--line);border-radius:9px;margin:10px 0;overflow:hidden;background:#fff;}table.stk td{border:none;border-top:1px solid var(--line);padding:8px 12px;}table.stk td:first-child{border-top:none;background:#f0ebe1;}table.stk td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px;}table.stk td:first-child::before{display:none;}}
+@media (max-width:520px){.secbody{padding:4px 10px 14px;}.fold-body{padding:10px 8px;}.form{padding:12px 10px;font-size:12.5px;}}
+.ct a,.wt a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+.lawbox .ll a.cl,.lawbox .ll a{color:#fff;text-decoration-color:rgba(255,255,255,.6);border-bottom:0;}
+.lawbox .ll a.cl:hover{color:#ffe9b8;background:none;}
+.fe-tb .fi.wl,.fe-tb .fi.w10,.fe-tb .fi.w14{max-width:100%;}
+.fe .fe-tb .fi.wl{width:100%;min-width:0;}
+@media(max-width:600px){.fe .fe-tb .fi.w10{width:calc(100% - 3.2em);}}
+.fe-tb.wide{min-width:480px;}
+@media print{.lawbox .ll a.cl,.lawbox .ll a{color:#000;}}
+</style>
+<link rel="canonical" href="https://sanlaw.co.kr/%EC%A7%918-6_%EC%9E%84%EA%B8%88%EC%B1%84%EA%B6%8C_%EC%9A%B0%EC%84%A0%EB%B3%80%EC%A0%9C">
+</head>
+<body>
+<script src="sanlaw-header.js"></script>
+<nav class="backbar" aria-label="페이지 이동" style="position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--paper,#fffdf9);border-bottom:1px solid var(--line,#e7e0d4);margin:-28px -18px 22px;padding:11px 18px">
+  <a href="index.html#practice" onclick="if(history.length>1){history.back();return false;}" style="display:inline-flex;align-items:center;gap:5px;background:var(--gold-d,#7a5230);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px">← 뒤로</a>
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">🏠 홈</a>
+  <a href="index.html#practice" style="display:inline-flex;align-items:center;gap:5px;background:var(--box,#f8f5ee);color:var(--gold-d,#7a5230);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:8px;border:1px solid var(--line,#e7e0d4)">📋 업무 분야</a>
+</nav>
+
+
+<h1>[민사집행 8-6] 밀린 월급, 회사 재산 경매에서 먼저 받을 수 있나요 — 임금채권 우선변제</h1>
+
+<div class="tnote">어려운 법률용어에는 <b>점선 밑줄</b>이 그어져 있습니다. <b>PC는 마우스를 올리면</b>, <b>휴대폰은 손가락으로 톡 터치하면</b> 쉬운 설명이 뜹니다. (인쇄하면 괄호로 함께 나옵니다.)</div>
+
+<div class="hire">
+<div class="ht">이 매뉴얼을 끝까지 읽으시는 분께</div>
+<p>월급이 밀린 채 회사 문이 닫히고 건물까지 경매에 넘어갔다면 은행이 다 가져가고 남는 것이 없을까 걱정되실 것입니다. 법은 근로자의 <b>마지막 석 달 치 임금과 마지막 3년 치 퇴직금</b>을 은행 근저당보다도 앞에 놓았습니다. 다만 신청하지 않으면 한 푼도 오지 않습니다. 무엇을 언제까지 내야 하는지 함께 보겠습니다. 이 매뉴얼은 의뢰인이 직접 법원에 신청할 수 있도록 모든 서류 양식, 비용, 요건을 구체적으로 담았습니다. 하지만 소송은 살아있는 생물과 같아 상대방의 격렬한 저항이 뒤따릅니다. 혼자 진행하시다가 막히는 부분이 생기거나 방어막이 필요할 때, 언제든 이 매뉴얼을 들고 사무실을 찾아주십시오. 혼자 짊어지신 무거운 짐, 제가 든든한 법률적 조타수가 되어 함께 헤쳐 나가겠습니다.</p>
+</div>
+
+<div class="tldr">
+<div class="tt">⭐ 30초 결론부터</div>
+<ul>
+<li><b>최종 3개월분의 임금</b>과 <b>최종 3년간의 퇴직금</b>은 근저당권과 세금보다 먼저 받습니다(근로기준법 §38②, 퇴직급여법 §12②).</li>
+<li>판결이 없어도 됩니다. 근로자였다는 자료 한 가지와 함께, 고용노동청의 <span class="term">체불 임금등·사업주 확인서<span class="bub">고용노동청이 조사한 뒤 밀린 임금의 액수와 사업주를 적어 주는 확인서</span></span>를 붙여 <b><span class="term">배당요구의 종기<span class="bub">배당을 받겠다고 신고할 수 있는 마지막 날. 법원이 경매개시결정 뒤에 정하여 공고합니다(민사집행법 §84). 이 날이 지나면 배당요구를 할 수 없습니다.</span></span>까지</b> <b><a class="go" href="#f1">작성례 ①</a></b>을 냅니다.</li>
+<li>나머지 임금과 퇴직금은 근저당보다 뒤이지만 일반 채권자보다는 앞입니다.</li>
+<li><span class="term">대지급금<span class="bub">회사가 못 준 임금·퇴직금의 일부를 나라(근로복지공단)가 대신 먼저 주는 돈. 예전 이름은 체당금입니다</span></span>을 먼저 받았더라도 못 받은 나머지는 근로복지공단보다 먼저 배당받습니다(판례 ③).</li>
+<li>임금과 퇴직금의 시효는 <b>3년</b>입니다. 배당을 기다리다 시효를 넘기지 않게 합니다.</li>
+</ul>
+</div>
+
+<div class="toc">
+<div class="tct">이 카드에 담긴 것 — 필요한 곳만 펼쳐 보십시오</div>
+<ol>
+<li><a href="#s1">지금 어떤 상황인가요?</a></li>
+<li><a href="#s12" style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</a></li>
+<li><a href="#s2">월급이 밀린 날부터 배당금을 받는 날까지</a></li>
+<li><a href="#s3">얼마를 먼저 받나 — 3개월·3년 셈과 배당 계산</a></li>
+<li><a href="#s4">가상사례로 따라가기 — 근저당 2억 8,000만원 앞에서 1,680만원을 받다</a></li>
+<li><a href="#s5">관련 법령 — 쉬운 풀이</a></li>
+<li><a href="#s6">판례로 보기 — 석 달의 셈법, 가압류한 근로자, 공단과의 순서</a></li>
+<li><a href="#s7">⏰ 기한 정리 — 종기, 시효, 대지급금 청구</a></li>
+<li><a href="#s8">근로자 — 순서대로 하실 일</a></li>
+<li><a href="#s9">회사와 다른 채권자 — 확인할 점</a></li>
+<li><a href="#s10">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</a></li>
+<li><a href="#s11">고충은 덜어드리고, 끝까지 곁에서 돕겠습니다</a></li>
+<li><a href="#s13">💰 비용 — 계산 과정 그대로</a></li>
+</ol>
+<span class="allbtn" id="allBtn" role="button" tabindex="0">전체 펼치기</span>
+</div>
+
+<h2 id="s1">지금 어떤 상황인가요?</h2>
+
+<div class="sit-wrap">
+<div class="sit"><span class="sl">상황 ① · 회사 건물이나 공장이 경매에 나온 경우</span>→ 종기부터 확인하고 <b><a class="go" href="#f1">작성례 ①</a></b>과 <b><a class="go" href="#f2">작성례 ②</a></b>를 냅니다.</div>
+<div class="sit"><span class="sl">상황 ② · 경매 전에 회사 부동산을 가압류해 둔 경우</span>→ 임금채권이라는 자료를 꼭 냅니다. 종기 전이면 <b><a class="go" href="#f1">작성례 ①</a></b>, 지났다면 <b><a class="go" href="#f3">작성례 ③</a></b>입니다.</div>
+<div class="sit"><span class="sl">상황 ③ · 아직 다니고 있는데 월급이 밀린 경우</span>→ 배당요구를 하는 때부터 거꾸로 3개월분을 셈합니다. 퇴직금은 종기 전에 퇴직해야 들어갑니다.</div>
+<div class="sit"><span class="sl">상황 ④ · 대지급금을 이미 받은 경우</span>→ 받은 금액을 빼고 나머지를 배당요구합니다.</div>
+<div class="sit"><span class="sl">상황 ⑤ · 배당표에서 내 순위가 틀린 경우</span>→ 배당기일에 나가 이의하고 1주 안에 <b><a class="go" href="#f4">작성례 ④</a></b>를 냅니다.</div>
+</div>
+
+<p>이 카드는 <b>회사 부동산의 경매 배당</b>을 다룹니다. 회사가 거래처에서 받을 돈이나 예금을 다른 사람이 압류했다면 <a class="cl" href="집2-7_압류경합_배당요구.html">압류가 겹쳤을 때의 배당요구</a>를, 재판 중에 당장 생활비가 급하다면 <a class="cl" href="B-6_임금지급가처분.html">임금지급 가처분</a>을 보십시오. 임금 체불 신고와 조사는 고용노동청에서 하며, 이 카드에서는 그 결과를 경매 법원에 내는 일을 설명합니다.</p>
+
+<details class="sec" id="s12"><summary><span style="color:#1d5aa6">준비할 서류와 발급처 — 어디서 떼나</span><span class="sub">임금 자료 · 경매 자료 · 외국인 근로자</span></summary>
+<div class="secbody">
+<p style="font-size:13.5px;color:var(--muted)">'바로가기'를 누르면 발급·조회 화면으로 이동합니다. 로그인(공동인증서·간편인증) 화면이 먼저 뜰 수 있습니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>서류</th><th>어디서 · 찾아가기 경로</th><th>왜 필요한가</th></tr>
+<tr><td data-l="서류"><b>체불 임금등·사업주 확인서</b></td><td data-l="어디서 · 찾아가기 경로">회사가 있는 곳의 지방고용노동청에 신고해 조사가 끝난 뒤 신청합니다. <a class="cl" href="https://labor.moel.go.kr/minwonRqst/SN001.do" target="_blank" rel="noopener">고용노동부 노동포털 — 임금체불 진정서</a></td><td data-l="왜 필요한가">밀린 금액과 사업주를 나라가 확인해 준 서류입니다</td></tr>
+<tr><td data-l="서류"><b>임금 판결문이 있다면</b></td><td data-l="어디서 · 찾아가기 경로">판결을 한 법원. 집행문과 송달증명원을 받습니다</td><td data-l="왜 필요한가">확정판결의 <b>이유에</b> 먼저 변제받을 임금이라는 판단이 적혀 있어야 확인서를 대신합니다. 상대가 다투지 않아 그대로 난 판결이나 지급명령뿐이라면 확인서도 받아 둡니다</td></tr>
+<tr><td data-l="서류"><b>근로소득 원천징수영수증</b></td><td data-l="어디서 · 찾아가기 경로"><a class="cl" href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a> → 지급명세서 조회</td><td data-l="왜 필요한가">근로자였다는 자료. 아래 💡의 다섯 가지 가운데 <b>하나</b>는 꼭 붙입니다</td></tr>
+<tr><td data-l="서류"><b>국민연금·건강보험료 납부사실 확인서, 고용보험 피보험자격 취득확인통지서</b></td><td data-l="어디서 · 찾아가기 경로"><a class="cl" href="https://www.4insure.or.kr/pbiz/cert/insertBplcCerfAplyAgreView.do" target="_blank" rel="noopener">4대사회보험 정보연계센터 — 증명서 발급</a>. 화면에 없는 증명서는 국민연금공단·국민건강보험공단·근로복지공단에서 뗍니다</td><td data-l="왜 필요한가">근로자였다는 자료이고, 입사일과 퇴사일도 보여 줍니다</td></tr>
+<tr><td data-l="서류"><b>급여 통장 사본, 급여명세서, 근로계약서</b></td><td data-l="어디서 · 찾아가기 경로">은행 앱, 보관 중인 서류</td><td data-l="왜 필요한가">어느 달이 밀렸는지 확인합니다</td></tr>
+<tr><td data-l="서류"><b>회사의 법인등기사항증명서</b></td><td data-l="어디서 · 찾아가기 경로"><a class="cl" href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a> → 법인 → 열람·발급</td><td data-l="왜 필요한가">대표이사와 본점 주소를 확인합니다</td></tr>
+<tr><td data-l="서류"><b>등기사항전부증명서(토지·건물)</b></td><td data-l="어디서 · 찾아가기 경로"><a class="cl" href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a> → 부동산 → 열람·발급. 「말소사항 포함」으로 뗍니다</td><td data-l="왜 필요한가">앞선 권리와 순서를 확인합니다</td></tr>
+<tr><td data-l="서류"><b>배당요구의 종기</b></td><td data-l="어디서 · 찾아가기 경로"><a class="cl" href="https://www.courtauction.go.kr/pgj/index.on?w2xPath=%2Fpgj%2Fui%2Fpgj100%2FPGJ159M00.xml" target="_blank" rel="noopener">법원경매정보 — 경매사건검색</a> → 사건번호 입력</td><td data-l="왜 필요한가">하루라도 늦으면 받지 못합니다</td></tr>
+</table></div>
+<div class="tip"><span class="pt">💡 근로자였다는 자료 — 다섯 가지 가운데 하나</span>① 국민연금 공제 내역이 나온 급여명세서 ② 근로소득 원천징수영수증 ③ 국민연금보험료 납부사실 확인서 ④ 건강보험료 납부사실 확인서 ⑤ 고용보험 피보험자격 취득확인통지서. 회사가 사업자등록을 하지 않아 하나도 뗄 수 없다면 근로자명부나 임금대장 사본에 뗄 수 없는 까닭의 자료를 붙입니다(<a class="cl" href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2200000103223" target="_blank" rel="noopener">재판예규 제1652호 「근로자의 임금채권에 대한 배당시 유의사항」</a>).</div>
+<h3>외국인이거나 외국에 사는 분</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>내 사정</th><th>더 준비할 것</th><th>어디서 · 어떻게</th></tr>
+<tr><td data-l="내 사정"><b>외국인 근로자(국내 거주)</b></td><td data-l="더 준비할 것">외국인등록 사실증명, 여권 사본, 급여 통장</td><td data-l="어디서 · 어떻게"><a class="cl" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000027" target="_blank" rel="noopener">정부24 — 외국인등록 사실증명</a>. 임금을 먼저 받을 권리는 국적에 따라 달라지지 않습니다(근로기준법 §6)</td></tr>
+<tr><td data-l="내 사정"><b>근로계약서와 여권의 이름이 다른 경우</b></td><td data-l="더 준비할 것">같은 사람이라는 자료(고용허가 서류, 여권 이름 변경 자료)</td><td data-l="어디서 · 어떻게">신청서에는 여권 이름을 적고 회사에서 쓰던 이름을 함께 적습니다</td></tr>
+<tr><td data-l="내 사정"><b>출국해야 하는 외국인 근로자</b></td><td data-l="더 준비할 것">배당금을 받을 사람의 위임장에 본국 공증과 <span class="term">아포스티유<span class="bub">외국 관공서 문서를 우리나라에서 쓸 수 있도록 그 나라가 확인해 붙여 주는 증명.</span></span>(가입하지 않은 나라는 영사확인), 국내 <span class="term">송달영수인<span class="bub">당사자 대신 법원 서류를 받아 줄 사람. 국내의 송달받을 장소를 신고하면서 함께 정해 신고할 수 있습니다(민사소송법 §184).</span></span> 신고(<a class="cl" href="forms/33_A1414%20%EC%86%A1%EB%8B%AC%EC%9E%A5%EC%86%8C%20%EB%B0%8F%20%EC%86%A1%EB%8B%AC%EC%98%81%EC%88%98%EC%9D%B8%20%EC%8B%A0%EA%B3%A0%EC%84%9C.hwp" download>신고서 양식</a>)</td><td data-l="어디서 · 어떻게">출국 전에 배당요구를 마치고, 위임 서류의 모양을 배당계에 미리 묻습니다</td></tr>
+<tr><td data-l="내 사정"><b>회사 대표가 외국인이거나 외국에 있는 경우</b></td><td data-l="더 준비할 것">법인등기에 적힌 이름과 주소</td><td data-l="어디서 · 어떻게">배당요구는 경매 법원에 내므로 외국 송달을 기다릴 필요가 없습니다</td></tr>
+</table></div>
+</div></details>
+
+<details class="sec" id="s2"><summary>월급이 밀린 날부터 배당금을 받는 날까지<span class="sub">7단계 순서도</span></summary>
+<div class="secbody">
+<div class="flow">
+<div class="fl-t">근로자가 배당받는 순서</div>
+<div class="node"><span class="num">1</span><b>밀린 금액 정리</b> — 달마다 받은 돈과 못 받은 돈을 표로 만듭니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">2</span><b>고용노동청 신고</b> — 조사가 끝나면 체불 임금등·사업주 확인서를 받습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">3</span><b>회사 재산 확인</b> — 등기부에서 경매개시결정과 근저당, 가압류를 봅니다. 경매 전이라면 <a class="cl" href="A-2_부동산가압류.html">가압류</a>를 서두릅니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">4</span><b>종기 확인</b> — 배당요구의 종기를 달력에 적습니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">5</span><b>배당요구</b> — <b><a class="go" href="#f1">작성례 ①</a></b>과 <b><a class="go" href="#f2">작성례 ②</a></b>를 냅니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">6</span><b>배당표 확인</b> — 배당기일 3일 전부터 최종 3개월분과 3년분이 맨 앞에 있는지 봅니다.</div>
+<span class="down"><svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="19" stroke="#a47148" stroke-width="2.5" stroke-linecap="round"/><path d="M5 17 L12 27 L19 17" fill="none" stroke="#a47148" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="node"><span class="num">7</span><b>배당기일</b> — 맞으면 받고, 틀리면 이의합니다. 모자란 돈은 대지급금과 다른 재산을 찾습니다.</div>
+</div>
+</div></details>
+
+<details class="sec" id="s3"><summary>얼마를 먼저 받나 — 3개월·3년 셈과 배당 계산<span class="sub">어디까지가 최종 3개월인가 · 순위표 · 받을 돈</span></summary>
+<div class="secbody">
+<h3>① 밀린 돈을 두 묶음으로 나눕니다</h3>
+<p>월급 280만원, 5년 근무, 2027. 3. 31. 퇴직, 넉 달 치 월급과 퇴직금이 밀린 경우입니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>구분</th><th>계산</th><th>맨 앞에서 받는 돈</th><th>나머지</th></tr>
+<tr><td data-l="구분"><b>임금 4개월분</b></td><td data-l="계산">2,800,000원 × 4 = 11,200,000원</td><td data-l="맨 앞에서 받는 돈">1·2·3월분 <b>8,400,000원</b></td><td data-l="나머지">12월분 2,800,000원</td></tr>
+<tr><td data-l="구분"><b>퇴직금 5년분</b></td><td data-l="계산">2,800,000원 × 5 = 14,000,000원</td><td data-l="맨 앞에서 받는 돈">2,800,000원 × 3년 = <b>8,400,000원</b></td><td data-l="나머지">2년분 5,600,000원</td></tr>
+<tr><td data-l="구분"><b>합계</b></td><td data-l="계산">25,200,000원</td><td data-l="맨 앞에서 받는 돈"><b>16,800,000원</b></td><td data-l="나머지">8,400,000원</td></tr>
+</table></div>
+<h3>② 건물이 팔려 3억원을 나눈다면</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>순서</th><th>누구에게</th><th>계산</th><th>남은 돈</th></tr>
+<tr><td data-l="순서"><b>1</b></td><td data-l="누구에게">근로자의 최종 3개월분 임금과 3년간 퇴직금</td><td data-l="계산">16,800,000원</td><td data-l="남은 돈">283,200,000원</td></tr>
+<tr><td data-l="순서"><b>2</b></td><td data-l="누구에게">은행 근저당권(세금보다 날짜가 빠름)</td><td data-l="계산">280,000,000원</td><td data-l="남은 돈">3,200,000원</td></tr>
+<tr><td data-l="순서"><b>3</b></td><td data-l="누구에게">근로자의 나머지 임금과 퇴직금</td><td data-l="계산">8,400,000원 중 3,200,000원</td><td data-l="남은 돈">0원</td></tr>
+<tr><td data-l="순서"><b>4</b></td><td data-l="누구에게">세금, 사회보험료</td><td data-l="계산">남은 돈이 없음</td><td data-l="남은 돈">0원</td></tr>
+<tr><td data-l="순서"><b><b>근로자 합계</b></b></td><td data-l="누구에게"></td><td data-l="계산">16,800,000원 + 3,200,000원</td><td data-l="남은 돈"><b>20,000,000원</b></td></tr>
+</table></div>
+<h3>③ 「최종 3개월」은 어디서부터 거꾸로 세나</h3>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>내 상황</th><th>세는 시작점</th><th>주의할 점</th></tr>
+<tr><td data-l="내 상황"><b>배당요구 전에 퇴직</b></td><td data-l="세는 시작점"><b>퇴직한 날</b>부터 거꾸로 3개월</td><td data-l="주의할 점">그 안의 한 달을 이미 받았어도 앞 달로 채우지 못함(판례 ①)</td></tr>
+<tr><td data-l="내 상황"><b>배당요구할 때도 재직 중</b></td><td data-l="세는 시작점"><b>배당요구를 한 때</b>부터 거꾸로 3개월</td><td data-l="주의할 점">그 뒤에 밀린 월급은 들어가지 않음(대법원 2015다204762)</td></tr>
+<tr><td data-l="내 상황"><b>퇴직금</b></td><td data-l="세는 시작점">배당요구의 종기 <b>전에 퇴직</b>해야 함</td><td data-l="주의할 점">종기 뒤에 퇴직하면 이 경매에서는 먼저 받지 못함</td></tr>
+</table></div>
+<div class="tip"><span class="pt">💡 세금이 근저당보다 앞서는 경우</span>근저당보다 날짜가 빠른 세금이 있으면 3번 줄의 나머지 임금은 그 세금보다 뒤로 갑니다(근로기준법 §38① 단서). 맨 앞의 최종 3개월분과 3년분은 그래도 가장 먼저입니다. 순위 가리기는 <a class="cl" href="집8-5_조세채권_당해세.html">세금 체납과 배당</a> 카드에 있습니다.</div>
+</div></details>
+
+<details class="sec" id="s4"><summary>가상사례로 따라가기 — 근저당 2억 8,000만원 앞에서 1,680만원을 받다<span class="sub">날짜순 진행 · 대지급금과의 정리</span></summary>
+<div class="secbody">
+<p>강유하 씨는 5년 다닌 부품 공장이 문을 닫으면서 넉 달 치 월급과 퇴직금 2,520만원을 받지 못했습니다. 공장은 은행의 신청으로 경매에 들어갔습니다.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>날짜</th><th>한 일</th><th>확인한 것</th></tr>
+<tr><td data-l="날짜"><b>2027. 3. 31.(수)</b></td><td data-l="한 일">퇴직</td><td data-l="확인한 것">최종 3개월은 1·2·3월</td></tr>
+<tr><td data-l="날짜"><b>4. 20.(화)</b></td><td data-l="한 일">고용노동청에 신고</td><td data-l="확인한 것">통장과 급여명세서를 냄</td></tr>
+<tr><td data-l="날짜"><b>5. 12.(수)</b></td><td data-l="한 일">체불 임금등·사업주 확인서를 받음</td><td data-l="확인한 것">임금 11,200,000원, 퇴직금 14,000,000원</td></tr>
+<tr><td data-l="날짜"><b>6. 2.(수)</b></td><td data-l="한 일"><b><a class="go" href="#f1">작성례 ①</a></b>과 <b><a class="go" href="#f2">작성례 ②</a></b> 제출</td><td data-l="확인한 것">종기 6. 14.(월)보다 12일 앞섬</td></tr>
+<tr><td data-l="날짜"><b>같은 때</b></td><td data-l="한 일">함께 일한 동료는 소식을 몰라 내지 않음</td><td data-l="확인한 것">임금이 있어도 배당에서 빠짐</td></tr>
+<tr><td data-l="날짜"><b>11. 5.(금)</b></td><td data-l="한 일">배당기일</td><td data-l="확인한 것">20,000,000원을 받음</td></tr>
+<tr><td data-l="날짜"><b>그 뒤</b></td><td data-l="한 일">모자란 5,200,000원</td><td data-l="확인한 것">회사 대표가 따로 보증한 것이 있는지, 다른 재산이 있는지 확인. 대지급금은 받은 배당금과 겹치지 않는 범위에서 공단에 문의</td></tr>
+</table></div>
+<div class="tip"><span class="pt">💡 동료에게도 알려 주십시오</span>법원은 근로자 한 사람 한 사람을 알 수 없습니다. 함께 신고한 동료들에게 종기를 알려 주십시오. 대표 한 사람 이름으로만 내면 나머지는 배당에서 빠지므로, 각자 이름을 적거나 당사자선정서를 붙여야 합니다.</div>
+</div></details>
+
+<details class="sec" id="s5"><summary>관련 법령 — 쉬운 풀이<span class="sub">임금 · 퇴직금 · 대지급금 · 시효</span></summary>
+<div class="secbody">
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/근로기준법/제38조" target="_blank" rel="noopener">근로기준법 제38조</a> — 임금채권의 우선변제</span>① 임금, 재해보상금, 그 밖에 근로관계로 인한 채권은 질권·저당권 등으로 담보된 채권 외에는 조세·공과금 및 다른 채권에 우선하여 변제되어야 합니다. ② 최종 3개월분의 임금과 재해보상금은 담보된 채권, 조세·공과금 및 다른 채권에 우선하여 변제되어야 합니다.<br><b>쉽게</b>: 석 달 치는 은행보다 앞, 나머지는 은행 다음입니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/근로자퇴직급여%20보장법/제12조" target="_blank" rel="noopener">근로자퇴직급여 보장법 제12조</a> — 퇴직급여등의 우선변제</span>최종 3년간의 퇴직급여등은 질권 또는 저당권에 의하여 담보된 채권, 조세·공과금 및 다른 채권에 우선하여 변제되어야 합니다. 퇴직금은 계속근로기간 1년에 대하여 30일분의 평균임금으로 계산합니다.<br><b>쉽게</b>: 퇴직금은 마지막 3년분, 곧 90일분 평균임금까지가 맨 앞입니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/민사집행법/제88조" target="_blank" rel="noopener">민사집행법 제88조</a> — 배당요구</span>법률에 의하여 우선변제청구권이 있는 채권자는 배당요구를 할 수 있습니다.<br><b>쉽게</b>: 먼저 받을 권리가 있어도 신청해야 합니다. 자세한 것은 <a class="cl" href="집8-1_배당요구_종기.html">배당요구의 종기</a> 카드에 있습니다.</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/임금채권보장법/제7조" target="_blank" rel="noopener">임금채권보장법 제7조</a>·<a class="cl" href="https://www.law.go.kr/법령/임금채권보장법/제8조" target="_blank" rel="noopener">제8조</a> — 대지급금과 대위</span>회생·파산 등 도산한 경우, 임금 판결 등이 있는 경우, 체불 임금등·사업주 확인서로 확인된 경우 나라가 정해진 범위에서 대신 지급하고, 지급한 만큼 근로자의 권리를 넘겨받습니다.<br><b>쉽게</b>: 나라가 먼저 주고, 준 만큼만 회사 재산에서 거두어 갑니다. 판결이나 확인서로 받는 간이대지급금은 <b>임금 700만원, 퇴직금 700만원, 합쳐서 1,000만원</b>까지입니다(<a class="cl" href="https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&amp;csmSeq=1694&amp;ccfNo=3&amp;cciNo=3&amp;cnpClsNo=1" target="_blank" rel="noopener">생활법령정보 — 대지급금</a>, 2026. 8. 기준).</div>
+<div class="lawbox"><span class="ll"><a class="cl" href="https://www.law.go.kr/법령/근로기준법/제49조" target="_blank" rel="noopener">근로기준법 제49조</a> — 임금의 시효</span>임금채권은 3년간 행사하지 아니하면 시효로 소멸합니다.<br><b>쉽게</b>: 월급날마다 따로 3년이 갑니다. 신고만으로 시효가 멈춘다고 믿지 말고 <span class="term">지급명령<span class="bub">재판을 열지 않고 신청서만 보고 돈을 주라고 명하는 법원의 결정. 상대가 2주 안에 이의하지 않으면 판결처럼 집행할 수 있습니다(민사소송법 §462·§474).</span></span>이나 소송, 가압류를 함께 합니다.</div>
+</div></details>
+
+<details class="sec" id="s6"><summary>판례로 보기 — 석 달의 셈법, 가압류한 근로자, 공단과의 순서<span class="sub">대법원 2006다1930 · 2002다52312 · 2008다13623</span></summary>
+<div class="secbody">
+<div class="case">
+<span class="ct">○ 판례 ① 석 달 안의 한 달을 받았다고 넉 달 전 월급을 끌어올 수 없습니다 — <a class="cl" href="https://www.law.go.kr/%ED%8C%90%EB%A1%80/(2006%EB%8B%A41930)" target="_blank" rel="noopener">대법원 2008. 6. 26. 선고 2006다1930 판결</a></span>
+<p><b>[사실관계]</b> 근로자 23명이 2003년 10월쯤 일을 그만두고 5월분부터 10월분까지 80,522,884원을 배당요구했습니다. 대부분은 8월분 월급을 이미 받은 상태라, 법원은 7·9·10월분을 최종 3개월분으로 보아 65,819,984원을 은행보다 먼저 배당했습니다. 은행이 이의했습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 최종 3개월분은 <b>일을 그만둔 때부터 거꾸로 3개월 사이에 지급할 날이 온 임금 가운데 못 받은 것</b>이라며, 8·9·10월만 해당하고 7월분은 들어가지 않는다고 했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> <b><a class="go" href="#f2">작성례 ②</a></b>를 쓸 때 달마다 「받음, 못 받음」을 적으십시오. 욕심내어 앞 달을 넣으면 은행의 이의로 배당이 늦어집니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ② 가압류만 믿고 임금이라고 말하지 않은 사람은 받지 못했습니다 — <a class="cl" href="https://www.law.go.kr/%ED%8C%90%EB%A1%80/(2002%EB%8B%A452312)" target="_blank" rel="noopener">대법원 2004. 7. 22. 선고 2002다52312 판결</a></span>
+<p><b>[사실관계]</b> 한 회사의 근로자 두 사람이 경매 전에 회사 부동산을 가압류했습니다. 둘 다 마감일까지 배당요구를 하지 않았습니다. 한 사람은 마감 사흘 뒤 체불임금확인서를 붙인 배당요구서를 냈고, 다른 사람은 끝내 아무것도 내지 않았습니다. 두 사람 모두 배당을 받지 못하자 은행에 돌려 달라고 소송했습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 경매 전에 가압류한 근로자는 <b>배당표가 확정되기 전까지</b> 우선변제권 있는 임금임을 밝히면 먼저 배당받을 수 있다고 했습니다. 확인서를 낸 사람은 은행에서 돌려받을 수 있지만, 내지 않은 사람은 돌려받을 수 없다고 했습니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 가압류를 해 둔 분도 확인서를 꼭 내십시오. 늦었더라도 배당기일 전이라면 <b><a class="go" href="#f3">작성례 ③</a></b>을 냅니다.</p>
+</div>
+<div class="case">
+<span class="ct">○ 판례 ③ 대지급금을 받고 남은 임금은 공단보다 먼저입니다 — <a class="cl" href="https://www.law.go.kr/%ED%8C%90%EB%A1%80/(2008%EB%8B%A413623)" target="_blank" rel="noopener">대법원 2011. 1. 27. 선고 2008다13623 판결</a></span>
+<p><b>[사실관계]</b> 근로복지공단이 근로자 446명에게 최우선으로 보호되는 임금과 퇴직금의 일부를 대신 주고, 준 만큼 회사 재산의 배당에 들어왔습니다. 근로자들은 못 받은 나머지로 배당요구를 했고, 원심은 둘의 순위가 같다고 했습니다.</p>
+<p><b>[법원의 판단]</b> 대법원은 근로자의 <b>나머지 임금이 공단보다 먼저</b>라고 했습니다. 같은 순위로 나누면 공단이 준 돈을 근로자에게서 도로 거두는 셈이 된다는 이유입니다.</p>
+<p><b>[그래서 어떻게 하여야 하나]</b> 대지급금을 받아도 배당에서 손해 보지 않습니다. 배당표에서 공단과 같은 줄에 놓였다면 이의하십시오.</p>
+</div>
+<p style="font-size:13.5px;color:var(--muted)">①과 ②는 옛 근로기준법 제37조의 판결이고, 지금은 제38조에 같은 내용이 있습니다. 회사가 그 부동산을 사기 전부터 있던 근저당에는 앞서지 못하는 것이 원칙입니다. 다만 개인병원이 의료법인으로 바뀐 경우처럼 사업이 그대로 이어졌다면 예외가 있습니다(<a class="cl" href="https://www.law.go.kr/%ED%8C%90%EB%A1%80/(2002%EB%8B%A465905)" target="_blank" rel="noopener">대법원 2004. 5. 27. 선고 2002다65905 판결</a>).</p>
+</div></details>
+
+<details class="sec" id="s7"><summary>⏰ 기한 정리 — 종기, 시효, 대지급금 청구<span class="sub">근로자가 달력에 적을 날</span></summary>
+<div class="secbody">
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>구분</th><th>① 언제부터 (기산일)</th><th>② 근거</th><th>③ 말일이 휴일이면</th><th>④ 최종 만료일</th></tr>
+<tr><td data-l="구분"><b>배당요구</b></td><td data-l="① 언제부터 (기산일)">법원이 종기를 공고한 때</td><td data-l="② 근거">민사집행법 §84·§88</td><td data-l="③ 말일이 휴일이면">종기 전 평일까지</td><td data-l="④ 최종 만료일"><b>배당요구의 종기</b>. 사례: 2027. 6. 14.(월)</td></tr>
+<tr><td data-l="구분"><b>가압류한 근로자의 소명</b></td><td data-l="① 언제부터 (기산일)">—</td><td data-l="② 근거">대법원 2002다52312</td><td data-l="③ 말일이 휴일이면">—</td><td data-l="④ 최종 만료일">배당표가 확정되기 전. 배당기일 전에 내는 것이 안전</td></tr>
+<tr><td data-l="구분"><b>임금의 시효</b></td><td data-l="① 언제부터 (기산일)">월급날의 다음 날</td><td data-l="② 근거">근로기준법 §49(3년)</td><td data-l="③ 말일이 휴일이면">그다음 평일</td><td data-l="④ 최종 만료일">예: 2027. 1. 25. 월급날 → 2030. 1. 25.</td></tr>
+<tr><td data-l="구분"><b>퇴직금의 시효</b></td><td data-l="① 언제부터 (기산일)">퇴직하여 받을 수 있게 된 날의 다음 날</td><td data-l="② 근거">근로자퇴직급여 보장법 §10(3년)</td><td data-l="③ 말일이 휴일이면">그다음 평일</td><td data-l="④ 최종 만료일">퇴직한 때부터 3년으로 짧게 잡음</td></tr>
+<tr><td data-l="구분"><b>대지급금(판결 등이 있을 때)</b></td><td data-l="① 언제부터 (기산일)">판결 등이 있은 날</td><td data-l="② 근거">임금채권보장법 시행령 §9①2호(1년)</td><td data-l="③ 말일이 휴일이면">공단에 확인</td><td data-l="④ 최종 만료일">1년 뒤 같은 날</td></tr>
+<tr><td data-l="구분"><b>대지급금(확인서로 받을 때)</b></td><td data-l="① 언제부터 (기산일)">확인서가 <b>처음</b> 발급된 날</td><td data-l="② 근거">같은 조 ①3호(6개월)</td><td data-l="③ 말일이 휴일이면">공단에 확인</td><td data-l="④ 최종 만료일">사례: 5. 12.(수) 발급 → 2027. 11. 12.(금)</td></tr>
+<tr><td data-l="구분"><b>배당이의의 소와 증명</b></td><td data-l="① 언제부터 (기산일)">배당기일의 다음 날</td><td data-l="② 근거">민사집행법 §154③(1주)</td><td data-l="③ 말일이 휴일이면">그다음 평일</td><td data-l="④ 최종 만료일">예: 11. 5.(금) → 11. 12.(금)</td></tr>
+</table></div>
+</div></details>
+
+<details class="sec" id="s8"><summary>근로자 — 순서대로 하실 일<span class="sub">퇴직 전후 · 경매 전 · 경매 중</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>자료부터 모으기</b><br>회사 문이 닫히기 전에 급여명세서, 출퇴근 기록, 근로계약서를 사진으로 남깁니다.</li>
+<li><b>신고</b><br>고용노동청에 신고하고 확인서를 받습니다. 청구할 수 있는 대지급금을 근로복지공단에 함께 묻습니다.</li>
+<li><b>회사 재산 찾기</b><br>법인등기부의 본점 주소, 공장, 대표가 회사에 빌려준 부동산을 확인합니다.</li>
+<li><b>경매 전이라면 가압류</b><br>임금이라는 자료를 붙여 <a class="cl" href="A-2_부동산가압류.html">부동산가압류</a>를 합니다. 경매가 시작되어도 이름이 올라 있습니다.</li>
+<li><b>경매가 시작되면</b><br>종기 전에 <b><a class="go" href="#f1">작성례 ①</a></b>을 냅니다. 퇴직금까지 받으려면 종기 전에 퇴직했는지 확인합니다.</li>
+<li><b>배당표 확인</b><br>최종 3개월분과 3년분이 근저당 앞에 있는지, 공단과 같은 줄이 아닌지 봅니다.</li>
+<li><b>비용이 걱정된다면</b><br>대한법률구조공단의 임금 체불 법률구조 대상인지 먼저 확인해 보십시오. 대상이라면 그쪽이 비용이 덜 듭니다.</li>
+</ol>
+</div></details>
+
+<details class="sec" id="s9"><summary>회사와 다른 채권자 — 확인할 점<span class="sub">회사 대표 · 은행 · 일반 채권자</span></summary>
+<div class="secbody">
+<ol class="steps">
+<li><b>회사 대표</b><br>밀린 임금은 배당과 별개로 형사 책임이 따를 수 있습니다. 배당으로 나갈 금액을 근로자에게 알려 신청을 놓치지 않게 합니다.</li>
+<li><b>은행 등 근저당권자</b><br>건물을 팔기 전에 밀린 임금이 있는지 확인합니다. 배당표에 최종 3개월을 넘는 달이 들어 있으면 이의할 수 있습니다(판례 ①).</li>
+<li><b>가짜 근로자가 의심될 때</b><br>가족이나 지인이 갑자기 근로자로 나타났다면 4대 보험 가입일, 급여가 들어온 통장, 출퇴근 기록을 확인합니다. 없는 임금으로 배당을 받는 것은 범죄가 될 수 있습니다.</li>
+<li><b>일반 채권자</b><br>임금과 근저당, 세금을 뺀 뒤에 돈이 남을지 어림하고 배당요구를 결정합니다.</li>
+</ol>
+</div></details>
+
+<details class="sec" id="s10"><summary><span style="color:#0b3a8f;font-weight:800">서류 작성례 — 화면에서 빈칸을 채워 바로 받으십시오</span><span class="sub">배당요구신청서 · 계산표 · 우선변제권 소명서 · 배당이의 소장</span></summary>
+<div class="secbody">
+<div class="formbox" id="f1"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ① · 회사 재산이 경매에 넘어간 근로자 · 배당요구의 종기까지</span>배당요구신청서(임금·퇴직금)<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_bd" data-file="배당요구신청서_임금.docx">
+<div class="fe-title">배당요구신청서</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">사건번호</span><input class="fi wl" placeholder="20○○타경○○○○○ 부동산임의(강제)경매" aria-label="경매 사건번호"></p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">채&nbsp;무&nbsp;자</span><input class="fi wl" placeholder="○○ 주식회사 (대표이사 ○○○)" aria-label="채무자(회사) 이름"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○" aria-label="채무자 주소"></p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">배당요구채권자</span><input class="fi" placeholder="○○○" aria-label="배당요구채권자(근로자) 성명(법인·단체면 명칭)"> (주민등록번호 <input class="fi w14" placeholder="○○○○○○-○○○○○○○" aria-label="배당요구채권자(근로자) 주민등록번호(법인은 법인등록번호)">)</p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="배당요구채권자(근로자) 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="휴대전화 010-○○○○-○○○○ / 전자우편 ○○○@○○○" aria-label="배당요구채권자(근로자) 연락처"></p>
+<div class="fe-gap"></div>
+<div class="fe-h">청 구 채 권</div>
+<textarea class="fta" rows="15" aria-label="청구채권">금 25,200,000원 (임금 11,200,000원, 퇴직금 14,000,000원)
+
+이 가운데 먼저 변제받을 금액: 16,800,000원
+ 가. 최종 3개월분의 임금 8,400,000원 (2027년 1월분·2월분·3월분, 매월 2,800,000원)
+ 나. 최종 3년간의 퇴직금 8,400,000원 (30일분 평균임금 2,800,000원 × 3년)
+
+나머지 임금과 퇴직금: 8,400,000원
+ 다. 2026년 12월분 임금 2,800,000원
+ 라. 나머지 2년분 퇴직금 5,600,000원
+
+위 각 돈에 대한 지급할 날 다음 날부터 다 갚는 날까지의 지연손해금</textarea>
+<div class="fe-h">신 청 이 유</div>
+<textarea class="fta" rows="8" aria-label="신청이유">1. 배당요구채권자는 채무자 회사에서 2022. 4. 1.부터 2027. 3. 31.까지 일하고 퇴직하였습니다.
+2. 채무자 회사는 위 임금과 퇴직금을 지급하지 않았고, ○○지방고용노동청이 이를 확인하였습니다(붙임 1).
+3. 근로기준법 제38조 제2항과 근로자퇴직급여 보장법 제12조 제2항에 따라 가항과 나항은 근저당권과 조세보다 먼저, 나머지는 같은 법 각 제1항에 따라 일반 채권보다 먼저 배당하여 주시기 바랍니다.</textarea>
+<div class="fe-h">첨 부 서 면</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 체불 임금등·사업주 확인서(또는 임금 판결문과 송달증명) 넣기">&nbsp;1. 체불 임금등·사업주 확인서(또는 임금 판결문과 송달증명)</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 근로소득 원천징수영수증, 급여명세서, 급여가 들어온 통장 사본 넣기">&nbsp;2. 근로소득 원천징수영수증, 급여명세서, 급여가 들어온 통장 사본</span><span>각 1부</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="3. 국민연금·건강보험료 납부사실 확인서 또는 고용보험 피보험자격 취득확인통지서 넣기">&nbsp;3. 국민연금·건강보험료 납부사실 확인서 또는 고용보험 피보험자격 취득확인통지서</span><span>1부</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="4. 퇴직금 계산표 넣기">&nbsp;4. 퇴직금 계산표</span><span>1부</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="5. 이 신청서 부본 넣기">&nbsp;5. 이 신청서 부본</span><span>법원 안내에 따른 통수</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">배당요구채권자 <input class="fi" placeholder="○○○" aria-label="배당요구채권자 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-sign">연락 가능한 전화번호 <input class="fi w10" placeholder="010-○○○○-○○○○" aria-label="연락 가능한 전화번호"></p>
+<p class="fe-court"><input class="fi w14" placeholder="○○지방법원 (○○지원)" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br><b>「최종 3개월분」과 「최종 3년간」을 따로 나누어</b> 적습니다. 합계만 적으면 법원이 앞세울 금액을 알 수 없습니다.<br>판결이 없어도 낼 수 있습니다. ① 체불 임금등·사업주 확인서나 우선변제권 판단이 적힌 확정판결 가운데 하나와, ② 근로자였다는 자료 다섯 가지 가운데 하나를 <b>함께</b> 붙입니다(<a class="cl" href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2200000103223" target="_blank" rel="noopener">재판예규 제1652호 「근로자의 임금채권에 대한 배당시 유의사항」</a>).<br>여러 사람이 함께 낼 때는 신청서에 <b>모두의 이름</b>을 적고 사람마다 금액표를 만듭니다. 대표 한 사람 이름으로만 내면 나머지 사람은 배당요구를 하지 않은 것이 됩니다. 한 사람을 앞세우려면 민사소송법 §53의 <b>당사자선정서</b>, 사람별 금액표, 사람별 확인 자료를 붙입니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_bd')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_bd')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_bd')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_bd')">↺ 지우기</button><a href="forms/13_%EB%B0%B0%EB%8B%B9%EC%9A%94%EA%B5%AC%EC%8B%A0%EC%B2%AD%EC%84%9C%28%EC%B5%9C%EC%A2%85%29.hwp" download>⬇ 공식 원본 양식(배당요구신청서 hwp)</a></div><div class="fe-meta">※ 전자소송포털 공식 양식 「배당요구신청서」의 칸과 순서에 맞춘 작성례입니다. 📎 근거: 민사집행법 제88조, 근로기준법 제38조, 근로자퇴직급여 보장법 제12조</div>
+</div></div>
+<div class="formbox" id="f2"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ② · 신청서에 붙이는 표</span>밀린 임금·퇴직금 계산표<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_gs" data-file="임금퇴직금_계산표.docx">
+<div class="fe-title">밀린&nbsp;임금·퇴직금&nbsp;계산표</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">이&nbsp;&nbsp;름</span><input class="fi" placeholder="○○○" aria-label="근로자 이름"></p>
+<p class="fe-p"><span class="fe-lb">일한&nbsp;기간</span><input class="fi wl" placeholder="2022. 4. 1. ~ 2027. 3. 31. (5년)" aria-label="일한 기간"></p>
+<div class="fe-gap"></div>
+<textarea class="fta" rows="19" aria-label="계산">[밀린 임금]
+달 / 금액 / 최종 3개월분인가
+2026년 12월 / 2,800,000원 / 아니오
+2027년 1월 / 2,800,000원 / 예
+2027년 2월 / 2,800,000원 / 예
+2027년 3월 / 2,800,000원 / 예
+합계 11,200,000원 (최종 3개월분 8,400,000원)
+
+[퇴직금]
+30일분의 평균임금 2,800,000원 × 5년 = 14,000,000원
+최종 3년간: 2,800,000원 × 3년 = 8,400,000원
+나머지 2년: 5,600,000원
+
+[이미 받은 돈]
+대지급금 ○,○○○,○○○원 (20○○. ○○. ○○. 받음) / 회사가 준 돈 ○○○원
+
+먼저 변제받을 금액: ○○,○○○,○○○원</textarea>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">작성자 <input class="fi" placeholder="○○○" aria-label="작성자 성명(서명란)"> (서명 또는 날인)</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>최종 3개월은 <b>퇴직한 날부터 거꾸로 3개월</b>입니다. 그 안의 한 달을 이미 받았더라도 그 앞 달을 끌어와 채울 수 없습니다(판례 ①).<br>상여금과 연차수당을 넣는 방법은 고용노동청의 확인서에 적힌 금액을 따릅니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_gs')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_gs')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_gs')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_gs')">↺ 지우기</button></div><div class="fe-meta">※ 전자소송포털 양식모음에 따로 정해진 양식이 없어, 법이 적으라고 한 내용에 맞춰 만든 작성례입니다. 📎 근거: 근로기준법 제38조, 근로자퇴직급여 보장법 제12조</div>
+</div></div>
+<div class="formbox" id="f3"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ③ · 경매 전에 가압류해 둔 근로자 · 배당표가 확정되기 전에</span>우선변제권 소명서<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_sm" data-file="우선변제권_소명서_임금가압류.docx">
+<div class="fe-title">우선변제권&nbsp;소명서</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">사&nbsp;&nbsp;건</span><input class="fi wl" placeholder="20○○타경○○○○○ 부동산강제(임의)경매" aria-label="경매 사건번호와 사건명"></p>
+<p class="fe-p"><span class="fe-lb">가압류채권자</span><input class="fi" placeholder="○○○" aria-label="가압류채권자(근로자) 이름"></p>
+<p class="fe-p"><span class="fe-lb">채&nbsp;무&nbsp;자</span><input class="fi wl" placeholder="○○ 주식회사" aria-label="채무자(회사) 이름"></p>
+<div class="fe-gap"></div>
+<textarea class="fta" rows="11" aria-label="내용">1. 가압류채권자는 20○○. ○○. ○○. ○○지방법원 20○○카단○○○○○호로 이 사건 부동산을 가압류하였고, 가압류등기는 이 사건 경매개시결정 등기보다 먼저 마쳐졌습니다.
+2. 가압류의 청구채권 25,200,000원은 임금과 퇴직금이며, 그 가운데 16,800,000원은 최종 3개월분의 임금과 최종 3년간의 퇴직금입니다(붙임 1, 2).
+3. 경매개시 전에 가압류를 한 임금채권자는 배당표가 확정되기 전까지 우선변제권 있는 임금채권임을 소명하면 우선배당을 받을 수 있습니다(대법원 2004. 7. 22. 선고 2002다52312 판결).
+4. 위 16,800,000원을 우선하여 배당하여 주시기 바랍니다.</textarea>
+<div class="fe-h">붙 임</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 체불 임금등·사업주 확인서 넣기">&nbsp;1. 체불 임금등·사업주 확인서</span><span>1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 밀린 임금·퇴직금 계산표 넣기">&nbsp;2. 밀린 임금·퇴직금 계산표</span><span>1부</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="3. 가압류결정문 사본 넣기">&nbsp;3. 가압류결정문 사본</span><span>1통</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">가압류채권자 <input class="fi" placeholder="○○○" aria-label="가압류채권자 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○지방법원 (○○지원)" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>가압류만 해 두고 아무 말도 하지 않으면 법원은 <b>순위 없는 일반 채권</b>으로 봅니다(판례 ②).<br>배당요구의 종기 전이라면 이 서류 대신 <b><a class="go" href="#f1">작성례 ①</a></b>을 내는 것이 가장 안전합니다. 이 서류는 종기를 놓쳤을 때의 마지막 방법입니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_sm')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_sm')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_sm')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_sm')">↺ 지우기</button></div><div class="fe-meta">※ 전자소송포털 양식모음에 따로 정해진 양식이 없어, 법이 적으라고 한 내용에 맞춰 만든 작성례입니다. 📎 근거: 민사집행법 제148조, 대법원 2002다52312 판결</div>
+</div></div>
+<div class="formbox" id="f4"><button class="fold-btn" type="button" onclick="toggleFold(this)"><span class="tag cred">작성례 ④ · 이의한 근로자 · 배당기일부터 1주 안에</span>배당이의의 소 소장(임금채권)<span class="chev">▾</span></button><div class="fold-body">
+<div class="fe" id="f_so" data-file="배당이의_소장_임금.docx">
+<div class="fe-title">소&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;장</div>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">사&nbsp;건&nbsp;명</span><input class="fi wl" placeholder="배당이의" aria-label="사건명"></p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">원고</span><input class="fi" placeholder="○○○" aria-label="원고 성명(법인·단체면 명칭)"> (주민등록번호 <input class="fi w14" placeholder="○○○○○○-○○○○○○○" aria-label="원고 주민등록번호(법인은 법인등록번호)">)</p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="원고 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="휴대전화 010-○○○○-○○○○ / 전자우편 ○○○@○○○" aria-label="원고 연락처"></p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">피고</span><input class="fi" placeholder="○○○" aria-label="피고 성명(법인·단체면 명칭)"> (주민등록번호 <input class="fi w14" placeholder="○○○○○○-○○○○○○○" aria-label="피고 주민등록번호(법인은 법인등록번호)">)</p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;주&nbsp;&nbsp;소</span><input class="fi wl" placeholder="○○시 ○○구 ○○로 ○○, ○○동 ○○호" aria-label="피고 주소"></p>
+<p class="fe-p"><span class="fe-lb">&nbsp;&nbsp;&nbsp;연락처</span><input class="fi wl" placeholder="알면 적고, 모르면 비워 둡니다" aria-label="피고 연락처"></p>
+<div class="fe-gap"></div>
+<p class="fe-p"><span class="fe-lb">소송목적의&nbsp;값</span><input class="fi w14" placeholder="8,400,000원" aria-label="소송목적의 값">&nbsp;&nbsp;<span class="fe-lb">인지액</span><input class="fi w10" placeholder="○○○원" aria-label="인지액">&nbsp;&nbsp;<span class="fe-lb">예납&nbsp;송달료</span><input class="fi w10" placeholder="○○○원" aria-label="예납 송달료"></p>
+<div class="fe-h">청 구 취 지</div>
+<textarea class="fta" rows="7" aria-label="청구취지">1. ○○지방법원 20○○타경○○○○○ 부동산임의경매 사건에 관하여 위 법원이 20○○. ○○. ○○. 작성한 배당표 중 피고에 대한 배당액 280,000,000원을 271,600,000원으로, 원고에 대한 배당액 8,400,000원을 16,800,000원으로 각 경정한다.
+2. 소송비용은 피고가 부담한다.
+라는 판결을 구합니다.</textarea>
+<div class="fe-h">청 구 원 인</div>
+<textarea class="fta" rows="21" aria-label="청구원인">1. 원고의 임금채권
+   원고는 채무자 ○○ 주식회사에서 2022. 4. 1.부터 2027. 3. 31.까지 일하고 퇴직한 근로자입니다. 최종 3개월분의 임금 8,400,000원과 최종 3년간의 퇴직금 8,400,000원을 받지 못하였습니다(갑 제1호증 확인서, 갑 제2호증 계산표).
+
+2. 배당표의 작성과 이의
+   원고는 배당요구의 종기 전에 위 금액으로 배당요구를 하였습니다(갑 제3호증). 그런데 집행법원은 최종 3개월분의 임금만 먼저 배당하고 퇴직금 8,400,000원은 근저당권자인 피고보다 뒤로 놓았습니다(갑 제4호증 배당표). 원고는 20○○. ○○. ○○. 배당기일에 출석하여 이의하였습니다.
+
+3. 최종 3년간의 퇴직금도 근저당권보다 먼저임
+   근로자퇴직급여 보장법 제12조 제2항은 최종 3년간의 퇴직급여등이 질권 또는 저당권에 의하여 담보된 채권보다 우선하여 변제되어야 한다고 정하고 있습니다. 원고는 배당요구의 종기 전에 퇴직하였으므로 위 퇴직금은 우선하여 배당되어야 합니다.
+
+4. 결론
+   따라서 청구취지와 같은 판결을 구합니다.</textarea>
+<div class="fe-h">입 증 방 법</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 체불 임금등·사업주 확인서 넣기">&nbsp;1. 체불 임금등·사업주 확인서</span><span>갑 제1호증</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 임금·퇴직금 계산표 넣기">&nbsp;2. 임금·퇴직금 계산표</span><span>갑 제2호증</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="3. 배당요구신청서와 접수증명 넣기">&nbsp;3. 배당요구신청서와 접수증명</span><span>갑 제3호증</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="4. 배당표 넣기">&nbsp;4. 배당표</span><span>갑 제4호증</span></div>
+<div class="fe-h">첨 부 서 류</div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="1. 위 입증방법 넣기">&nbsp;1. 위 입증방법</span><span>각 1통</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="2. 소장 부본 넣기">&nbsp;2. 소장 부본</span><span>피고 수만큼</span></div>
+<div class="fe-att"><span><input type="checkbox" class="fx" checked aria-label="3. 송달료납부서 넣기">&nbsp;3. 송달료납부서</span><span>1통</span></div>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">원고 <input class="fi" placeholder="○○○" aria-label="원고 성명(서명란)"> (서명 또는 날인)</p>
+<div class="fe-h" style="letter-spacing:.05em">휴대전화를 통한 정보수신 신청</div>
+<p class="fe-p">위 사건에 관한 재판기일의 지정·변경·취소 및 문건접수 사실을 예납의무자가 납부한 송달료 잔액 범위 내에서 아래 휴대전화를 통하여 알려주실 것을 신청합니다.</p>
+<p class="fe-p">▣ 휴대전화번호: <input class="fi" placeholder="010-○○○○-○○○○" aria-label="알림 받을 휴대전화번호"></p>
+<div class="fe-date"><input class="fi w10" placeholder="20○○. ○○. ○○." aria-label="작성일"></div>
+<p class="fe-sign">신청인 원고 <input class="fi" placeholder="○○○" aria-label="신청인 원고 성명(서명란)"> (서명 또는 날인)</p>
+<p class="fe-court"><input class="fi w14" placeholder="○○지방법원 (○○지원)" aria-label="제출 법원">&nbsp;&nbsp;귀중</p>
+<div class="fe-note"><b>◇ 작성 요령 ◇</b><br>근로자도 <b>배당기일에 나가 이의</b>해야 하고, 1주 안에 소제기증명까지 내야 합니다. 절차는 <a class="cl" href="집8-2_배당이의.html">배당이의</a> 카드와 같습니다.<br>여러 근로자가 함께 낼 때는 원고마다 늘어날 금액을 따로 적고 합계로 인지를 셈합니다.</div>
+</div>
+<div class="fe-tools"><button type="button" class="fe-main" onclick="FE.docx('f_so')">📄 빈칸 채운 서류 받기(Word)</button><button type="button" onclick="FE.print('f_so')">🖨 인쇄·PDF 저장</button><button type="button" onclick="FE.copy('f_so')">📋 글자만 복사</button><button type="button" onclick="FE.reset('f_so')">↺ 지우기</button><a href="forms/MS_%EB%AF%BC%EC%82%AC_%EC%86%8C%EC%9E%A5.hwp" download>⬇ 공식 원본 양식(hwp)</a></div><div class="fe-meta">※ 전자소송포털 양식모음의 공식 양식 「[민사] 소장」의 칸과 순서(사건명·원고·피고·소송목적의 값·청구취지·청구원인·입증방법·첨부서류·서명·휴대전화 정보수신 신청)에 맞춘 작성례입니다. 공식 원본(hwp)의 청구취지는 돈을 청구하는 예시이므로, 다른 청구라면 이 작성례의 청구취지·청구원인으로 바꿔 적으십시오. 전자소송은 <a class="cl" href="https://ecfs.scourt.go.kr/psp/index.on?m=PSPA13M04" target="_blank" rel="noopener">「서류제출 → 민사서류 → 전체서류 → 소제기 관련 → 소장」</a>(로그인 필요) 화면에 칸별로 옮겨 적습니다. 📎 출처: <a class="cl" href="https://ecfs.scourt.go.kr/psp/index.on?m=PSP720M24" target="_blank" rel="noopener">전자소송포털 양식모음</a> 「[민사] 소장」 원본 hwp, <a class="cl" href="https://ecfs.scourt.go.kr/psp/index.on?m=PSP720M25" target="_blank" rel="noopener">전자소송포털 작성사례</a> 「민사 - 청구취지」</div>
+</div></div>
+</div></details>
+
+<details class="sec" id="s11"><summary>고충은 덜어드리고, 끝까지 곁에서 돕겠습니다<span class="sub">이런 분께 이런 서류를 작성해 드립니다</span></summary>
+<div class="secbody">
+<div class="hire">
+<p>마지막 석 달 치 월급은 생활비입니다. 본 사무소에서는 종기를 먼저 확인하고, 확인서와 통장을 보며 앞세울 금액을 나누어 적은 서류를 준비합니다. 고용노동청 신고와 조사는 근로자가 직접 하시거나 공인노무사의 도움을 받으시면 됩니다. 본인소송을 마치실 때까지 성심껏 돕겠습니다.</p>
+<p style="margin-top:12px"><b>· 이렇게 도와드립니다</b><br>① 임금·퇴직금 배당요구신청서 작성, ② 임금 가압류신청서 작성, ③ 우선변제권 소명서 작성, ④ 배당이의의 소 소장 작성, ⑤ 임금 지급명령신청서·소장 작성을 지원합니다.</p>
+</div>
+</div></details>
+
+<details class="sec" id="s13"><summary>💰 비용 — 계산 과정 그대로<span class="sub">순위를 소송으로 바로잡을 때 — 211,200원</span></summary>
+<div class="secbody">
+<div class="cost">
+<span class="ct">💰 늘어날 배당액이 8,400,000원일 때(배당이의의 소)</span>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="stk">
+<tr><th>항목</th><th>계산</th><th>금액</th></tr>
+<tr><td data-l="항목"><b>① 소장 인지</b></td><td data-l="계산">8,400,000원 × 50/10,000</td><td data-l="금액">42,000원</td></tr>
+<tr><td data-l="항목"><b>② 송달료</b></td><td data-l="계산">2명 × 15회 × 5,640원</td><td data-l="금액">169,200원</td></tr>
+<tr><td data-l="항목"><b>합계</b></td><td data-l="계산">① + ②</td><td data-l="금액"><b>211,200원</b></td></tr>
+</table></div>
+<span style="font-size:13px;color:var(--muted)">배당요구만 할 때는 증명서 발급 수수료 정도가 듭니다. 배당요구신청서에는 인지를 붙이지 않습니다(재판예규 제1916호 별표). 배당표를 고쳐 달라는 소송은 금액이 작아도 소액사건이 아니므로 송달료를 15회분으로 셈했습니다. 전자소송으로 내면 인지가 10% 줄어듭니다.</span>
+<div style="margin-top:11px; padding-top:10px; border-top:1px dashed #cfe6d6; color:#c0392b; font-weight:600; line-height:1.8;">※ 배당이의 소송을 할 때 늘어날 배당액을 넣으면 인지대·송달료를 포함한 예상 금액을 <a href="https://sanlaw.co.kr/tools-calculator.html#s=%EC%86%8C%EC%9E%A5%C2%B7%EB%8B%B5%EB%B3%80%EC%84%9C%C2%B7%EC%A4%80%EB%B9%84%EC%84%9C%EB%A9%B4&amp;t=dan" style="color:#c0392b; text-decoration:underline; font-weight:700;">🧮 비용 계산기</a>에서 미리 확인할 수 있습니다.<span class="calc-by-doc" style="display:block;margin-top:6px;line-height:1.9;">🧮 서류별로 바로 계산 ▸ <a href="https://sanlaw.co.kr/tools-calculator.html#s=%EA%B0%95%EC%A0%9C%EC%A7%91%ED%96%89%20%EC%84%9C%EB%A5%98(%EC%A7%91%ED%96%89%EC%A0%95%EC%A7%80%C2%B7%EB%B2%94%EC%9C%84%EB%B3%80%EA%B2%BD%C2%B7%EB%B0%B0%EB%8B%B9%EC%9A%94%EA%B5%AC%20%EB%93%B1)&amp;d=baedang" style="color:#c0392b;font-weight:700;text-decoration:underline;word-break:keep-all;">배당요구신청서·우선변제권 소명서</a> · <a href="https://sanlaw.co.kr/tools-calculator.html#s=%EC%86%8C%EC%9E%A5%C2%B7%EB%8B%B5%EB%B3%80%EC%84%9C%C2%B7%EC%A4%80%EB%B9%84%EC%84%9C%EB%A9%B4&amp;t=dan" style="color:#c0392b;font-weight:700;text-decoration:underline;word-break:keep-all;">배당이의의 소 소장</a> · <a href="https://sanlaw.co.kr/tools-calculator.html#s=%EB%B6%80%EB%8F%99%EC%82%B0%EA%B0%80%EC%95%95%EB%A5%98" style="color:#c0392b;font-weight:700;text-decoration:underline;word-break:keep-all;">부동산가압류</a></span></div>
+</div>
+</div></details>
+
+<a href="https://sanlaw.co.kr/tools-calculator.html#s=%EC%86%8C%EC%9E%A5%C2%B7%EB%8B%B5%EB%B3%80%EC%84%9C%C2%B7%EC%A4%80%EB%B9%84%EC%84%9C%EB%A9%B4&amp;t=dan" class="cta">🧮 배당이의 소장 비용 계산하기</a>
+<div class="cb-box" id="cbBox">
+<style>
+.cb-box{margin:20px auto;max-width:660px;background:#fbf6ec;border:1px solid #e3cfa8;border-radius:14px;padding:16px 16px 14px;box-sizing:border-box}
+.cb-box .cb-t{font-weight:800;font-size:16.5px;color:#5a3b1c;text-align:center;margin:0 0 10px}
+.cb-box .cb-l{display:block;font-size:13px;font-weight:700;color:#7a5230;margin:8px 0 4px}
+.cb-box .cb-l small{font-weight:400;color:#8a7a62}
+.cb-box textarea{width:100%;box-sizing:border-box;border:1px solid #d9c7a3;border-radius:10px;padding:9px 12px;font:14px/1.6 'Pretendard',-apple-system,'Malgun Gothic',sans-serif;color:#2a2118;background:#fff;resize:vertical}
+.cb-box #cbAuto{min-height:120px;background:#fffdf8}
+.cb-box #cbMsg{min-height:70px}
+.cb-box textarea:focus{outline:2px solid #c8862d;outline-offset:1px}
+.cb-box .cb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.cb-box .cb-row a{display:flex;align-items:center;justify-content:center;gap:6px;flex:1 1 150px;text-align:center;border-radius:999px;padding:12px 14px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.cb-box .cb-k{background:#FEE500;color:#3c1e1e}.cb-box .cb-p{background:#c8862d;color:#fff}.cb-box .cb-m{background:#3d5a80;color:#fff}
+.cb-box .cb-n{font-size:12px;color:#8a7a62;text-align:center;margin:8px 0 0;line-height:1.5}
+.cb-box .cb-row a{white-space:nowrap}
+@media(max-width:520px){.cb-box .cb-row a{flex-basis:100%;padding:11px 14px}.cb-box textarea{font-size:16px}}
+.cb-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,460px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media print{.cb-box{display:none}}
+</style>
+<div class="cb-t">💬 이 내용으로 상담하기</div>
+<label class="cb-l" for="cbAuto">① 보고 계신 내용 <small>(자동으로 옮겨집니다 · 고쳐 쓰셔도 됩니다)</small></label>
+<textarea id="cbAuto"></textarea>
+<label class="cb-l" for="cbMsg">② 덧붙일 말씀 <small>(내 상황·궁금한 점)</small></label>
+<textarea id="cbMsg" placeholder="예) 제 경우에도 해당하는지, 언제까지 해야 하는지 궁금합니다."></textarea>
+<div class="cb-row">
+<a class="cb-k" id="cbKakao" href="https://pf.kakao.com/_znJqX/chat" target="_blank" rel="noopener">💬 카카오톡으로 보내기</a>
+<a class="cb-m" id="cbMail" href="mailto:rokfbi01@gmail.com">✉️ 이메일로 보내기</a>
+<a class="cb-p" href="tel:01037480825">📞 전화 010-3748-0825</a>
+</div>
+<p class="cb-n">카카오톡은 대화창이 열리면 <b>붙여넣기</b>만 하시면 됩니다 (PC: Ctrl+V · 휴대폰: 입력칸을 길게 눌러 붙여넣기).</p>
+<script>
+(function(){
+  var box=document.getElementById('cbBox'); if(!box) return;
+  var au=document.getElementById('cbAuto'), ta=document.getElementById('cbMsg'), dirty=false, last='';
+  if(box.getAttribute('data-msg') && !ta.value) ta.value=box.getAttribute('data-msg');
+  function clean(el){ if(!el) return ''; var c=el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.bub,script,style,button,.cb-box,.tt'),function(x){x.parentNode.removeChild(x);});
+    [].forEach.call(c.querySelectorAll('br'),function(x){x.parentNode.replaceChild(document.createTextNode(' '),x);});
+    return (c.textContent||'').replace(/\s+/g,' ').trim(); }
+  function title(){ return clean(document.querySelector('h1'))||document.title; }
+  function generic(){
+    var s=clean(document.querySelector('.tldr')||document.querySelector('.lead')||document.querySelector('main p'));
+    s=s.replace(/^⭐?\s*30초 결론부터\s*/,'');
+    var parts=s.split(/(?<=[.?!])\s+/), sum='';
+    for(var i=0;i<parts.length && sum.length<170;i++){ sum+=(sum?' ':'')+parts[i]; }
+    if(sum.length>240) sum=sum.slice(0,238)+'…';
+    return '보신 페이지: '+title()+(sum?'\n요약: '+sum:'');
+  }
+  function build(){
+    var body=''; try{ body=(typeof window.cbSummary==='function')?window.cbSummary():generic(); }catch(e){ body=generic(); }
+    return '[홈페이지 상담 문의]\n'+body;
+  }
+  function refresh(){ if(dirty) return; var v=build(); if(v!==last){ au.value=v; last=v; } }
+  au.addEventListener('input',function(){ dirty=true; });
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(refresh,350); }
+  document.addEventListener('change',function(e){ if(!box.contains(e.target)) later(); });
+  document.addEventListener('click',function(e){ if(!box.contains(e.target)) later(); });
+  window.addEventListener('hashchange',later);
+  refresh(); setTimeout(refresh,1500);
+  function full(){ refresh(); var m=ta.value.trim(); return au.value+(m?'\n\n덧붙일 말씀: '+m:''); }
+  function toast(m){ var t=document.createElement('div'); t.className='cb-toast'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },6500); }
+  function copy(text){
+    var ok=false;
+    try{ var x=document.createElement('textarea'); x.value=text; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); ok=document.execCommand('copy'); document.body.removeChild(x); }catch(e){}
+    if(!ok && navigator.clipboard && window.isSecureContext){ ok=true; navigator.clipboard.writeText(text).catch(function(){}); }
+    return ok;
+  }
+  document.getElementById('cbKakao').addEventListener('click',function(){
+    var ok=copy(full());
+    toast(ok?'상담 내용을 복사했습니다. 카카오톡 대화창에 붙여넣기 하시면 됩니다.':'카카오톡 창이 열리면 위 상담 내용을 복사해 붙여넣어 주세요.');
+  });
+  document.getElementById('cbMail').addEventListener('click',function(){
+    this.href='mailto:rokfbi01@gmail.com?subject='+encodeURIComponent('[홈페이지] '+title()+' 상담 문의')+'&body='+encodeURIComponent(full());
+  });
+})();
+</script>
+</div>
+
+
+
+<div class="src">
+근거 — 근로기준법 제6조·제38조·제49조 · 근로자퇴직급여 보장법 제10조·제12조 · 임금채권보장법 제7조·제8조 · 임금채권보장법 시행령 제9조 · 민사집행법 제84조·제88조·제148조·제154조 · 민사소송 등 인지법 제2조 · 대법원 2008. 6. 26. 선고 2006다1930 판결 · 대법원 2004. 7. 22. 선고 2002다52312 판결 · 대법원 2011. 1. 27. 선고 2008다13623 판결 · 대법원 2015. 8. 19. 선고 2015다204762 판결 · 대법원 2004. 5. 27. 선고 2002다65905 판결<br>
+※ 가상사례의 인명·날짜·금액은 설명을 위한 것입니다. 법령·대법원규칙·판례는 국가법령정보센터(법제처) 원문과 대조했습니다(작성일 2026. 12. 27.). 본 자료는 일반적인 법률정보로, 개별 사건의 법률자문이 아니며 결과를 보장하지 않습니다.
+</div>
+<style>
+/* ── 양식 작성기(Form Engine) 2026-12-06 — 공식 양식 모양 그대로 화면에서 빈칸 채우기 → Word(.docx)·인쇄 ── */
+.fe{background:#fff;border:1px solid #cdc3b1;border-radius:4px;padding:30px 30px 24px;margin:12px auto;max-width:660px;font-family:'Batang','바탕','Nanum Myeongjo','Noto Serif KR',serif;font-size:14.5px;line-height:1.95;color:#111;box-shadow:0 1px 5px rgba(60,40,10,.08);word-break:keep-all;overflow-wrap:anywhere;}
+.fe::after{content:"";display:block;clear:both;}
+.fe-stamp{float:right;border:1px solid #333;padding:3px 10px;font-size:12.5px;line-height:1.55;margin:0 0 8px 12px;text-align:center;white-space:nowrap;}
+.fe-title{text-align:center;font-size:21px;font-weight:700;letter-spacing:.1em;margin:2px 0 0;}
+.fe-sub{text-align:center;font-size:14px;margin:0 0 6px;}
+.fe-h{clear:both;text-align:center;font-weight:700;letter-spacing:.45em;margin:18px 0 6px;}
+.fe-p{margin:1px 0;}
+.fe-gap{height:.8em;}
+.fe-ind{padding-left:6.8em;}
+.fe-ind2{padding-left:1.6em;}
+.fe-lb{display:inline-block;min-width:6.8em;font-weight:700;}
+.fe-att{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:1px 0;}
+.fe-att>span:last-child{white-space:nowrap;}
+.fe .fx{width:15px;height:15px;margin:0 6px 0 0;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-off{color:#b3a993;text-decoration:line-through;}
+.fe select.fi{width:auto;padding:0 2px;}
+.fe-date{text-align:center;margin:18px 0 8px;}
+.fe-sign{text-align:right;margin:6px 0;}
+.fe-court{text-align:right;font-weight:700;margin:14px 0 8px;}
+.fe-note{border:1px solid #555;padding:8px 13px;font-size:13px;line-height:1.75;margin-top:14px;}
+.fe-pb{clear:both;border:0;border-top:2px dashed #b9ab92;margin:26px -30px 18px;height:0;position:relative;}
+.fe-pb::after{content:"여기서 다음 장(별지)으로 넘어갑니다";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:#fff;padding:0 8px;font-family:'Pretendard',sans-serif;font-size:11.5px;color:#8a7a5c;white-space:nowrap;}
+.fe .fi{font:inherit;line-height:1.5;border:0;border-bottom:1.5px solid #b08d57;background:#fff6df;color:#0b3d91;padding:0 4px;margin:0 1px;width:7.5em;max-width:100%;border-radius:3px 3px 0 0;box-sizing:border-box;vertical-align:baseline;}
+.fe .fi.w2{width:2.7em;}.fe .fi.w3{width:3.8em;}.fe .fi.w5{width:5.6em;}.fe .fi.w10{width:10.5em;}.fe .fi.w14{width:14.5em;}.fe .fi.wl{width:calc(100% - 7em);min-width:9em;}
+.fe .fi:focus{outline:2px solid #1d5aa6;outline-offset:1px;background:#fff;}
+.fe .fi::placeholder{color:#a8977a;opacity:1;}
+.fe .fta{display:block;width:100%;box-sizing:border-box;font:inherit;line-height:1.85;border:1px dashed #b08d57;border-radius:4px;background:#fffcf3;color:#0b3d91;padding:8px 10px;min-height:10em;resize:vertical;}
+.fe .fta:focus{outline:2px solid #1d5aa6;background:#fff;}
+.fe-meta{font-family:'Pretendard',sans-serif;font-size:12px;color:#7a6c55;line-height:1.6;margin:6px auto 0;max-width:660px;}
+.fe-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px auto 4px;max-width:660px;}
+.fe-tools button,.fe-tools a{font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:700;color:#7a5a1c;background:#fff;border:1px solid #b08d57;border-radius:8px;padding:8px 13px;cursor:pointer;text-decoration:none;line-height:1.4;}
+.fe-tools button:hover,.fe-tools a:hover{background:#b08d57;color:#fff;}
+.fe-tools .fe-main{background:#1d5aa6;border-color:#1d5aa6;color:#fff;}
+.fe-tools .fe-main:hover{background:#164a8c;}
+.fe-tbw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0;}
+.fe-tb{width:100%;min-width:480px;border-collapse:collapse;font-size:13.5px;line-height:1.6;table-layout:fixed;}
+.fe-tb th,.fe-tb td{border:1px solid #333;padding:4px 6px;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere;}
+.fe-tb th{background:#f3efe6;font-weight:700;text-align:center;}
+.fe-tb .fi{width:100%;margin:0;}
+.fe-tb .fi.w5{width:5.6em;}
+.fe .fck{width:15px;height:15px;margin:0 2px 0 4px;vertical-align:-2px;accent-color:#1d5aa6;cursor:pointer;}
+.fe-sm{font-size:12.5px;line-height:1.7;}
+.fe-help{font-family:'Pretendard',sans-serif;font-size:13px;color:#4a3f2e;background:#f3f7fd;border-left:4px solid #1d5aa6;border-radius:0 8px 8px 0;padding:9px 13px;margin:10px auto;max-width:660px;line-height:1.75;}
+@media (max-width:520px){
+  .fe{padding:20px 13px 16px;font-size:13.5px;line-height:1.9;}
+  .fe-title{font-size:18px;}
+  .fe-ind{padding-left:1.4em;}
+  .fe-lb{min-width:0;margin-right:.3em;}
+  .fe-pb{margin:22px -13px 16px;}
+  .fe-stamp{font-size:11.5px;padding:2px 7px;}
+  .fe .fi.wl{width:100%;}
+  .fe-tb{min-width:0;font-size:12.5px;}
+  .fe-tb th,.fe-tb td{padding:3px 4px;}
+  .fe-tb .fi.w5{width:100%;}
+}
+@media print{
+  .fe .fx,.fe-off{display:none !important;}
+  .fe-tools,.fe-help,.fe-meta{display:none !important;}
+  .fe{box-shadow:none;border:0;padding:0;}
+  .fe .fi,.fe .fta{border:0;background:none;color:#000;}
+}
+</style>
+<script>
+/* 양식 작성기 — 입력한 내용은 저장·전송하지 않고, 이 브라우저 안에서만 파일로 만듭니다. */
+(function(){
+  if(window.FE) return;
+  var W_TXT=9638, LB=1900; /* A4(11906) − 좌우 여백 20mm(1134×2), 단위 twip */
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function blank(el){var n=Math.max(3,Math.round((el.offsetWidth||80)/14));return new Array(n+1).join('　').slice(0,Math.min(n,10));}
+  function val(el){var v=(el.value||'').replace(/\s+$/,'');return v?v:blank(el);}
+  /* 화면의 한 줄(블록)을 [{t:글자,b:굵게,br:줄바꿈}] 조각으로 */
+  function segs(node,bold,out){
+    out=out||[];
+    node.childNodes.forEach(function(c){
+      if(c.nodeType===3){var t=c.nodeValue.replace(/[\t\r\n ]+/g,' ');if(t)out.push({t:t,b:bold});}
+      else if(c.nodeType===1){
+        var tg=c.tagName;
+        if(tg==='INPUT'){if(c.classList.contains('fck')){out.push({t:c.checked?'■':'□',b:bold});return;}if(c.type==='checkbox'||c.type==='radio')return;out.push({t:val(c),b:bold,f:!!c.value});}
+        else if(tg==='SELECT'){var o=c.options[c.selectedIndex];out.push({t:o?o.text:'',b:bold});}
+        else if(c.classList&&c.classList.contains('fe-lb')){out.push({t:c.textContent.replace(/\s+/g,' ').trim(),b:true,tab:1});}
+        else if(c.classList&&c.classList.contains('fe-no')){out.push({t:c.getAttribute('data-n')||c.textContent,b:bold});}
+        else if(tg==='BR'){out.push({br:1});}
+        else if(tg==='B'||tg==='STRONG'){segs(c,true,out);}
+        else if(tg==='TEXTAREA'){}
+        else segs(c,bold,out);
+      }
+    });
+    return out;
+  }
+  function trimSegs(a){
+    while(a.length&&a[0].t!==undefined&&!a[0].t.trim()){a.shift();}
+    if(a.length&&a[0].t!==undefined)a[0].t=a[0].t.replace(/^ +/,'');
+    var l=a.length-1; if(l>=0&&a[l].t!==undefined)a[l].t=a[l].t.replace(/ +$/,'');
+    return a;
+  }
+  /* ── 블록 목록(데이터) 만들기: 화면 모양과 출력 모양을 같은 자료에서 ── */
+  function blocks(fe){
+    var B=[],no=0;
+    Array.prototype.forEach.call(fe.children,function(el){
+      var c=el.classList;
+      if(c.contains('fe-h'))no=0;
+      var ck=el.querySelector('input.fx');
+      if(ck&&!ck.checked)return;
+      var nn=el.querySelector('.fe-no');
+      if(nn){no++;nn.setAttribute('data-n',no+'.');}
+      if(c.contains('fe-pb')){B.push({k:'pb'});return;}
+      var tb=el.tagName==='TABLE'?el:(c.contains('fe-tbw')?el.querySelector('table'):null);
+      if(tb){var cw=(tb.getAttribute('data-cols')||'').split(',').map(Number).filter(function(n){return n>0;});var R=[];
+        var cr=[];Array.prototype.forEach.call(tb.rows,function(tr){var row=[],col=0;function fill(){while(cr[col]&&cr[col].left>0){var q=cr[col];row.push({s:[],h:q.h,cs:q.cs,vm:2});q.left--;col+=q.cs;}}Array.prototype.forEach.call(tr.cells,function(td){fill();var cs=td.colSpan||1,rs=td.rowSpan||1,h=td.tagName==='TH';row.push({s:trimSegs(segs(td,h)),h:h,cs:cs,vm:rs>1?1:0});if(rs>1)cr[col]={left:rs-1,cs:cs,h:h};col+=cs;});fill();R.push(row);});
+        var n=0;if(R.length)R[0].forEach(function(x){n+=x.cs;});if(cw.length!==n){cw=[];for(var i=0;i<n;i++)cw.push(1);}
+        B.push({k:'tbl',cw:cw,R:R});return;}
+      if(el.tagName==='TEXTAREA'){(el.value||'').split('\n').forEach(function(line){B.push({k:'p',s:[{t:line}],pre:1});});return;}
+      if(c.contains('fe-gap')){B.push({k:'p',s:[]});return;}
+      if(c.contains('fe-att')){var sp=el.children;B.push({k:'att',s:trimSegs(segs(sp[0],false)),r:trimSegs(segs(sp[1],false))});return;}
+      if(c.contains('fe-note')){var lines=[[]];segs(el,false).forEach(function(x){if(x.br)lines.push([]);else lines[lines.length-1].push(x);});B.push({k:'note',L:lines.map(trimSegs).filter(function(l){return l.length;})});return;}
+      var k='p';
+      ['stamp','title','sub','h','date','sign','court'].forEach(function(n){if(c.contains('fe-'+n))k=n;});
+      B.push({k:k,s:trimSegs(segs(el,false)),ind:c.contains('fe-ind')?1:(c.contains('fe-ind2')?2:0)});
+    });
+    return B;
+  }
+  /* ── Word(.docx) 만들기 ── */
+  function run(x,o){
+    if(x.br)return '<w:r><w:br/></w:r>';
+    if(x.tab){return run({t:x.t,b:x.b},o)+'<w:r><w:tab/></w:r>';}
+    var rp='';if(x.b||o.b)rp+='<w:b/>';if(o.sz)rp+='<w:sz w:val="'+o.sz+'"/><w:szCs w:val="'+o.sz+'"/>';if(o.sp)rp+='<w:spacing w:val="'+o.sp+'"/>';
+    return '<w:r>'+(rp?'<w:rPr>'+rp+'</w:rPr>':'')+'<w:t xml:space="preserve">'+esc(x.t)+'</w:t></w:r>';
+  }
+  function para(s,o){
+    o=o||{};var pp='';
+    var lt=s.some(function(x){return x.tab;});
+    if(o.tab)pp+='<w:tabs><w:tab w:val="right" w:pos="'+(o.tabPos||W_TXT)+'"/></w:tabs>';
+    else if(lt)pp+='<w:tabs><w:tab w:val="left" w:pos="'+LB+'"/></w:tabs>';
+    if(o.bdr)pp+='<w:pBdr><w:top w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:left w:val="single" w:sz="6" w:space="4" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:space="2" w:color="000000"/><w:right w:val="single" w:sz="6" w:space="4" w:color="000000"/></w:pBdr>';
+    pp+='<w:spacing w:before="'+(o.before||0)+'" w:after="'+(o.after||0)+'"/>';
+    if(o.indL||o.indR)pp+='<w:ind w:left="'+(o.indL||0)+'" w:right="'+(o.indR||0)+'"/>';
+    if(o.jc)pp+='<w:jc w:val="'+o.jc+'"/>';
+    if(o.keep)pp+='<w:keepNext/>';
+    var r=s.map(function(x){return run(x,o);}).join('');
+    if(o.tail)r+='<w:r><w:tab/></w:r>'+o.tail.map(function(x){return run(x,o);}).join('');
+    return '<w:p><w:pPr>'+pp+'</w:pPr>'+r+'</w:p>';
+  }
+  function docXml(B){
+    var b=[];
+    B.forEach(function(x){
+      switch(x.k){
+        case 'pb':b.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');break;
+        case 'tbl':(function(){var tot=x.cw.reduce(function(a,v){return a+v;},0);var gw=x.cw.map(function(v){return Math.round(W_TXT*v/tot);});
+          var t='<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:color="000000"/></w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+gw.map(function(v){return '<w:gridCol w:w="'+v+'"/>';}).join('')+'</w:tblGrid>';
+          x.R.forEach(function(row){t+='<w:tr>';var ci=0;row.forEach(function(cell){var w=0;for(var k=0;k<cell.cs;k++)w+=gw[ci+k]||0;ci+=cell.cs;
+            t+='<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(cell.cs>1?'<w:gridSpan w:val="'+cell.cs+'"/>':'')+(cell.vm===1?'<w:vMerge w:val="restart"/>':cell.vm===2?'<w:vMerge/>':'')+(cell.h?'<w:shd w:val="clear" w:color="auto" w:fill="F3EFE6"/>':'')+'<w:vAlign w:val="center"/></w:tcPr>'+para(cell.s,{sz:19,jc:cell.h?'center':null,b:cell.h?1:0,before:20,after:20})+'</w:tc>';});t+='</w:tr>';});
+          b.push(t+'</w:tbl>');b.push(para([],{after:40}));})();break;
+        case 'stamp':b.push(para(x.s,{jc:'center',indL:W_TXT-2600,bdr:1,sz:20,after:60}));break;
+        case 'title':b.push(para(x.s,{jc:'center',b:1,sz:32,sp:30,before:120,after:40}));break;
+        case 'sub':b.push(para(x.s,{jc:'center',sz:22,after:160}));break;
+        case 'h':b.push(para(x.s,{jc:'center',b:1,sz:24,before:240,after:100,keep:1}));break;
+        case 'date':b.push(para(x.s,{jc:'center',before:280,after:120}));break;
+        case 'sign':b.push(para(x.s,{jc:'right',indR:200,after:40}));break;
+        case 'court':b.push(para(x.s,{jc:'right',b:1,sz:24,before:200,after:160}));break;
+        case 'att':b.push(para(x.s,{tab:1,tail:x.r}));break;
+        case 'note':
+          b.push('<w:tbl><w:tblPr><w:tblW w:w="'+W_TXT+'" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/></w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="'+W_TXT+'"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="'+W_TXT+'" w:type="dxa"/></w:tcPr>'+x.L.map(function(l){return para(l,{sz:20});}).join('')+'</w:tc></w:tr></w:tbl>');
+          b.push(para([],{}));break;
+        default:b.push(para(x.s,{indL:x.ind===1?LB:(x.ind===2?320:0)}));
+      }
+    });
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+b.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  }
+  var STY='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="바탕" w:eastAsia="바탕" w:hAnsi="바탕" w:cs="바탕"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="312" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="a"><w:name w:val="Normal"/></w:style></w:styles>';
+  var CT='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  var RELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  var DRELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  /* 압축하지 않는(store) zip — 외부 라이브러리 없이 */
+  var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+  function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+  function u8(s){return new TextEncoder().encode(s);}
+  function zip(files){
+    var parts=[],central=[],off=0;
+    function h16(v){return [v&255,(v>>>8)&255];}function h32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+    files.forEach(function(f){
+      var name=u8(f[0]),data=u8(f[1]),crc=crc32(data);
+      var loc=[].concat(h32(0x04034b50),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0));
+      parts.push(new Uint8Array(loc),name,data);
+      central.push([].concat(h32(0x02014b50),h16(20),h16(20),h16(0x0800),h16(0),h16(0),h16(0x21),h32(crc),h32(data.length),h32(data.length),h16(name.length),h16(0),h16(0),h16(0),h16(0),h32(0),h32(off)),name);
+      off+=loc.length+name.length+data.length;
+    });
+    var cdSize=0,cd=[];central.forEach(function(x){var a=Array.isArray(x)?new Uint8Array(x):x;cd.push(a);cdSize+=a.length;});
+    var end=new Uint8Array([].concat(h32(0x06054b50),h16(0),h16(0),h16(files.length),h16(files.length),h32(cdSize),h32(off),h16(0)));
+    return new Blob(parts.concat(cd,[end]),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  }
+  function fe(id){return document.getElementById(id);}
+  function toast(m){if(window._toast){_toast(m);return;}alert(m);}
+  function save(blob,fn){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+  /* ── 인쇄용 A4 문서 ── */
+  function printHtml(B,title){
+    function s2h(s){return s.map(function(x){return x.br?'<br>':(x.tab?'<b class="lb">'+esc(x.t)+'</b>':(x.b?'<b>'+esc(x.t)+'</b>':esc(x.t)));}).join('');}
+    var h=B.map(function(x){
+      switch(x.k){
+        case 'pb':return '<div class="pb"></div>';
+        case 'tbl':var tot=x.cw.reduce(function(a,v){return a+v;},0);return '<table class="tb"><colgroup>'+x.cw.map(function(v){return '<col style="width:'+(100*v/tot).toFixed(2)+'%">';}).join('')+'</colgroup>'+x.R.map(function(r){return '<tr>'+r.map(function(c){var tg=c.h?'th':'td';return '<'+tg+(c.cs>1?' colspan="'+c.cs+'"':'')+'>'+(s2h(c.s)||'&nbsp;')+'</'+tg+'>';}).join('')+'</tr>';}).join('')+'</table>';
+        case 'att':return '<div class="att"><span>'+s2h(x.s)+'</span><span>'+s2h(x.r)+'</span></div>';
+        case 'note':return '<div class="note">'+x.L.map(s2h).join('<br>')+'</div>';
+        default:return '<div class="'+x.k+(x.ind?' ind'+x.ind:'')+(x.pre?' pre':'')+'">'+(s2h(x.s)||'&nbsp;')+'</div>';
+      }
+    }).join('');
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4;margin:20mm;}body{margin:0;font-family:"Batang","바탕","Nanum Myeongjo",serif;font-size:11pt;line-height:1.6;color:#000;word-break:keep-all;}.stamp{float:right;border:1px solid #000;padding:2pt 8pt;font-size:10pt;}.title{text-align:center;font-size:16pt;font-weight:700;letter-spacing:1.5pt;margin-top:6pt;}.sub{text-align:center;margin-bottom:8pt;}.h{clear:both;text-align:center;font-weight:700;font-size:12pt;margin:12pt 0 5pt;page-break-after:avoid;}.ind1{padding-left:33.5mm;}.lb{display:inline-block;min-width:33.5mm;}.ind2{padding-left:5.6mm;}.pre{white-space:pre-wrap;}.att{display:flex;justify-content:space-between;gap:10pt;}.date{text-align:center;margin:14pt 0 6pt;}.sign{text-align:right;margin-right:4mm;}.court{text-align:right;font-weight:700;font-size:12pt;margin:10pt 0 8pt;}.note{border:1px solid #000;padding:5pt 8pt;font-size:10pt;margin-top:10pt;}.pb{page-break-after:always;height:0;}.tb{width:100%;border-collapse:collapse;table-layout:fixed;margin:4pt 0 6pt;}.tb th,.tb td{border:1px solid #000;padding:2pt 4pt;font-size:9.5pt;line-height:1.45;vertical-align:middle;}.tb th{background:#eee;}</style></head><body>'+h+'</body></html>';
+  }
+  function renum(f){var no=0;Array.prototype.forEach.call(f.children,function(el){if(el.classList.contains('fe-h'))no=0;var ck=el.querySelector('input.fx');var nn=el.querySelector('.fe-no');if(!nn)return;if(ck&&!ck.checked){el.classList.add('fe-off');nn.textContent='–';return;}el.classList.remove('fe-off');no++;nn.textContent=no+'.';});}
+  document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('fx')){var f=t.closest('.fe');if(f)renum(f);}});
+  document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.fe').forEach(renum);});
+  window.FE={
+    docx:function(id){var f=fe(id);if(!f)return;var B=blocks(f);var blob=zip([['[Content_Types].xml',CT],['_rels/.rels',RELS],['word/document.xml',docXml(B)],['word/_rels/document.xml.rels',DRELS],['word/styles.xml',STY]]);save(blob,f.getAttribute('data-file')||'서류.docx');toast('Word 파일을 내려받았습니다 — 한글·워드에서 열어 확인하세요');},
+    print:function(id){var f=fe(id);if(!f)return;var doc=printHtml(blocks(f),f.getAttribute('data-file')||'서류');var w=window.open('','_blank');if(w){w.document.open();w.document.write(doc);w.document.close();w.focus();setTimeout(function(){w.print();},350);return;}var fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);fr.contentDocument.open();fr.contentDocument.write(doc);fr.contentDocument.close();setTimeout(function(){fr.contentWindow.focus();fr.contentWindow.print();setTimeout(function(){fr.remove();},2000);},350);},
+    text:function(id){var f=fe(id);if(!f)return '';return blocks(f).map(function(x){if(x.k==='pb')return '\n──────── (다음 장) ────────\n';if(x.k==='tbl')return x.R.map(function(r){return r.map(function(c){return c.s.map(function(y){return y.br?' ':y.t;}).join('');}).join(' | ');}).join('\n');if(x.k==='att')return x.s.map(function(y){return y.t;}).join('')+'    '+x.r.map(function(y){return y.t;}).join('');if(x.k==='note')return x.L.map(function(l){return l.map(function(y){return y.t;}).join('');}).join('\n');var t=(x.s||[]).map(function(y){return y.br?'\n':(y.tab?y.t+'  ':y.t);}).join('');if(x.k==='title'||x.k==='sub'||x.k==='h'||x.k==='date')t='          '+t;return t;}).join('\n');},
+    copy:function(id){var t=FE.text(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('서류 내용을 복사했습니다');},function(){toast('복사하지 못했습니다');});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('서류 내용을 복사했습니다');}catch(e){}a.remove();}},
+    reset:function(id){var f=fe(id);if(!f)return;if(!confirm('이 서류에 적은 내용을 모두 지울까요?'))return;f.querySelectorAll('input.fi').forEach(function(i){i.value='';});f.querySelectorAll('textarea.fta').forEach(function(t){t.value=t.defaultValue;});}
+  };
+})();
+</script>
+<script>
+(function(){
+  var terms=document.querySelectorAll('.term');
+  terms.forEach(function(t){
+    t.setAttribute('tabindex','0');
+    t.addEventListener('click',function(e){e.stopPropagation();var w=t.classList.contains('on');terms.forEach(function(x){x.classList.remove('on');});if(!w)t.classList.add('on');});
+  });
+  document.addEventListener('click',function(){terms.forEach(function(x){x.classList.remove('on');});});
+})();
+
+(function(){
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var el=document.querySelector(a.getAttribute('href'));
+      if(el&&el.tagName==='DETAILS')el.open=true;
+    });
+  });
+  var btn=document.getElementById('allBtn');
+  if(!btn)return;
+  function toggleAll(){
+    var opening=btn.textContent.indexOf('펼치기')>-1;
+    document.querySelectorAll('details.sec').forEach(function(d){d.open=opening;});
+    document.querySelectorAll('.formbox').forEach(function(fb){
+      fb.classList.toggle('open',opening);
+      var body=fb.querySelector('.fold-body');
+      if(body)body.style.display=opening?'block':'none';
+    });
+    btn.textContent=opening?'전체 접기':'전체 펼치기';
+  }
+  btn.addEventListener('click',toggleAll);
+  btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAll();}});
+})();
+(function(){
+  /* 인쇄할 때 접힌 섹션도 함께 나오도록 — 인쇄 전 모두 펼치고, 인쇄 후 원래대로 */
+  var secs=document.querySelectorAll('details.sec');
+  var btn=document.getElementById('allBtn');
+  var saved=null;
+  function sync(){
+    if(!btn||saved)return;
+    var all=secs.length>0;
+    secs.forEach(function(d){if(!d.open)all=false;});
+    btn.textContent=all?'전체 접기':'전체 펼치기';
+  }
+  secs.forEach(function(d){d.addEventListener('toggle',sync);});
+  window.addEventListener('beforeprint',function(){
+    if(saved)return;
+    saved=[];
+    secs.forEach(function(d){saved.push(d.open);d.open=true;});
+  });
+  window.addEventListener('afterprint',function(){
+    if(!saved)return;
+    var s=saved;
+    secs.forEach(function(d,i){d.open=s[i];});
+    saved=null;
+    setTimeout(sync,0);
+  });
+})();
+function toggleFold(b){var fb=b.parentElement;var body=b.nextElementSibling;var open=fb.classList.toggle('open');if(body){body.style.display=open?'block':'none';}}
+(function(){
+  /* 같은 카드 안 링크(작성례 ①·💰 비용·목차) — 접힌 섹션과 작성례를 펼친 뒤 그 자리로 이동 */
+  function openTo(el){
+    for(var p=el;p;p=p.parentElement){
+      if(p.tagName==='DETAILS')p.open=true;
+      if(p.classList&&p.classList.contains('formbox')&&!p.classList.contains('open')){p.classList.add('open');var fb=p.querySelector('.fold-body');if(fb)fb.style.display='block';}
+    }
+  }
+  function go(id,smooth){
+    var el=id&&document.getElementById(id); if(!el)return false;
+    openTo(el);
+    var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({behavior:(smooth&&!rm)?'smooth':'auto',block:'start'});
+    return true;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null; if(!a)return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1));
+    if(go(id,true)){e.preventDefault();if(history.replaceState)history.replaceState(null,'','#'+id);}
+  });
+  if(location.hash){var h=decodeURIComponent(location.hash.slice(1));setTimeout(function(){go(h,false);},60);}
+})();
+function _ft(id){var e=document.getElementById(id);return e?e.innerText.replace(/\n{3,}/g,'\n\n').trim():'';}
+function _toast(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#241a10;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:200;opacity:0;transition:.2s';document.body.appendChild(d);requestAnimationFrame(function(){d.style.opacity='1';});setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove();},200);},1600);}
+function copyForm(id){var t=_ft(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){_toast('작성례가 복사되었습니다');},function(){_fb(t);});}else{_fb(t);}}
+function _fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');_toast('작성례가 복사되었습니다');}catch(e){_toast('복사 실패 — 직접 선택해 주세요');}document.body.removeChild(a);}
+function printForm(id){var t=_ft(id).replace(/</g,'&lt;');var w=window.open('','_blank');w.document.write('<pre style="font-family:Nanum Myeongjo,serif;font-size:14px;white-space:pre-wrap;padding:24px;line-height:1.6">'+t+'</pre>');w.document.close();w.focus();w.print();}
+function downloadForm(id,fn){var t=_ft(id);var b=new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a);},120);_toast('작성례를 내려받았습니다');}
+</script>
+<script>
+/* 2026-11-16 메일 단추 — PC에 메일 프로그램이 연결되어 있지 않으면 mailto 링크가 크롬 첫 화면만 여는 일이 많다.
+   그래서 PC에서는 Gmail 편지쓰기 화면을 받는 사람·제목·본문을 채워 새 탭으로 바로 열고, 내용은 복사해 둔다(네이버·다음 메일용).
+   휴대폰은 메일 앱이 그대로 열리므로 손대지 않는다. */
+(function(){
+  if(window.__sanMailFix) return; window.__sanMailFix=1;
+  if(/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)) return;
+  function qp(s,k){ var m=s.match(new RegExp('(?:^|&)'+k+'=([^&]*)','i')); if(!m) return ''; try{ return decodeURIComponent(m[1]); }catch(e){ return m[1]; } }
+  function copy(t){ try{ var x=document.createElement('textarea'); x.value=t; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.top='0'; x.style.opacity='0'; document.body.appendChild(x); x.select(); var ok=document.execCommand('copy'); document.body.removeChild(x); return ok; }catch(e){ return false; } }
+  function toast(m){ var t=document.createElement('div'); t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100001;max-width:min(92vw,480px);background:#2a2118;color:#fbf8f1;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35)'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },8000); }
+  document.addEventListener('click',function(e){
+    var a=(e.target&&e.target.closest)?e.target.closest('a[href^="mailto:"]'):null; if(!a||e.defaultPrevented) return;
+    var h=a.getAttribute('href').slice(7), i=h.indexOf('?'), to, q=i<0?'':h.slice(i+1);
+    try{ to=decodeURIComponent(i<0?h:h.slice(0,i)); }catch(x){ to=i<0?h:h.slice(0,i); }
+    var su=qp(q,'subject'), body=qp(q,'body'), keep=body.length, b, u, note='\n\n…(내용이 길어 일부만 담았습니다. 전체 내용은 복사되어 있으니 붙여넣어 주세요.)';
+    for(;;){ b=keep<body.length?body.slice(0,keep)+note:body;
+      u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+(su?'&su='+encodeURIComponent(su):'')+(b?'&body='+encodeURIComponent(b):'');
+      if(u.length<7500||keep<300) break; keep=Math.floor(keep*0.75); }
+    e.preventDefault();
+    var copied=body?copy(body):false;
+    var w=window.open(u,'_blank'); if(w){ try{ w.opener=null; }catch(x){} } else { location.href=u; return; }
+    toast('Gmail 편지쓰기 창을 열었습니다. 받는 사람·제목·내용이 채워져 있으니 확인하고 보내기만 누르시면 됩니다.'+(copied?' 네이버·다음 메일을 쓰시면 내용이 복사되어 있으니 그 메일 본문에 붙여넣기(Ctrl+V) 하세요.':' 다른 메일을 쓰시면 받는 사람을 '+to+' 로 적어 보내 주세요.'));
+  });
+})();
+</script>
+</body>
+</html>
