@@ -10,6 +10,7 @@
   ps.textContent='header.subbar{display:none!important}'
     +'@media screen and (max-width:768px){body{overflow-wrap:break-word}.fe .fe-tb .fi{min-width:0!important;max-width:100%}}'
     +'@media screen{.lawbox .ll a,.ll a.cl{color:#fff!important;text-decoration-color:rgba(255,255,255,.6);border-bottom:0!important}}'   /* 2026-12-22 관련 법령 이름표: 글자와 바탕이 같은 갈색이라 안 보이던 것 */
+    +'@media screen{details.sec>.secbody{clear:both}}'   /* 2026-12-28 접기 단추 옆에서 첫 표가 좁아지던 것 */
     +'#sanlaw-top-sp{height:var(--sl-top,96px)}'
     +'html{--slz:1;--slzi:1;--slzl:1.15;--slzli:.8696}'   /* 2026-12-09 넓은 화면: 화면 폭에 맞춰 본문을 최대 1.45배까지 키움(머리글은 그대로) */
     +'@media screen and (min-width:1100px){html{--slz:1.05;--slzi:0.9524;--slzl:1.2075;--slzli:0.8282}}'
