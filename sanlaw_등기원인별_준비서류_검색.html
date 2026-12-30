@@ -1219,7 +1219,7 @@ function partySec(r, cls, title, common, per, sel, side){
    · 같은 양식의 토지·건물 / 구분건물 / 관할특례 갈래는 한 묶음으로 모아 보여 준다.
    · alt(전용 양식이 없어 다른 양식을 고쳐 쓰는 경우)는 「다른 양식을 고쳐 씀」 표시와 note(고쳐 쓰는 법)를 보여 준다.
    · 연결된 양식이 없는 등기는 아무것도 보이지 않는다. */
-var FORMS=null, FORMS_V='20261225';
+var FORMS=null, FORMS_V='20261230';
 function rowKey(i){ var r=D.rows[i]; return (r&&r.id)||('R'+('00'+i).slice(-3)); }
 function formPath(f){
   f=String(f||'').trim(); if(!f || /:|^\/\/|\\|\.\.\//.test(f)) return '';
@@ -1252,7 +1252,11 @@ function formsHtml(i){
     });
     h+='</div>';
   });
-  return h+'<p class="fbs">출처: 인터넷등기소 양식</p></div>';
+  /* 2026-12-30 위임장 — 등기를 다른 분에게 맡길 때(법원에 내는 신청서에는 보이지 않는다) */
+  var cs=fs[0].src, wi=formPath('forms/등기신청 위임장(부동산).hwp');
+  if(!cs) h+='<div class="fbi"><div class="fbn">위임장</div><p class="fbnote">등기를 다른 분에게 맡길 때 씁니다. 보기로 적힌 이름·부동산·날짜를 내 것으로 바꾸어 쓰세요. 파는 분처럼 권리를 넘겨주면서 인감증명서를 내는 분은 위임장에도 인감도장을 찍습니다.</p><div class="fbv"><span class="fbb">'
+    +(off?'<span class="fboff">한글(hwp) — 홈페이지에서 내려받기</span>':'<a class="btn sm ghost" href="'+esc(wi)+'" download>⬇ 한글(hwp)</a>')+'</span></div></div>';
+  return h+'<p class="fbs">출처: '+esc(cs||'인터넷등기소')+' 양식</p></div>';
 }
 function formsRefresh(){ var s=$('formSlot'); if(s && cur>=0) s.innerHTML=formsHtml(cur); }
 function formsLoad(){
