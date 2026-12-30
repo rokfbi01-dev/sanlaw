@@ -29,6 +29,8 @@
   }
 
 .qn{white-space:nowrap;margin-left:6px;font-size:12px;}
+.qnS .stepper{display:inline-flex;vertical-align:middle;gap:3px;} .qnS .stepper button{width:26px;height:26px;font-size:14px;} .qnS .stepper input.qnIn{height:26px;box-sizing:border-box;margin:0;}
+.qnH{display:block;line-height:1.5;margin-top:3px;}
 .qnx{white-space:normal;display:inline-block;line-height:1.4;} .qn input.qnIn{width:42px;text-align:center;padding:1px 2px;font-size:12.5px;margin:0 2px;}
 body.sx-simple .qn.qn-on.sx-proOnly{display:inline !important;}
 </style>
@@ -895,8 +897,8 @@ tr.pl-row td:last-child{min-width:220px;}
         <tr id="feeTrustRow" style="display:none;background:#eef4fb;"><td>신탁 말소·변경 보수 <span class="hint" id="feeTrustNote"></span><span class="law" title="법무사 보수기준 부표 Ⅰ-4 — (4) 신탁등기 말소 50,000원, (2) 신탁원부 변경 등 80,000원(토지 신탁등기 변경등기에 적용)">보수표 Ⅰ-4</span></td><td class="auto" id="feeTrustCell">0 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="f_origin" checked onchange="calcSale()"> 등기원인증서 작성·검인 (50,000)</label> <select id="originAdd" onchange="calcSale()" style="font-size:12px;margin-left:4px;"><option value="0" selected>문안 일반</option><option value="1">복잡·특수 +100%</option></select> <span class="law" title="법무사보수기준 §25②→§10③ — 업무가 특별히 중대·복잡하거나 특별한 조사·분석·연구·문안이 필요한 경우(§2②각호) 당해 기본보수(50,000)의 100%까지 가산. §2⑤ 상한.">보수기준 §25②</span> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="f_originN" value="1" min="1" oninput="qnCell(this);calcSale()" aria-label="건수">건</span></td><td class="auto" id="originCell">50,000 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="f_tax" checked onchange="calcSale()"> 취득세 신고대행 (50,000)</label> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="f_taxN" value="1" min="1" oninput="qnCell(this);calcSale()" aria-label="건수">건</span></td><td data-qu="50000" class="auto">50,000 원</td></tr>
-        <tr id="cancelTaxRow" style="display:none;background:#fdf6e8;"><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="f_canTax" checked onchange="calcSale()"> 말소 등록면허세 신고대행 (50,000)</label> <span class="law" title="법무사보수기준 제25조제1항 표 2호(보수표 Ⅸ-2) — 취득세·등록면허세의 신고·납부 대행 1건당 50,000원. 말소할 등기 건수만큼 계산하고, 여러 건을 한 번에 신고하는 경우에는 협의하여 줄일 수 있습니다.">보수표 Ⅸ-2</span> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="f_canTaxN" value="1" min="1" oninput="qnCell(this);calcSale()" aria-label="신고 건수">건</span></td><td data-qu="50000" class="auto">50,000 원</td></tr>
-        <tr id="trTaxRow" style="display:none;background:#eef4fb;"><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="f_trTax" checked onchange="calcSale()"> 등록면허세 신고대행 — 신탁 말소·변경</label> <span class="hint" id="trTaxNote"></span><span class="law" title="법무사 보수기준 제25조제1항 표 2호(부표 Ⅸ-2) — 취득세·등록면허세의 신고·납부 대행 1건당 50,000원. 등록면허세를 매기는 건수대로 셉니다(신탁 말소는 부동산마다, 변경은 건수마다).">보수표 Ⅸ-2</span></td><td class="auto" id="trTaxCell">0 원</td></tr>
+        <tr id="cancelTaxRow" style="display:none;background:#fdf6e8;"><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="f_canTax" checked onchange="calcSale()"> 말소 등록면허세 신고대행 (50,000)</label> <span class="law" title="법무사보수기준 제25조제1항 표 2호(보수표 Ⅸ-2) — 취득세·등록면허세의 신고·납부 대행 1건당 50,000원. 말소가 여러 건이어도 건수를 넣어 한 번에 신고하면 1건입니다. 부동산 소재지가 달라 나누어 신고하는 경우처럼 신고를 여러 번 하면 그 횟수만큼 계산합니다.">보수표 Ⅸ-2</span> <span class="hint qn qnS">× <span class="stepper"><button type="button" onclick="step('f_canTaxN',-1,calcSale)" aria-label="신고 건수 줄이기">−</button><input type="number" class="qnIn" id="f_canTaxN" value="1" min="1" oninput="qnCell(this);calcSale()" aria-label="신고 건수"><button type="button" onclick="step('f_canTaxN',1,calcSale)" aria-label="신고 건수 늘리기">+</button></span> 건</span><span class="hint qnH" id="f_canTaxH" style="display:none;"></span></td><td data-qu="50000" class="auto">50,000 원</td></tr>
+        <tr id="trTaxRow" style="display:none;background:#eef4fb;"><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="f_trTax" checked onchange="calcSale()"> 등록면허세 신고대행 — 신탁 말소·변경</label> <span class="hint qn qnS">× <span class="stepper"><button type="button" onclick="step('f_trTaxN',-1,calcSale)" aria-label="신고 건수 줄이기">−</button><input type="number" class="qnIn" id="f_trTaxN" value="1" min="1" oninput="qnCell(this);calcSale()" aria-label="신고 건수"><button type="button" onclick="step('f_trTaxN',1,calcSale)" aria-label="신고 건수 늘리기">+</button></span> 건</span><span class="hint qnH" id="f_trTaxH" style="display:none;"></span> <span class="hint" id="trTaxNote"></span><span class="law" title="법무사 보수기준 제25조제1항 표 2호(부표 Ⅸ-2) — 취득세·등록면허세의 신고·납부 대행 1건당 50,000원. 신탁 말소와 토지 신탁등기 변경은 각각 1건이며, 나누어 신고하면 그 횟수만큼 계산합니다.">보수표 Ⅸ-2</span></td><td class="auto" id="trTaxCell">0 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="f_bond" checked onchange="calcSale()"> 채권 매입대행 (40,000)</label> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="f_bondN" value="1" min="1" oninput="qnCell(this);calcSale()" aria-label="건수">건</span></td><td data-qu="40000" class="auto">40,000 원</td></tr>
         <tr id="djRow"><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="f_dj" checked onchange="djTouch('');calcSale()"> 대지권 있는 구분건물 가산 (20,000+) <span class="law" title="법무사보수기준 제10조제2항 — 수개의 구분건물을 1건의 신청서로 소유권보존등기를 하는 경우에는 각 구분건물마다 별건으로 보며, 대지권이 있는 구분건물의 소유권보존등기는 건당 40,000원, 소유권이전등기는 건당 20,000원을 가산한다.">§10②</span></label> <span class="hint">구분건물 수</span> <input type="number" id="djN" value="1" min="1" style="width:54px;" oninput="djTouch('');calcSale()"> <span class="hint" id="djHint">아파트·빌라 등 — 준비서류 「부동산 형태」 따라감</span></td><td class="auto" id="djCell">0 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="f_same" onchange="calcSale()"> 동일인 보증서 (200,000+)</label> <span class="hint">대상</span> <input type="number" id="sameN" value="1" min="1" style="width:54px;" oninput="calcSale()"><span class="hint">인 <span class="law" title="법무사보수기준 제10조제5항 — 동일인보증서를 작성하는 때에는 200,000원을 기본보수로 산정하되, 대상 인원 1인 또는 부동산이 1개를 초과하는 경우 초과하는 1인 또는 1개마다 30,000원을 가산한다.">§10⑤</span></span></td><td class="auto" id="sameCell">0 원</td></tr>
@@ -1674,10 +1676,10 @@ tr.pl-row td:last-child{min-width:220px;}
   <!-- ===== 경매·공매 낙찰 촉탁등기 (신설) ===== -->
   <div class="scene" id="scene-경매낙찰촉탁">
     <button class="back" onclick="goMenu()">‹ 메인메뉴</button>
-    <h2 class="stitle">경매·공매 낙찰 비용 — 세금·촉탁신청 서류 <small>민사집행법 §144 · 국세징수법 · 보수기준 §23②·§25</small></h2>
+    <h2 class="stitle">경매·공매 낙찰 비용 — 세금·촉탁신청 서류 <small>민사집행법 §144 · 국세징수법 · 보수기준 §23①·§25</small></h2>
 
     <div class="card blue"><h2>① 낙찰 정보</h2><div class="body">
-      <div class="note" style="border-left:3px solid var(--seal);">▸ <b>등기는 법원(공매는 세무서장 등)이 촉탁</b>하지만, <b>비용은 매수인이 부담</b>합니다(민사집행법 <b>§144③</b>). 매수인이 서류와 비용을 갖추어 <b>경매계에 촉탁신청</b>을 해야 등기가 진행됩니다. <span class="tag A">A</span><br>· <b>과세표준은 낙찰가(매각대금)</b>입니다. 감정가나 시가표준액이 아닙니다.<br>· <b>매도인(전 소유자) 서류는 필요 없습니다.</b> 그래서 등기원인증서 작성료·검인은 발생하지 않습니다.<br>· <b>말소할 권리 건수만큼</b> 등록면허세·지방교육세·등기신청수수료가 따로 붙습니다. 법무사 보수는 <b>신청서 작성은 1건</b>, <b>말소 등록면허세 신고대행은 건수만큼</b> 계산합니다.</div>
+      <div class="note" style="border-left:3px solid var(--seal);">▸ <b>등기는 법원(공매는 세무서장 등)이 촉탁</b>하지만, <b>비용은 매수인이 부담</b>합니다(민사집행법 <b>§144③</b>). 매수인이 서류와 비용을 갖추어 <b>경매계에 촉탁신청</b>을 해야 등기가 진행됩니다. <span class="tag A">A</span><br>· <b>과세표준은 낙찰가(매각대금)</b>입니다. 감정가나 시가표준액이 아닙니다.<br>· <b>매도인(전 소유자) 서류는 필요 없습니다.</b> 그래서 등기원인증서 작성료·검인은 발생하지 않습니다.<br>· <b>말소할 권리 건수만큼</b> 등록면허세·지방교육세·등기신청수수료가 따로 붙습니다. 법무사 보수는 <b>신청서 작성은 1건</b>, <b>말소 등록면허세 신고대행은 신고 1번에 1건</b>으로 계산합니다.</div>
       <div class="line"><span class="lbl">절차 구분</span><div class="radios" onchange="calcNakchal()">
         <label><input type="radio" name="nk_kind" value="court" checked onchange="nkSync('kind')"> 법원 경매 (민사집행법)</label>
         <label><input type="radio" name="nk_kind" value="onbid" onchange="nkSync('kind')"> 공매 — 온비드 (국세징수법)</label></div>
@@ -1744,10 +1746,10 @@ tr.pl-row td:last-child{min-width:220px;}
 
     <div class="card pink"><h2>④ 수수료 (법무사 보수, VAT 별도) <span class="tag A">A</span></h2><div class="body">
       <table class="t">
-        <tr><td>촉탁신청서 작성 <span class="hint" id="nk_feeBaseNote"></span><span class="law" title="법무사보수기준 제23조제2항(보수표 Ⅶ-2) — 문안을 요하지 않는 서류는 1건당 40,000원. 표에 「촉탁신청서」라는 이름이 따로 없어, 정해진 서식에 적어 내는 서류로 보고 계산했습니다. 지울 등기가 여러 건이어도 신청서는 1건입니다.">보수기준 §23②</span></td><td class="auto" id="nk_feeBaseCell">0 원</td></tr>
+        <tr><td>촉탁신청서 작성 <span class="hint" id="nk_feeBaseNote"></span><span class="law" title="법무사보수기준 제23조제1항 둘째 표(보수표 Ⅶ-1②) — 그 밖의 문안을 요하는 서류. 같은 항 후단 — 소송물가액이 없거나 산정할 수 없으면 5천만원으로 본다. 등기부를 보고 지울 권리를 가려 말소할 등기 목록과 부동산 목록까지 작성하는 서류여서, 매각대금 상계 신청서·재매각절차 취소 신청서 등 다른 경매 신청서와 같은 표로 계산했습니다. 보수기준에 「촉탁신청서」라는 이름이 따로 있지는 않습니다. 지울 등기가 여러 건이어도 신청서는 1건입니다.">보수기준 §23①</span></td><td class="auto" id="nk_feeBaseCell">0 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="nk_f_submit" checked onchange="calcNakchal()"> 촉탁신청서 제출대행 (40,000)</label> <span class="hint">보수표 Ⅸ-8</span></td><td class="auto">40,000 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="nk_f_tax" checked onchange="calcNakchal()"> 취득세 신고대행 (50,000)</label> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="nk_f_taxN" value="1" min="1" oninput="qnCell(this);calcNakchal()" aria-label="건수">건</span></td><td data-qu="50000" class="auto">50,000 원</td></tr>
-        <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="nk_f_lic" checked onchange="calcNakchal()"> 말소 등록면허세 신고대행 (50,000)</label> <span class="law" title="법무사보수기준 제25조제1항 표 2호(보수표 Ⅸ-2) — 취득세·등록면허세의 신고·납부 대행 1건당 50,000원. 말소할 등기 건수만큼 계산하고, 여러 건을 한 번에 신고하는 경우에는 협의하여 줄일 수 있습니다.">보수표 Ⅸ-2</span> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="nk_f_licN" value="1" min="1" oninput="qnCell(this);calcNakchal()" aria-label="신고 건수">건</span></td><td data-qu="50000" class="auto">50,000 원</td></tr>
+        <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="nk_f_lic" checked onchange="calcNakchal()"> 말소 등록면허세 신고대행 (50,000)</label> <span class="law" title="법무사보수기준 제25조제1항 표 2호(보수표 Ⅸ-2) — 취득세·등록면허세의 신고·납부 대행 1건당 50,000원. 말소가 여러 건이어도 건수를 넣어 한 번에 신고하면 1건입니다. 부동산 소재지가 달라 나누어 신고하는 경우처럼 신고를 여러 번 하면 그 횟수만큼 계산합니다.">보수표 Ⅸ-2</span> <span class="hint qn qnS">× <span class="stepper"><button type="button" onclick="step('nk_f_licN',-1,calcNakchal)" aria-label="신고 건수 줄이기">−</button><input type="number" class="qnIn" id="nk_f_licN" value="1" min="1" oninput="qnCell(this);calcNakchal()" aria-label="신고 건수"><button type="button" onclick="step('nk_f_licN',1,calcNakchal)" aria-label="신고 건수 늘리기">+</button></span> 건</span><span class="hint qnH" id="nk_f_licH" style="display:none;"></span></td><td data-qu="50000" class="auto">50,000 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="nk_f_bond" checked onchange="calcNakchal()"> 채권 매입대행 (40,000)</label> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="nk_f_bondN" value="1" min="1" oninput="qnCell(this);calcNakchal()" aria-label="건수">건</span></td><td data-qu="40000" class="auto">40,000 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="nk_f_trip" onchange="calcNakchal()"> 교통비 및 일당 <span class="law" title="법무사보수기준 제27조제1항(보수표 Ⅹ-2) — 출장 시 ① 교통비: 1등급 여객운임(택시·KTX·SRT 일반석) 기준 실비(현지교통비는 80,000원까지) ② 숙박비: 1급 숙박업소 기준 실비 ③ 일당: 소요시간 4시간 이내 80,000원, 4시간 초과 160,000원. 같은 조 제2항 — 그 밖에 지출한 실비는 별도로 받는다.">§27①</span></label></td><td><input class="cell" id="nk_tripFee" type="number" value="160000" oninput="calcNakchal(true)"></td></tr>
         <tr><td colspan="2" style="padding-top:10px;color:var(--gold);font-weight:700;font-size:12.5px;border-bottom:1px solid var(--line);">▾ 기타 대행료 (보수표 Ⅸ)</td></tr>
@@ -2191,7 +2193,7 @@ tr.pl-row td:last-child{min-width:220px;}
         <tr><td><span id="mr_feeBaseLbl">기본보수 (약정서 작성)</span> <span class="hint" id="mr_feeBaseNote"></span></td><td class="auto" id="mr_feeBaseCell">0 원</td></tr>
         <tr id="mr_agrFeeRow" style="display:none;"><td><span id="mr_agrFeeLbl">변경 약정서 작성</span> <span class="hint" id="mr_agrFeeNote"></span><span class="law" title="보수표에 약정서 작성 칸이 따로 없어, 같은 Ⅶ-1①(보수기준 §23①)에 속하는 준비서면 작성과 견주어 처음 약정서와 같은 정액 500,000원을 기준으로 삼고 문안 난이도로 조정합니다(보수기준 §3② 단서 협의 · §2② 증액). 실제 금액은 당사자와 협의해 정합니다.">§3② 협의 · Ⅶ-1① 견줌</span></td><td class="auto" id="mr_agrFeeCell">0 원</td></tr>
         <tr id="mr_courtFeeRow" style="display:none;"><td>가정법원 심판청구서 작성 <span class="hint">(Ⅶ-1① · 소가를 산정할 수 없어 5천만원으로 봄)</span><span class="law" title="법무사보수기준 제23조제1항 — 비송사건의 신청서 등 문안을 요하는 서류의 작성. 소송물가액이 없거나 산정할 수 없으면 5천만원으로 본다 → 560,000원 + 3천만원 초과액의 10/10,000 = 580,000원. 계산기의 개명·친권자 지정 등 가사비송 화면과 같은 방식입니다.">보수기준 §23①</span></td><td class="auto" id="mr_courtFeeCell">0 원</td></tr>
-        <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="mr_f_tax" checked onchange="calcMarital()"> 등록면허세 신고대행 (50,000)</label> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="mr_f_taxN" value="1" min="1" oninput="qnCell(this);calcMarital()" aria-label="건수">건</span></td><td data-qu="50000" class="auto">50,000 원</td></tr>
+        <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="mr_f_tax" checked onchange="calcMarital()"> 등록면허세 신고대행 (50,000)</label> <span class="hint qn qnS">× <span class="stepper"><button type="button" onclick="step('mr_f_taxN',-1,calcMarital)" aria-label="신고 건수 줄이기">−</button><input type="number" class="qnIn" id="mr_f_taxN" value="1" min="1" oninput="qnCell(this);calcMarital()" aria-label="신고 건수"><button type="button" onclick="step('mr_f_taxN',1,calcMarital)" aria-label="신고 건수 늘리기">+</button></span> 건</span><span class="hint qnH" id="mr_f_taxH" style="display:none;"></span></td><td data-qu="50000" class="auto">50,000 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="mr_f_trip" checked onchange="calcMarital()"> 교통비 및 일당 <span class="law" title="법무사보수기준 제27조제1항(보수표 Ⅹ-2) — 출장 시 ① 교통비: 1등급 여객운임(택시·KTX·SRT 일반석) 기준 실비(현지교통비는 80,000원까지) ② 숙박비: 1급 숙박업소 기준 실비 ③ 일당: 소요시간 4시간 이내 80,000원, 4시간 초과 160,000원. 같은 조 제2항 — 그 밖에 지출한 실비는 별도로 받는다.">§27①</span></label></td><td><input class="cell" id="mr_tripFee" type="number" value="160000" oninput="calcMarital(true)"></td></tr>
         <tr><td colspan="2" style="padding-top:10px;color:var(--gold);font-weight:700;font-size:12.5px;border-bottom:1px solid var(--line);">▾ 기타 대행료 (보수표 Ⅸ)</td></tr>
         <tbody id="mr_extraAgent"></tbody>
@@ -2365,7 +2367,7 @@ tr.pl-row td:last-child{min-width:220px;}
         <tr id="st_feeForeignRow" style="display:none;"><td>외국인·재외국민 가산 <span class="hint" id="st_feeForeignNote"></span></td><td class="auto" id="st_feeForeignCell">0 원</td></tr><tr id="st_feePartyRow" style="display:none;"><td>당사자 다수 가산 <span class="hint" id="st_feePartyNote"></span></td><td class="auto" id="st_feePartyCell">0 원</td></tr>
         <tr id="st_feeMultiRow" style="display:none;"><td>여러 등기소 관할 가산 <span class="hint" id="st_feeMultiNote"></span></td><td class="auto" id="st_feeMultiCell">0 원</td></tr><tr id="st_feeCntRow" style="display:none;"><td>부동산 개수 가산 <span class="hint" id="st_feeCntNote"></span><span class="law" title="법무사보수기준 §10① — 대상 부동산이 1개를 초과하는 경우 초과하는 1개마다 20,000원을 가산합니다. (환지등기는 종전 토지 10필지 초과분)">보수기준 §10①</span></td><td class="auto" id="st_feeCntCell">0 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="st_f_origin" checked onchange="calcSintak()"> 등기원인증서(신탁계약서) 작성 (50,000)</label> <select id="st_originAdd" onchange="calcSintak()" style="font-size:12px;margin-left:4px;"><option value="0" selected>문안 일반</option><option value="1">복잡·특수 +100%</option></select> <span class="law" title="법무사보수기준 §25②→§10③ — 업무가 특별히 중대·복잡하거나 특별한 조사·분석·연구·문안이 필요한 경우(§2②각호) 당해 기본보수(50,000)의 100%까지 가산. §2⑤ 상한.">보수기준 §25②</span> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="st_f_originN" value="1" min="1" oninput="qnCell(this);calcSintak()" aria-label="건수">건</span></td><td class="auto" id="st_originCell">50,000 원</td></tr>
-        <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="st_f_tax" checked onchange="calcSintak()"> 등록면허세 신고대행 (50,000)</label> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="st_f_taxN" value="1" min="1" oninput="qnCell(this);calcSintak()" aria-label="건수">건</span></td><td data-qu="50000" class="auto">50,000 원</td></tr>
+        <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="st_f_tax" checked onchange="calcSintak()"> 등록면허세 신고대행 (50,000)</label> <span class="hint qn qnS">× <span class="stepper"><button type="button" onclick="step('st_f_taxN',-1,calcSintak)" aria-label="신고 건수 줄이기">−</button><input type="number" class="qnIn" id="st_f_taxN" value="1" min="1" oninput="qnCell(this);calcSintak()" aria-label="신고 건수"><button type="button" onclick="step('st_f_taxN',1,calcSintak)" aria-label="신고 건수 늘리기">+</button></span> 건</span><span class="hint qnH" id="st_f_taxH" style="display:none;"></span></td><td data-qu="50000" class="auto">50,000 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="st_f_trip" checked onchange="calcSintak()"> 교통비 및 일당 <span class="law" title="법무사보수기준 제27조제1항(보수표 Ⅹ-2) — 출장 시 ① 교통비: 1등급 여객운임(택시·KTX·SRT 일반석) 기준 실비(현지교통비는 80,000원까지) ② 숙박비: 1급 숙박업소 기준 실비 ③ 일당: 소요시간 4시간 이내 80,000원, 4시간 초과 160,000원. 같은 조 제2항 — 그 밖에 지출한 실비는 별도로 받는다.">§27①</span></label></td><td><input class="cell" id="st_tripFee" type="number" value="160000" oninput="calcSintak(true)"></td></tr>
         <tr><td colspan="2" style="padding-top:10px;color:var(--gold);font-weight:700;font-size:12.5px;border-bottom:1px solid var(--line);">▾ 기타 대행료 (보수표 Ⅸ)</td></tr>
         <tbody id="st_extraAgent"></tbody>
@@ -2461,7 +2463,7 @@ tr.pl-row td:last-child{min-width:220px;}
         <tr id="ma_feeForeignRow" style="display:none;"><td>외국인·재외국민 가산 <span class="hint" id="ma_feeForeignNote"></span></td><td class="auto" id="ma_feeForeignCell">0 원</td></tr><tr id="ma_feePartyRow" style="display:none;"><td>당사자 다수 가산 <span class="hint" id="ma_feePartyNote"></span></td><td class="auto" id="ma_feePartyCell">0 원</td></tr>
         <tr id="ma_feeMultiRow" style="display:none;"><td>여러 등기소 관할 가산 <span class="hint" id="ma_feeMultiNote"></span></td><td class="auto" id="ma_feeMultiCell">0 원</td></tr><tr id="ma_feeCntRow" style="display:none;"><td>부동산 개수 가산 <span class="hint" id="ma_feeCntNote"></span><span class="law" title="법무사보수기준 §10① — 대상 부동산이 1개를 초과하는 경우 초과하는 1개마다 20,000원을 가산합니다. (환지등기는 종전 토지 10필지 초과분)">보수기준 §10①</span></td><td class="auto" id="ma_feeCntCell">0 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="ma_f_origin" checked onchange="calcMortgageAdd()"> 등기원인증서(근저당권 추가설정계약서) 작성 (50,000)</label> <select id="ma_originAdd" onchange="calcMortgageAdd()" style="font-size:12px;margin-left:4px;"><option value="0" selected>문안 일반</option><option value="1">복잡·특수 +100%</option></select> <span class="law" title="법무사보수기준 §25②→§10③ — 업무가 특별히 중대·복잡하거나 특별한 조사·분석·연구·문안이 필요한 경우(§2②각호) 당해 기본보수(50,000)의 100%까지 가산. §2⑤ 상한.">보수기준 §25②</span> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="ma_f_originN" value="1" min="1" oninput="qnCell(this);calcMortgageAdd()" aria-label="건수">건</span></td><td class="auto" id="ma_originCell">50,000 원</td></tr>
-        <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="ma_f_tax" checked onchange="calcMortgageAdd()"> 등록면허세 신고대행 (50,000)</label> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="ma_f_taxN" value="1" min="1" oninput="qnCell(this);calcMortgageAdd()" aria-label="건수">건</span></td><td data-qu="50000" class="auto">50,000 원</td></tr>
+        <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="ma_f_tax" checked onchange="calcMortgageAdd()"> 등록면허세 신고대행 (50,000)</label> <span class="hint qn qnS">× <span class="stepper"><button type="button" onclick="step('ma_f_taxN',-1,calcMortgageAdd)" aria-label="신고 건수 줄이기">−</button><input type="number" class="qnIn" id="ma_f_taxN" value="1" min="1" oninput="qnCell(this);calcMortgageAdd()" aria-label="신고 건수"><button type="button" onclick="step('ma_f_taxN',1,calcMortgageAdd)" aria-label="신고 건수 늘리기">+</button></span> 건</span><span class="hint qnH" id="ma_f_taxH" style="display:none;"></span></td><td data-qu="50000" class="auto">50,000 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="ma_f_bond" checked onchange="calcMortgageAdd()"> 채권 매입대행 (40,000)</label> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="ma_f_bondN" value="1" min="1" oninput="qnCell(this);calcMortgageAdd()" aria-label="건수">건</span></td><td data-qu="40000" class="auto">40,000 원</td></tr>
         <tr id="ma_sameRow" style="display:none;"><td>동일인 보증서 (200,000)</td><td class="auto" id="ma_sameCell">0 원</td></tr>
         <tr id="ma_verifyRow" style=""><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="ma_verify" onchange="calcMortgageAdd()"> 확인서면 작성 <span class="hint">(등기필증 분실 시)</span> <span class="law" title="법무사보수기준 §10⑤ — 등기필정보(등기필증)가 분실·멸실된 경우 등기의무자 본인임을 확인하는 서면을 작성하는 때에는 120,000원을 기본보수로 산정하되, 대상 인원 1인 또는 부동산이 1개를 초과하는 경우 초과하는 1인 또는 1개마다 30,000원을 가산한다.">§10⑤</span></label> <span class="hint">대상 인원(등기의무자)</span> <input type="number" id="ma_vfyN" value="1" min="1" style="width:54px;" oninput="calcMortgageAdd()"> <span class="hint" id="ma_verifyNote"></span></td><td class="auto" id="ma_verifyCell">0 원</td></tr>
@@ -2520,7 +2522,7 @@ tr.pl-row td:last-child{min-width:220px;}
         <tr><td>기본보수 <span class="hint" id="mtc_feeBaseNote"></span></td><td class="auto" id="mtc_feeBaseCell">0 원</td></tr>
         <tr id="mtc_feeForeignRow" style="display:none;"><td>외국인·재외국민 가산 <span class="hint" id="mtc_feeForeignNote"></span></td><td class="auto" id="mtc_feeForeignCell">0 원</td></tr><tr id="mtc_feePartyRow" style="display:none;"><td>당사자 다수 가산 <span class="hint" id="mtc_feePartyNote"></span></td><td class="auto" id="mtc_feePartyCell">0 원</td></tr>
         <tr id="mtc_feeMultiRow" style="display:none;"><td>여러 등기소 관할 가산 <span class="hint" id="mtc_feeMultiNote"></span></td><td class="auto" id="mtc_feeMultiCell">0 원</td></tr>
-        <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="mtc_f_tax" checked onchange="calcMortCancel()"> 등록면허세 신고대행 (50,000)</label><span class="law" title="법무사 보수기준 제25조제1항 표 2호(부표 Ⅸ-2) — 취득세·등록면허세의 신고·납부 대행 1건당 50,000원">보수표 Ⅸ-2</span> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="mtc_f_taxN" value="1" min="1" oninput="qnCell(this);calcMortCancel()" aria-label="건수">건</span></td><td data-qu="50000" class="auto">50,000 원</td></tr>
+        <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="mtc_f_tax" checked onchange="calcMortCancel()"> 등록면허세 신고대행 (50,000)</label><span class="law" title="법무사 보수기준 제25조제1항 표 2호(부표 Ⅸ-2) — 취득세·등록면허세의 신고·납부 대행 1건당 50,000원">보수표 Ⅸ-2</span> <span class="hint qn qnS">× <span class="stepper"><button type="button" onclick="step('mtc_f_taxN',-1,calcMortCancel)" aria-label="신고 건수 줄이기">−</button><input type="number" class="qnIn" id="mtc_f_taxN" value="1" min="1" oninput="qnCell(this);calcMortCancel()" aria-label="신고 건수"><button type="button" onclick="step('mtc_f_taxN',1,calcMortCancel)" aria-label="신고 건수 늘리기">+</button></span> 건</span><span class="hint qnH" id="mtc_f_taxH" style="display:none;"></span></td><td data-qu="50000" class="auto">50,000 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="mtc_f_trip" checked onchange="calcMortCancel()"> 교통비 및 일당 <span class="law" title="법무사보수기준 제27조제1항(보수표 Ⅹ-2) — 출장 시 ① 교통비: 1등급 여객운임(택시·KTX·SRT 일반석) 기준 실비(현지교통비는 80,000원까지) ② 숙박비: 1급 숙박업소 기준 실비 ③ 일당: 소요시간 4시간 이내 80,000원, 4시간 초과 160,000원. 같은 조 제2항 — 그 밖에 지출한 실비는 별도로 받는다.">§27①</span></label></td><td><input class="cell" id="mtc_tripFee" type="number" value="160000" oninput="calcMortCancel(true)"></td></tr>
         <tr><td colspan="2" style="padding-top:10px;color:var(--gold);font-weight:700;font-size:12.5px;border-bottom:1px solid var(--line);">▾ 기타 대행료 (보수표 Ⅸ)</td></tr>
         <tbody id="mtc_extraAgent"></tbody>
@@ -2579,7 +2581,7 @@ tr.pl-row td:last-child{min-width:220px;}
         <tr><td>기본보수 <span class="hint" id="chg_feeBaseNote"></span></td><td class="auto" id="chg_feeBaseCell">0 원</td></tr>
         <tr id="chg_feeForeignRow" style="display:none;"><td>외국인·재외국민 가산 <span class="hint" id="chg_feeForeignNote"></span></td><td class="auto" id="chg_feeForeignCell">0 원</td></tr><tr id="chg_feePartyRow" style="display:none;"><td>당사자 다수 가산 <span class="hint" id="chg_feePartyNote"></span></td><td class="auto" id="chg_feePartyCell">0 원</td></tr>
         <tr id="chg_feeMultiRow" style="display:none;"><td>여러 등기소 관할 가산 <span class="hint" id="chg_feeMultiNote"></span></td><td class="auto" id="chg_feeMultiCell">0 원</td></tr>
-        <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="chg_f_tax" checked onchange="this.dataset.user='1';calcChange()"> 등록면허세 신고대행 (50,000)</label><span class="law" title="법무사 보수기준 제25조제1항 표 2호(부표 Ⅸ-2) — 취득세·등록면허세의 신고·납부 대행 1건당 50,000원">보수표 Ⅸ-2</span> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="chg_f_taxN" value="1" min="1" oninput="qnCell(this);calcChange()" aria-label="건수">건</span></td><td class="auto" id="chg_f_taxCell">0 원</td></tr>
+        <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="chg_f_tax" checked onchange="this.dataset.user='1';calcChange()"> 등록면허세 신고대행 (50,000)</label><span class="law" title="법무사 보수기준 제25조제1항 표 2호(부표 Ⅸ-2) — 취득세·등록면허세의 신고·납부 대행 1건당 50,000원">보수표 Ⅸ-2</span> <span class="hint qn qnS">× <span class="stepper"><button type="button" onclick="step('chg_f_taxN',-1,calcChange)" aria-label="신고 건수 줄이기">−</button><input type="number" class="qnIn" id="chg_f_taxN" value="1" min="1" oninput="qnCell(this);calcChange()" aria-label="신고 건수"><button type="button" onclick="step('chg_f_taxN',1,calcChange)" aria-label="신고 건수 늘리기">+</button></span> 건</span><span class="hint qnH" id="chg_f_taxH" style="display:none;"></span></td><td class="auto" id="chg_f_taxCell">0 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="chg_f_trip" checked onchange="calcChange()"> 교통비 및 일당 <span class="law" title="법무사보수기준 제27조제1항(보수표 Ⅹ-2) — 출장 시 ① 교통비: 1등급 여객운임(택시·KTX·SRT 일반석) 기준 실비(현지교통비는 80,000원까지) ② 숙박비: 1급 숙박업소 기준 실비 ③ 일당: 소요시간 4시간 이내 80,000원, 4시간 초과 160,000원. 같은 조 제2항 — 그 밖에 지출한 실비는 별도로 받는다.">§27①</span></label></td><td><input class="cell" id="chg_tripFee" type="number" value="160000" oninput="calcChange(true)"></td></tr>
         <tr><td colspan="2" style="padding-top:10px;color:var(--gold);font-weight:700;font-size:12.5px;border-bottom:1px solid var(--line);">▾ 기타 대행료 (보수표 Ⅸ)</td></tr>
         <tbody id="chg_extraAgent"></tbody>
@@ -3657,7 +3659,7 @@ tr.pl-row td:last-child{min-width:220px;}
         <tr id="ty_fXRow" style="display:none;"><td>외국인·재외국민 가산 <span class="hint" id="ty_fXNote"></span></td><td class="auto" id="ty_fXCell">0 원</td></tr>
         <tr id="ty_fARow" style="display:none;"><td>난이도·당사자 가산 <span class="hint" id="ty_fANote"></span></td><td class="auto" id="ty_fACell">0 원</td></tr>
         <tr id="ty_fVRow" style="display:none;"><td>확인서면·보증서 작성 <span class="hint" id="ty_fVNote"></span></td><td class="auto" id="ty_fVCell">0 원</td></tr>
-        <tr id="ty_taxRow"><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="ty_f_tax" onchange="calcTy()"> <span id="ty_taxLbl">등록면허세</span> 신고·납부 대행 (50,000)</label><span class="law" title="법무사 보수기준 제25조제1항 표 2호(부표 Ⅸ-2) — 취득세·등록면허세의 신고·납부 또는 감면신청 및 공과금 납부 대행 1건당 50,000원.">보수표 Ⅸ-2</span> <span class="hint qn sx-proOnly">× <input type="number" class="qnIn" id="ty_f_taxN" value="1" min="1" oninput="this.dataset.user='1';qnCell(this);calcTy()" aria-label="건수">건</span></td><td class="auto" id="ty_taxCell">0 원</td></tr>
+        <tr id="ty_taxRow"><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="ty_f_tax" onchange="calcTy()"> <span id="ty_taxLbl">등록면허세</span> 신고·납부 대행 (50,000)</label><span class="law" title="법무사 보수기준 제25조제1항 표 2호(부표 Ⅸ-2) — 취득세·등록면허세의 신고·납부 또는 감면신청 및 공과금 납부 대행 1건당 50,000원.">보수표 Ⅸ-2</span> <span class="hint qn qnS">× <span class="stepper"><button type="button" onclick="document.getElementById('ty_f_taxN').dataset.user='1';step('ty_f_taxN',-1,calcTy)" aria-label="신고 건수 줄이기">−</button><input type="number" class="qnIn" id="ty_f_taxN" value="1" min="1" oninput="document.getElementById('ty_f_taxN').dataset.user='1';qnCell(this);calcTy()" aria-label="신고 건수"><button type="button" onclick="document.getElementById('ty_f_taxN').dataset.user='1';step('ty_f_taxN',1,calcTy)" aria-label="신고 건수 늘리기">+</button></span> 건</span><span class="hint qnH" id="ty_f_taxH" style="display:none;"></span></td><td class="auto" id="ty_taxCell">0 원</td></tr>
         <tr><td><label class="checks" style="display:inline-flex;"><input type="checkbox" id="ty_f_trip" onchange="calcTy()"> 교통비 및 일당 <span class="law" title="법무사보수기준 제27조제1항(보수표 Ⅹ-2) — 출장 시 ① 교통비: 1등급 여객운임(택시·KTX·SRT 일반석) 기준 실비(현지교통비는 80,000원까지) ② 숙박비: 1급 숙박업소 기준 실비 ③ 일당: 소요시간 4시간 이내 80,000원, 4시간 초과 160,000원. 같은 조 제2항 — 그 밖에 지출한 실비는 별도로 받는다.">§27①</span></label></td><td><input class="cell" id="ty_tripFee" type="number" value="160000" oninput="calcTy(true)"></td></tr>
         <tr><td colspan="2" style="padding-top:10px;color:var(--gold);font-weight:700;font-size:12.5px;border-bottom:1px solid var(--line);">▾ 기타 대행료 (보수표 Ⅸ)</td></tr>
         <tbody id="ty_extraAgent"></tbody>
@@ -4990,8 +4992,11 @@ function qn(id){const e=document.getElementById(id+'N');if(!e)return 1;const q=M
   const tr=e.closest('tr'),c=tr&&tr.cells[tr.cells.length-1];if(c&&c.dataset.qu)c.innerHTML=qnHtml((+c.dataset.qu)*q,q>1?won(+c.dataset.qu)+' × '+q+'건':'');
   return q;}
 function qnHtml(total,note){return won(total)+(note?'<br><span class="hint qnx">('+note+')</span>':'');}
-/* 신고대행 건수를 등록면허세 건수에 맞춘다(보수기준 §25①2호 1건당 50,000). 직접 고치면 그 값을 쓰고, 세금 건수가 바뀌면 다시 맞춘다 */
+/* 법인 — 바꾸는 항목마다 따로 신고하므로 신고대행 건수를 등록면허세 건수에 맞춘다(보수기준 §25①2호 1건당 50,000). 직접 고치면 그 값을 쓰고, 세금 건수가 바뀌면 다시 맞춘다 */
 function taxQn(id,n){const e=document.getElementById(id+'N');if(!e)return 1;n=Math.max(1,n||1);if(e.dataset.cnt!==String(n)){e.value=n;e.dataset.cnt=String(n);}return qn(id);}
+/* 부동산 — 등록면허세가 여러 건이어도 위택스 신고는 건수를 넣어 한 번에 하므로 신고대행은 기본 1건. 나누어 신고하면 이용자가 건수를 올린다.
+   n = 등록면허세를 매기는 건수(안내 문구에만 쓴다) */
+function taxOnce(id,n){const h=document.getElementById(id+'H');if(h){h.textContent=n>1?'세금은 '+n+'건분이지만 한 번에 신고하면 1건입니다. 나누어 신고하면 그 횟수만큼 +를 누르십시오.':'';h.style.display=n>1?'':'none';}return qn(id);}
 function qnCell(inp){const id=inp.id.replace(/N$/,'');qn(id);}
 
 function val(id){if(PL_OV&&PL_OV.v&&Object.prototype.hasOwnProperty.call(PL_OV.v,id))return PL_OV.v[id];const el=document.getElementById(id);if(!el)return 0;const v=numOf(el.value);return isNaN(v)?0:v;}
@@ -8443,14 +8448,14 @@ function calcSale(fromEdit){
   fee+=feeTrust;
   if(chk('f_origin')){const _oa=parseFloat((document.getElementById('originAdd')||{}).value)||0;const _oAdd=Math.round(50000*_oa);const _q=qn('f_origin');fee+=(50000+_oAdd)*_q;const _oc=document.getElementById('originCell');if(_oc)_oc.innerHTML=qnHtml((50000+_oAdd)*_q,_oAdd>0?((_q>1?'건당 '+won(50000+_oAdd)+' × '+_q+'건 · ':'')+'기본 50,000 + §25② 가산 '+won(_oAdd)):(_q>1?won(50000)+' × '+_q+'건':''));}else{const _oc=document.getElementById('originCell');if(_oc)_oc.textContent='0 원';}if(chk('f_tax'))fee+=50000*qn('f_tax');
   /* 함께 지우는 근저당권 등의 등록면허세 신고대행 — 보수기준 §25①2호 1건당 50,000 × 말소 건수(근저당 말소·경매 낙찰 화면과 같은 기준) */
-  {const _r=document.getElementById('cancelTaxRow'), _n=document.getElementById('f_canTaxN'); _r.style.display=cntC>0?'table-row':'none';
-   if(_n.dataset.cnt!==String(cntC)){_n.value=Math.max(1,cntC);_n.dataset.cnt=String(cntC);} const _q=qn('f_canTax'); if(cntC>0&&chk('f_canTax'))fee+=50000*_q;}
-  /* 보수기준 §25①2호(Ⅸ-2) 신고·납부 대행 1건당 50,000 — 등록면허세를 매기는 건수대로(신탁 말소는 부동산마다, 토지 신탁등기 변경은 건수마다 — 2026-12-30 전 화면 같은 기준) */
-  {const _tn=(chk('trCancel')?cntE:0)+(chk('trChange')?Math.max(1,val('trChangeN')):0), _tr=document.getElementById('trTaxRow');
+  {const _r=document.getElementById('cancelTaxRow'); _r.style.display=cntC>0?'table-row':'none';
+   const _q=taxOnce('f_canTax',cntC); if(cntC>0&&chk('f_canTax'))fee+=50000*_q;}
+  /* 보수기준 §25①2호(Ⅸ-2) 신고·납부 대행 1건당 50,000 — 신탁 말소와 신탁 변경은 등록원인이 달라 각각 1건, 나누어 신고하면 이용자가 올린다 */
+  {const _tk=(chk('trCancel')?1:0)+(chk('trChange')?1:0), _tn=_tk>0?taxQn('f_trTax',_tk):0, _tr=document.getElementById('trTaxRow');
    if(_tr){_tr.style.display=_tn>0?'table-row':'none';
      const _tv=_tn*FLAT['Ⅸ-2'];
      document.getElementById('trTaxCell').textContent=won(chk('f_trTax')?_tv:0);
-     document.getElementById('trTaxNote').textContent=_tn>0?('(50,000 × '+_tn+'건 — '+[chk('trCancel')?'신탁 말소 '+cntE:'',chk('trChange')?'토지 신탁등기 변경 '+Math.max(1,val('trChangeN')):''].filter(Boolean).join(' · ')+')'):'';
+     document.getElementById('trTaxNote').textContent=_tn>0?('(50,000 × '+_tn+'건 — '+[chk('trCancel')?'신탁 말소':'',chk('trChange')?'토지 신탁등기 변경':''].filter(Boolean).join(' · ')+')'):'';
      if(_tn>0&&chk('f_trTax'))fee+=_tv;}}if(chk('f_bond'))fee+=40000*qn('f_bond');if(chk('f_trip'))fee+=val('tripFee');
   fee+=djFee('');
   if(chk('f_same')){const n=Math.max(1,val('sameN')),e=Math.max(1,val('cntEstate'));const v=200000+((n-1)+(e-1))*30000;document.getElementById('sameCell').textContent=won(v);fee+=v;}else document.getElementById('sameCell').textContent='0 원';
@@ -10125,7 +10130,8 @@ function calcPartition(fromEdit){
    · 매도인(전 소유자) 서류 불요 → 등기원인증서 작성료(Ⅸ-1)·검인 없음.
    · 말소할 권리 건수만큼 등록면허세(건당 6,000)·지방교육세·등기신청수수료(그 밖의 등기)가 가산된다.
    · 보수(2026-12-30 고침): 등기소에 등기를 신청하는 사건이 아니라 법원에 촉탁신청서 1건을 내는 일이다.
-     → 등기 기본보수(Ⅰ-1)·말소 보수(Ⅰ-3(4))·§10 가산을 쓰지 않고, 보수기준 §23②(문안을 요하지 않는 서류 1건 40,000) + §25 대행료로 계산한다.
+     → 등기 기본보수(Ⅰ-1)·말소 보수(Ⅰ-3(4))·§10 가산을 쓰지 않고, 보수기준 §23① 둘째 표(그 밖의 문안을 요하는 서류, 소가 5천만원으로 봄 → 262,000) + §25 대행료로 계산한다.
+        (처음에는 §23② 40,000으로 두었으나, 매각대금 상계 신청서 등 다른 경매 신청서와 같게 — 마스터님 지시 2026-12-30)
      → 등기신청수수료는 서면 촉탁이 기본(재민 2015-3 §3). e-Form은 촉탁에 쓰지 않는다.
    · 권리분석 상담(Ⅵ-1)·매수신청대리(Ⅵ-2)는 별개 보수이므로 이 화면에 포함하지 않는다. */
 function acqRateNakchal(price){
@@ -10206,14 +10212,14 @@ function calcNakchal(fromEdit){
   document.getElementById('nk_publicSum').textContent=won(publicSum);
   /* ── 보수 ── */
   const adj=parseFloat(document.getElementById('nk_adjust').value)||1;
-  const feeBase=Math.round(FLAT['Ⅶ-2']*adj);   /* §23② — 촉탁신청서 1건 */
+  const feeBase=Math.round(tierFee('Ⅶ-1②',5000*만)*adj);   /* §23① 둘째 표 — 촉탁신청서 1건, 소가 없음 → 5천만원으로 봄 */
   document.getElementById('nk_feeBaseCell').textContent=won(feeBase);
-  document.getElementById('nk_feeBaseNote').textContent='(1건 40,000'+(adj!==1?' ×'+Math.round(adj*100)+'%':'')+')';
+  document.getElementById('nk_feeBaseNote').textContent='(보수표 Ⅶ-1② 그 밖의 문안을 요하는 서류 · 소가가 없어 5천만원으로 봄: 260,000 + 2천만원 × 1/10,000'+(adj!==1?' ×'+Math.round(adj*100)+'%':'')+')';
   let fee=feeBase;
   if(chk('nk_f_submit'))fee+=FLAT['Ⅸ-8'];
   if(chk('nk_f_tax'))fee+=50000*qn('nk_f_tax');
   /* 말소 등록면허세 신고대행 — 보수기준 §25①2호 1건당 50,000 × 말소 건수. 건수를 직접 고치면 그 값을 쓰고, 말소 건수가 바뀌면 다시 맞춘다 */
-  {const _ln=document.getElementById('nk_f_licN'); if(_ln.dataset.cnt!==String(cntC)){_ln.value=cntC;_ln.dataset.cnt=String(cntC);} const _lq=qn('nk_f_lic'); if(chk('nk_f_lic'))fee+=50000*_lq;}
+  {const _lq=taxOnce('nk_f_lic',cntC); if(chk('nk_f_lic'))fee+=50000*_lq;}
   if(chk('nk_f_bond'))fee+=40000*qn('nk_f_bond');
   if(chk('nk_f_trip'))fee+=val('nk_tripFee');
   EXTRA_AGENT.filter(a=>a[3].includes('reTransfer')).forEach(([id,name,code])=>{const c=document.getElementById('nka_'+id);if(c&&c.checked){const q=Math.max(1,parseInt(document.getElementById('nkaq_'+id).value)||1);fee+=FLAT[code]*q;}});
@@ -10698,7 +10704,7 @@ function calcMarital(fromEdit){
   const courtFee=C?tierFee('Ⅶ-1①',5000*만):0;   // 소가 산정불능 5천만원 → 580,000원
   document.getElementById('mr_courtFeeCell').textContent=won(courtFee);
   let fee=feeBase+agrFee+courtFee;
-  {const _tq=taxQn('mr_f_tax',cnt);if(chk('mr_f_tax'))fee+=50000*_tq;}
+  {const _tq=taxOnce('mr_f_tax',cnt);if(chk('mr_f_tax'))fee+=50000*_tq;}
   if(chk('mr_f_trip'))fee+=val('mr_tripFee');
   EXTRA_AGENT.filter(a=>a[3].includes('civil')&&!['ea5','ea6','ea7'].includes(a[0])).forEach(([id,name,code])=>{const c=document.getElementById('mra_'+id);if(c&&c.checked){const q=Math.max(1,parseInt(document.getElementById('mraq_'+id).value)||1);fee+=FLAT[code]*q;}});
   fee+=customSum('mr_extraAgent');
@@ -10769,7 +10775,7 @@ function calcSintak(fromEdit){
   const _cntE=Math.max(1,val('st_cntEstate')), feeCnt=(_cntE-1)*20000;
   {const _cR=document.getElementById('st_feeCntRow');if(_cR){_cR.style.display=feeCnt>0?'table-row':'none';document.getElementById('st_feeCntCell').textContent=won(feeCnt);document.getElementById('st_feeCntNote').textContent=feeCnt>0?'('+_cntE+'개 · 초과 '+(_cntE-1)+'개×20,000)':'';}}
   fee+=feeCnt;
-  if(chk('st_f_origin')){const _oa=parseFloat((document.getElementById('st_originAdd')||{}).value)||0;const _oAdd=Math.round(50000*_oa);const _q=qn('st_f_origin');fee+=(50000+_oAdd)*_q;const _oc=document.getElementById('st_originCell');if(_oc)_oc.innerHTML=qnHtml((50000+_oAdd)*_q,_oAdd>0?((_q>1?'건당 '+won(50000+_oAdd)+' × '+_q+'건 · ':'')+'기본 50,000 + §25② 가산 '+won(_oAdd)):(_q>1?won(50000)+' × '+_q+'건':''));}else{const _oc=document.getElementById('st_originCell');if(_oc)_oc.textContent='0 원';}{const _tq=taxQn('st_f_tax',val('st_cntEstate'));if(chk('st_f_tax'))fee+=50000*_tq;}if(chk('st_f_trip'))fee+=val('st_tripFee');
+  if(chk('st_f_origin')){const _oa=parseFloat((document.getElementById('st_originAdd')||{}).value)||0;const _oAdd=Math.round(50000*_oa);const _q=qn('st_f_origin');fee+=(50000+_oAdd)*_q;const _oc=document.getElementById('st_originCell');if(_oc)_oc.innerHTML=qnHtml((50000+_oAdd)*_q,_oAdd>0?((_q>1?'건당 '+won(50000+_oAdd)+' × '+_q+'건 · ':'')+'기본 50,000 + §25② 가산 '+won(_oAdd)):(_q>1?won(50000)+' × '+_q+'건':''));}else{const _oc=document.getElementById('st_originCell');if(_oc)_oc.textContent='0 원';}{const _tq=taxOnce('st_f_tax',val('st_cntEstate'));if(chk('st_f_tax'))fee+=50000*_tq;}if(chk('st_f_trip'))fee+=val('st_tripFee');
   EXTRA_AGENT.filter(a=>a[3].includes('reTransfer')).forEach(([id,name,code])=>{const c=document.getElementById('sta_'+id);if(c&&c.checked){const q=Math.max(1,parseInt(document.getElementById('staq_'+id).value)||1);fee+=FLAT[code]*q;}});
   fee+=customSum('st_extraAgent');
   fee=pwApply('st_',fee);   /* §6·§5① 부분수임·중단 감액 */
@@ -10838,7 +10844,7 @@ function calcMortgageAdd(fromEdit){
   const _cntE=Math.max(1,val('ma_cntEstate')), feeCnt=(_cntE-1)*20000;
   {const _cR=document.getElementById('ma_feeCntRow');if(_cR){_cR.style.display=feeCnt>0?'table-row':'none';document.getElementById('ma_feeCntCell').textContent=won(feeCnt);document.getElementById('ma_feeCntNote').textContent=feeCnt>0?'('+_cntE+'개 · 초과 '+(_cntE-1)+'개×20,000)':'';}}
   fee+=feeCnt;
-  if(chk('ma_f_origin')){const _oa=parseFloat((document.getElementById('ma_originAdd')||{}).value)||0;const _oAdd=Math.round(50000*_oa);const _q=qn('ma_f_origin');fee+=(50000+_oAdd)*_q;const _oc=document.getElementById('ma_originCell');if(_oc)_oc.innerHTML=qnHtml((50000+_oAdd)*_q,_oAdd>0?((_q>1?'건당 '+won(50000+_oAdd)+' × '+_q+'건 · ':'')+'기본 50,000 + §25② 가산 '+won(_oAdd)):(_q>1?won(50000)+' × '+_q+'건':''));}else{const _oc=document.getElementById('ma_originCell');if(_oc)_oc.textContent='0 원';}{const _tq=taxQn('ma_f_tax',val('ma_cntEstate'));if(chk('ma_f_tax'))fee+=50000*_tq;}if(chk('ma_f_bond'))fee+=40000*qn('ma_f_bond');if(chk('ma_f_trip'))fee+=val('ma_tripFee');
+  if(chk('ma_f_origin')){const _oa=parseFloat((document.getElementById('ma_originAdd')||{}).value)||0;const _oAdd=Math.round(50000*_oa);const _q=qn('ma_f_origin');fee+=(50000+_oAdd)*_q;const _oc=document.getElementById('ma_originCell');if(_oc)_oc.innerHTML=qnHtml((50000+_oAdd)*_q,_oAdd>0?((_q>1?'건당 '+won(50000+_oAdd)+' × '+_q+'건 · ':'')+'기본 50,000 + §25② 가산 '+won(_oAdd)):(_q>1?won(50000)+' × '+_q+'건':''));}else{const _oc=document.getElementById('ma_originCell');if(_oc)_oc.textContent='0 원';}{const _tq=taxOnce('ma_f_tax',val('ma_cntEstate'));if(chk('ma_f_tax'))fee+=50000*_tq;}if(chk('ma_f_bond'))fee+=40000*qn('ma_f_bond');if(chk('ma_f_trip'))fee+=val('ma_tripFee');
   const sameRow=document.getElementById('ma_sameRow');
   if(chk('ma_same')){/* 2026-11-22 §10⑤ — 대상 인원·부동산 1개 초과마다 30,000원(종전 200,000원 고정 누락) */const _sn=Math.max(1,val('ma_sameN')),_se=Math.max(1,cntE),_sv=200000+((_sn-1)+(_se-1))*30000;sameRow.style.display='table-row';document.getElementById('ma_sameCell').textContent=won(_sv);fee+=_sv;}else sameRow.style.display='none';
   const vRow=document.getElementById('ma_verifyRow');
@@ -10861,7 +10867,7 @@ function calcMortgageAdd(fromEdit){
 function calcMortCancel(fromEdit){
   renderDocsMortCancel();
   const cntM=Math.max(1,val('mtc_mort')), cntP=Math.max(1,val('mtc_cnt')), cnt=cntM*cntP;   /* 말소 건수 = 근저당 수 × 부동산 수 — 지방세법 시행령 §41 3호(등기 대상 건수마다) */
-  {const _cn=document.getElementById('mtc_cntNote'); if(_cn){_cn.textContent=cnt>1?'근저당 '+cntM+'개 × 부동산 '+cntP+'개 = 말소 '+cnt+'건 (등록면허세·등기신청수수료·신고대행은 건마다 붙습니다)':'';_cn.style.display=cnt>1?'':'none';}}
+  {const _cn=document.getElementById('mtc_cntNote'); if(_cn){_cn.textContent=cnt>1?'근저당 '+cntM+'개 × 부동산 '+cntP+'개 = 말소 '+cnt+'건 (등록면허세·등기신청수수료는 건마다 붙습니다)':'';_cn.style.display=cnt>1?'':'none';}}
   if(!fromEdit){
     document.getElementById('mtc_regTax').value=taxLocal(6000*cnt);
     document.getElementById('mtc_eduTax').value=taxLocal(Math.round(6000*cnt*0.2));
@@ -10893,8 +10899,7 @@ function calcMortCancel(fromEdit){
   const _moR=document.getElementById('mtc_feeMultiRow');
   if(_moR){_moR.style.display=feeMulti>0?'table-row':'none';document.getElementById('mtc_feeMultiCell').textContent=won(feeMulti);document.getElementById('mtc_feeMultiNote').textContent='(표상 기본보수 '+won(feeRaw)+' × '+Math.round(_mo*100)+'% · §10④)';}
   let fee=feeBase+feeForeign+feeMulti+feeParty;
-  /* 신고대행 건수는 말소 건수(근저당 수 × 부동산 수)에 맞춘다. 직접 고치면 그 값을 쓰고, 말소 건수가 바뀌면 다시 맞춘다 — 경매 낙찰 화면과 같은 기준 */
-  {const _tn=document.getElementById('mtc_f_taxN'); if(_tn&&_tn.dataset.cnt!==String(cnt)){_tn.value=cnt;_tn.dataset.cnt=String(cnt);qn('mtc_f_tax');}}
+  taxOnce('mtc_f_tax',cnt);
   if(chk('mtc_f_tax'))fee+=FLAT['Ⅸ-2']*qn('mtc_f_tax');   /* 2026-11-16 추가 — 보수기준 §25①2호 등록면허세 신고·납부 대행 1건당 50,000 (종전 누락) */
   if(chk('mtc_f_trip'))fee+=val('mtc_tripFee');
   EXTRA_AGENT.filter(a=>a[3].includes('reTransfer')).forEach(([id,name,code])=>{const c=document.getElementById('mtca_'+id);if(c&&c.checked){const q=Math.max(1,parseInt(document.getElementById('mtcaq_'+id).value)||1);fee+=FLAT[code]*q;}});
@@ -11064,7 +11069,7 @@ function calcChange(fromEdit){
   /* 등록면허세 신고대행 — 낼 세금이 없으면(비과세) 기본으로 끈다. 이용자가 직접 고르면 그대로 둔다 */
   const ft=document.getElementById('chg_f_tax');
   if(ft&&!ft.dataset.user)ft.checked=!(tax==='free');
-  taxQn('chg_f_tax',tax==='r6000'?cnt:1); const taxAgent=chk('chg_f_tax')?FLAT['Ⅸ-2']*qn('chg_f_tax'):0; fee+=taxAgent;
+  taxOnce('chg_f_tax',tax==='r6000'?cnt:1); const taxAgent=chk('chg_f_tax')?FLAT['Ⅸ-2']*qn('chg_f_tax'):0; fee+=taxAgent;
   document.getElementById('chg_f_taxCell').innerHTML=qnHtml(taxAgent,taxAgent&&qn('chg_f_tax')>1?'50,000 원 × '+qn('chg_f_tax')+'건':'');
   if(chk('chg_f_trip'))fee+=val('chg_tripFee');
   EXTRA_AGENT.filter(a=>a[3].includes('reTransfer')).forEach(([eid,name,ec])=>{const cb=document.getElementById('chga_'+eid);if(cb&&cb.checked){const q=Math.max(1,parseInt(document.getElementById('chgaq_'+eid).value)||1);fee+=FLAT[ec]*q;}});
@@ -14936,13 +14941,13 @@ function tyBase(p,amt){if(!p)return 0;if(p.k==='t')return Math.round(tierFee(p.c
   if(p.k==='sum')return p.parts.reduce((s,q)=>s+tyBase(q,amt),0);return 0;}
 function tyRowSet(id,v,note){const row=document.getElementById('ty_'+id+'Row');if(!row)return;row.style.display=v>0?'table-row':'none';
   document.getElementById('ty_'+id+'Cell').textContent=won(v);const n=document.getElementById('ty_'+id+'Note');if(n)n.textContent=note||'';}
-/* 등기유형별 등록면허세 건수 — 아래 공과금 계산(lv)의 곱하는 수와 같게 둔다. 금액에 세율을 곱하는 등기(설정 0.2% 등)는 신청서(사건) 수 */
+/* 등기유형별 신고대행 기본 건수 — 신고하는 횟수. 직접 고치면 그 값을 쓴다 */
 function tyTaxN(lic,cnt,apps,fx,cur){
-  let n=apps;
-  if(lic==='r6000'||lic==='tr0'||lic==='u12'||lic==='shAdd')n=cnt;
-  else if(lic==='r6n')n=val('ty_tc')||1;
-  else if(lic==='fa9'||lic==='lt12')n=apps*((fx&&fx.n)||1);
-  if(TYS.cat==='re'&&(TYS.cause||'')==='신탁'&&/(설정|이전|본등기)$/.test((cur&&cur.name)||'')&&(lic==='r02'||lic==='r6000'))n+=cnt;   /* 함께 하는 신탁등기분 */
+  /* 법인·유한책임신탁은 항목(등기)마다 신고 → 등록면허세 건수대로 */
+  if(TYS.cat==='corp'||TYS.cat==='lt')return Math.max(1,lic==='lt12'?apps*((fx&&fx.n)||1):apps);
+  /* 부동산 등 — 건당 정액은 건수를 넣어 한 번에 신고하므로 1건, 금액에 세율을 곱하는 등기는 신청서(사건)마다 1건 */
+  let n=/^(r6000|tr0|r6n|u12|shAdd|fa9|sh12|sh15|mv9)$/.test(lic)?1:apps;
+  if(TYS.cat==='re'&&(TYS.cause||'')==='신탁'&&/(설정|이전|본등기)$/.test((cur&&cur.name)||'')&&(lic==='r02'||lic==='r6000'))n+=1;   /* 함께 하는 신탁등기분은 등록원인이 달라 따로 1건 */
   return Math.max(1,n);
 }
 function calcTy(fromEdit){
@@ -14981,7 +14986,8 @@ function calcTy(fromEdit){
   {const _lic=(fx&&fx.lic)||(r&&r.lic)||(cur&&cur.base&&cur.base.lic)||'';const _row=document.getElementById('ty_taxRow');
    const _on=_lic!=='none';if(_row)_row.style.display=_on?'':'none';
    const _lb=document.getElementById('ty_taxLbl');if(_lb)_lb.textContent=/^acq|Acq$/.test(_lic)?'취득세':'등록면허세';
-   {const _qi=document.getElementById('ty_f_taxN');if(_qi&&!_qi.dataset.user)_qi.value=String(tyTaxN(_lic,cnt,apps,fx,cur));}   /* 등록면허세를 매기는 건수로 맞추고, 직접 고치면 그 값을 쓴다 */
+   {const _qi=document.getElementById('ty_f_taxN');if(_qi&&!_qi.dataset.user)_qi.value=String(tyTaxN(_lic,cnt,apps,fx,cur));}   /* 신고하는 횟수로 맞추고, 직접 고치면 그 값을 쓴다 */
+   taxOnce('ty_f_tax',(TYS.cat!=='corp'&&TYS.cat!=='lt'&&_lic==='r6n')?(val('ty_tc')||1):((TYS.cat!=='corp'&&TYS.cat!=='lt'&&/^(r6000|tr0|u12|shAdd)$/.test(_lic))?cnt:1));
    const _tv=(_on&&chk('ty_f_tax'))?FLAT['Ⅸ-2']*qn('ty_f_tax'):0;const _tc=document.getElementById('ty_taxCell');if(_tc)_tc.innerHTML=qnHtml(_tv,_tv&&qn('ty_f_tax')>1?'50,000 원 × '+qn('ty_f_tax')+'건':'');fee+=_tv;}
   if(chk('ty_f_trip'))fee+=val('ty_tripFee');
   EXTRA_AGENT.forEach(([id,nm,code])=>{const c=document.getElementById('tyck_'+id);if(c&&c.checked){const q=Math.max(1,parseInt(document.getElementById('tyqt_'+id).value)||1);fee+=FLAT[code]*q;}});
@@ -16169,7 +16175,7 @@ function collectRows(card,stripParen){
       const qty=qi?Math.max(1,numOf(qi.value)||1):1;
       amt=unit?unit*qty:numFrom(tds[tds.length-1]);
       // 적요는 항목명만 — 단가('○○원')·수량 표기 제거
-      const lc=tds[0].cloneNode(true); const bb=lc.querySelector('b'); if(bb)bb.remove(); lc.querySelectorAll('.qn').forEach(function(x){x.remove();});   /* 2026-12-16 건수칸(× ○건)은 적요에서 뺀다 */
+      const lc=tds[0].cloneNode(true); const bb=lc.querySelector('b'); if(bb)bb.remove(); lc.querySelectorAll('.qn,.qnH').forEach(function(x){x.remove();});   /* 2026-12-16 건수칸(× ○건)은 적요에서 뺀다 */
       name=mapName(lc.textContent.replace(/\s+/g,' ').trim(),stripParen);
     } else {
       amt=numFrom(tds[tds.length-1]);
