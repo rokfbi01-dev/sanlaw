@@ -12,7 +12,7 @@
   var mount = document.getElementById('sanSearch');
   if (!mount || mount.getAttribute('data-ready')) return;
   mount.setAttribute('data-ready', '1');
-  var VER = '20261118';
+  var VER = '2026123102';
   var GATE = mount.getAttribute('data-gate');
 
   /* ── 모양 (페이지에 한 번만) ── */
@@ -149,7 +149,10 @@
       if (STOP.indexOf(t) >= 0) return;
       var st = stem(t); if (STOP.indexOf(st) >= 0) return;
       var alts = [st]; if (st !== t) alts.unshift(t);
-      Object.keys(SYN).forEach(function (k) { if (st.indexOf(k) === 0 || st === k) alts = alts.concat(SYN[k]); });
+      Object.keys(SYN).forEach(function (k) {
+        if (k === '집' && /^집(행|합|회|단|기|중)/.test(st)) return;   /* 집행·집합건물·집회는 「집」이 아니다 */
+        if (st.indexOf(k) === 0 || st === k) alts = alts.concat(SYN[k]);
+      });
       out.push({ raw: t, soft: SOFT.indexOf(st) >= 0 || SOFT.indexOf(t) >= 0, cost: COST.indexOf(st) >= 0,
                  alts: alts.map(nz).filter(function (a, i, arr) { return a && arr.indexOf(a) === i; }) });
     });

@@ -1469,11 +1469,10 @@ var CIVIL_MOTION=[
    {t:"상대 주소를 모르겠어요 (공시송달 신청)",u:"민8-6_공시송달.html"},
    {t:"판결문으로 집행하려면 (집행문 부여 신청)",u:"신5-2_집행문부여.html"},
    {t:"채무자가 사망·법인이 바뀌었어요 (승계집행문)",u:"신5-3_승계집행문.html"}]},
- {n:6,t:"부수·기타 신청",d:"증거보전·소송구조·임차권등기·담보취소",items:[
+ {n:6,t:"부수·기타 신청",d:"증거보전·소송구조·집행정지·담보취소",items:[
    {t:"증거가 없어질 것 같아요 (증거보전 신청)",u:"신6-1_증거보전.html"},
    {t:"이긴 소송의 비용을 받아내고 싶어요 (소송비용액확정)",u:"신6-2_소송비용액확정.html"},
    {t:"소송비용을 낼 형편이 안 돼요 (소송구조 신청)",u:"신6-3_소송구조.html"},
-   {t:"이사 가야 하는데 보증금을 못 받았어요 (임차권등기명령)",u:"신6-4_임차권등기명령.html"},
    {t:"경매·압류를 잠시 멈추고 싶어요 (강제집행정지)",u:"신6-5_강제집행정지.html"},
    {t:"맡긴 담보(공탁금)를 돌려받고 싶어요 (담보취소·회수)",u:"신6-6_담보취소_공탁금회수.html"},
    {t:"어음·수표를 잃어버렸어요 (공시최고·제권판결)",u:"신6-7_어음수표_공시최고.html"},
@@ -2068,7 +2067,7 @@ var SANGSOK=[
    {t:"위조 협의분할·무단 상속등기 바로잡기",u:"7-3_위조_협의분할_상속등기.html"}]}
 ];
 var DEUNGGI=[
- {n:1,t:"부동산 등기",d:"매매·증여·상속·근저당·전세권·가등기·신탁",items:[
+ {n:1,t:"부동산 등기",d:"매매·증여·상속·근저당·전세권·임차권등기·가등기·신탁",items:[
    {t:"매매 (소유권이전등기)",u:"sanlaw_매매등기_안내.html"},
    {t:"증여 (소유권이전등기)",u:"sanlaw_증여등기_안내.html"},
    {t:"부담부증여",u:"sanlaw_부담부증여_안내.html"},
@@ -2078,6 +2077,7 @@ var DEUNGGI=[
    {t:"근저당권설정",u:"sanlaw_근저당권설정등기_안내.html"},
    {t:"근저당권말소",u:"sanlaw_근저당권말소등기_안내.html"},
    {t:"전세권 설정",u:"sanlaw_전세권등기_안내.html"},
+   {t:"이사 가야 하는데 보증금을 못 받았어요 (임차권등기명령)",u:"신6-4_임차권등기명령.html"},
    {t:"지상권 설정",u:"sanlaw_지상권등기_안내.html"},
    {t:"가등기",u:"sanlaw_가등기_안내.html"},
    {t:"신탁등기",u:"sanlaw_신탁등기_안내.html"},
@@ -2314,7 +2314,7 @@ window.SANLAW_BIZ=BIZ;window.SANLAW_CATMAP=CATMAP;
   var mount = ui.getElementById('sanSearch');
   if (!mount || mount.getAttribute('data-ready')) return;
   mount.setAttribute('data-ready', '1');
-  var VER = '2026123101';
+  var VER = '2026123102';
   var GATE = mount.getAttribute('data-gate');
 
   /* ── 모양 (페이지에 한 번만) ── */
@@ -2452,7 +2452,10 @@ window.SANLAW_BIZ=BIZ;window.SANLAW_CATMAP=CATMAP;
       if (STOP.indexOf(t) >= 0) return;
       var st = stem(t); if (STOP.indexOf(st) >= 0) return;
       var alts = [st]; if (st !== t) alts.unshift(t);
-      Object.keys(SYN).forEach(function (k) { if (st.indexOf(k) === 0 || st === k) alts = alts.concat(SYN[k]); });
+      Object.keys(SYN).forEach(function (k) {
+        if (k === '집' && /^집(행|합|회|단|기|중)/.test(st)) return;   /* 집행·집합건물·집회는 「집」이 아니다 */
+        if (st.indexOf(k) === 0 || st === k) alts = alts.concat(SYN[k]);
+      });
       out.push({ raw: t, soft: SOFT.indexOf(st) >= 0 || SOFT.indexOf(t) >= 0, cost: COST.indexOf(st) >= 0,
                  alts: alts.map(nz).filter(function (a, i, arr) { return a && arr.indexOf(a) === i; }) });
     });
@@ -3473,7 +3476,7 @@ window.SANLAW_BIZ=BIZ;window.SANLAW_CATMAP=CATMAP;
   });
 })();
 </script>
-<script src="site-search.js?v=20261118d" defer></script>
+<script src="site-search.js?v=2026123102" defer></script>
 <style id="fitall-20261118">
 /* 2026-11-18 바닥글(PC·휴대폰 공통): 업무 분야·바로가기·상담 문의 칸은 빼고, 로고 밑에 사무소 이름, 그 아래 문장은 모두 그대로 */
 footer .foot-top > .foot-col{display:none !important;}
