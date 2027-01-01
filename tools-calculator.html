@@ -12489,6 +12489,8 @@ function cvCntSync(def,n){
   else if(document.activeElement!==e&&val('cv_cnt')!==1+x+n)e.value=1+x+n;
   return 1+x;
 }
+/* 2027-01-01 법인 준비서류 화면에서 온 링크(from=corpdocs) — 소비자생활협동조합은 협동조합 기본법의 감면·중과 제외 대상이 아니고, w 는 그 등기에만 쓰는 세금 */
+function cvFrom(){ var o={}; if(!/[#&]from=corpdocs/.test(location.hash)) return o; location.hash.replace(/^#/,'').split('&').forEach(function(z){ var i=z.indexOf('='); if(i>0){ try{ o[z.slice(0,i)]=decodeURIComponent(z.slice(i+1)); }catch(e){} } }); return o; }
 function calcCorpChange(fromEdit){
   const def=CORP_CHG[document.getElementById('cv_type').value];
   const _cvT=document.getElementById('cv_type').value;
@@ -12510,7 +12512,7 @@ function calcCorpChange(fromEdit){
     const _rf=document.getElementById('cv_rowFc'); if(_rf)_rf.style.display=_isFc?'flex':'none'; }
   const metro=chk('cv_metro');
   /* 2027-01-01 법인 종류 — 비영리법인은 §28①6호 나목 0.2%, 협동조합 기본법상 조합은 지특법 §62의3④·지방세법 시행령 §45②4호 */
-  const _ek=(typeof entKey==='function')?entKey('cv'):'stock', _npo=(typeof ENT!=='undefined'&&ENT[_ek]&&ENT[_ek].np==='y')||/^(school|welfare|medical)$/.test(_ek), _coop=(_ek==='coop'||_ek==='scoop'), _cr=_npo?0.002:0.004;
+  const _ek=(typeof entKey==='function')?entKey('cv'):'stock', _npo=(typeof ENT!=='undefined'&&ENT[_ek]&&ENT[_ek].np==='y')||/^(school|welfare|medical)$/.test(_ek), _from=cvFrom(), _coop=(_ek==='coop'||_ek==='scoop')&&_from.c!=='소비자생활협동조합', _cr=_npo?0.002:0.004;
   { const _rc2=document.getElementById('cv_rowCoop'); if(_rc2)_rc2.style.display=(_coop&&def.reg==='cap')?'flex':'none';
     const _c5=document.getElementById('cv_coop5y'); if(_c5)_c5.style.display=_coop?'':'none'; }
   if(!fromEdit){
@@ -12519,6 +12521,10 @@ function calcCorpChange(fromEdit){
     if(def.reg==='cap'){reg=Math.max(val('cv_cap')*_cr,112500)*cnt;note='('+(_npo?'나목 출자·재산 증가 0.2%':'가목 자본증가 0.4%')+'·최저 112,500'+(cnt>1?' × '+cnt+'건':'')+')';}
     else if(def.reg==='112500'){reg=112500*cnt;note='(라목 본점이전 112,500'+(cnt>1?' × '+cnt+'건':'')+')';}
     else{reg=40200*cnt;note='(정액 40,200 × '+cnt+'건)';}
+    { const _w=(window.__cvW&&_from.w&&window.__cvW.t===_cvT&&window.__cvW.e===_ek)?_from.w:'';
+      if(_w==='0'){reg=0;note='(0원 — 주민등록번호가 바뀌거나 잘못 적힌 것을 고치는 등기는 내지 않음 · 지방세법 §26②2호)';}
+      else if(_w==='12'){reg=12000*cnt;note='(건당 12,000 — 상호 가등기에 관한 등기 · 지방세법 §28①14호)';}
+      else if(_w==='rv'&&def.reg==='cap'){reg=Math.max(val('cv_cap')*0.001,112500)*cnt;note='(재평가적립금의 자본금 전입 0.1%·최저 112,500 — 자산재평가법에 따른 것이면 비과세, 세무과에서 비과세확인서)';} }
     /* 대도시 중과 §28② — 대상 여부는 CORP_CHG.mid 로 판정. 바목(그 밖의 등기)은 §28④에 따라 배제 [A] */
     let midApply=false, midWhy='';
     if(metro&&!chk('cv_midExempt')){
@@ -14814,7 +14820,7 @@ function tyPreset(lk,f){
     if(t==='신탁원부기록변경'||has(sub,'신탁원부 변경'))v=has(f.opt,'담보신탁')?'T8':'Ⅰ-4(2)';
     if(v)tyPick('st_trustType',v);}
   else if(lk==='소유권보존'){if(has(t,'집합건물')||has(t,'구분건물')||has(sub,'구분건물')){tyPick('pr_bldgType','apt');prSync('t');}
-    else if(has(t,'(토지)')){tyPick('pr_ptype','etc');tyPick('pr_bform','land');prSync('f');renderDocsPreserve();}}
+    else if(has(t,'(토지)')){{const _e=[].filter.call(document.querySelectorAll('input[name="pr_ptype"][value="etc"]'),x=>!/_jun$/.test(x.id))[0];if(_e&&!_e.checked){_e.checked=true;_e.dispatchEvent(new Event('change',{bubbles:true}));}}tyPick('pr_bform','land');prSync('f');renderDocsPreserve();}}
   else if(lk==='법인설립'&&TYS.cat==='corp'){   /* 2026-12-16 3단계 — 민법법인은 비영리법인(민법 §32) → 설립 화면의 「비영리법인 설립(§28①6호 나목)」을 켠다. 회사는 끈다. 특수법인은 그대로 */
     const g=(TY.CORP[TYS.i]||[])[0]||'', np=document.getElementById('co_nonprofit');
     if(np){const want=g==='민법법인'?true:/회사$/.test(g)?false:null;if(want!==null&&np.checked!==want){np.checked=want;if(typeof calcCorp==='function')calcCorp();}}}
@@ -14854,6 +14860,17 @@ const TY_SHACQ={buy:[30,' 6)','매매 등 그 밖의 원인 — 1,000분의 30']
 /* 2026-12-24 마스터 지시 — 준비서류 화면에서 바로 넘어온 등기의 세금(준비서류 ③ 칸과 같은 금액). 이용자가 유형·원인을 다시 고르면 쓰지 않는다 */
 const TY_RDFIX={
   r6000:{lic:'r6000',ln:'건당 6,000 × 부동산 수 · 지방세법 §28①1호 마목(그 밖의 등기)'},
+  /* 2027-01-01 합자조합·개인사업자 등기 — 법인 준비서류 화면의 세금 칸과 같은 금액(링크의 w) */
+  g12:{lic:'cw',amt:12000,ln:'건당 12,000 · 지방세법 §28①14호(제1호부터 제7호까지에 들지 않는 등기)·7호 나목(지배인의 선임, 대리권의 소멸)'},
+  g787:{lic:'cw',amt:78700,ln:'건당 78,700 · 지방세법 §28①7호 가목(상호의 설정)'},
+  s787:{lic:'cw',amt:78700,ln:'건당 78,700 · 지방세법 §28①7호 가목(상호의 취득)으로 본 금액입니다. 등기소의 실무책은 12,000원으로 적고 있어 구청에 따라 다르게 볼 수 있습니다 — 내기 전에 영업소가 있는 시·군·구청 세무과에 확인하십시오'},
+  h402:{lic:'cw',amt:40200,ln:'건당 40,200 · 지방세법에 합자조합을 따로 적은 줄이 없어 합명회사와 같게 본 금액입니다 — 내기 전에 주된 영업소가 있는 시·군·구청 세무과에 「합자조합의 등기」라고 말하고 확인하십시오'},
+  h1125:{lic:'cw',amt:112500,mid:true,ln:'건당 112,500(대도시 밖에서 대도시로 들어오면 3배) · 지방세법에 합자조합을 따로 적은 줄이 없어 합명회사와 같게 본 금액입니다 — 내기 전에 주된 영업소가 있는 시·군·구청 세무과에 「합자조합의 등기」라고 말하고 확인하십시오'},
+  hcap:{lic:'cw',cap:true,mid:true,tbLab:'이번에 실제로 넣은 출자금',ln:'출자금 × 1,000분의 4(112,500원보다 적으면 112,500) · 지방세법에 합자조합을 따로 적은 줄이 없어 합명회사와 같게 본 금액입니다 — 내기 전에 주된 영업소가 있는 시·군·구청 세무과에 「합자조합의 등기」라고 말하고 확인하십시오'},
+  r6g:{lic:'r6000',reg:'기타',ln:'건당 6,000 × 부동산 수 · 지방세법 §28①1호 마목(그 밖의 등기)'},
+  r6b:{lic:'r6000',reg:'일반',ln:'건당 6,000 × 부동산 수 · 지방세법 §28①1호 마목(그 밖의 등기)'},
+  r02s:{lic:'r02',reg:'상속',tbLab:'넘겨받는 권리의 가액',ln:'부동산 가액 또는 채권금액(전세권은 전세금) × 1,000분의 2(6,000원보다 적으면 6,000) · 지방세법 §28①1호 다목·라목 — 등기신청수수료는 상속·유증 금액'},
+  lapse:{lic:'acq',lbl:'등록면허세·지방교육세(직접 입력)',ln:'취득세를 매길 수 있는 기간(부과제척기간)이 이미 지나 취득세 대신 등록면허세와 그 20%인 지방교육세를 냅니다 — 금액은 시·군·구청 세무과에서 확인해 직접 넣으십시오'},
   r02:{lic:'r02',ln:'부동산 가액 또는 채권금액 × 1,000분의 2(6,000원보다 적으면 6,000) · 지방세법 §28①1호 다목·라목'},
   r15:{lic:'r15',ln:'부동산 가액 × 1,000분의 15(6,000원보다 적으면 6,000) · 지방세법 §28①1호 나목2) — 계약 해제로 원래대로 되돌리는 이전(취득세 아님). 이름만 해제이고 다시 사고파는 것이면 「매매」 화면에서 취득세로 계산'},
   r02w:{lic:'r02',ln:'월 임대차금액 × 1,000분의 2(6,000원보다 적으면 6,000) · 지방세법 §28①1호 다목5)·라목'},
@@ -14875,6 +14892,10 @@ function tyFix(){
   const c=TYS.cat, cs=TYS.cause||'';
   if(c==='re'){
     const t=TY.RE[TYS.i]; if(!t)return null; const n=t.n;
+    /* 2027-01-01 [A] 지방세법 §26③1호(법률 제22177호) — 신탁등기와 함께 위탁자가 수탁자에게 권리를 넘기는 이전분은 비과세, 신탁등기분만 */
+    if(cs==='신탁'&&/^((근저당권|저당권|전세권|지상권|임차권)이전|임차권이전청구권가등기에의한본등기)$/.test(n)){
+      const _m=/저당권이전$/.test(n);
+      return {lic:'trx',bond:_m||undefined,bondAuto:_m?'신탁에 따른 저당권 이전 — 매입 대상에서 제외(시행령 별표 부표 15호 다목 (나))':undefined,ln:'이전분 0원 — 신탁으로 위탁자가 수탁자에게 넘기는 것은 비과세(지방세법 §26③1호, 2027. 1. 1. 시행) + 신탁등기분 6,000 × 부동산 수(§28①1호 마목)'};}
     if(/^(임차권설정|임차권이전|임차권이전청구권가등기에의한본등기)$/.test(n)&&!/신탁/.test(cs))
       return {lic:'r02',ln:'월 임대차금액 × 1,000분의 2(6,000원보다 적으면 6,000) · 지방세법 §28①1호 다목5)·같은 항 단서'};
     if(n==='지역권설정'&&!/신탁/.test(cs))
@@ -15018,7 +15039,7 @@ function tyRender(){
   const lic=(_fx0&&_fx0.lic)||r.lic||(cur.base&&cur.base.lic)||'';
   document.getElementById('ty_licRow').style.display=lic==='none'?'none':'table-row';
   document.getElementById('ty_eduRow').style.display=(lic==='none'||lic==='acq'||lic==='acq0')?'none':'table-row';
-  document.getElementById('ty_midLine').style.display=(r.mid||lic==='cCap'||lic==='cNP')?'':'none';
+  document.getElementById('ty_midLine').style.display=(r.mid||lic==='cCap'||lic==='cNP'||(_fx0&&_fx0.mid))?'':'none';
   /* 대행료 Ⅸ */
   const grp=(TYS.cat==='corp'||TYS.cat==='lt')?'corp':'reTransfer';
   let e='';
@@ -15085,7 +15106,8 @@ function calcTy(fromEdit){
   fee=pwApply('ty_',fee);
   document.getElementById('ty_feeSum').textContent=won(fee);
   /* ── 공과금 ── */
-  const reg=((fx&&fx.reg)||r.reg||base.reg||'');
+  let reg=((fx&&fx.reg)||r.reg||base.reg||'');
+  if(TYS.cat==='re'&&TYS.cause==='신탁'&&/본등기$/.test(cur.name||'')&&reg==='일반')reg='일반+신탁';   /* 2027-01-01 [A] 수수료규칙 §5의2③ — 본등기와 함께 하는 신탁등기분은 따로 */
   let rf=0,rn='';
   const perRe=(TYS.cat==='re'||TYS.cat==='fa'||TYS.cat==='tr')?cnt:apps;
   reg.split('+').forEach(k=>{
@@ -15101,9 +15123,9 @@ function calcTy(fromEdit){
   let lv=0,ln='';
   const licAmt=r.k==='sum'?amt:amt;
   if(lic==='r15'){lv=Math.max(6000,taxLocal(licAmt*0.015));ln=fx.ln;}   /* 2026-12-25 [A] 계약 해제로 되돌리는 이전 — 등기선례 제2-729호(구 지방세법 §131①2호), 현행 §28①1호 나목2) */
-  else if(lic==='r02'){lv=Math.max(6000,taxLocal(licAmt*0.002));ln=(fx&&fx.ln)||'과세표준 × 1,000분의 2(최저 6,000) · 지방세법 §28①1호';}
+  else if(lic==='r02'){lv=Math.max(6000,taxLocal((fx&&fx.tbLab?tb:licAmt)*0.002));ln=(fx&&fx.ln)||'과세표준 × 1,000분의 2(최저 6,000) · 지방세법 §28①1호';}
   else if(lic==='ex0'||lic==='acq0'){lv=0;ln=fx.ln;}
-  else if(lic==='tr0'){lv=6000*cnt;ln=fx.ln;}
+  else if(lic==='tr0'||lic==='trx'){lv=6000*cnt;ln=fx.ln;}
   else if(lic==='r6n'){const _n=Math.max(1,val('ty_tc')||1);lv=6000*_n;ln=fx.ln.replace('× 분할 후 필지 수','× '+_n+'필지').replace('× 합병 전 필지 수','× '+_n+'필지');}
   else if(lic==='fa1'){lv=Math.max(9000,taxLocal(amt*0.001));ln=fx.ln;}
   else if(lic==='fa9'){lv=9000*apps*((fx&&fx.n)||1);ln=fx.ln;}
@@ -15111,6 +15133,7 @@ function calcTy(fromEdit){
   else if(lic==='cNP'){lv=Math.max(112500,taxLocal(tb*0.002))*mid;ln=fx.ln+(mid>1?' × 300%(대도시 중과 · §28②)':'');}
   else if(lic==='c787'){lv=78700*apps;ln=fx.ln;}
   else if(lic==='c12'){lv=12000*apps;ln=fx.ln;}
+  else if(lic==='cw'){lv=(fx.cap?Math.max(112500,taxLocal(tb*0.004)):fx.amt*apps)*(fx.mid?mid:1);ln=fx.ln;}
   else if(lic==='acqB'){lv=taxLocal(tb*0.028);eduB=taxLocal(tb*0.0016);nongB=chk('ty_nongEx')?0:taxTrim(tb*0.002);ln=fx.ln;}
   else if(lic==='acqM'){   /* 무상취득 — 지방교육세 §151①1호 (표준세율 − 2%) × 20% / 중과 12%는 §11①7호나목 4% 기준 0.4% · 농특세 §5①6호 2% 기준 × 10%(중과분 8% 포함 — 증여 화면과 같은 계산) */
     const np=chk('ty_mNp'), mid=!np&&chk('ty_mMid'), rate=np?0.028:(mid?0.12:0.035);
@@ -15132,7 +15155,7 @@ function calcTy(fromEdit){
   else if(lic==='trAcq'){lv=taxLocal(tb*0.02);eduB=0;nongB=taxTrim(tb*0.002);ln=fx.ln;}
   else if(lic==='rman'||lic==='cman'){ln=(fx&&fx.ln)||'이 등기는 세율·과세표준을 자동 계산하지 않습니다 — 관할 시·군·구 세무과 확인 후 넣으십시오';}
   /* 2026-12-25 [A] 권리의 설정·이전과 함께 하는 신탁등기분 — 그 밖의 등기로 부동산 1개마다 6,000원을 더한다(지방세법 §28①1호 마목). 가등기는 빼고, 저당권부 권리의 질권처럼 건당 세율인 등기도 신탁등기분은 따로 든다 */
-  if(TYS.cat==='re'&&(TYS.cause||'')==='신탁'&&/(설정|이전|본등기)$/.test(cur.name||'')&&(lic==='r02'||lic==='r6000')&&lv>0){lv+=6000*cnt;ln+=' + 신탁등기분 6,000'+(cnt>1?' × 부동산 '+cnt+'개':'')+'(같은 호 마목)';}
+  if(TYS.cat==='re'&&/^신탁(예약)?$/.test(TYS.cause||'')&&/(설정|이전|본등기|소유권이전청구권가등기)$/.test(cur.name||'')&&(lic==='r02'||lic==='r6000')&&lv>0){lv+=6000*cnt;ln+=' + 신탁등기분 6,000'+(cnt>1?' × 부동산 '+cnt+'개':'')+'(같은 호 마목)';}
   const le=document.getElementById('ty_lic'),ee=document.getElementById('ty_edu');
   const ne=document.getElementById('ty_nong');
   if(!fromEdit){le.value=lv;ee.value=(lic==='acq'||lic==='acq0')?0:((lic==='acqB'||lic==='acqM'||lic==='shAcq'||lic==='trAcq')?eduB:taxLocal(lv*0.2));if(ne)ne.value=nongB;}
@@ -15226,7 +15249,7 @@ function tyDocLink(){
   const want=TYS.i+'|'+TYS.cause;
   const nz=v=>String(v||'').replace(/\s+/g,'').replace(/등기$/,'');
   const nm=v=>String(v||'').replace(/\s+/g,'').toLowerCase();       /* 홈페이지 검색과 같은 정규화 */
-  const P=window.__rdData||(window.__rdData=fetch('regdocs-data.json?v=20270101b').then(r=>{if(!r.ok)throw r.status;return r.json();}));
+  const P=window.__rdData||(window.__rdData=fetch('regdocs-data.json?v=20270101c').then(r=>{if(!r.ok)throw r.status;return r.json();}));
   const paint=(href,deep,q)=>{
     box.innerHTML='<div style="margin-top:8px;padding:8px 10px;background:#eef6ee;border:1px solid #b9d8b9;border-left:4px solid #2f7d3a;border-radius:6px;">'
       +(deep?'📋 <b>'+tyEsc(t.n)+' — '+tyEsc(TYS.cause)+'</b>의 준비서류를 홈페이지에서 보실 수 있습니다. '
@@ -15323,7 +15346,7 @@ function hpdPaint(key){
     (HPD_SPP||(HPD_SPP=fetch(HPD_SP).then(r=>r.text()).then(t=>{const m=t.match(/"order"\s*:\s*(\[[^\]]*\])/);return m?JSON.parse(m[1]):[];}))).then(L=>{ const c=L.find(x=>x.indexOf(o.sp)===0); if(c&&w.dataset.spw===o.nm+o.x) put(HPD_SP+'#c='+encodeURIComponent(c)+(o.x||''),o.nm,(o.x||'').indexOf('&n=')<0); }).catch(()=>{}); return; }
   if(o.href){ put(o.href,o.nm,o.href.indexOf('&n=')<0); return; }
   const want=JSON.stringify(o); w.dataset.want=want;
-  const P=window.__rdData||(window.__rdData=fetch('regdocs-data.json?v=20270101b').then(r=>{if(!r.ok)throw r.status;return r.json();}));
+  const P=window.__rdData||(window.__rdData=fetch('regdocs-data.json?v=20270101c').then(r=>{if(!r.ok)throw r.status;return r.json();}));
   P.then(D=>{ if(w.dataset.want!==want) return; const R=(D&&D.rows)||[];
     const fd=o=>(o.t||o.c||o.ck)?R.findIndex(r=>(!o.t||r.t===o.t)&&(!o.c||r.c===o.c)&&(!o.n||(r.n||'').indexOf(o.n)>=0)&&(!o.ck||(r.ck||'')===o.ck)):-1;
     if(o.many){ const L=o.many.map(x=>[fd(x),x.nm]).filter(x=>x[0]>=0); if(L.length){ const sig=JSON.stringify(L); if(w.dataset.sig===sig) return; w.dataset.sig=sig; w.style.display='';
@@ -17345,7 +17368,7 @@ function calcConsult(kind,el){
   function nz(s){ return String(s||'').toLowerCase().replace(/\s+/g,''); }
   function load(){
     if(G) return Promise.resolve(G);
-    if(!loading) loading=fetch('regdocs-data.json?v=20270101b').then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(d){ G=d.G||[]; G.forEach(function(e){ BYA[e.a]=e; }); return G; });
+    if(!loading) loading=fetch('regdocs-data.json?v=20270101c').then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(d){ G=d.G||[]; G.forEach(function(e){ BYA[e.a]=e; }); return G; });
     return loading;
   }
   function ckBuiltin(id,cls){ var cb=id&&document.getElementById(id); if(!cb) return ''; return '<label class="gsx-ck'+(cls?' '+cls:'')+'"><input type="checkbox" data-cb="'+id+'"'+(cb.checked?' checked':'')+'> 계산에 넣기</label>'; }
@@ -17936,7 +17959,7 @@ var ENT={
    eAcc(true),eR('시·도지사의 설립허가서 <small>(또는 인증 등본)</small>','시·도','비송법 §63②3호 · 132쪽'),eR('재산목록','법인','비송법 §63②4호'),
    E_COM.jumin,E_COM.seal,E_COM.pow,E_COM.fee],
   note:'사회복지법인은 의사록 인증 제외 법인입니다(133쪽). 정관을 바꾸면 시·도지사 인가서를 함께 냅니다(사회복지사업법 §17② · 133쪽). 감사·임시이사는 등기하지 않습니다(134쪽).'},
- medical:{ca:eR('시·도지사의 정관변경 허가서','시·도','의료법 §48③ · 152쪽'),nm:'의료법인',grp:'특수법인',np:'?',auth:'시·도지사의 설립허가(의료법 §48)',term:'허가일부터 3주(의료법 §50 → 민법 §49①)',min:'chk',
+ medical:{ca:eR('시·도지사의 정관변경 허가서','시·도','의료법 §48③ · 152쪽'),nm:'의료법인',grp:'특수법인',np:'y',auth:'시·도지사의 설립허가(의료법 §48)',term:'허가일부터 3주(의료법 §50 → 민법 §49①)',min:'chk',
   set:[eR('정관','사무소 작성','비송법 §67① → §63②1호 · 『특수법인등기실무』 151쪽'),
    eR('이사의 자격 증명 — 정관 기재 원용, 또는 설립자 총회의사록'+eMin('chk'),'사무소 작성','비송법 §63②2호 · 151쪽'),
    eAcc(true),eR('시·도지사의 설립허가서 <small>(또는 인증 등본)</small>','시·도','비송법 §63②3호 · 151쪽'),eR('재산목록','법인','비송법 §63②4호'),
@@ -17985,7 +18008,7 @@ var ENT={
   set:[eR('설립인가서 <small>(시행규칙 별지 제2호서식)</small>','시·군·구','새마을금고법 §45② · 『특수법인등기실무』 330쪽'),eR('창립총회의사록 <small>(모든 의안 3분의 2 찬성 · 공증 불요 — 법무부 고시 제10-058호 16번)</small>','사무소 작성','§7② · §45② · 326쪽'),eR('정관 등본','사무소 작성','§45②'),
    eAcc(true),E_COM.jumin,E_COM.seal,E_COM.pow,E_COM.tax4,E_COM.fee],
   note:'출자 총좌수·총액과 대표권 제한은 등기사항이 아니고 업무구역은 등기합니다(§45①). 잉여금을 납입출자액에 비례해 배당하는 법인이어서(§35⑩) 등록면허세는 출자총액의 0.4%(최저 112,500원, 대도시 3배)입니다(지방세법 시행령 §43①3호). 설립 출자금 최저액은 2025. 7. 1.~2028. 6. 30. 설립 지역금고 10억·6억·2억원입니다(시행령 §4①). 이사장 선거를 선관위에 맡기면 개표결과 통지서와 금고 선거관리위원회 당선인 결정 의사록을 함께 냅니다(334~336쪽). 변경·합병·해산 3주, 청산종결 2주입니다.'},
- renew:{ca:eR('시장·군수등의 정관변경 인가서 <small>(명칭·사무소 등 경미한 변경은 신고수리 증명 + 변경 전 정관)</small>','시·군·구','도시정비법 §40③~⑥ · 『특수법인등기실무』 357쪽'),nm:'정비사업조합(재개발·재건축)',grp:'특수법인',np:'n',noh:true,auth:'시장·군수등의 조합설립인가 — 재개발은 토지등소유자 4분의 3·토지면적 2분의 1, 재건축은 동별 과반수·전체 구분소유자 70%·토지면적 70% 동의를 받고 창립총회(조합원 20% 직접 출석)를 거쳐 신청, 간주인가 없음(도시정비법 §35, 시행규칙 별지 제5호서식)',term:'조합설립인가를 받은 날부터 30일 안 — 조합장이 신청하고, 등기해야 조합이 성립(도시정비법 §38② · 『특수법인등기실무』 355쪽)',min:'need',
+ renew:{ca:eR('시장·군수등의 정관변경 인가서 <small>(명칭·사무소 등 경미한 변경은 신고수리 증명 + 변경 전 정관)</small>','시·군·구','도시정비법 §40③~⑥ · 『특수법인등기실무』 357쪽'),nm:'정비사업조합(재개발·재건축)',grp:'특수법인',np:'y',noh:true,auth:'시장·군수등의 조합설립인가 — 재개발은 토지등소유자 4분의 3·토지면적 2분의 1, 재건축은 동별 과반수·전체 구분소유자 70%·토지면적 70% 동의를 받고 창립총회(조합원 20% 직접 출석)를 거쳐 신청, 간주인가 없음(도시정비법 §35, 시행규칙 별지 제5호서식)',term:'조합설립인가를 받은 날부터 30일 안 — 조합장이 신청하고, 등기해야 조합이 성립(도시정비법 §38② · 『특수법인등기실무』 355쪽)',min:'need',
   forms:{set:['201-1.사단법인 설립등기신청서 — 「설립허가 연월일」을 「설립인가 연월일」로 고치고 「자산의 총액」「출자의 방법」 칸을 지우며 조합장·이사·감사를 구분해 씀(전용 양식 없음)']},
   set:[eR('조합설립인가서','시·군·구','비송법 §67① → §63②3호 · 『특수법인등기실무』 355쪽'),eR('정관 <small>(명칭에 「정비사업조합」)</small>','사무소 작성','§63②1호 · 도시정비법 §38③'),eR('창립총회의사록 <small>(임원 자격 증명 · 공증 필요 — 직접 출석·서면 수를 나누어 적음)</small>','사무소 작성','§63②2호 · 공증인법 §66의2① · 355쪽'),
    eAcc(true),E_COM.jumin,E_COM.seal,E_COM.pow,
@@ -18388,6 +18411,7 @@ function recBuild(){
       var d=document.querySelector('.dl-note'); if(d){ var b=document.createElement('span'); var nm=ENT[k].nm, c=nm.charCodeAt(nm.length-1)-0xAC00, jo=(c<0||c>11171||c%28===0||c%28===8)?'로':'으로'; b.innerHTML=' 법인 종류는 <b>'+nm+'</b>'+jo+' 골라 두었습니다.'; d.insertBefore(b, d.querySelector('button')); }
     }catch(e){}
   }
+  (function(){ var g=/^#(grid-(?:type|re|corp|civil|family))$/.exec(location.hash); if(!g) return; var f=function(){ var e=document.getElementById(g[1]); if(e&&e.offsetParent){ e=e.closest('.mcat')||e; var t=function(){ return e.getBoundingClientRect().top+window.pageYOffset; }, y=0, q; window.scrollTo(0,Math.max(0,t())); while(y<260){ q=document.elementFromPoint(innerWidth/2,y); if(!q||e.contains(q)||q===document.body||q===document.documentElement||q.contains(e)) break; y+=4; } window.scrollTo(0,Math.max(0,t()-y-10)); } }; setTimeout(f,300); window.addEventListener('load',function(){ setTimeout(f,300); }); })();
   var h=hashName();
   if(h){ h=snRoute(h); go(h,'link'); pickEnt(h); if(!picks(h)) pickCard(h); } else { var c=refName(); if(c){ c=snRoute(c); go(c,'card'); pickCard(c); } }
   window.addEventListener('hashchange', function(){ var n=hashName(); if(n){ n=snRoute(n); go(n,'link'); pickEnt(n); picks(n); } });
@@ -18491,21 +18515,59 @@ function recBuild(){
     if((ref.indexOf('등기원인별_준비서류_검색')>=0 || location.protocol==='file:') && history.length>1){ history.back(); return; }
     location.href=DOCPAGE;
   }
+  /* 안내줄에 덧붙이는 말 — 2026-12-24, 2027-01-01 보탬 */
+  var RD_MORE={
+    n:' <b>지분이 새로 생기거나 늘어나는 분, 또는 값이 오른 부분이 있으면 취득세가 따로 붙습니다</b> — 준비서류 화면의 ③ 칸을 보세요.',
+    p:' 시·군·구청이 지번만 바꾼 경우에는 등록면허세가 없습니다(0으로 고치세요).',
+    j:' <b>주민등록번호가 바뀐 것이면 등록면허세가 없습니다</b>(0으로 고치세요). 부동산등기용등록번호(법인·외국인·재외국민 등)가 바뀐 것이면 이 금액을 냅니다.',
+    v:' 이 금액은 <b>신탁등기분</b>입니다 — 함께 신청하는 소유권이전·소유권보존등기의 취득세와 등기신청수수료는 따로 더하세요.',
+    s:' 2027년부터 신탁으로 권리를 넘기는 이전등기분은 등록면허세가 비과세입니다 — <b>가등기된 청구권에도 적용되는지 시·군·구청 세무과에 먼저 확인하세요.</b> 적용되면 신탁등기분 6,000원과 지방교육세 1,200원만 냅니다.',
+    a:' <b>함께 하는 선박관리인 선임 등기</b>의 등록면허세 12,000원과 지방교육세 2,400원, 등기신청수수료는 이 금액에 들어 있지 않습니다 — 따로 더하세요.',
+    x:' <b>함께 말소하는 등기가 있으면</b> 그 몫은 이 금액에 들어 있지 않습니다 — 말소 1건마다 등록면허세 6,000원과 지방교육세 1,200원, 등기신청수수료를 따로 더하세요.',
+    u:' <b>신탁등기 말소를 함께 하면</b> 그 등록면허세 6,000원과 지방교육세 1,200원(부동산 1개마다)을 따로 더하세요 — 등기신청수수료는 아래 금액에 들어 있습니다.',
+    t:' <b>함께 하는 신탁등기 말소</b>의 등록면허세 6,000원과 지방교육세 1,200원, 등기신청수수료(부동산 1개마다)는 이 금액에 들어 있지 않습니다 — 따로 더하세요.',
+    w:' 이 금액은 <b>가처분 뒤 등기의 말소분(1건)</b>입니다 — 말소하는 등기가 여러 건이면 건수만큼 내고, 함께 신청하는 소유권이전등기의 세금과 수수료는 따로 더하세요.',
+    y:' 이 금액은 <b>금지사항 부기등기분</b>입니다 — 함께 신청하는 소유권이전·소유권보존등기의 세금과 수수료는 따로 더하세요.',
+    k:' <b>함께 신청하는 대지권등기</b>의 등록면허세 6,000원과 지방교육세 1,200원, 등기신청수수료(구분건물 1개마다)는 이 금액에 들어 있지 않습니다 — 따로 더하세요.',
+    q:' <b>먼저 하는 토지 분필등기</b>의 등록면허세 6,000원과 지방교육세 1,200원(나뉜 뒤의 토지 1필지마다)은 이 금액에 들어 있지 않습니다 — 따로 더하세요.',
+    h:' 이 금액은 <b>환매특약 등기분</b>입니다 — 함께 신청하는 매매 소유권이전등기의 취득세와 수수료는 따로 더하세요.',
+    b:' 이 금액은 <b>근저당권 등기에 덧붙이는 부기등기분</b>입니다 — 먼저 하는 담보등기부 등기의 등록면허세(채권금액의 1,000분의 1)·지방교육세와 수수료는 따로 더하세요.',
+    l:' 처음 신탁과 재신탁의 신탁등기를 함께 말소하므로 <b>신탁등기 말소분은 두 건</b>으로 냅니다 — 아래 금액은 한 건입니다. 함께 하는 소유권이전등기의 취득세와 수수료도 따로 더하세요.',
+    o:' <b>대지권에 관한 등기를 함께 하면</b> 그 등록면허세와 등기신청수수료(구분건물 1개마다)는 따로 더하세요.',
+    c:' 차임(월세)을 늘리는 것이면 늘어난 월 차임의 1,000분의 2를 냅니다(6,000원보다 적으면 이 금액).',
+    d:' 전세금을 늘리는 쪽으로 바로잡으면 늘어난 전세금의 1,000분의 2를 냅니다(6,000원보다 적으면 이 금액).',
+    m:' 함께 하는 압류등기 말소의 등록면허세(1건에 6,000원과 지방교육세 1,200원)와 수수료는 따로 더하세요.',
+    g:' <b>조서나 결정에 적힌 등기가 소유권이전등기 말소가 아니면 아래 「등기유형」에서 실제 등기(설정·변경·이전·말소 등)를 고르세요</b> — 등기에 따라 세금과 수수료가 달라집니다.'
+  };
+  var RD_FLAG={
+    gi:' 이 금액은 본등기(소유권이전)분입니다. 먼저 하는 가등기 지분이전 등기의 등록면허세(넘기는 지분에 해당하는 부동산 가액의 1,000분의 2, 6,000원보다 적으면 6,000원)·지방교육세와 수수료는 따로 더하세요.',
+    dj:' <b>먼저 하는 건물 표시변경(대지권말소)등기</b>의 등록면허세 6,000원과 지방교육세 1,200원, 등기신청수수료(구분건물 1개마다)는 이 금액에 들어 있지 않습니다 — 따로 더하세요.',
+    sm:' <b>먼저 하는 기존 상속등기의 말소</b>에 드는 등록면허세 6,000원과 지방교육세 1,200원, 등기신청수수료(부동산 1개마다)는 이 금액에 들어 있지 않습니다 — 따로 더하세요.',
+    pb:' <b>함께 신청하는 나머지 구분건물의 표시에 관한 등기</b>의 등록면허세 6,000원과 지방교육세 1,200원, 등기신청수수료(구분건물 1개마다)는 이 금액에 들어 있지 않습니다 — 따로 더하세요.',
+    gs:' <b>근저당권이 아닌 지상권·전세권 등을 설정하면</b> 부동산 가액(지상권)이나 전세금(전세권)의 1,000분의 2를 냅니다. 가처분 뒤의 등기를 함께 말소하면 말소 1건마다 등록면허세 6,000원과 지방교육세 1,200원, 수수료를 따로 더하세요.',
+    bj:' 분재는 상속에 준하는 취득으로 볼지 다른 무상취득으로 볼지에 따라 취득세율이 달라질 수 있어, 상속 세율로 미리 계산해 보는 화면입니다 — 시·군·구청 세무과에 확인하세요.',
+    gm:' 지우는 등기가 근저당권이 아니어도 등록면허세와 등기신청수수료는 같습니다.',
+    n3:' <b>이 경우에는 매수인 앞으로 소유권이전등기를 하지 않습니다</b> — 아래 등기신청수수료 가운데 소유권이전분은 빼고, 말소할 등기의 수수료만 냅니다. 취득세를 내는지는 시·군·구청 세무과에 확인하세요.',
+    mm:' 종전 토지·건물의 등기를 지우는 등록면허세는 <b>부동산 1개마다 6,000원과 지방교육세 1,200원</b>이고 사업시행자가 신고·납부합니다 — 아래 세금 칸에 넣으세요.',
+    mr:' 그대로 남는 권리의 등기는 사업시행자가 신고·납부합니다 — 등록면허세와 등기신청수수료(1건마다)를 아래 칸에 넣으세요. 조합원과 권리자는 내지 않습니다.'
+  };
   function note(o,res,done){
     document.querySelectorAll('.dl-note').forEach(function(x){ x.remove(); });
     var sc=document.querySelector('.scene.active'); if(!sc) return;
     var nm=o.n||((o.c||'')+(o.t&&String(o.c||'').indexOf(o.t)<0?(o.c?' — ':'')+o.t:'')), ty=(res.i<0)?'':res.cat?TY.ETC[TY_ETCK[res.cat]][res.i][0]:TY.RE[res.i].n, h='<span class="rd-tx">📌 등기신청 준비서류 화면에서 고르신 <b>「'+esc(nm)+'」</b>';
     if(res.link) h+='의 계산 화면입니다.'+(done.length?' '+done.map(esc).join(' · ')+'을(를) 골라 두었습니다 — 다르면 아래에서 바꾸세요.':'')
       +((res.flags||[]).indexOf('y12')>=0?' <b>상속인이 아닌 분이 특정유증으로 조정대상지역의 시가표준액 3억원 이상 주택을 받으면 취득세 세율이 12%일 수 있습니다</b> — 이 화면의 금액보다 많아지니 시·군·구청 세무과에 확인하세요.':'')
+      +(res.flags||[]).map(function(x){ return RD_FLAG[x]||''; }).join('')
       +((res.flags||[]).indexOf('lr')>=0?' 법원에 내는 인지·송달료이고, 등록면허세(월세의 1,000분의 2, 6,000원보다 적거나 월세가 없으면 6,000원)·지방교육세 20%와 등기신청수수료는 따로 더합니다.':'')
       +((res.flags||[]).indexOf('hb')>=0?' 상속(포괄유증)으로 받은 농지는 취득세 세율이 1,000분의 23으로 이 화면보다 낮습니다. 신고기한은 돌아가신 달의 말일부터 6개월입니다.':'')
       +((res.flags||[]).indexOf('hs')>=0?' 환매특약등기의 등록면허세 6,000원·지방교육세 1,200원과 등기신청수수료는 따로 더합니다.':'')
       +((res.flags||[]).indexOf('mq')>=0?' 세법이 정한 요건을 갖춘 합병(적격합병)이면 아래 「합병 유형」에서 고르세요 — 세율이 낮아집니다.':'');
-    else if(res.how==='etc') h+=' — 등기 내용 <b>「'+esc(ty)+'」</b>을(를) 골라 두었습니다. 금액·부동산 수만 넣으시면 됩니다.';
+    else if(res.how==='etc') h+=' — 등기 내용 <b>「'+esc(ty)+'」</b>을(를) 골라 두었습니다. 금액·부동산 수만 넣으시면 됩니다.'+(RD_MORE[res.more]||'');
     else if(res.how==='exact') h+=' — 등기유형 <b>「'+esc(ty)+'」</b>'+(res.cause?', 등기원인 <b>「'+esc(res.cause)+'」</b>':'')+'을(를) 골라 두었습니다.'+(res.cause==='기타'?' (고르신 원인은 신청서의 원인 목록에 따로 없어 「기타」로 두었습니다.)':'')+(ty==='소유권이전'&&res.cause==='기타'?' <b>판결·조정·화해나 계약에 적힌 실제 원인(매매·증여 등)이 있으면 아래 「등기원인」에서 고르세요</b> — 취득세까지 계산하는 화면으로 넘어갑니다.':' 금액·부동산 수만 넣으시면 됩니다.')
-      +(res.more==='n'?' <b>지분이 새로 생기거나 늘어나는 분, 또는 값이 오른 부분이 있으면 취득세가 따로 붙습니다</b> — 준비서류 화면의 ③ 칸을 보세요.':res.more==='p'?' 시·군·구청이 지번만 바꾼 경우에는 등록면허세가 없습니다(0으로 고치세요).':'');
+      +(typeof RD_MORE!=='undefined'&&RD_MORE[res.more]||'');
     else if(res.i>=0) h+=' — 등기유형 <b>「'+esc(ty)+'」</b>을(를) 골라 두었습니다. 아래에서 등기원인을 골라 주세요.';
     else h+='은(는) 계산기의 등기 목록과 이름이 달라 바로 고르지 못했습니다. 아래 목록에서 가장 가까운 등기유형을 골라 주세요.';
+    if(!res.link&&res.i>=0){ var lb=document.getElementById('ty_licLbl'), tx=lb?lb.textContent:''; if(/직접 입력/.test(tx)) h=h.replace(' 금액·부동산 수만 넣으시면 됩니다.','')+' <b>이 등기의 '+(/^등록면허세/.test(tx)?'등록면허세':'취득세')+'는 원인과 사정에 따라 달라 이 화면이 셈하지 않습니다</b> — 아래 「'+esc(tx)+'」 칸에 시·군·구청 세무과에서 확인한 금액을 넣으세요. 넣기 전 합계에는 이 세금이 빠져 있습니다.'; }
     h+='</span> <button type="button" data-rd="back">◂ 준비서류 화면으로</button>';
     if(res.link && res.i>=0) h+=' <button type="button" data-rd="ty">등기유형·원인으로 보기 ▸</button>';
     h+=' <button type="button" data-rd="menu">다른 계산 고르기 ▸</button>';
@@ -19417,7 +19479,7 @@ body.sx-simple .sx-feeNote{display:block;}   /* 수임 범위·협의조정·당
 
 <script id="cd-20261225">
 /* ═══ 2026-12-25 법인 준비서류 카드(상업등기·민법법인·특수법인)의 비용 계산 딥링크 ═══
-   주소: tools-calculator.html#s=화면&e=법인종류&t=변경 종류&from=corpdocs&p=카드&c=법인&n=등기번호
+   주소: tools-calculator.html#s=화면&e=법인종류&t=변경 종류&w=그 등기만의 세금&q=칸:값&from=corpdocs&p=카드&c=법인&n=등기번호
    s·e 는 이미 있는 딥링크가 처리한다. 여기서는 ① 변경 종류(t)를 골라 주고 ② 「◂ 준비서류 화면으로」 단추를 단다. */
 (function(){
   var PAGE={'상업등기':'sanlaw_상업등기_준비서류_검색.html','민법법인':'sanlaw_민법법인_준비서류_검색.html','특수법인':'sanlaw_특수법인_준비서류_검색.html'};
@@ -19429,7 +19491,17 @@ body.sx-simple .sx-feeNote{display:block;}   /* 수임 범위·협의조정·당
     try{ if(o.p==='상업등기'&&o.c==='주식회사'&&o.n==='3'){ var mo=document.querySelector('input[name="co_method"][value="mo"]'); if(mo&&!mo.checked){ mo.checked=true; calcCorp(); } } }catch(e){}   /* 준비서류의 「모집설립」에서 오면 모집설립으로 */
     /* 2026-12-27 합자조합·개인사업자 등기 — y=구분|등기 종류|등기원인 을 골라 둔다 */
     try{ if(o.y&&typeof TYS!=='undefined'){ var q=o.y.split('|'),ix=TY.CORP.findIndex(function(r){return r[0]===q[0]&&r[1]===q[1];}); if(ix>=0&&TYS.cat==='corp'&&(TYS.i!==ix||TYS.cause!==q[2])){ TYS.cls=q[0]; TYS.i=ix; TYS.cause=TY.CORP[ix][3].indexOf(q[2])>=0?q[2]:''; TYS.opt=0; TYS.sub=''; tyRender(); } } }catch(e){}
+    try{ if(o.q){ var q2=o.q.split(':'); if(/^cv_[A-Za-z0-9]+$/.test(q2[0])) tyPick(q2[0],q2[1]); } }catch(e){}
+    try{ if(o.y&&o.w&&TY_RDFIX[o.w]){ TYS.rd={k:o.w,at:TYS.cat+'|'+TYS.i+'|'+(TYS.cause||'')}; tyRender(); } }catch(e){}
+    try{ window.__cvW=null; if(!o.y&&document.querySelector('#cv_type')&&(o.w||o.c==='소비자생활협동조합')&&document.getElementById('cv_type').offsetParent){ window.__cvW={t:document.getElementById('cv_type').value,e:entKey('cv')}; calcCorpChange(); } }catch(e){}
     var d=document.querySelector('.dl-note'); if(!d||d.querySelector('[data-cd]')) return;
+    var NE=['소비자생활협동조합','수산업협동조합(지구별·업종별·가공)','법무사법인','행정사법인','특허법인','노무법인','부동산중개법인','감정평가법인'], tx='';
+    if(NE.indexOf(o.c)>=0) tx+=' 계산기에는 <b>'+o.c+'</b> 칸이 따로 없어, 세금과 수수료를 똑같이 셈하는 이 법인 종류로 골랐습니다. 준비할 서류는 준비서류 화면에서 보세요.';
+    if(o.w==='0') tx+=' <b>등록면허세와 지방교육세는 내지 않습니다.</b> 잘못 적힌 번호를 바로잡는 것이면 등기신청수수료도 내지 않습니다. 국적이 바뀌어 이름이나 국적까지 함께 고치면 등록면허세 40,200원과 지방교육세 8,040원을 냅니다.';
+    if(o.w==='rv') tx+=' <b>자산재평가법에 따라 재평가해 쌓은 돈이면 등록면허세를 내지 않습니다</b> — 세무과에서 비과세확인서를 받으세요. 아래는 면제 대상이 아닐 때의 금액입니다.';
+    if(o.w==='gu') tx+=' 출자금 총액이 그대로일 때의 금액입니다. <b>들어오면서 출자금 총액이 늘면</b> 아래 「변경 유형」에서 「자본증자」를 고르고 늘어난 금액을 넣으세요(늘어난 금액의 0.4%, 112,500원보다 적으면 112,500원).';
+    if(o.y){ var q3=o.y.split('|'); tx=' <b>「'+(o.c==='합자조합'?'합자조합':q3[0])+'」</b>의 「'+q3[1]+'」, 등기원인 「'+q3[2]+'」을(를) 골라 두었습니다.'+tx; }
+    if(tx){ var sp=document.createElement('span'); sp.setAttribute('data-cd',''); sp.innerHTML=tx; d.insertBefore(sp,d.querySelector('button')); }
     if(o.t) d.insertAdjacentHTML('afterbegin','<span data-cd> 변경 종류는 <b>「'+o.t.replace(/[<>&"]/g,'')+'」</b>(으)로 골라 두었습니다. </span>');
     var b=document.createElement('button'); b.type='button'; b.setAttribute('data-cd','back'); b.textContent='◂ 준비서류 화면으로'; b.onclick=function(){ back(o); }; d.appendChild(b); }
   run(); window.addEventListener('hashchange',function(){ setTimeout(run,0); });
@@ -19503,7 +19575,7 @@ body.sx-simple .sx-feeNote{display:block;}   /* 수임 범위·협의조정·당
     return m&&load()?rowForms(+m[1]):null;
   }
   function load(){
-    if(!FD){ if(!FB){ FB=1; Promise.all([window.__rdData||(window.__rdData=fetch('regdocs-data.json?v=20270101b').then(function(r){ if(!r.ok) throw r.status; return r.json(); })),fetch('forms_data.json').then(function(r){ if(!r.ok) throw r.status; return r.json(); })]).then(function(a){ FD=a; paint(); }).catch(function(){ FB=0; }); } return false; }
+    if(!FD){ if(!FB){ FB=1; Promise.all([window.__rdData||(window.__rdData=fetch('regdocs-data.json?v=20270101c').then(function(r){ if(!r.ok) throw r.status; return r.json(); })),fetch('forms_data.json').then(function(r){ if(!r.ok) throw r.status; return r.json(); })]).then(function(a){ FD=a; paint(); }).catch(function(){ FB=0; }); } return false; }
     return true;
   }
   function rowForms(i){
